@@ -20,13 +20,18 @@
         <img src="/assets/favicon.svg" alt="" width="26" height="26">
         <span>Riftspec</span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <nav id="site-nav" class="nav" aria-label="Primary">
         <a href="/" aria-current="page">Overview</a>
         <a href="/blueprints/">Blueprints</a>
         <a href="/agent-framework/">Agent Framework</a>
         <a href="https://github.com/TylerJPresley/riftspec" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-btn" type="button" data-theme-toggle>☀ Light</button>
       </nav>
+      <div class="header-controls">
+        <button class="theme-btn" type="button" data-theme-toggle>☀ Light</button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 

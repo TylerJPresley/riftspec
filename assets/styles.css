@@ -61,6 +61,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -80,16 +81,19 @@ code {
   border: 1px solid var(--border);
   border-radius: 5px;
   padding: 0.12em 0.38em;
+  overflow-wrap: anywhere;
 }
 
 pre {
   position: relative;
   margin: 0;
+  max-width: 100%;
   background: var(--bg-code);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 1rem 1.15rem;
+  padding: 1rem 4.25rem 1rem 1.15rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.6;
@@ -100,6 +104,8 @@ pre code {
   border: none;
   padding: 0;
   font-size: inherit;
+  overflow-wrap: normal;
+  white-space: pre;
 }
 
 .wrap {
@@ -127,6 +133,12 @@ pre code {
   min-height: 64px;
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -135,6 +147,7 @@ pre code {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .brand:hover {
@@ -151,7 +164,7 @@ pre code {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .nav a {
@@ -160,6 +173,7 @@ pre code {
   font-weight: 500;
   padding: 0.4rem 0.72rem;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
@@ -174,25 +188,43 @@ pre code {
   border: 1px solid var(--border);
 }
 
-.theme-btn {
+.theme-btn,
+.menu-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  margin-left: 0.35rem;
-  padding: 0.38rem 0.72rem;
+  padding: 0.4rem 0.72rem;
   background: var(--bg-elev);
   color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  line-height: 1.2;
   cursor: pointer;
+  white-space: nowrap;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.theme-btn:hover {
+.theme-btn:hover,
+.menu-btn:hover {
   border-color: var(--border-strong);
   color: var(--text);
+}
+
+.menu-btn {
+  display: none;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0.4rem 0.55rem;
+}
+
+.menu-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  pointer-events: none;
 }
 
 /* Hero */
@@ -362,6 +394,8 @@ h3 {
 .card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -471,6 +505,7 @@ h3 {
 .stack-col {
   display: grid;
   gap: 0.65rem;
+  min-width: 0;
 }
 
 .stack-title {
@@ -592,6 +627,7 @@ tr:last-child td {
 }
 
 .stage {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -620,6 +656,8 @@ tr:last-child td {
 .code-block {
   position: relative;
   margin-top: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .copy-btn {
@@ -708,7 +746,7 @@ tr:last-child td {
   .fit-grid,
   .pipeline,
   .flow-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .compare-table td:first-child {
@@ -724,17 +762,52 @@ tr:last-child td {
   }
 }
 
-@media (max-width: 640px) {
-  .hero {
-    padding: 3.75rem 0 3rem;
-  }
-
+@media (max-width: 720px) {
   .header-inner {
     flex-wrap: wrap;
-    padding: 0.65rem 0;
+    min-height: 60px;
+    padding: 0.55rem 0;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .nav {
+    display: none;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    padding: 0.75rem 0 0.35rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .site-header.is-open .nav {
+    display: flex;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 1.1rem;
+  }
+
+  .hero {
+    padding: 3.5rem 0 2.75rem;
   }
 
   section {
-    padding: 3rem 0;
+    padding: 2.75rem 0;
   }
 }
