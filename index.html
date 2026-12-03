@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riftspec — Agentic Development Tools, Standards & Frameworks</title>
+  <meta name="description" content="Riftspec — agentic development tools, standards, and frameworks for human-and-AI software engineering.">
+  <meta property="og:title" content="Riftspec">
+  <meta property="og:description" content="Agentic development tools, standards, and frameworks for human-and-AI software engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riftspec.com/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/favicon.svg" alt="" width="26" height="26">
+        <span>Riftspec</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/" aria-current="page">Overview</a>
+        <a href="/blueprints/">Blueprints</a>
+        <a href="/agent-framework/">Agent Framework</a>
+        <a href="https://github.com/TylerJPresley/riftspec" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" type="button" data-theme-toggle>☀ Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Public Beta · v0.1.0 · MIT Licensed</span>
+        <h1>Agentic development tools, standards, and frameworks for human-and-AI software engineering.</h1>
+        <p class="lead">
+          Riftspec replaces ad-hoc prompting with layered specifications, compact always-on context, isolated specialist roles, and zero-dependency verification scripts that work across local and cloud coding harnesses.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/blueprints/">Explore Blueprints →</a>
+          <a class="btn" href="/agent-framework/">Explore Agent Framework →</a>
+          <a class="btn" href="https://github.com/TylerJPresley" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Projects</div>
+          <h2>Two standalone tools built to work together</h2>
+          <p class="muted">Use Riftspec Blueprints on its own to specify any project, or pair it with Riftspec Agent Framework to govern coding agents from discovery through independent review.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card--interactive">
+            <div class="card-meta">
+              <span class="badge badge--accent">Standard + Linter + CLI</span>
+              <span>v0.1.0</span>
+            </div>
+            <h3>Riftspec Blueprints</h3>
+            <p>
+              Describe any subject in three zoom layers—Vision, Structure, and Detail—so any person or model can build from the documents without guessing unstated requirements.
+            </p>
+            <ul class="check-list">
+              <li>Fixed topics per layer with inward-only citations</li>
+              <li>Explicit <code>Not supplied:</code> markers stop silent invention</li>
+              <li>Zero-dependency linter, <code>--impact</code> tracing, condense, and publish CLI</li>
+              <li>Ships as an agent skill for Claude Code and standard skill directories</li>
+            </ul>
+            <div class="card-foot">
+              <a href="/blueprints/">Overview &amp; Quickstart →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card card--interactive">
+            <div class="card-meta">
+              <span class="badge badge--amber">Multi-Harness Framework</span>
+              <span>v0.1.0</span>
+            </div>
+            <h3>Riftspec Agent Framework</h3>
+            <p>
+              Give both lighter local-model harnesses and frontier cloud tools a shared engineering discipline: compact 3-ring context, 7 isolated specialist subagents, and deterministic script gates.
+            </p>
+            <ul class="check-list">
+              <li>Single ~4.9k-token Ring 1 conductor (<code>templates/AGENTS.md</code>)</li>
+              <li>Fresh-context independent judging (<code>riftspec-reviewer</code> + scripts)</li>
+              <li>Scope Lock and plan-branch-changelog sync prevent drift</li>
+              <li>Native distributor for Kiro, Pi, Claude Code, Qwen, OpenCode, Gemini, Codex, and Hermes</li>
+            </ul>
+            <div class="card-foot">
+              <a href="/agent-framework/">Overview &amp; Quickstart →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-agent-framework" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Why Riftspec</div>
+          <h2>What breaks in other approaches—and what Riftspec does instead</h2>
+          <p class="muted">You cannot prompt-engineer your way out of attention dilution, stale specs, or self-grading bias. Riftspec replaces fragile prompt conventions with bounded context, traceable specifications, and mechanical verification.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Common approach</th>
+                <th>What breaks in practice</th>
+                <th>What Riftspec does instead</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Giant <code>AGENTS.md</code> or prompt packs</td>
+                <td>Bloated always-on rules dilute attention; models quietly drop constraints mid-session.</td>
+                <td>Caps Ring 1 to ~4.9k tokens and loads deep procedures on demand via Mandatory Read Gates.</td>
+              </tr>
+              <tr>
+                <td>Plain PRDs, ADRs, or one-shot specs</td>
+                <td>Specs drift into dead Markdown and agents silently invent answers to unstated edge cases.</td>
+                <td>3-layer Blueprints with inward-only IDs, explicit <code>Not supplied:</code> blanks, and <code>--impact &lt;id&gt;</code> change tracing.</td>
+              </tr>
+              <tr>
+                <td>Single-context coding loops</td>
+                <td>The same context writes and grades the diff, rationalizing scope creep or weakening failing tests.</td>
+                <td>Blind fresh-context <code>riftspec-reviewer</code> paired with deterministic scripts (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>gate.mjs</code>).</td>
+              </tr>
+              <tr>
+                <td>Vendor plugins or heavy runtime SDKs</td>
+                <td>Lock workflows to one cloud IDE and leave local harnesses (<code>pi</code>, <code>opencode</code>, <code>qwen</code>) undisciplined.</td>
+                <td>Zero-dependency Markdown + Node.js scripts compiled natively into each local and cloud harness layout.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fit-grid">
+          <div class="card">
+            <h3>Use Riftspec when</h3>
+            <ul class="check-list">
+              <li>You build real software with AI agents across multiple sessions or harnesses and need specs, plans, branches, and changelogs to stay in sync.</li>
+              <li>You run local or self-hosted models (Pi, OpenCode, Qwen Code, Codex) and want the same concise discipline as frontier cloud tools.</li>
+              <li>You want mechanical proof that tests were not weakened and scope did not creep before merging.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Skip Riftspec when</h3>
+            <ul class="check-list check-list--muted">
+              <li>You are hacking on a disposable one-off script where specs, plans, and independent review are overkill.</li>
+              <li>You need a hosted agent runtime, workflow server, or LLM orchestration SDK (Riftspec governs coding harnesses, not production agent apps).</li>
+              <li>You prefer opaque auto-pilot coding over explicit human decision rights and verifiable gates.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Architecture</div>
+          <h2>How Riftspec Blueprints and the Agent Framework connect</h2>
+          <p class="muted">Intent lives in three blueprint zoom layers. Execution loads context across three progressive rings so models never drown in prompt bloat or grade their own homework.</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="flow-split">
+            <div class="stack-col">
+              <div class="stack-title">Riftspec Blueprints (Specification)</div>
+              <div class="layer-bar">
+                <strong>Layer 1 · Vision</strong>
+                <span>Why it exists, Given/When/Then value scenarios, measures, limits.</span>
+              </div>
+              <div class="layer-bar">
+                <strong>Layer 2 · Structure</strong>
+                <span>Parts, seams between parts and outside, scenario paths citing Layer 1.</span>
+              </div>
+              <div class="layer-bar">
+                <strong>Layer 3 · Detail</strong>
+                <span>Rules, states, limits, and construction for one part at a time.</span>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <span class="flow-arrow-icon">→</span>
+              <span>Drives &amp; Gates</span>
+            </div>
+
+            <div class="stack-col">
+              <div class="stack-title">Riftspec Agent Framework (Execution)</div>
+              <div class="layer-bar layer-bar--amber">
+                <strong>Ring 1 · Always-On (~4.9k tokens)</strong>
+                <span>Scope Lock, communication craft, safety boundaries, Mandatory Read Gates.</span>
+              </div>
+              <div class="layer-bar layer-bar--amber">
+                <strong>Ring 2 · 7 Specialists &amp; 6 Skills</strong>
+                <span>Architect, Planner, Implementer, Reviewer, Security, Researcher, Documenter.</span>
+              </div>
+              <div class="layer-bar layer-bar--green">
+                <strong>Ring 3 · Deterministic Scripts &amp; Disk State</strong>
+                <span><code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>audit.mjs</code>, <code>gate.mjs</code>, and <code>_internal/</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Design Principles</div>
+          <h2>Built for clarity and mechanical verification</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <h3>Zero dependencies</h3>
+            <p>Pure Node.js 20+ ES modules and plain Markdown. Clone, verify, and run without installing a single external package.</p>
+          </div>
+          <div class="card">
+            <h3>Harness-agnostic</h3>
+            <p>Works across local open harnesses (Pi, OpenCode, Qwen Code, Codex) and cloud tools (Kiro, Claude Code, Gemini CLI).</p>
+          </div>
+          <div class="card">
+            <h3>No self-grading</h3>
+            <p>The context that writes code never verifies it. Independent reviewers plus deterministic scripts judge every diff.</p>
+          </div>
+          <div class="card">
+            <h3>MIT licensed</h3>
+            <p>Open source standards, prompts, templates, and verification tools you can inspect, fork, and deploy anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 Tyler J Presley · MIT License</div>
+      <div class="footer-links">
+        <a href="/blueprints/">Blueprints</a>
+        <a href="/agent-framework/">Agent Framework</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">Blueprints GitHub</a>
+        <a href="https://github.com/TylerJPresley/riftspec-agent-framework" target="_blank" rel="noopener">Framework GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>

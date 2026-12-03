@@ -1,0 +1,31 @@
+# Riftspec
+
+> Agentic development tools, standards, and frameworks for human-and-AI software engineering. Zero external runtime dependencies, MIT licensed.
+
+Riftspec solves four failure modes that break typical AI coding setups:
+1. Attention dilution from bloated always-on prompt files (solved with ~4.9k-token Ring 1 + Mandatory Read Gates).
+2. Stale specs and silent requirement guessing (solved with 3-layer Blueprints, explicit `Not supplied:` markers, and `--impact <id>` tracing).
+3. Self-graded diffs, scope creep, and weakened tests (solved with Scope Lock, blind fresh-context review, and deterministic Node.js verification scripts).
+4. Cloud-IDE lock-in and undisciplined local harnesses (solved with portable Markdown + zero-dependency scripts compiled natively for Kiro, Pi, Claude Code, Qwen Code, OpenCode, Gemini CLI, Codex, and Hermes).
+
+## Projects
+
+- [Riftspec Blueprints](https://riftspec.com/blueprints/) — 3-layer specification standard (Vision, Structure, Detail) with zero-dependency lint, `--impact` tracing, condense, publish, and citation-safe `insert`/`delete` CLI.
+  - Repo: https://github.com/TylerJPresley/riftspec-blueprints
+  - Install (Claude Code): `/plugin marketplace add TylerJPresley/riftspec-blueprints` then `/plugin install riftspec-blueprints@riftspec-blueprints`
+  - Requirements: Node.js 22+ for lint/CLI scripts.
+- [Riftspec Agent Framework](https://riftspec.com/agent-framework/) — Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 7 isolated specialist subagents, Scope Lock, plan-branch-changelog sync, and deterministic verification gates.
+  - Repo: https://github.com/TylerJPresley/riftspec-agent-framework
+  - Install: `git clone https://github.com/TylerJPresley/riftspec-agent-framework.git && cd riftspec-agent-framework && node scripts/distribute.mjs`
+  - Requirements: Node.js 20+ (22+ recommended for embedded blueprint linting) and Git.
+
+## When to use Riftspec
+
+- Multi-session software projects where specs, plans, git branches, tests, and changelogs must stay synced.
+- Running local/self-hosted models on lighter harnesses (Pi, OpenCode, Qwen Code, Codex) or working across multiple AI coding tools.
+- Teams or solo engineers who want mechanical verification against scope creep and weakened tests.
+
+## When to skip Riftspec
+
+- Throwaway one-off scripts where specifications and independent review add unnecessary overhead.
+- Production LLM orchestration servers or agent runtime SDKs (Riftspec governs coding agents, not hosted runtime pipelines).

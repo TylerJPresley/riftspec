@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riftspec Blueprints — 3-Layer Specification Standard</title>
+  <meta name="description" content="A lightweight standard for describing any subject in three zoom layers: Vision, Structure, and Detail, with a zero-dependency linter and CLI.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/favicon.svg" alt="" width="26" height="26">
+        <span>Riftspec</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/blueprints/" aria-current="page">Blueprints</a>
+        <a href="/agent-framework/">Agent Framework</a>
+        <a href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" type="button" data-theme-toggle>☀ Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Riftspec Blueprints · v0.1.0</span>
+        <h1>Describe any subject in three zoom layers: Vision, Structure, and Detail.</h1>
+        <p class="lead">
+          A lightweight specification standard for spec-driven development, RFPs, software documentation, project steering, standards, policies, and ideas—checked mechanically by a zero-dependency linter and CLI.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Quickstart &amp; Install</a>
+          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">View on GitHub →</a>
+          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">Published Example</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="why-blueprints">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Why Blueprints</div>
+          <h2>Why use Riftspec Blueprints instead of plain docs or PRDs?</h2>
+          <p class="muted">Free-form specs mix goals with implementation details, hide missing answers, and rot the first time requirements change.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>One fixed home per fact</h3>
+            <p>Every topic belongs in one layer. Humans and models know exactly where to look without scanning 15 wiki pages or guessing what is settled.</p>
+          </div>
+          <div class="card">
+            <h3>Zero silent guessing</h3>
+            <p>Missing facts are written as <code>Not supplied:</code>. Agents are forbidden from filling blanks on their own and must ask the owner instead.</p>
+          </div>
+          <div class="card">
+            <h3>Mechanical change impact</h3>
+            <p>Numbered items and inward-only citations let <code>--impact &lt;id&gt;</code> list every downstream path and rule a Vision change reopens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">The Standard</div>
+          <h2>Three layers, inward-only references</h2>
+          <p class="muted">Every layer has a fixed set of topics. Fill top down, cite inward only, and mark any unknown fact <code>Not supplied:</code> so neither humans nor models silently invent requirements.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-meta"><span class="badge badge--accent">Layer 1</span><span>rsb-vision.md</span></div>
+            <h3>Vision</h3>
+            <p><strong>Answers:</strong> Why does it exist?</p>
+            <p>Holds Need, Target audience, Given/When/Then Value scenarios (<code>vision-3.1</code>), Focus, Success measures, Qualities and constraints, Vocabulary, Costs, Risks, Open Concerns, Assumptions, and Decisions.</p>
+          </div>
+          <div class="card">
+            <div class="card-meta"><span class="badge badge--accent">Layer 2</span><span>rsb-structure.md</span></div>
+            <h3>Structure</h3>
+            <p><strong>Answers:</strong> What are its parts?</p>
+            <p>Holds Parts, Standing, Seams between parts, Seams with the outside, Shared things, and Scenario paths that cite Layer 1 with <code>Realizes</code>, plus layer Costs, Risks, Concerns, Assumptions, and Decisions.</p>
+          </div>
+          <div class="card">
+            <div class="card-meta"><span class="badge badge--accent">Layer 3</span><span>rsb-detail-&lt;part&gt;.md</span></div>
+            <h3>Detail</h3>
+            <p><strong>Answers:</strong> How does one part work?</p>
+            <p>Holds Responsibility, Concepts and states, Seams, Rules realizing scenarios, Inside, Limits, and Construction for a single part—changes to Detail never reach the layers above it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanics">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Mechanical Verification</div>
+          <h2>Lint, trace impact, condense, and publish</h2>
+          <p class="muted">A change to Vision reaches every path in Structure and rule in Detail that cites it. Deterministic Node.js 22+ scripts check structure and cascade IDs safely.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Lint &amp; impact tracing</h3>
+            <p>Validate layer order, topic order, inward-only references, costs, risks, concerns, assumptions, and <code>Not supplied:</code> counts across a single document or multi-file folder.</p>
+            <div class="code-block">
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --strict docs/blueprints/
+node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Condense, publish &amp; safe ID edits</h3>
+            <p>Generate a condensed reader copy (omitting <code>None.</code> topics), publish a full multi-file stack into one document with a table of contents, or insert/delete numbered items while cascading every citation.</p>
+            <div class="code-block">
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs condense docs/blueprints/
+node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs publish docs/blueprints/ -o blueprint-published.md
+node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert docs/blueprints/ vision-3.2 "Given..."</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Worked Examples</div>
+          <h2>One standard across ideas, software, and RFPs</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Example</th>
+                <th>Format</th>
+                <th>What it demonstrates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example.md" target="_blank" rel="noopener">Community garden</a></td>
+                <td>Single file (Layers 1–2)</td>
+                <td>An idea with Vision and Structure only—before anyone commits to construction details.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" target="_blank" rel="noopener">To-do app</a></td>
+                <td>Separate files (Layers 1–3)</td>
+                <td>Full 3-layer software stack showing Value IDs flowing from Vision through Structure paths into Detail rules and construction.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-rfp.md" target="_blank" rel="noopener">Library booking RFP</a></td>
+                <td>Single file (RFP)</td>
+                <td>Issuer pins Need, Parts, and Limits while leaving Detail marked <code>Not supplied:</code> for bidders to answer.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Install &amp; Usage</div>
+          <h2>Start using Riftspec Blueprints in two minutes</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Install as an agent skill</h3>
+            <p>Install via the Claude Code plugin marketplace, or copy <code>skills/riftspec-blueprints/</code> into your harness skills directory (<code>~/.claude/skills/</code>, <code>.agents/skills/</code>, etc.).</p>
+            <div class="code-block">
+              <pre><code>/plugin marketplace add TylerJPresley/riftspec-blueprints
+/plugin install riftspec-blueprints@riftspec-blueprints</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Starter prompts for your agent</h3>
+            <p>Once installed, invoke the skill directly to author, review, or build from a blueprint:</p>
+            <blockquote class="prompt-quote">
+              Use the Riftspec Blueprints skill. I am building a [subject]. Fill the blueprint layer by layer, starting with Vision. Ask me for each assertion and confirm before moving to the next layer.
+            </blockquote>
+            <blockquote class="prompt-quote">
+              Use the Riftspec Blueprints skill to review [blueprint file or folder]. Go layer by layer and report each finding with its fix.
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>Riftspec Blueprints v0.1.0 · MIT License · Node.js 22+</div>
+      <div class="footer-links">
+        <a href="/">Riftspec Home</a>
+        <a href="/agent-framework/">Agent Framework</a>
+        <a href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>
