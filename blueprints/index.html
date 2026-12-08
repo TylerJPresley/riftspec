@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riftspec Blueprints — 3-Layer Specification Standard</title>
-  <meta name="description" content="A lightweight standard for describing any subject in three zoom layers: Vision, Structure, and Detail, with a zero-dependency linter and CLI.">
+  <meta name="description" content="Write specs in three zoom layers—Vision, Structure, and Detail—so neither humans nor AI models guess missing requirements, trace changes mechanically, and publish clean prose for Word or Google Docs.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
   <link rel="stylesheet" href="/assets/styles.css">
@@ -35,15 +35,14 @@
     <div class="hero">
       <div class="wrap hero-inner">
         <span class="eyebrow">Riftspec Blueprints · v0.2.0</span>
-        <h1>Describe any subject in three zoom layers: Vision, Structure, and Detail.</h1>
+        <h1>Write specs that neither humans nor AI models have to guess around.</h1>
         <p class="lead">
-          A lightweight specification standard for spec-driven development, RFPs, software documentation, project steering, standards, policies, and ideas—checked mechanically by a zero-dependency linter and CLI.
+          Describe any idea, software system, policy, or technical proposal in three clear layers—Vision, Structure, and Detail. Mark unknowns explicitly, trace the exact ripple effect of any change, and publish clean narrative docs for Word or Google Docs.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="#install">Quickstart &amp; Install</a>
+          <a class="btn btn-primary" href="#preview">See a Real Example</a>
+          <a class="btn" href="#install">Quickstart &amp; Install</a>
           <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">Published Prose Example</a>
-          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" target="_blank" rel="noopener">Exported Concat Example</a>
         </div>
       </div>
     </div>
@@ -52,22 +51,94 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Why Blueprints</div>
-          <h2>Why use Riftspec Blueprints instead of plain docs or PRDs?</h2>
-          <p class="muted">Free-form specs mix goals with implementation details, hide missing answers, and rot the first time requirements change.</p>
+          <h2>Why plain PRDs and wikis break down</h2>
+          <p class="muted">Free-form documents mix goals with implementation details, bury unanswered questions in prose, and fall out of date the first time requirements move.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <h3>One fixed home per fact</h3>
-            <p>Every topic belongs in one layer. Humans and models know exactly where to look without scanning 15 wiki pages or guessing what is settled.</p>
+            <h3>One obvious place for every fact</h3>
+            <p>Each layer holds one kind of information. People and AI models know exactly where to read or edit without hunting across fifteen wiki pages.</p>
           </div>
           <div class="card">
-            <h3>Zero silent guessing</h3>
-            <p>Missing facts are written as <code>Not supplied:</code>. Agents are forbidden from filling blanks on their own and must ask the owner instead.</p>
+            <h3>No silent guessing</h3>
+            <p>Unsettled facts are written explicitly as <code>Not supplied:</code>. Agents are forbidden from making up answers—they surface the open questions to you first.</p>
           </div>
           <div class="card">
-            <h3>Mechanical change impact</h3>
-            <p>Numbered items and inward-only citations let <code>--impact &lt;id&gt;</code> list every downstream path and rule a Vision change reopens.</p>
+            <h3>Instant change impact</h3>
+            <p>Because lower layers cite upper layers by numbered ID, a single command lists every architecture path and rule a Vision change reopens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">15-Second Demo</div>
+          <h2>One blueprint, three ways to use it</h2>
+          <p class="muted">Here is the real To-Do App blueprint from the repository—first as structured Markdown, then traced for change impact, and finally published as clean prose ready to paste into Word or Google Docs.</p>
+        </div>
+
+        <div class="tabs-shell" data-tabs>
+          <div class="tab-bar" role="tablist" aria-label="Blueprint walkthrough views">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-source" id="tab-source" data-tab="panel-source">1. Blueprint Source</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-impact" id="tab-impact" data-tab="panel-impact">2. Impact Trace</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-publish" id="tab-publish" data-tab="panel-publish">3. Published Prose</button>
+          </div>
+
+          <div class="tab-panel is-active" role="tabpanel" id="panel-source" aria-labelledby="tab-source">
+            <p class="tab-caption">Short, numbered items in <code>rsb-vision.md</code> pin intent and flag missing answers with <code>Not supplied:</code> so nothing gets guessed.</p>
+            <div class="code-block">
+              <pre><code>## Layer 1: Vision
+
+### 3. Value
+1. Given the keeper has a commitment in mind, when they write it down
+   in a few seconds, then it is saved and shows up as something to do.
+
+### 8. Costs
+1. Given the app is kept running, when the maintainer spends time on it,
+   then it costs Not supplied: the hours each month. Paid by the maintainer.
+
+### 12. Decisions
+1. The app serves one keeper's own commitments first, with sharing as a
+   deliberate, limited act, rather than being a team workspace.
+   Not supplied: whether the keeper may invite a person who has no account yet.</code></pre>
+            </div>
+            <div class="tab-links">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" target="_blank" rel="noopener">Read full 8-file source on GitHub →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" target="_blank" rel="noopener">See single-file Exported concat →</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" hidden>
+            <p class="tab-caption">Edit <code>vision-3.1</code> and run <code>--impact</code>: the linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it.</p>
+            <div class="code-block">
+              <pre><code>$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
+
+impact vision-3.1: defined in Layer 1, rsb-vision.md line 27
+vision-3.1
+  d1  rsb-structure.md line 50       Layer 2 &gt; Scenario paths          structure-6.1
+  d1  rsb-detail-access.md line 28   Layer 3 &gt; Access (part) &gt; Rules   detail.access-4.1
+  d1  rsb-detail-ledger.md line 30   Layer 3 &gt; Ledger (part) &gt; Rules   detail.ledger-4.1
+INFO impact: 3 element(s) reached, deepest 1</code></pre>
+            </div>
+            <div class="tab-links">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" target="_blank" rel="noopener">Read the full Linter &amp; Impact reference →</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-publish" aria-labelledby="tab-publish" hidden>
+            <p class="tab-caption">When you need to share the spec with executives, stakeholders, or vendors, the <code>PUBLISH</code> workflow turns the blueprint and any supporting notes into clean, lint-verified narrative Markdown—zero leaked IDs, zero raw <code>Given/when/then</code>.</p>
+            <div class="prose-preview">
+              <h4>Commitment Storage and History</h4>
+              <p>Ledger is the authoritative store for every commitment, tracking its text, optional due value, assigned grouping, and lifecycle state (active, done, or removed). Rather than storing only the latest snapshot of each item, Ledger pairs its commitment store with an ordered change log recording when each edit occurred and who made it—a foundational choice that makes offline reconciliation possible when edits happen across disconnected devices.</p>
+              <p>Every write is committed to durable local storage before the application confirms the save to the keeper, and is handed off to Presence for synchronization only afterward. That local-first write path guarantees two core behaviors simultaneously: the keeper receives save confirmation within one second without waiting on network round trips, and saved commitments survive app closures, dead batteries, and lost connections.</p>
+            </div>
+            <div class="tab-links">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">Read the full Published Prose example →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/publish.md" target="_blank" rel="noopener">How the PUBLISH workflow works →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -77,28 +148,118 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">The Standard</div>
-          <h2>Three layers, inward-only references</h2>
-          <p class="muted">Every layer has a fixed set of topics. Fill top down, cite inward only, and mark any unknown fact <code>Not supplied:</code> so neither humans nor models silently invent requirements.</p>
+          <h2>Three zoom layers, top to bottom</h2>
+          <p class="muted">Use only the layers your subject needs—an early idea might stop at Vision and Structure, while software ready to build fills all three.</p>
+        </div>
+
+        <div class="diagram-frame">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 278" role="img" aria-label="Three-layer zoom diagram showing Vision, Structure, and Detail with inward Realizes citations and outward impact tracing">
+            <defs>
+              <marker id="bp-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="bp-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+              </marker>
+            </defs>
+
+            <!-- Top legend bar -->
+            <line x1="54" y1="24" x2="20" y2="24" stroke="var(--accent)" stroke-width="2" marker-end="url(#bp-cyan)"/>
+            <text x="64" y="28" class="svg-mono" font-size="11" fill="var(--text-muted)">Inward citations (lower layers cite upper layers)</text>
+            <line x1="460" y1="24" x2="494" y2="24" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#bp-amber)"/>
+            <text x="504" y="28" class="svg-mono" font-size="11" fill="var(--text-muted)">--impact vision-3.1 traces what a Vision change reopens</text>
+
+            <!-- Layer 1 Card -->
+            <rect x="20" y="54" width="270" height="196" rx="12" fill="var(--bg-code)" stroke="var(--accent)" stroke-width="1.5"/>
+            <rect x="36" y="70" width="76" height="22" rx="11" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+            <text x="74" y="85" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">LAYER 1</text>
+            <text x="122" y="85" class="svg-mono" font-size="11" fill="var(--text-faint)">rsb-vision.md</text>
+            <text x="36" y="120" font-size="18" font-weight="700" fill="var(--text)">Vision</text>
+            <text x="36" y="142" font-size="12.5" fill="var(--text-muted)">Why it exists &amp; what success looks like</text>
+            <rect x="36" y="162" width="238" height="32" rx="7" fill="var(--bg-card)" stroke="var(--amber-border)"/>
+            <text x="48" y="182" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--amber)">vision-3.1 · Capture task</text>
+            <text x="36" y="218" class="svg-mono" font-size="11" fill="var(--text-faint)">Whole subject · Highest zoom</text>
+            <text x="36" y="236" class="svg-mono" font-size="11" fill="var(--text-faint)">Marks gaps: Not supplied:</text>
+
+            <!-- Layer 2 Card -->
+            <rect x="355" y="54" width="270" height="196" rx="12" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <rect x="371" y="70" width="76" height="22" rx="11" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+            <text x="409" y="85" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">LAYER 2</text>
+            <text x="457" y="85" class="svg-mono" font-size="11" fill="var(--text-faint)">rsb-structure.md</text>
+            <text x="371" y="120" font-size="18" font-weight="700" fill="var(--text)">Structure</text>
+            <text x="371" y="142" font-size="12.5" fill="var(--text-muted)">Parts, seams &amp; end-to-end paths</text>
+            <rect x="371" y="162" width="238" height="32" rx="7" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="383" y="182" class="svg-mono" font-size="11" fill="var(--text)">structure-6.1 → vision-3.1</text>
+            <text x="371" y="218" class="svg-mono" font-size="11" fill="var(--text-faint)">Parts: Access · Ledger · Folders…</text>
+            <text x="371" y="236" class="svg-mono" font-size="11" fill="var(--text-faint)">Seams between parts &amp; outside</text>
+
+            <!-- Layer 3 Card -->
+            <rect x="690" y="54" width="270" height="196" rx="12" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <rect x="706" y="70" width="76" height="22" rx="11" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+            <text x="744" y="85" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">LAYER 3</text>
+            <text x="792" y="85" class="svg-mono" font-size="11" fill="var(--text-faint)">rsb-detail-*.md</text>
+            <text x="706" y="120" font-size="18" font-weight="700" fill="var(--text)">Detail (per part)</text>
+            <text x="706" y="142" font-size="12.5" fill="var(--text-muted)">States, rules, limits &amp; construction</text>
+            <rect x="706" y="160" width="238" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="718" y="178" class="svg-mono" font-size="10.8" fill="var(--text)">detail.access-4.1 → vision-3.1</text>
+            <rect x="706" y="196" width="238" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="718" y="214" class="svg-mono" font-size="10.8" fill="var(--text)">detail.ledger-4.1 → vision-3.1</text>
+            <text x="706" y="242" class="svg-mono" font-size="10.5" fill="var(--green)">✓ Edits here never leak upward</text>
+
+            <!-- Inward citation arrows (right -> left) -->
+            <line x1="352" y1="132" x2="296" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#bp-cyan)"/>
+            <text x="323" y="122" class="svg-mono" font-size="9.5" fill="var(--accent)" text-anchor="middle">cites</text>
+            <line x1="687" y1="132" x2="631" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#bp-cyan)"/>
+            <text x="658" y="122" class="svg-mono" font-size="9.5" fill="var(--accent)" text-anchor="middle">cites</text>
+
+            <!-- Impact propagation arrows (left -> right) -->
+            <line x1="292" y1="178" x2="350" y2="178" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#bp-amber)"/>
+            <text x="323" y="196" class="svg-mono" font-size="9.5" fill="var(--amber)" text-anchor="middle">impact</text>
+            <line x1="627" y1="178" x2="685" y2="178" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#bp-amber)"/>
+            <text x="658" y="196" class="svg-mono" font-size="9.5" fill="var(--amber)" text-anchor="middle">impact</text>
+          </svg>
+          <div class="diagram-mobile m-viz">
+            <div class="m-node">
+              <span class="m-kicker">Layer 1 · rsb-vision.md</span>
+              <strong>Vision</strong>
+              <span>Why it exists, value scenarios, and explicit <code>Not supplied:</code> blanks.</span>
+              <span class="m-meta">vision-3.1 · Capture task</span>
+            </div>
+            <div class="m-arrow m-arrow--amber">↑ cites · ↓ --impact vision-3.1</div>
+            <div class="m-node">
+              <span class="m-kicker">Layer 2 · rsb-structure.md</span>
+              <strong>Structure</strong>
+              <span>Parts, seams, and end-to-end scenario paths.</span>
+              <span class="m-meta">structure-6.1 → vision-3.1</span>
+            </div>
+            <div class="m-arrow m-arrow--amber">↑ cites · ↓ --impact vision-3.1</div>
+            <div class="m-node m-node--green">
+              <span class="m-kicker m-kicker--green">Layer 3 · rsb-detail-*.md</span>
+              <strong>Detail (per part)</strong>
+              <span>States, rules, hard limits, and build notes—isolated so edits never leak upward.</span>
+              <span class="m-meta">detail.access-4.1 → vision-3.1 · detail.ledger-4.1 → vision-3.1</span>
+            </div>
+          </div>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <div class="card-meta"><span class="badge badge--accent">Layer 1</span><span>rsb-vision.md</span></div>
             <h3>Vision</h3>
-            <p><strong>Answers:</strong> Why does it exist?</p>
-            <p>Holds Need, Target audience, Given/When/Then Value scenarios (<code>vision-3.1</code>), Focus, Success measures, Qualities and constraints, Vocabulary, Costs, Risks, Open Concerns, Assumptions, and Decisions.</p>
+            <p><strong>Answers:</strong> Why does this exist?</p>
+            <p>Captures the problem, who it serves, value scenarios, scope boundaries, success measures, constraints, costs, risks, assumptions, and decisions.</p>
           </div>
           <div class="card">
             <div class="card-meta"><span class="badge badge--accent">Layer 2</span><span>rsb-structure.md</span></div>
             <h3>Structure</h3>
-            <p><strong>Answers:</strong> What are its parts?</p>
-            <p>Holds Parts, Standing, Seams between parts, Seams with the outside, Shared things, and Scenario paths that cite Layer 1 with <code>Realizes</code>, plus layer Costs, Risks, Concerns, Assumptions, and Decisions.</p>
+            <p><strong>Answers:</strong> What are its parts and how do they meet?</p>
+            <p>Breaks the subject into named parts, defines the seams between them and external systems, and maps how each Layer 1 scenario flows across parts.</p>
           </div>
           <div class="card">
             <div class="card-meta"><span class="badge badge--accent">Layer 3</span><span>rsb-detail-&lt;part&gt;.md</span></div>
             <h3>Detail</h3>
-            <p><strong>Answers:</strong> How does one part work?</p>
-            <p>Holds Responsibility, Concepts and states, Seams, Rules realizing scenarios, Inside, Limits, and Construction for a single part—changes to Detail never reach the layers above it.</p>
+            <p><strong>Answers:</strong> How does one part do its job?</p>
+            <p>Specifies states, rules, hard limits, and construction notes for a single part—keeping implementation changes isolated from the layers above.</p>
           </div>
         </div>
       </div>
@@ -107,30 +268,98 @@
     <section id="mechanics">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">Mechanical Verification</div>
-          <h2>Lint, trace impact, export, and publish</h2>
-          <p class="muted">A change to Vision reaches every path in Structure and rule in Detail that cites it. Deterministic Node.js 22+ scripts check structure, cascade IDs safely, export single-file blueprint bundles, and lint published prose documents.</p>
+          <div class="section-label">Export vs. Publish</div>
+          <h2>Two outputs, zero confusion</h2>
+          <p class="muted">Keep one source of truth in your blueprint files, and generate whichever output format your reader needs.</p>
+        </div>
+
+        <div class="diagram-frame">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 248" role="img" aria-label="Fork diagram showing one blueprint stack producing either an exported single-file technical bundle or a published prose document for Word and Google Docs">
+            <defs>
+              <marker id="fork-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="fork-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+              </marker>
+            </defs>
+
+            <!-- Source stack -->
+            <rect x="20" y="34" width="230" height="180" rx="12" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <text x="38" y="60" class="svg-mono" font-size="11" font-weight="600" fill="var(--text-faint)">SINGLE SOURCE OF TRUTH</text>
+            <rect x="38" y="74" width="194" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="50" y="92" class="svg-mono" font-size="11.5" fill="var(--text)">rsb-vision.md</text>
+            <rect x="38" y="108" width="194" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="50" y="126" class="svg-mono" font-size="11.5" fill="var(--text)">rsb-structure.md</text>
+            <rect x="38" y="142" width="194" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="50" y="160" class="svg-mono" font-size="11.5" fill="var(--text)">rsb-detail-*.md</text>
+            <text x="38" y="196" class="svg-mono" font-size="10.5" fill="var(--text-faint)">+ optional --ref notes.md</text>
+
+            <!-- Top branch: EXPORT -->
+            <path d="M 250 96 C 296 96, 296 66, 336 66" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#fork-cyan)"/>
+            <rect x="342" y="24" width="256" height="84" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)" stroke-width="1.4"/>
+            <text x="360" y="49" class="svg-mono" font-size="11" font-weight="700" fill="var(--accent)">EXPORT (DETERMINISTIC SCRIPT)</text>
+            <text x="360" y="71" font-size="13" fill="var(--text)">Condense + merge + add TOC</text>
+            <text x="360" y="92" class="svg-mono" font-size="10.8" fill="var(--text-faint)">riftspec-blueprints.mjs export</text>
+
+            <line x1="598" y1="66" x2="648" y2="66" stroke="var(--accent)" stroke-width="2" marker-end="url(#fork-cyan)"/>
+            <rect x="654" y="24" width="306" height="84" rx="10" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="672" y="51" font-size="15" font-weight="700" fill="var(--text)">blueprint-exported.md</text>
+            <text x="672" y="73" font-size="12.5" fill="var(--text-muted)">One bundled technical spec for devs &amp; AI</text>
+            <text x="672" y="93" class="svg-mono" font-size="10.5" fill="var(--accent)">Keeps numbered IDs &amp; Given/when/then</text>
+
+            <!-- Bottom branch: PUBLISH -->
+            <path d="M 250 152 C 296 152, 296 182, 336 182" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#fork-green)"/>
+            <rect x="342" y="140" width="256" height="84" rx="10" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.5" stroke-width="1.4"/>
+            <text x="360" y="165" class="svg-mono" font-size="11" font-weight="700" fill="var(--green)">PUBLISH (PROSE WORKFLOW + LINT)</text>
+            <text x="360" y="187" font-size="13" fill="var(--text)">Inventory → Rewrite → Leak lint</text>
+            <text x="360" y="208" class="svg-mono" font-size="10.8" fill="var(--text-faint)">publish-inventory + publish-lint</text>
+
+            <line x1="598" y1="182" x2="648" y2="182" stroke="var(--green)" stroke-width="2" marker-end="url(#fork-green)"/>
+            <rect x="654" y="140" width="306" height="84" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="672" y="167" font-size="15" font-weight="700" fill="var(--text)">technical-writeup.md</text>
+            <text x="672" y="189" font-size="12.5" fill="var(--text-muted)">Cohesive narrative for Word &amp; Google Docs</text>
+            <text x="672" y="209" class="svg-mono" font-size="10.5" fill="var(--green)">✓ Zero leaked IDs · Zero raw HTML</text>
+          </svg>
+          <div class="diagram-mobile m-viz">
+            <div class="m-node">
+              <span class="m-kicker">Single Source of Truth</span>
+              <strong>Blueprint Stack</strong>
+              <span class="m-meta">rsb-vision.md · rsb-structure.md · rsb-detail-*.md (+ optional --ref)</span>
+            </div>
+            <div class="m-arrow m-arrow--accent">↓ Export (deterministic script)</div>
+            <div class="m-node m-node--card">
+              <span class="m-kicker">blueprint-exported.md</span>
+              <strong>One bundled technical spec</strong>
+              <span>Condenses empty topics, merges files, adds TOC, and keeps all numbered IDs intact.</span>
+            </div>
+            <div class="m-arrow m-arrow--green">↓ Publish (prose workflow + lint)</div>
+            <div class="m-node m-node--green m-node--card">
+              <span class="m-kicker m-kicker--green">technical-writeup.md</span>
+              <strong>Prose ready for Word &amp; Google Docs</strong>
+              <span>Extracts inventory, rewrites into cohesive narrative, and verifies zero leaked IDs or raw HTML.</span>
+            </div>
+          </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <h3>Lint, impact tracing &amp; publish verification</h3>
-            <p>Validate layer order, topic order, inward-only references, costs, risks, concerns, assumptions, and <code>Not supplied:</code> counts—or run the <code>PUBLISH</code> inventory and lint scripts when turning a blueprint into Word/Google Docs–ready prose.</p>
+            <h3>Export — one bundled blueprint</h3>
+            <p>Need to hand the raw technical spec to another engineer or drop it into a single prompt? <strong>Export</strong> deterministically condenses empty topics, merges your files in part order, adds a table of contents, and keeps every numbered ID intact.</p>
             <div class="code-block">
-              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --strict docs/blueprints/
-node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
-node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs docs/technical-writeup.md</code></pre>
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs export docs/blueprints/ --out blueprint-exported.md</code></pre>
             </div>
+            <p class="tech-note">Also includes <code>condense</code>, citation-safe <code>insert</code> / <code>delete</code>, and <code>riftspec-blueprints-lint.mjs --strict</code>.</p>
           </div>
 
           <div class="card">
-            <h3>Condense, export &amp; safe ID edits</h3>
-            <p>Generate a condensed reader copy (omitting <code>None.</code> topics), export a multi-file stack into one concatenated blueprint document with a table of contents, or insert/delete numbered items while cascading every citation.</p>
+            <h3>Publish — prose ready for Word &amp; Google Docs</h3>
+            <p>Need a technical whitepaper, executive brief, or the technical core of a formal proposal? <strong>Publish</strong> extracts every limit, cost, risk, and open blank first, rewrites the spec and any reference notes into cohesive human prose, and lints the result to guarantee zero leaked blueprint syntax.</p>
             <div class="code-block">
-              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs condense docs/blueprints/ --out docs/condensed/
-node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs export docs/blueprints/ --out blueprint-exported.md
-node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.2 docs/blueprints/ --text "Given..."</code></pre>
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-inventory.mjs docs/blueprints/ --ref docs/notes.md
+node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs docs/technical-writeup.md</code></pre>
             </div>
+            <p class="tech-note">Works with your own company outline or template verbatim—no rigid document format required.</p>
           </div>
         </div>
       </div>
@@ -140,7 +369,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Worked Examples</div>
-          <h2>One standard across ideas, software, and open-means specs</h2>
+          <h2>Three complete examples you can read today</h2>
         </div>
 
         <div class="table-wrap">
@@ -149,14 +378,14 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.
               <tr>
                 <th>Example</th>
                 <th>Format</th>
-                <th>What it demonstrates</th>
+                <th>What it shows</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example.md" target="_blank" rel="noopener">Community garden</a></td>
                 <td>Single file (Layers 1–2)</td>
-                <td>An idea with Vision and Structure only—before anyone commits to construction details.</td>
+                <td>An early idea with Vision and Structure only—before anyone commits to construction details.</td>
               </tr>
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" target="_blank" rel="noopener">To-do app</a></td>
@@ -166,7 +395,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" target="_blank" rel="noopener">Library booking</a></td>
                 <td>Single file (open-means)</td>
-                <td>Issuer pins Need, Parts, and Limits while leaving Detail marked <code>Not supplied:</code> for implementers or vendors to answer.</td>
+                <td>Pins the need, parts, and hard limits while leaving implementation marked <code>Not supplied:</code> for implementers or vendors to answer.</td>
               </tr>
             </tbody>
           </table>
@@ -178,13 +407,13 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Install &amp; Usage</div>
-          <h2>Start using Riftspec Blueprints in two minutes</h2>
+          <h2>Try Riftspec Blueprints in two minutes</h2>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h3>Install as an agent skill</h3>
-            <p>Install via the Claude Code plugin marketplace, or copy <code>skills/riftspec-blueprints/</code> into your harness skills directory (<code>~/.claude/skills/</code>, <code>.agents/skills/</code>, etc.).</p>
+            <p>Install through the Claude Code plugin marketplace, or copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (<code>~/.claude/skills/</code>, <code>.agents/skills/</code>, etc.).</p>
             <div class="code-block">
               <pre><code>/plugin marketplace add TylerJPresley/riftspec-blueprints
 /plugin install riftspec-blueprints@riftspec-blueprints</code></pre>
@@ -193,12 +422,12 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.
 
           <div class="card">
             <h3>Starter prompts for your agent</h3>
-            <p>Once installed, invoke the skill directly to author, review, or build from a blueprint:</p>
+            <p>Once installed, ask your agent to author, review, or publish a blueprint:</p>
             <blockquote class="prompt-quote">
               Use the Riftspec Blueprints skill. I am building a [subject]. Fill the blueprint layer by layer, starting with Vision. Ask me for each assertion and confirm before moving to the next layer.
             </blockquote>
             <blockquote class="prompt-quote">
-              Use the Riftspec Blueprints skill to review [blueprint file or folder]. Go layer by layer and report each finding with its fix.
+              Use the Riftspec Blueprints skill (PUBLISH) to turn docs/blueprints/ into a clean, prose-first technical document ready to paste into Word or Google Docs.
             </blockquote>
           </div>
         </div>
@@ -208,7 +437,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Blueprints v0.1.0 · MIT License · Node.js 22+</div>
+      <div>Riftspec Blueprints v0.2.0 · MIT License · Node.js 22+</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/agent-framework/">Agent Framework</a>

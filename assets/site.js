@@ -88,4 +88,40 @@
     const host = pre.parentElement && pre.parentElement.classList.contains("code-block") ? pre.parentElement : pre;
     host.appendChild(copy);
   }
+
+  for (const shell of document.querySelectorAll("[data-tabs]")) {
+    const buttons = Array.from(shell.querySelectorAll("[role='tab']"));
+    const panels = Array.from(shell.querySelectorAll("[role='tabpanel']"));
+    const activate = (btn) => {
+      const targetId = btn.getAttribute("data-tab");
+      for (const b of buttons) {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+        b.tabIndex = active ? 0 : -1;
+      }
+      for (const p of panels) {
+        const active = p.id === targetId;
+        p.classList.toggle("is-active", active);
+        p.hidden = !active;
+      }
+    };
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => activate(btn));
+      btn.addEventListener("keydown", (event) => {
+        const idx = buttons.indexOf(btn);
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = buttons[(idx + 1) % buttons.length];
+          activate(next);
+          next.focus();
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          const prev = buttons[(idx - 1 + buttons.length) % buttons.length];
+          activate(prev);
+          prev.focus();
+        }
+      });
+    }
+  }
 })();

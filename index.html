@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Riftspec — Agentic Development Tools, Standards & Frameworks</title>
-  <meta name="description" content="Riftspec — agentic development tools, standards, and frameworks for human-and-AI software engineering.">
+  <title>Riftspec — Keep AI Coding Agents On-Spec and Honest</title>
+  <meta name="description" content="Stop AI coding agents from drifting, guessing requirements, and grading their own work. Plain Markdown specs, lightweight agent workflows, and zero-dependency checks.">
   <meta property="og:title" content="Riftspec">
-  <meta property="og:description" content="Agentic development tools, standards, and frameworks for human-and-AI software engineering.">
+  <meta property="og:description" content="Stop AI coding agents from drifting, guessing requirements, and grading their own work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://riftspec.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -38,10 +38,10 @@
   <main>
     <div class="hero">
       <div class="wrap hero-inner">
-        <span class="eyebrow">Public Beta · Blueprints v0.1.0 · Framework v0.2.0 · MIT</span>
-        <h1>Agentic development tools, standards, and frameworks for human-and-AI software engineering.</h1>
+        <span class="eyebrow">Public Beta · Blueprints v0.2.0 · Framework v0.3.0 · MIT</span>
+        <h1>Stop AI coding agents from drifting, guessing, and grading their own homework.</h1>
         <p class="lead">
-          Riftspec replaces ad-hoc prompting with layered specifications, compact always-on context, isolated specialist roles, and zero-dependency verification scripts that work across local and cloud coding harnesses.
+          Riftspec is two open-source tools built out of plain Markdown and zero-dependency Node.js scripts: a 3-layer specification standard so neither humans nor models invent missing requirements, and a portable agent framework that keeps local and cloud coding tools on plan.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="/blueprints/">Explore Blueprints →</a>
@@ -51,12 +51,44 @@
       </div>
     </div>
 
+    <section id="start-here" class="section--tight">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Start Here</div>
+          <h2>Pick the path that fits what you need today</h2>
+        </div>
+
+        <div class="grid-3">
+          <a class="card card--interactive start-card" href="/blueprints/">
+            <span class="start-kicker">Specifications &amp; Docs</span>
+            <h3>I want clearer specs that stay alive</h3>
+            <p>Structure any idea, system, or proposal in three clean layers, flag missing answers instead of guessing, and publish readable stakeholder docs.</p>
+            <span class="start-link">Start with Blueprints →</span>
+          </a>
+
+          <a class="card card--interactive start-card" href="/agent-framework/">
+            <span class="start-kicker start-kicker--amber">Coding Agents</span>
+            <h3>I want disciplined coding agents</h3>
+            <p>Bring test-first planning, isolated branches, independent review, and concise reporting to Claude Code, Kiro, Pi, Qwen, OpenCode, and more. Blueprints is already included.</p>
+            <span class="start-link">Start with Agent Framework →</span>
+          </a>
+
+          <a class="card card--interactive start-card" href="/blueprints/#preview">
+            <span class="start-kicker">See It First</span>
+            <h3>Show me what a real spec looks like</h3>
+            <p>Walk through a real multi-file blueprint, watch impact tracing flag downstream changes, and read the finished prose document side by side.</p>
+            <span class="start-link">Jump to the 15-second demo →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">Projects</div>
-          <h2>Two standalone tools built to work together</h2>
-          <p class="muted">Use Riftspec Blueprints on its own to specify any project, or pair it with Riftspec Agent Framework to govern coding agents from discovery through independent review.</p>
+          <div class="section-label">The Two Tools</div>
+          <h2>Useful on their own, stronger together</h2>
+          <p class="muted">Adopt Riftspec Blueprints by itself for any project or proposal, or install Riftspec Agent Framework to connect those specs directly to planning, coding, and independent verification.</p>
         </div>
 
         <div class="grid-2">
@@ -65,15 +97,57 @@
               <span class="badge badge--accent">Standard + Linter + CLI</span>
               <span>v0.2.0</span>
             </div>
+            <div class="card-visual">
+              <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Vision, Structure, and Detail splitting into Export and Publish">
+                <defs>
+                  <marker id="mc-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+                  </marker>
+                  <marker id="mc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+                  </marker>
+                </defs>
+                <rect x="6" y="20" width="84" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.3"/>
+                <text x="48" y="42" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Vision</text>
+                <text x="48" y="57" class="svg-mono" font-size="9.5" fill="var(--text-faint)" text-anchor="middle">Layer 1</text>
+
+                <line x1="90" y1="44" x2="108" y2="44" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#mc-cyan)"/>
+
+                <rect x="112" y="20" width="90" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.3"/>
+                <text x="157" y="42" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Structure</text>
+                <text x="157" y="57" class="svg-mono" font-size="9.5" fill="var(--text-faint)" text-anchor="middle">Layer 2</text>
+
+                <line x1="202" y1="44" x2="220" y2="44" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#mc-cyan)"/>
+
+                <rect x="224" y="20" width="82" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.3"/>
+                <text x="265" y="42" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Detail</text>
+                <text x="265" y="57" class="svg-mono" font-size="9.5" fill="var(--text-faint)" text-anchor="middle">Layer 3</text>
+
+                <path d="M 306 36 C 320 36, 320 26, 334 26" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#mc-cyan)"/>
+                <rect x="338" y="12" width="96" height="28" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+                <text x="386" y="30" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">Export .md</text>
+
+                <path d="M 306 52 C 320 52, 320 62, 334 62" fill="none" stroke="var(--green)" stroke-width="1.5" marker-end="url(#mc-green)"/>
+                <rect x="338" y="48" width="96" height="28" rx="7" fill="var(--bg-card)" stroke="var(--green)" stroke-opacity="0.65"/>
+                <text x="386" y="66" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--green)" text-anchor="middle">Publish doc</text>
+              </svg>
+              <div class="m-mini-flow" aria-hidden="true">
+                <span class="m-mini-chip">Vision</span><span>→</span>
+                <span class="m-mini-chip">Structure</span><span>→</span>
+                <span class="m-mini-chip">Detail</span><span>→</span>
+                <span class="m-mini-chip m-mini-chip--accent">Export</span>
+                <span class="m-mini-chip m-mini-chip--green">Publish</span>
+              </div>
+            </div>
             <h3>Riftspec Blueprints</h3>
             <p>
-              Describe any subject in three zoom layers—Vision, Structure, and Detail—so any person or model can build from the documents without guessing unstated requirements.
+              Describe any subject in three zoom layers—Vision, Structure, and Detail—so any person or model can build from it without guessing unstated requirements.
             </p>
             <ul class="check-list">
-              <li>Fixed topics per layer with inward-only citations</li>
-              <li>Explicit <code>Not supplied:</code> markers stop silent invention</li>
-              <li>Zero-dependency linter, <code>--impact</code> tracing, single-file <code>export</code> CLI, and prose <code>PUBLISH</code> workflow</li>
-              <li>Ships as an agent skill for Claude Code and standard skill directories</li>
+              <li>Every fact has one obvious home, with inward-only citations</li>
+              <li>Unknowns are marked <code>Not supplied:</code> so agents ask instead of inventing</li>
+              <li>Trace what a requirement change affects, export a single bundled spec, or publish clean prose for Word &amp; Google Docs</li>
+              <li>Install in seconds as an agent skill or run the scripts by hand</li>
             </ul>
             <div class="card-foot">
               <a href="/blueprints/">Overview &amp; Quickstart →</a>
@@ -86,15 +160,59 @@
               <span class="badge badge--amber">Multi-Harness Framework</span>
               <span>v0.3.0</span>
             </div>
+            <div class="card-visual">
+              <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Spec, Plan, Build, a blind isolation wall, Review, and Merge">
+                <defs>
+                  <marker id="ma-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+                  </marker>
+                  <marker id="ma-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+                  </marker>
+                  <marker id="ma-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+                  </marker>
+                </defs>
+                <rect x="6" y="26" width="64" height="40" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.25"/>
+                <text x="38" y="50" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Spec</text>
+                <line x1="70" y1="46" x2="84" y2="46" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ma-cyan)"/>
+
+                <rect x="88" y="26" width="64" height="40" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.25"/>
+                <text x="120" y="50" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Plan</text>
+                <line x1="152" y1="46" x2="166" y2="46" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ma-cyan)"/>
+
+                <rect x="170" y="26" width="64" height="40" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.25"/>
+                <text x="202" y="50" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Build</text>
+
+                <!-- Isolation Wall -->
+                <text x="255" y="15" class="svg-mono" font-size="9" font-weight="700" fill="var(--amber)" text-anchor="middle">BLIND</text>
+                <line x1="255" y1="20" x2="255" y2="76" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3"/>
+                <line x1="234" y1="46" x2="270" y2="46" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#ma-amber)"/>
+
+                <rect x="274" y="26" width="76" height="40" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.35"/>
+                <text x="312" y="50" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Review</text>
+                <line x1="350" y1="46" x2="366" y2="46" stroke="var(--green)" stroke-width="1.6" marker-end="url(#ma-green)"/>
+
+                <rect x="370" y="26" width="64" height="40" rx="8" fill="var(--bg-card)" stroke="var(--green)" stroke-opacity="0.7" stroke-width="1.35"/>
+                <text x="402" y="50" font-size="11.5" font-weight="700" fill="var(--green)" text-anchor="middle">Merge</text>
+              </svg>
+              <div class="m-mini-flow" aria-hidden="true">
+                <span class="m-mini-chip">Spec</span><span>→</span>
+                <span class="m-mini-chip">Plan</span><span>→</span>
+                <span class="m-mini-chip">Build</span><span>║</span>
+                <span class="m-mini-chip m-mini-chip--amber">Blind Review</span><span>→</span>
+                <span class="m-mini-chip m-mini-chip--green">Merge</span>
+              </div>
+            </div>
             <h3>Riftspec Agent Framework</h3>
             <p>
-              Give both lighter local-model harnesses and frontier cloud tools a shared engineering discipline: compact 3-ring context, 8 isolated specialist subagents, and deterministic script gates.
+              Give both lighter local-model tools and frontier cloud harnesses the same calm engineering discipline: lean context, clear role boundaries, and real verification scripts.
             </p>
             <ul class="check-list">
-              <li>Single ~5k-token Ring 1 conductor (<code>templates/AGENTS.md</code>)</li>
-              <li>Fresh-context judging (<code>riftspec-reviewer</code>, security, optional compliance)</li>
-              <li>Enforced plan scope-diff, sibling worktrees, and human-in-the-loop PR mode</li>
-              <li>Native distributor with upgrade-safe org MCP <code>extraTools</code> across 8 harnesses</li>
+              <li>Keeps always-on rules compact (~5k tokens) and loads deep guides only when needed</li>
+              <li>Separates planning, coding, and fresh-context review so models never grade their own work</li>
+              <li>Catches scope creep, weakened tests, and missing approvals with deterministic scripts</li>
+              <li>Deploys cleanly into Kiro, Pi, Claude Code, Qwen, OpenCode, Gemini, Codex, and Hermes</li>
             </ul>
             <div class="card-foot">
               <a href="/agent-framework/">Overview &amp; Quickstart →</a>
@@ -109,39 +227,77 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Why Riftspec</div>
-          <h2>What breaks in other approaches—and what Riftspec does instead</h2>
-          <p class="muted">You cannot prompt-engineer your way out of attention dilution, stale specs, or self-grading bias. Riftspec replaces fragile prompt conventions with bounded context, traceable specifications, and mechanical verification.</p>
+          <h2>Why plain prompts break down—and what works instead</h2>
+          <p class="muted">You cannot prompt-engineer your way out of context bloat, stale docs, or self-grading bias. Riftspec replaces fragile rules of thumb with small always-on context, traceable specs, and script-backed checks.</p>
+        </div>
+
+        <div class="diagram-frame">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 184" role="img" aria-label="Context window comparison bar showing monolithic prompt packs consuming most of the context every turn versus Riftspec loading roughly 5k tokens always-on and keeping over 85 percent free for code">
+            <text x="20" y="24" class="svg-mono" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--text-faint)">CONTEXT WINDOW BUDGET PER TURN</text>
+
+            <!-- Row 1: Monolithic prompt pack -->
+            <text x="20" y="52" font-size="13" font-weight="600" fill="var(--text-muted)">Typical monolithic AGENTS.md / prompt pack</text>
+            <rect x="20" y="62" width="940" height="34" rx="8" fill="var(--bg-code)" stroke="var(--border-strong)"/>
+            <rect x="20" y="62" width="720" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber-border)"/>
+            <text x="38" y="83" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--amber)">25k–60k tokens loaded every turn · attention diluted · rules dropped mid-session</text>
+            <text x="850" y="83" class="svg-mono" font-size="10.5" fill="var(--text-faint)" text-anchor="middle">squeezed code window</text>
+
+            <!-- Row 2: Riftspec 3-Ring -->
+            <text x="20" y="124" font-size="13" font-weight="700" fill="var(--text)">Riftspec 3-Ring Progressive Context</text>
+            <rect x="20" y="134" width="940" height="34" rx="8" fill="var(--bg-code)" stroke="var(--border-strong)"/>
+            <rect x="20" y="134" width="144" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.4"/>
+            <text x="92" y="155" class="svg-mono" font-size="11" font-weight="700" fill="var(--amber)" text-anchor="middle">~5k · Ring 1</text>
+
+            <rect x="170" y="134" width="152" height="34" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-dasharray="4 3"/>
+            <text x="246" y="155" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">Ring 2 on trigger</text>
+
+            <rect x="328" y="134" width="632" height="34" rx="7" fill="var(--bg-card)" stroke="var(--green)" stroke-opacity="0.5"/>
+            <text x="644" y="155" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--green)" text-anchor="middle">✓ Ring 3 runs on demand (0% idle) · ~85%+ of context stays free for your actual code</text>
+          </svg>
+          <div class="diagram-mobile m-bar-group">
+            <span class="m-kicker">Context Window Budget Per Turn</span>
+            <div>
+              <div class="m-bar-label">Typical monolithic prompt pack</div>
+              <div class="m-bar-track"><div class="m-bar-fill--heavy"></div></div>
+              <div class="m-bar-note">25k–60k tokens loaded every turn · attention diluted</div>
+            </div>
+            <div>
+              <div class="m-bar-label">Riftspec 3-Ring Progressive Context</div>
+              <div class="m-bar-track"><div class="m-bar-fill--r1"></div><div class="m-bar-fill--r2"></div><div class="m-bar-fill--free"></div></div>
+              <div class="m-bar-note">~5k Ring 1 + Ring 2 on trigger · ~85%+ stays free for your code</div>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th>Common approach</th>
-                <th>What breaks in practice</th>
+                <th>Common setup</th>
+                <th>What goes wrong in practice</th>
                 <th>What Riftspec does instead</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Giant <code>AGENTS.md</code> or prompt packs</td>
-                <td>Bloated always-on rules dilute attention; models quietly drop constraints mid-session.</td>
-                <td>Caps Ring 1 to ~4.9k tokens and loads deep procedures on demand via Mandatory Read Gates.</td>
+                <td>Huge <code>AGENTS.md</code> or prompt packs</td>
+                <td>Long always-on rules drown out what matters; models quietly forget constraints mid-session.</td>
+                <td>Caps always-on guidance around ~5k tokens and loads stage guides only when that work starts.</td>
               </tr>
               <tr>
-                <td>Plain PRDs, ADRs, or one-shot specs</td>
-                <td>Specs drift into dead Markdown and agents silently invent answers to unstated edge cases.</td>
-                <td>3-layer Blueprints with inward-only IDs, explicit <code>Not supplied:</code> blanks, and <code>--impact &lt;id&gt;</code> change tracing.</td>
+                <td>Free-form PRDs or wiki specs</td>
+                <td>Specs rot after the first pivot, and agents silently make up answers to missing edge cases.</td>
+                <td>3-layer Blueprints with explicit <code>Not supplied:</code> blanks and mechanical impact tracing when requirements move.</td>
               </tr>
               <tr>
-                <td>Single-context coding loops</td>
-                <td>The same context writes and grades the diff, rationalizing scope creep or weakening failing tests.</td>
-                <td>Blind fresh-context <code>riftspec-reviewer</code> paired with deterministic scripts (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>gate.mjs</code>).</td>
+                <td>One agent writing &amp; reviewing</td>
+                <td>The same thread justifies scope creep, softens failing tests, and writes cheerful summaries over broken code.</td>
+                <td>Fresh-context independent review paired with scripts that check branch scope, test diffs, and acceptance criteria.</td>
               </tr>
               <tr>
-                <td>Vendor plugins or heavy runtime SDKs</td>
-                <td>Lock workflows to one cloud IDE and leave local harnesses (<code>pi</code>, <code>opencode</code>, <code>qwen</code>) undisciplined.</td>
-                <td>Zero-dependency Markdown + Node.js scripts compiled natively into each local and cloud harness layout.</td>
+                <td>IDE-locked plugins or heavy SDKs</td>
+                <td>Ties your workflow to one vendor and leaves open local tools undisciplined.</td>
+                <td>Plain Markdown + zero-dependency Node.js scripts installed natively into whichever local or cloud harness you use.</td>
               </tr>
             </tbody>
           </table>
@@ -151,17 +307,17 @@
           <div class="card">
             <h3>Use Riftspec when</h3>
             <ul class="check-list">
-              <li>You build real software with AI agents across multiple sessions or harnesses and need specs, plans, branches, and changelogs to stay in sync.</li>
-              <li>You run local or self-hosted models (Pi, OpenCode, Qwen Code, Codex) and want the same concise discipline as frontier cloud tools.</li>
-              <li>You want mechanical proof that tests were not weakened and scope did not creep before merging.</li>
+              <li>You build real software across multiple sessions and want specs, plans, branches, and changelogs to stay honest.</li>
+              <li>You use local or self-hosted models (Pi, OpenCode, Qwen Code, Codex) and want crisp, reliable execution without walls of text.</li>
+              <li>You want proof—not promises—that tests stayed strong and edits stayed in scope before merging.</li>
             </ul>
           </div>
           <div class="card">
             <h3>Skip Riftspec when</h3>
             <ul class="check-list check-list--muted">
-              <li>You are hacking on a disposable one-off script where specs, plans, and independent review are overkill.</li>
-              <li>You need a hosted agent runtime, workflow server, or LLM orchestration SDK (Riftspec governs coding harnesses, not production agent apps).</li>
-              <li>You prefer opaque auto-pilot coding over explicit human decision rights and verifiable gates.</li>
+              <li>You are writing a quick throwaway script where specs, plans, and independent review are overkill.</li>
+              <li>You need a hosted agent runtime or LLM orchestration server (Riftspec governs coding tools, not production agent apps).</li>
+              <li>You prefer hands-off auto-pilot coding over clear human decision points and verifiable gates.</li>
             </ul>
           </div>
         </div>
@@ -171,50 +327,97 @@
     <section id="architecture">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">Architecture</div>
-          <h2>How Riftspec Blueprints and the Agent Framework connect</h2>
-          <p class="muted">Intent lives in three blueprint zoom layers. Execution loads context across three progressive rings so models never drown in prompt bloat or grade their own homework.</p>
+          <div class="section-label">How It Fits Together</div>
+          <h2>From clear intent to verified code</h2>
+          <p class="muted">Blueprints capture what you want to build and why. The Agent Framework turns that spec into planned, tested, independently checked changes.</p>
         </div>
 
-        <div class="diagram-box">
-          <div class="flow-split">
-            <div class="stack-col">
-              <div class="stack-title">Riftspec Blueprints (Specification)</div>
-              <div class="layer-bar">
-                <strong>Layer 1 · Vision</strong>
-                <span>Why it exists, Given/When/Then value scenarios, measures, limits.</span>
-              </div>
-              <div class="layer-bar">
-                <strong>Layer 2 · Structure</strong>
-                <span>Parts, seams between parts and outside, scenario paths citing Layer 1.</span>
-              </div>
-              <div class="layer-bar">
-                <strong>Layer 3 · Detail</strong>
-                <span>Rules, states, limits, and construction for one part at a time.</span>
-              </div>
-            </div>
+        <div class="diagram-frame">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 374" role="img" aria-label="Diagram showing how Riftspec Blueprints three zoom layers drive and gate the Riftspec Agent Framework three progressive rings">
+            <defs>
+              <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+              </marker>
+            </defs>
 
-            <div class="flow-arrow" aria-hidden="true">
-              <span class="flow-arrow-icon">→</span>
-              <span>Drives &amp; Gates</span>
-            </div>
+            <!-- Left container: Blueprints -->
+            <rect x="14" y="16" width="414" height="342" rx="14" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.25"/>
+            <text x="34" y="44" class="svg-mono" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="var(--accent)">RIFTSPEC BLUEPRINTS · SPECIFICATION</text>
 
-            <div class="stack-col">
-              <div class="stack-title">Riftspec Agent Framework (Execution)</div>
-              <div class="layer-bar layer-bar--amber">
-                <strong>Ring 1 · Always-On (~5k tokens)</strong>
-                <span>Scope Lock, communication craft, safety boundaries, Mandatory Read Gates.</span>
-              </div>
-              <div class="layer-bar layer-bar--amber">
-                <strong>Ring 2 · 8 Specialists &amp; 6 Skills</strong>
-                <span>Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter.</span>
-              </div>
-              <div class="layer-bar layer-bar--green">
-                <strong>Ring 3 · Deterministic Scripts &amp; Disk State</strong>
-                <span><code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>audit.mjs</code>, <code>gate.mjs</code>, and <code>_internal/</code>.</span>
-              </div>
-            </div>
+            <!-- Layer 1 -->
+            <rect x="34" y="62" width="326" height="72" rx="10" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.25"/>
+            <rect x="34" y="62" width="5" height="72" rx="2.5" fill="var(--accent)"/>
+            <text x="52" y="88" font-size="14.5" font-weight="700" fill="var(--text)">Layer 1 · Vision</text>
+            <text x="52" y="109" font-size="12.5" fill="var(--text-muted)">Why it exists, scenarios (vision-3.1), limits</text>
+            <text x="52" y="125" class="svg-mono" font-size="10.5" fill="var(--text-faint)">Not supplied: marks open questions</text>
+
+            <!-- Layer 2 -->
+            <rect x="34" y="154" width="326" height="72" rx="10" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.25"/>
+            <rect x="34" y="154" width="5" height="72" rx="2.5" fill="var(--accent)"/>
+            <text x="52" y="180" font-size="14.5" font-weight="700" fill="var(--text)">Layer 2 · Structure</text>
+            <text x="52" y="201" font-size="12.5" fill="var(--text-muted)">Parts, seams, and paths realizing Layer 1</text>
+            <text x="52" y="217" class="svg-mono" font-size="10.5" fill="var(--text-faint)">Realizes vision-3.1</text>
+
+            <!-- Layer 3 -->
+            <rect x="34" y="246" width="326" height="72" rx="10" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.25"/>
+            <rect x="34" y="246" width="5" height="72" rx="2.5" fill="var(--accent)"/>
+            <text x="52" y="272" font-size="14.5" font-weight="700" fill="var(--text)">Layer 3 · Detail</text>
+            <text x="52" y="293" font-size="12.5" fill="var(--text-muted)">Rules, states, and build notes per part</text>
+            <text x="52" y="309" class="svg-mono" font-size="10.5" fill="var(--text-faint)">Changes stay isolated inside one part</text>
+
+            <!-- Inward citation arrows -->
+            <path d="M 366 282 C 392 282, 392 190, 368 190" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-cyan)"/>
+            <path d="M 366 190 C 392 190, 392 98, 368 98" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-cyan)"/>
+            <text x="406" y="192" class="svg-mono" font-size="10.5" fill="var(--text-faint)" text-anchor="middle" transform="rotate(-90 406 192)">INWARD CITES ONLY</text>
+
+            <!-- Center Bridge -->
+            <line x1="432" y1="188" x2="540" y2="188" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+            <rect x="441" y="148" width="98" height="24" rx="12" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+            <text x="490" y="164" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">Drives &amp; Gates</text>
+            <text x="490" y="210" class="svg-mono" font-size="10" fill="var(--text-faint)" text-anchor="middle">Export / Publish</text>
+
+            <!-- Right container: Agent Framework -->
+            <rect x="552" y="16" width="414" height="342" rx="14" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.25"/>
+            <text x="572" y="44" class="svg-mono" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="var(--amber)">AGENT FRAMEWORK · EXECUTION</text>
+
+            <!-- Ring 1 -->
+            <rect x="572" y="62" width="374" height="72" rx="10" fill="var(--bg-card)" stroke="var(--amber-border)" stroke-width="1.25"/>
+            <rect x="572" y="62" width="5" height="72" rx="2.5" fill="var(--amber)"/>
+            <text x="590" y="88" font-size="14.5" font-weight="700" fill="var(--text)">Ring 1 · Always-On (~5k tokens)</text>
+            <text x="590" y="109" font-size="12.5" fill="var(--text-muted)">Scope safety, concise craft, stage triggers</text>
+            <text x="590" y="125" class="svg-mono" font-size="10.5" fill="var(--text-faint)">templates/AGENTS.md → every harness</text>
+
+            <!-- Ring 2 -->
+            <rect x="572" y="154" width="374" height="72" rx="10" fill="var(--bg-card)" stroke="var(--amber-border)" stroke-width="1.25"/>
+            <rect x="572" y="154" width="5" height="72" rx="2.5" fill="var(--amber)"/>
+            <text x="590" y="180" font-size="14.5" font-weight="700" fill="var(--text)">Ring 2 · 8 Specialists &amp; 6 Skills</text>
+            <text x="590" y="201" font-size="12.5" fill="var(--text-muted)">Separate roles for specs, planning, build &amp; review</text>
+            <text x="590" y="217" class="svg-mono" font-size="10.5" fill="var(--text-faint)">Loaded on demand — never all at once</text>
+
+            <!-- Ring 3 -->
+            <rect x="572" y="246" width="374" height="72" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-opacity="0.45" stroke-width="1.25"/>
+            <rect x="572" y="246" width="5" height="72" rx="2.5" fill="var(--green)"/>
+            <text x="590" y="272" font-size="14.5" font-weight="700" fill="var(--text)">Ring 3 · Scripts &amp; Disk Memory</text>
+            <text x="590" y="293" font-size="12.5" fill="var(--text-muted)">Scope checks, test diffs, security &amp; handoffs</text>
+            <text x="590" y="309" class="svg-mono" font-size="10.5" fill="var(--green)">✓ Zero dependencies · Runs locally</text>
+          </svg>
+          <div class="diagram-mobile m-viz">
+            <span class="m-kicker">Riftspec Blueprints · Specification</span>
+            <div class="m-node"><strong>Layer 1 · Vision</strong><span>Why it exists, scenarios (<code>vision-3.1</code>), limits, and explicit <code>Not supplied:</code> blanks.</span></div>
+            <div class="m-arrow m-arrow--accent">↑ cited by</div>
+            <div class="m-node"><strong>Layer 2 · Structure</strong><span>Parts, seams, and scenario paths realizing Layer 1.</span></div>
+            <div class="m-arrow m-arrow--accent">↑ cited by</div>
+            <div class="m-node"><strong>Layer 3 · Detail</strong><span>Rules, states, and build notes isolated per part.</span></div>
+            <div class="m-arrow m-arrow--accent">↓ Drives &amp; Gates (Export / Publish)</div>
+            <span class="m-kicker m-kicker--amber">Agent Framework · Execution</span>
+            <div class="m-node m-node--amber"><strong>Ring 1 · Always-On (~5k tokens)</strong><span>Scope safety, concise craft, and stage triggers across every harness.</span></div>
+            <div class="m-node m-node--amber"><strong>Ring 2 · 8 Specialists &amp; 6 Skills</strong><span>Separate roles for specs, planning, building, and blind review.</span></div>
+            <div class="m-node m-node--green"><strong>Ring 3 · Scripts &amp; Disk Memory</strong><span>Scope checks, test diffs, security audits, and <code>_internal/</code> handoffs.</span></div>
           </div>
+          <p class="diagram-caption">Lower blueprint layers cite upper layers only, so specs stay traceable while progressive rings keep agent context sharp.</p>
         </div>
       </div>
     </section>
@@ -222,26 +425,101 @@
     <section id="principles">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">Design Principles</div>
-          <h2>Built for clarity and mechanical verification</h2>
+          <div class="section-label">Works Everywhere You Code</div>
+          <h2>One repository, every local and cloud harness</h2>
+          <p class="muted">Clone once and deploy native configs into whichever tools you use—leaving your own custom instructions and MCP servers untouched.</p>
+        </div>
+
+        <div class="diagram-frame">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 198" role="img" aria-label="Distribution diagram showing one Riftspec repository deploying through distribute.mjs to cloud harnesses (Kiro, Claude Code, Gemini CLI) and local open harnesses (Pi, OpenCode, Qwen, Codex, Hermes)">
+            <defs>
+              <marker id="hd-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="hd-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+              </marker>
+            </defs>
+
+            <!-- Source repo -->
+            <rect x="18" y="42" width="214" height="114" rx="12" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.35"/>
+            <text x="34" y="68" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--text-faint)">ONE SOURCE REPO</text>
+            <text x="34" y="92" font-size="15" font-weight="700" fill="var(--text)">Riftspec</text>
+            <text x="34" y="114" class="svg-mono" font-size="11" fill="var(--text-muted)">templates/AGENTS.md</text>
+            <text x="34" y="133" class="svg-mono" font-size="11" fill="var(--text-muted)">agents/ + skills/</text>
+
+            <line x1="232" y1="99" x2="278" y2="99" stroke="var(--accent)" stroke-width="2" marker-end="url(#hd-cyan)"/>
+
+            <!-- Distributor -->
+            <rect x="284" y="52" width="184" height="94" rx="12" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.4"/>
+            <text x="376" y="80" class="svg-mono" font-size="11.5" font-weight="700" fill="var(--accent)" text-anchor="middle">distribute.mjs</text>
+            <text x="376" y="102" font-size="12" fill="var(--text)" text-anchor="middle">Native layout rewrite</text>
+            <text x="376" y="122" class="svg-mono" font-size="10" fill="var(--text-muted)" text-anchor="middle">Manifest + MCP extraTools</text>
+
+            <!-- Fan out top: Cloud -->
+            <path d="M 468 82 C 498 82, 498 54, 526 54" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#hd-cyan)"/>
+            <rect x="532" y="18" width="430" height="72" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)"/>
+            <text x="548" y="39" class="svg-mono" font-size="10" font-weight="700" fill="var(--accent)">CLOUD HARNESSES</text>
+            <rect x="548" y="48" width="84" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="590" y="67" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Kiro</text>
+            <rect x="642" y="48" width="124" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="704" y="67" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Claude Code</text>
+            <rect x="776" y="48" width="114" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="833" y="67" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Gemini CLI</text>
+
+            <!-- Fan out bottom: Local -->
+            <path d="M 468 116 C 498 116, 498 144, 526 144" fill="none" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#hd-amber)"/>
+            <rect x="532" y="108" width="430" height="72" rx="10" fill="var(--bg-code)" stroke="var(--amber-border)"/>
+            <text x="548" y="129" class="svg-mono" font-size="10" font-weight="700" fill="var(--amber)">LOCAL &amp; OPEN HARNESSES</text>
+            <rect x="548" y="138" width="54" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="575" y="157" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Pi</text>
+            <rect x="610" y="138" width="96" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="658" y="157" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">OpenCode</text>
+            <rect x="714" y="138" width="70" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="749" y="157" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Qwen</text>
+            <rect x="792" y="138" width="74" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="829" y="157" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Codex</text>
+            <rect x="874" y="138" width="76" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)"/>
+            <text x="912" y="157" class="svg-mono" font-size="11.5" font-weight="600" fill="var(--text)" text-anchor="middle">Hermes</text>
+          </svg>
+          <div class="diagram-mobile m-viz">
+            <div class="m-node">
+              <span class="m-kicker">One Source Repo</span>
+              <strong>Riftspec</strong>
+              <span class="m-meta">templates/AGENTS.md · agents/ · skills/</span>
+            </div>
+            <div class="m-arrow m-arrow--accent">↓ node scripts/distribute.mjs (manifest + MCP extraTools)</div>
+            <div class="m-node">
+              <span class="m-kicker">Cloud Harnesses</span>
+              <div class="m-pills">
+                <span class="m-pill">Kiro</span><span class="m-pill">Claude Code</span><span class="m-pill">Gemini CLI</span>
+              </div>
+            </div>
+            <div class="m-node m-node--amber">
+              <span class="m-kicker m-kicker--amber">Local &amp; Open Harnesses</span>
+              <div class="m-pills">
+                <span class="m-pill">Pi</span><span class="m-pill">OpenCode</span><span class="m-pill">Qwen</span><span class="m-pill">Codex</span><span class="m-pill">Hermes</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="grid-4">
           <div class="card">
             <h3>Zero dependencies</h3>
-            <p>Pure Node.js 20+ ES modules and plain Markdown. Clone, verify, and run without installing a single external package.</p>
+            <p>Plain Markdown and Node.js ES modules. Clone and run without installing a single external package.</p>
           </div>
           <div class="card">
-            <h3>Harness-agnostic</h3>
-            <p>Works across local open harnesses (Pi, OpenCode, Qwen Code, Codex) and cloud tools (Kiro, Claude Code, Gemini CLI).</p>
+            <h3>Bring your own harness</h3>
+            <p>Works across local open tools (Pi, OpenCode, Qwen, Codex) and cloud tools (Kiro, Claude Code, Gemini).</p>
           </div>
           <div class="card">
             <h3>No self-grading</h3>
-            <p>The context that writes code never verifies it. Independent reviewers plus deterministic scripts judge every diff.</p>
+            <p>The thread that writes code never approves it. Fresh reviewers and deterministic scripts check every diff.</p>
           </div>
           <div class="card">
             <h3>MIT licensed</h3>
-            <p>Open source standards, prompts, templates, and verification tools you can inspect, fork, and deploy anywhere.</p>
+            <p>Open standards, prompts, templates, and scripts you can inspect, tailor to your team, and run anywhere.</p>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riftspec Agent Framework — Harness-Agnostic AI Coding Framework</title>
-  <meta name="description" content="Harness-agnostic framework for AI coding agents: 3-ring progressive context, living blueprints, 7 specialist subagents, and deterministic verification gates.">
+  <meta name="description" content="Give both local and cloud AI coding tools real engineering discipline: compact context, embedded Riftspec Blueprints, 8 isolated specialist roles, and script-backed verification.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
   <link rel="stylesheet" href="/assets/styles.css">
@@ -35,14 +35,14 @@
     <div class="hero">
       <div class="wrap hero-inner">
         <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.3.0</span>
-        <h1>Frontier engineering discipline for every local and cloud coding harness.</h1>
+        <h1>Calm, verifiable engineering discipline for every AI coding tool you use.</h1>
         <p class="lead">
-          3-ring progressive context, embedded Riftspec Blueprints, 8 isolated specialist subagents, enforced plan scope-diff, isolated worktrees, human-in-the-loop PR mode, and optional org compliance review.
+          Keep local and cloud coding agents on plan without bloated prompt files. Riftspec pairs compact always-on rules with embedded Blueprints, isolated specialist roles, and zero-dependency scripts that prove your tests, scope, and policies held up before anything merges.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="#install">Install &amp; Distribute</a>
+          <a class="btn btn-primary" href="#walkthrough">See a 5-Minute Walkthrough</a>
+          <a class="btn" href="#install">Install &amp; Distribute</a>
           <a class="btn" href="https://github.com/TylerJPresley/riftspec-agent-framework" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="btn" href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/docs/custom-policies.md" target="_blank" rel="noopener">Custom Policies Guide</a>
         </div>
       </div>
     </div>
@@ -51,24 +51,157 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Why This Framework</div>
-          <h2>Why use Riftspec Agent Framework instead of a prompt file or SDK?</h2>
-          <p class="muted">Prompt files degrade as they grow, and single-agent loops grade their own work. Riftspec enforces discipline through structure, isolation, and scripts.</p>
+          <h2>What changes the day you install it</h2>
+          <p class="muted">Giant instruction files wear models down, and single-thread agents happily grade their own diffs. Riftspec fixes both with structure instead of longer prompts.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <h3>Closes the local-model gap</h3>
-            <p>Gives lighter harnesses (<code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>codex</code>) the same tool batching, concise reporting, and native specialist schemas as commercial cloud tools.</p>
+            <h3>Local models act like frontier tools</h3>
+            <p>Gives lighter open harnesses (Pi, OpenCode, Qwen Code, Codex) the same concise reporting, batched tool use, and native specialist roles as commercial cloud IDEs.</p>
           </div>
           <div class="card">
-            <h3>Stops scope creep &amp; self-grading</h3>
-            <p>Scope Lock stops documentation and idea-validation chats from mutating code, while a blind fresh-context <code>riftspec-reviewer</code> audits every build diff.</p>
+            <h3>No surprise edits or self-grading</h3>
+            <p>Planning and docs chats cannot touch application code, and a fresh-context reviewer checks every finished diff without seeing the builder's excuses.</p>
           </div>
           <div class="card">
             <h3>Scripts check; models decide</h3>
-            <p>Branch sync, acceptance criteria, test-diff checks, dependency audits, and handoffs run in zero-dependency Node.js scripts and live on disk in <code>_internal/</code>.</p>
+            <p>Branch checks, feature scope, test-diff audits, dependency safety, and session handoffs run in plain Node.js scripts and stay saved on disk—never lost in chat history.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="walkthrough">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">5-Minute Walkthrough</div>
+          <h2>What happens when you ask your agent to build a feature</h2>
+          <p class="muted">Say you ask your agent: <em>"Add per-user rate limiting to the API."</em> Instead of diving straight into random files, here is what happens step by step.</p>
+        </div>
+
+        <div class="diagram-frame">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 256" role="img" aria-label="Five-stage development loop diagram showing Discovery, Plan, Test-First Build, a Fresh Context isolation wall, Independent Review with a FAIL loop back, and Documentation and Merge on PASS">
+            <defs>
+              <marker id="af-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="af-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+              </marker>
+              <marker id="af-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+              </marker>
+            </defs>
+
+            <!-- Stage 1 -->
+            <rect x="16" y="64" width="152" height="104" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)" stroke-width="1.35"/>
+            <text x="30" y="88" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--accent)">STAGE 1</text>
+            <text x="30" y="110" font-size="14.5" font-weight="700" fill="var(--text)">Discovery</text>
+            <text x="30" y="130" font-size="11.5" fill="var(--text-muted)">Architect asks gaps</text>
+            <text x="30" y="148" class="svg-mono" font-size="10" fill="var(--text-faint)">Blueprint lint</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="168" y1="116" x2="196" y2="116" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#af-cyan)"/>
+
+            <!-- Stage 2 -->
+            <rect x="202" y="64" width="152" height="104" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)" stroke-width="1.35"/>
+            <text x="216" y="88" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--accent)">STAGE 2</text>
+            <text x="216" y="110" font-size="14.5" font-weight="700" fill="var(--text)">Plan &amp; Scope</text>
+            <text x="216" y="130" font-size="11.5" fill="var(--text-muted)">Planner pins files</text>
+            <text x="216" y="148" class="svg-mono" font-size="10" fill="var(--text-faint)">Runnable .criteria</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="354" y1="116" x2="382" y2="116" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#af-cyan)"/>
+
+            <!-- Stage 3 -->
+            <rect x="388" y="64" width="154" height="104" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)" stroke-width="1.35"/>
+            <text x="402" y="88" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--accent)">STAGE 3</text>
+            <text x="402" y="110" font-size="14.5" font-weight="700" fill="var(--text)">Test-First Build</text>
+            <text x="402" y="130" font-size="11.5" fill="var(--text-muted)">Isolated worktree</text>
+            <text x="402" y="148" class="svg-mono" font-size="10" fill="var(--text-faint)">RED → GREEN → Gate</text>
+
+            <!-- Fresh Context Isolation Wall -->
+            <line x1="576" y1="38" x2="576" y2="170" stroke="var(--amber)" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <rect x="488" y="12" width="176" height="24" rx="12" fill="var(--amber-soft)" stroke="var(--amber-border)"/>
+            <text x="576" y="28" class="svg-mono" font-size="10" font-weight="700" fill="var(--amber)" text-anchor="middle">FRESH CONTEXT WALL</text>
+            <line x1="542" y1="116" x2="604" y2="116" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#af-amber)"/>
+            <rect x="524" y="174" width="104" height="20" rx="10" fill="var(--bg-card)" stroke="var(--amber-border)"/>
+            <text x="576" y="187" class="svg-mono" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">cold diff only</text>
+
+            <!-- Stage 4 -->
+            <rect x="610" y="64" width="166" height="104" rx="10" fill="var(--bg-card)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="624" y="88" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--amber)">STAGE 4 · BLIND</text>
+            <text x="624" y="110" font-size="13.8" font-weight="700" fill="var(--text)">Independent Review</text>
+            <text x="624" y="130" font-size="11.5" fill="var(--text-muted)">Reviewer + Scripts</text>
+            <text x="624" y="148" class="svg-mono" font-size="10" fill="var(--amber)">PASS / FAIL verdict</text>
+
+            <!-- Arrow 4 -> 5 (PASS) -->
+            <line x1="776" y1="116" x2="810" y2="116" stroke="var(--green)" stroke-width="2" marker-end="url(#af-green)"/>
+            <text x="793" y="106" class="svg-mono" font-size="10" font-weight="700" fill="var(--green)" text-anchor="middle">PASS</text>
+
+            <!-- Stage 5 -->
+            <rect x="816" y="64" width="148" height="104" rx="10" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.6" stroke-width="1.4"/>
+            <text x="830" y="88" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--green)">STAGE 5</text>
+            <text x="830" y="110" font-size="14" font-weight="700" fill="var(--text)">Docs &amp; Merge</text>
+            <text x="830" y="130" font-size="11.5" fill="var(--text-muted)">Sync changelog &amp; PR</text>
+            <text x="830" y="148" class="svg-mono" font-size="10" fill="var(--green)">✓ Human approval</text>
+
+            <!-- FAIL loop-back arrow from Stage 4 -> Stage 2/3 -->
+            <path d="M 692 168 L 692 222 L 278 222 L 278 174" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#af-amber)"/>
+            <rect x="404" y="210" width="166" height="24" rx="12" fill="var(--bg-card)" stroke="var(--amber-border)"/>
+            <text x="487" y="226" class="svg-mono" font-size="10" font-weight="600" fill="var(--amber)" text-anchor="middle">FAIL → Fix or Re-plan</text>
+          </svg>
+          <div class="diagram-mobile m-viz">
+            <div class="m-node"><span class="m-kicker">Stage 1</span><strong>Discovery (Architect)</strong><span>Asks missing questions, updates blueprint, runs lint.</span></div>
+            <div class="m-arrow m-arrow--accent">↓</div>
+            <div class="m-node"><span class="m-kicker">Stage 2</span><strong>Plan &amp; Scope (Planner)</strong><span>Pins allowed files, branch name, and runnable <code>.criteria</code>.</span></div>
+            <div class="m-arrow m-arrow--accent">↓</div>
+            <div class="m-node"><span class="m-kicker">Stage 3</span><strong>Test-First Build (Implementer)</strong><span>TDD in an isolated worktree verified by scope &amp; test gates.</span></div>
+            <div class="m-wall">═══ FRESH CONTEXT WALL · COLD DIFF ONLY ═══</div>
+            <div class="m-node m-node--amber"><span class="m-kicker m-kicker--amber">Stage 4 · Blind</span><strong>Independent Review (Reviewer + Scripts)</strong><span>Audits cold diff &amp; tests → <code>PASS</code> or loops back to Stage 2/3 on <code>FAIL</code>.</span></div>
+            <div class="m-arrow m-arrow--green">↓ PASS</div>
+            <div class="m-node m-node--green"><span class="m-kicker m-kicker--green">Stage 5</span><strong>Docs &amp; Human Merge (Documenter)</strong><span>Updates changelog &amp; docs, then waits for your merge approval.</span></div>
+          </div>
+        </div>
+
+        <ol class="story-list">
+          <li class="story-step">
+            <div class="story-num">1</div>
+            <div>
+              <h3>It asks what's missing instead of guessing</h3>
+              <p>The Architect checks the project blueprint, spots the two unanswered limits (requests per minute and burst behavior), and asks you directly—recording your answers in the spec and checking impact before any code is planned.</p>
+            </div>
+          </li>
+          <li class="story-step">
+            <div class="story-num">2</div>
+            <div>
+              <h3>It pins the plan, file scope, and acceptance checks</h3>
+              <p>The Planner reads your codebase and any team policies, then writes a short plan naming the feature branch, the exact files allowed to change, and runnable acceptance commands—so the builder makes zero silent design calls.</p>
+            </div>
+          </li>
+          <li class="story-step">
+            <div class="story-num">3</div>
+            <div>
+              <h3>It builds test-first in an isolated branch</h3>
+              <p>The Implementer works in a dedicated branch (or sibling git worktree), writes failing tests first, builds the change to pass, and runs mechanical scripts that block out-of-scope edits or weakened tests.</p>
+            </div>
+          </li>
+          <li class="story-step">
+            <div class="story-num">4</div>
+            <div>
+              <h3>A fresh reviewer checks the cold diff</h3>
+              <p>A separate Reviewer opens only the blueprint, the plan, and the git diff—zero builder commentary—runs the verification scripts, audits the tests, and writes a clear <code>PASS</code> or <code>FAIL</code> verdict (alongside security or compliance checks when enabled).</p>
+            </div>
+          </li>
+          <li class="story-step">
+            <div class="story-num">5</div>
+            <div>
+              <h3>Docs stay current and you stay in charge of merging</h3>
+              <p>The Documenter updates the changelog and docs (or publishes prose from the blueprint), then either prepares a clean local squash-merge or opens a pull request and waits for your sign-off.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -76,78 +209,61 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Progressive Context</div>
-          <h2>Three rings of exposure</h2>
-          <p class="muted">Always-on instructions stay under a ~5k-token budget. Deep methodology, templates, and verification scripts load only when an agent enters the matching stage.</p>
+          <h2>Three rings that keep context small</h2>
+          <p class="muted">Always-on instructions stay near ~5k tokens so models keep paying attention. Deep guides, templates, and scripts load only when a stage needs them.</p>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Ring</th>
-                <th>Source</th>
-                <th>Exposure</th>
-                <th>Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ring 1 · Always-On</strong></td>
-                <td><code>templates/AGENTS.md</code></td>
-                <td>100% (~5k tokens)</td>
-                <td>Single source of truth for Scope Lock, communication craft, safety limits, and Mandatory Read Gates (deployed as <code>steering/riftspec.md</code> for Kiro or a managed root block for every other harness).</td>
-              </tr>
-              <tr>
-                <td><strong>Ring 2 · Triggered</strong></td>
-                <td><code>agents/prompts/*.md</code> &amp; <code>skills/*/SKILL.md</code></td>
-                <td>Metadata at startup; body on demand</td>
-                <td>8 specialist subagents (including optional <code>riftspec-compliance-reviewer</code>) compiled natively per harness (<code>kiro</code>, <code>pi</code>, <code>claude</code>, <code>qwen</code>, <code>opencode</code>) plus 6 consolidated skills.</td>
-              </tr>
-              <tr>
-                <td><strong>Ring 3 · On-Demand</strong></td>
-                <td><code>skills/*/references/</code>, <code>assets/</code>, <code>scripts/*.mjs</code></td>
-                <td>0% until read or executed</td>
-                <td>Lifecycle loop, domain checklists, starter templates, and deterministic verification scripts (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>audit.mjs</code>, <code>push.mjs</code>, <code>steering-lint.mjs</code>).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+        <div class="rings-layout">
+          <div class="diagram-frame" style="margin-bottom:0;">
+            <svg class="diagram-svg" viewBox="0 0 360 360" role="img" aria-label="Concentric three-ring context diagram showing Ring 1 always-on core (~5k tokens), Ring 2 triggered specialists and skills, and Ring 3 on-demand scripts and deep docs">
+              <!-- Ring 3 outer -->
+              <circle cx="180" cy="180" r="166" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <text x="180" y="43" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--green)" text-anchor="middle">RING 3 · ON-DEMAND (0%)</text>
+              <text x="180" y="59" font-size="11" fill="var(--text-muted)" text-anchor="middle">Scripts, templates &amp; deep guides</text>
 
-    <section id="loop">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-label">Development Loop</div>
-          <h2>Five evidence-gated stages</h2>
-          <p class="muted">Every planned feature pairs one plan, one branch (<code>feature/&lt;slug&gt;</code>), and one <code>CHANGELOG.md</code> entry. The context that builds code never verifies it.</p>
-        </div>
+              <!-- Ring 2 middle -->
+              <circle cx="180" cy="192" r="114" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1.5"/>
+              <text x="180" y="104" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--accent)" text-anchor="middle">RING 2 · TRIGGERED</text>
+              <text x="180" y="120" font-size="11" fill="var(--text-muted)" text-anchor="middle">8 specialists &amp; 6 skills</text>
 
-        <div class="pipeline">
-          <div class="stage">
-            <div class="stage-num">Stage 1</div>
-            <h3>Discovery</h3>
-            <p><code>riftspec-architect</code> interviews for intent, updates <code>rsb-*.md</code>, and runs blueprint lint + impact checks.</p>
+              <!-- Ring 1 inner core -->
+              <circle cx="180" cy="208" r="64" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
+              <text x="180" y="197" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--amber)" text-anchor="middle">RING 1 CORE</text>
+              <text x="180" y="216" font-size="13.5" font-weight="700" fill="var(--text)" text-anchor="middle">Always-On</text>
+              <text x="180" y="233" class="svg-mono" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">~5k tokens</text>
+
+              <!-- Bottom label inside Ring 3 -->
+              <text x="180" y="328" class="svg-mono" font-size="10" fill="var(--text-faint)" text-anchor="middle">Disk memory: _internal/</text>
+            </svg>
           </div>
-          <div class="stage">
-            <div class="stage-num">Stage 2</div>
-            <h3>Planning</h3>
-            <p><code>riftspec-planner</code> reads any <code>## Governing Policies</code> and pins decisions, seams, <code>Branch:</code>, <code>Scope:</code>, <code>Changelog:</code>, and runnable <code>.criteria</code>.</p>
-          </div>
-          <div class="stage">
-            <div class="stage-num">Stage 3</div>
-            <h3>Implementation</h3>
-            <p><code>riftspec-implementer</code> runs TDD (<code>RED → GREEN → Mutate</code>) in an isolated worktree and verifies <code>branch-sync</code> + <code>scope-sync</code>.</p>
-          </div>
-          <div class="stage">
-            <div class="stage-num">Stage 4</div>
-            <h3>Review</h3>
-            <p><code>riftspec-reviewer</code> (plus optional security and compliance reviewers) audits in fresh context from cold artifacts only.</p>
-          </div>
-          <div class="stage">
-            <div class="stage-num">Stage 5</div>
-            <h3>Documentation</h3>
-            <p><code>riftspec-documenter</code> syncs <code>CHANGELOG.md</code> and docs before local squash-merge or human-approved PR (<code>Merge: pr-required</code>).</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ring</th>
+                  <th>Loaded</th>
+                  <th>What lives here</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ring 1 · Always-On</strong></td>
+                  <td>Every session (~5k tokens)</td>
+                  <td>One shared rule file covering scope safety, concise human-friendly replies, and triggers that pull in deeper guides only when needed.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ring 2 · Triggered</strong></td>
+                  <td>Names at startup; details on demand</td>
+                  <td>8 focused specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) plus 6 self-contained skills including Riftspec Blueprints v0.2.0.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ring 3 · On-Demand</strong></td>
+                  <td>Zero tokens until invoked</td>
+                  <td>Full lifecycle guides, starter templates, security checklists, and zero-dependency Node.js verification scripts.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -156,23 +272,26 @@
     <section id="governance">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">Team &amp; Org Governance</div>
-          <h2>Custom policies, enforced scope, worktrees, and human PR gates</h2>
-          <p class="muted">Lightweight by default for solo repos; strictly enforced mechanically whenever a repository declares policies or team rules in <code>AGENTS.md</code> and <code>CONTRIBUTING.md</code>.</p>
+          <div class="section-label">Team &amp; Org Controls</div>
+          <h2>Light by default for solo repos, strict when teams opt in</h2>
+          <p class="muted">Solo projects work out of the box with zero extra setup. Teams and regulated environments can turn on stricter guardrails with a few plain lines in their repo docs.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <h3>Optional Compliance Reviewer</h3>
-            <p>Declare RFCs, org skills, or compliance MCPs under <code>## Governing Policies</code> in <code>AGENTS.md</code>. Set <code>Compliance: required</code> to auto-gate <code>verify-plan.mjs --require-review</code> on <code>riftspec-compliance-reviewer</code> passing—and wire org MCPs via upgrade-safe <code>extraTools</code> without forking.</p>
+            <h3>Org policies &amp; compliance checks</h3>
+            <p>Point a repository at your internal RFCs, org skills, or policy MCP servers. When compliance is required, the review gate automatically refuses to pass until the compliance specialist signs off—and custom MCP tools survive every framework upgrade.</p>
+            <p class="tech-note">Configured via <code>## Governing Policies</code>, <code>Compliance: required</code>, and <code>extraTools</code>. <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/docs/custom-policies.md" target="_blank" rel="noopener">Read guide →</a></p>
           </div>
           <div class="card">
-            <h3>Enforced Feature Scope</h3>
-            <p><code>verify-plan.mjs</code> checks changed files across the branch diff and working tree against the plan's declared <code>Scope:</code> and seam <code>Files:</code>, stopping scope creep mechanically.</p>
+            <h3>Hard feature scope boundaries</h3>
+            <p>Every planned feature declares which files it is allowed to touch. Before review closes, a deterministic script checks the real git diff against the plan and flags any surprise edits automatically.</p>
+            <p class="tech-note">Enforced mechanically by <code>verify-plan.mjs</code> against plan <code>Branch:</code>, <code>Scope:</code>, and seam <code>Files:</code>.</p>
           </div>
           <div class="card">
-            <h3>Worktrees &amp; PR Approval</h3>
-            <p>Set <code>Worktrees: recommended | required</code> (sibling <code>../&lt;repo&gt;-wt-&lt;slug&gt;</code>) and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code> so agents isolate each feature and stop for human PR approval instead of merging locally.</p>
+            <h3>Isolated worktrees &amp; human PR approval</h3>
+            <p>Keep parallel features in sibling git worktrees so active branches never collide, and switch any repo to PR-only mode so agents push feature branches with review evidence and stop for a human merge.</p>
+            <p class="tech-note">Set <code>Worktrees: recommended | required</code> and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code>.</p>
           </div>
         </div>
       </div>
@@ -182,13 +301,13 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Native Distribution</div>
-          <h2>One repository, every harness layout</h2>
-          <p class="muted"><code>node scripts/distribute.mjs</code> deploys non-destructively into each harness's native directory, rewriting internal paths per target and tracking managed files in a manifest for clean updates or removal.</p>
+          <h2>Install once, keep every harness in sync</h2>
+          <p class="muted">One interactive command deploys native configs into whichever coding tools you actually have installed—leaving your existing settings, MCP servers, and custom rules untouched.</p>
         </div>
 
         <div class="card">
-          <h3>Supported targets out of the box</h3>
-          <p>For root instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>QWEN.md</code>, <code>GEMINI.md</code>, <code>SOUL.md</code>), Riftspec manages only a fenced <code>&lt;!-- RIFTSPEC:START --&gt; ... &lt;!-- RIFTSPEC:END --&gt;</code> block, leaving your custom instructions above it untouched.</p>
+          <h3>Works out of the box with</h3>
+          <p>Root instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>QWEN.md</code>, <code>GEMINI.md</code>, <code>SOUL.md</code>) use a cleanly fenced Riftspec block so anything you write above it stays completely untouched. Unchecking a harness later removes only Riftspec's managed files.</p>
           <div class="pill-grid">
             <span class="pill">kiro (~/.kiro)</span>
             <span class="pill">pi (~/.pi/agent)</span>
@@ -208,14 +327,14 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Install &amp; Verify</div>
-          <h2>Deploy to your local harnesses</h2>
-          <p class="muted">Requires Node.js 20+ (Node.js 22+ recommended for embedded blueprint linting) and Git.</p>
+          <h2>Get running in two minutes</h2>
+          <p class="muted">Requires Node.js 20+ (Node.js 22+ recommended for blueprint linting) and Git. Zero npm install step.</p>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h3>1. Clone &amp; preview</h3>
-            <p>Inspect what will be deployed across your detected harness folders before writing a single file.</p>
+            <p>See exactly which files would be written across your installed harnesses before changing anything on disk.</p>
             <div class="code-block">
               <pre><code>git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
 cd riftspec-agent-framework
@@ -224,8 +343,8 @@ node scripts/distribute.mjs --dry-run</code></pre>
           </div>
 
           <div class="card">
-            <h3>2. Distribute &amp; verify</h3>
-            <p>Select targets interactively, deploy non-interactively with saved targets, and verify zero drift at any time.</p>
+            <h3>2. Deploy &amp; verify</h3>
+            <p>Pick your harnesses from the checklist, then verify zero drift or run the full 191-test gate anytime.</p>
             <div class="code-block">
               <pre><code>node scripts/distribute.mjs
 node scripts/distribute.mjs --check
@@ -239,7 +358,7 @@ node gate.mjs</code></pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Agent Framework v0.2.0 · MIT License · Node.js 20+</div>
+      <div>Riftspec Agent Framework v0.3.0 · MIT License · Node.js 20+</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/blueprints/">Blueprints</a>
