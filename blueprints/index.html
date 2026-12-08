@@ -34,7 +34,7 @@
   <main>
     <div class="hero">
       <div class="wrap hero-inner">
-        <span class="eyebrow">Riftspec Blueprints · v0.1.0</span>
+        <span class="eyebrow">Riftspec Blueprints · v0.2.0</span>
         <h1>Describe any subject in three zoom layers: Vision, Structure, and Detail.</h1>
         <p class="lead">
           A lightweight specification standard for spec-driven development, RFPs, software documentation, project steering, standards, policies, and ideas—checked mechanically by a zero-dependency linter and CLI.
@@ -42,7 +42,8 @@
         <div class="actions">
           <a class="btn btn-primary" href="#install">Quickstart &amp; Install</a>
           <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">Published Example</a>
+          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">Published Prose Example</a>
+          <a class="btn" href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" target="_blank" rel="noopener">Exported Concat Example</a>
         </div>
       </div>
     </div>
@@ -107,28 +108,28 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Mechanical Verification</div>
-          <h2>Lint, trace impact, condense, and publish</h2>
-          <p class="muted">A change to Vision reaches every path in Structure and rule in Detail that cites it. Deterministic Node.js 22+ scripts check structure and cascade IDs safely.</p>
+          <h2>Lint, trace impact, export, and publish</h2>
+          <p class="muted">A change to Vision reaches every path in Structure and rule in Detail that cites it. Deterministic Node.js 22+ scripts check structure, cascade IDs safely, export single-file blueprint bundles, and lint published prose documents.</p>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <h3>Lint &amp; impact tracing</h3>
-            <p>Validate layer order, topic order, inward-only references, costs, risks, concerns, assumptions, and <code>Not supplied:</code> counts across a single document or multi-file folder.</p>
+            <h3>Lint, impact tracing &amp; publish verification</h3>
+            <p>Validate layer order, topic order, inward-only references, costs, risks, concerns, assumptions, and <code>Not supplied:</code> counts—or run the <code>PUBLISH</code> inventory and lint scripts when turning a blueprint into Word/Google Docs–ready prose.</p>
             <div class="code-block">
-              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --strict docs/blueprints/
-node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/</code></pre>
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --strict docs/blueprints/
+node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
+node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs docs/technical-writeup.md</code></pre>
             </div>
           </div>
 
           <div class="card">
-            <h3>Condense, publish &amp; safe ID edits</h3>
-            <p>Generate a condensed reader copy (omitting <code>None.</code> topics), publish a full multi-file stack into one document with a table of contents, or insert/delete numbered items while cascading every citation.</p>
+            <h3>Condense, export &amp; safe ID edits</h3>
+            <p>Generate a condensed reader copy (omitting <code>None.</code> topics), export a multi-file stack into one concatenated blueprint document with a table of contents, or insert/delete numbered items while cascading every citation.</p>
             <div class="code-block">
-              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs condense docs/blueprints/
-node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs publish docs/blueprints/ -o blueprint-published.md
-node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert docs/blueprints/ vision-3.2 "Given..."</code></pre>
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs condense docs/blueprints/ --out docs/condensed/
+node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs export docs/blueprints/ --out blueprint-exported.md
+node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert vision-3.2 docs/blueprints/ --text "Given..."</code></pre>
             </div>
           </div>
         </div>
@@ -139,7 +140,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert docs/blue
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Worked Examples</div>
-          <h2>One standard across ideas, software, and RFPs</h2>
+          <h2>One standard across ideas, software, and open-means specs</h2>
         </div>
 
         <div class="table-wrap">
@@ -160,12 +161,12 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs insert docs/blue
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" target="_blank" rel="noopener">To-do app</a></td>
                 <td>Separate files (Layers 1–3)</td>
-                <td>Full 3-layer software stack showing Value IDs flowing from Vision through Structure paths into Detail rules and construction.</td>
+                <td>Full 3-layer software stack with side-by-side <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" target="_blank" rel="noopener">exported concat</a> and <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">published prose</a> outputs.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-rfp.md" target="_blank" rel="noopener">Library booking RFP</a></td>
-                <td>Single file (RFP)</td>
-                <td>Issuer pins Need, Parts, and Limits while leaving Detail marked <code>Not supplied:</code> for bidders to answer.</td>
+                <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" target="_blank" rel="noopener">Library booking</a></td>
+                <td>Single file (open-means)</td>
+                <td>Issuer pins Need, Parts, and Limits while leaving Detail marked <code>Not supplied:</code> for implementers or vendors to answer.</td>
               </tr>
             </tbody>
           </table>
