@@ -14,8 +14,9 @@ Riftspec solves four failure modes that break typical AI coding setups:
   - Repo: https://github.com/TylerJPresley/riftspec-blueprints
   - Install (Claude Code): `/plugin marketplace add TylerJPresley/riftspec-blueprints` then `/plugin install riftspec-blueprints@riftspec-blueprints`
   - Requirements: Node.js 22+ for lint/CLI scripts.
-- [Riftspec Agent Framework](https://riftspec.com/agent-framework/) — Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 7 isolated specialist subagents, Scope Lock, plan-branch-changelog sync, and deterministic verification gates.
+- [Riftspec Agent Framework](https://riftspec.com/agent-framework/) (v0.2.0) — Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 8 isolated specialist subagents (including optional `riftspec-compliance-reviewer`), Scope Lock, enforced plan scope-diff, sibling git worktrees, human-in-the-loop PR merge mode (`Merge: pr-required`), upgrade-safe org MCP `extraTools`, and deterministic verification gates.
   - Repo: https://github.com/TylerJPresley/riftspec-agent-framework
+  - Custom Policies & Governance Guide: https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/docs/custom-policies.md
   - Install: `git clone https://github.com/TylerJPresley/riftspec-agent-framework.git && cd riftspec-agent-framework && node scripts/distribute.mjs`
   - Requirements: Node.js 20+ (22+ recommended for embedded blueprint linting) and Git.
 

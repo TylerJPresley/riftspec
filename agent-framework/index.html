@@ -34,15 +34,15 @@
   <main>
     <div class="hero">
       <div class="wrap hero-inner">
-        <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.1.0</span>
+        <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.2.0</span>
         <h1>Frontier engineering discipline for every local and cloud coding harness.</h1>
         <p class="lead">
-          3-ring progressive context, embedded Riftspec Blueprints, 7 isolated specialist subagents, Scope Lock, and zero-dependency Node.js verification gates that stop plan drift and self-graded homework.
+          3-ring progressive context, embedded Riftspec Blueprints, 8 isolated specialist subagents, enforced plan scope-diff, isolated worktrees, human-in-the-loop PR mode, and optional org compliance review.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#install">Install &amp; Distribute</a>
           <a class="btn" href="https://github.com/TylerJPresley/riftspec-agent-framework" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="btn" href="/blueprints/">Embedded Blueprints</a>
+          <a class="btn" href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/docs/custom-policies.md" target="_blank" rel="noopener">Custom Policies Guide</a>
         </div>
       </div>
     </div>
@@ -94,14 +94,14 @@
               <tr>
                 <td><strong>Ring 1 · Always-On</strong></td>
                 <td><code>templates/AGENTS.md</code></td>
-                <td>100% (~4.9k tokens)</td>
+                <td>100% (~5k tokens)</td>
                 <td>Single source of truth for Scope Lock, communication craft, safety limits, and Mandatory Read Gates (deployed as <code>steering/riftspec.md</code> for Kiro or a managed root block for every other harness).</td>
               </tr>
               <tr>
                 <td><strong>Ring 2 · Triggered</strong></td>
                 <td><code>agents/prompts/*.md</code> &amp; <code>skills/*/SKILL.md</code></td>
                 <td>Metadata at startup; body on demand</td>
-                <td>7 specialist subagents compiled natively per harness (<code>kiro</code>, <code>pi</code>, <code>claude</code>, <code>qwen</code>, <code>opencode</code>) plus 6 consolidated skills.</td>
+                <td>8 specialist subagents (including optional <code>riftspec-compliance-reviewer</code>) compiled natively per harness (<code>kiro</code>, <code>pi</code>, <code>claude</code>, <code>qwen</code>, <code>opencode</code>) plus 6 consolidated skills.</td>
               </tr>
               <tr>
                 <td><strong>Ring 3 · On-Demand</strong></td>
@@ -132,22 +132,47 @@
           <div class="stage">
             <div class="stage-num">Stage 2</div>
             <h3>Planning</h3>
-            <p><code>riftspec-planner</code> pins decisions, seams, <code>Branch:</code>, <code>Changelog:</code>, and runnable <code>.criteria</code>.</p>
+            <p><code>riftspec-planner</code> reads any <code>## Governing Policies</code> and pins decisions, seams, <code>Branch:</code>, <code>Scope:</code>, <code>Changelog:</code>, and runnable <code>.criteria</code>.</p>
           </div>
           <div class="stage">
             <div class="stage-num">Stage 3</div>
             <h3>Implementation</h3>
-            <p><code>riftspec-implementer</code> runs test-first TDD (<code>RED → GREEN → Mutate</code>) and commits each verified seam.</p>
+            <p><code>riftspec-implementer</code> runs TDD (<code>RED → GREEN → Mutate</code>) in an isolated worktree and verifies <code>branch-sync</code> + <code>scope-sync</code>.</p>
           </div>
           <div class="stage">
             <div class="stage-num">Stage 4</div>
             <h3>Review</h3>
-            <p><code>riftspec-reviewer</code> audits in fresh context from cold artifacts only—checking spec compliance, test diffs, and fault injection.</p>
+            <p><code>riftspec-reviewer</code> (plus optional security and compliance reviewers) audits in fresh context from cold artifacts only.</p>
           </div>
           <div class="stage">
             <div class="stage-num">Stage 5</div>
             <h3>Documentation</h3>
-            <p><code>riftspec-documenter</code> syncs <code>CHANGELOG.md</code>, <code>README.md</code>, and docs before squash-merge and safe push.</p>
+            <p><code>riftspec-documenter</code> syncs <code>CHANGELOG.md</code> and docs before local squash-merge or human-approved PR (<code>Merge: pr-required</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="governance">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Team &amp; Org Governance</div>
+          <h2>Custom policies, enforced scope, worktrees, and human PR gates</h2>
+          <p class="muted">Lightweight by default for solo repos; strictly enforced mechanically whenever a repository declares policies or team rules in <code>AGENTS.md</code> and <code>CONTRIBUTING.md</code>.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Optional Compliance Reviewer</h3>
+            <p>Declare RFCs, org skills, or compliance MCPs under <code>## Governing Policies</code> in <code>AGENTS.md</code>. Set <code>Compliance: required</code> to auto-gate <code>verify-plan.mjs --require-review</code> on <code>riftspec-compliance-reviewer</code> passing—and wire org MCPs via upgrade-safe <code>extraTools</code> without forking.</p>
+          </div>
+          <div class="card">
+            <h3>Enforced Feature Scope</h3>
+            <p><code>verify-plan.mjs</code> checks changed files across the branch diff and working tree against the plan's declared <code>Scope:</code> and seam <code>Files:</code>, stopping scope creep mechanically.</p>
+          </div>
+          <div class="card">
+            <h3>Worktrees &amp; PR Approval</h3>
+            <p>Set <code>Worktrees: recommended | required</code> (sibling <code>../&lt;repo&gt;-wt-&lt;slug&gt;</code>) and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code> so agents isolate each feature and stop for human PR approval instead of merging locally.</p>
           </div>
         </div>
       </div>
@@ -214,7 +239,7 @@ node gate.mjs</code></pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Agent Framework v0.1.0 · MIT License · Node.js 20+</div>
+      <div>Riftspec Agent Framework v0.2.0 · MIT License · Node.js 20+</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/blueprints/">Blueprints</a>
