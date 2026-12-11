@@ -236,6 +236,14 @@ pre code {
   color: var(--text);
 }
 
+.theme-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
 .menu-btn {
   display: none;
   min-width: 40px;
