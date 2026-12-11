@@ -65,7 +65,7 @@
           <span class="eyebrow">Riftspec Blueprints · v0.2.0 · Public Beta</span>
           <h1>A lightweight requirements dependency graph in plain Markdown.</h1>
           <p class="lead">
-            Describe any idea, software system, policy, or technical proposal in three clear layers: Vision, Structure, and Detail. Treat it as a live steering wheel: mark unknowns as <code>Not supplied:</code>, edit the blueprint whenever requirements move so changes cascade mechanically, and publish clean prose for Word or Google Docs.
+            Describe any idea, software system, policy, or technical proposal using three clear layers: Vision, Structure, and Detail. Mark unknowns as <code>Not supplied:</code>, edit the blueprint as requirements change so updates trace mechanically, and publish clean prose for Word or Google Docs.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#preview">See a Real Example</a>
@@ -121,7 +121,7 @@
         <div class="section-head">
           <div class="section-label">Why Blueprints</div>
           <h2>Why plain PRDs and wikis break down</h2>
-          <p class="muted">Free-form documents mix goals with implementation details, bury unanswered questions in prose, and fall out of date the first time requirements move.</p>
+          <p class="muted">Free-form documents often mix goals with implementation details, hide unanswered questions in the text, and quickly become outdated when requirements change.</p>
         </div>
 
         <div class="grid-3">
@@ -136,7 +136,7 @@
               <div class="art-code-line art-code-line--accent">Decisions + Reason: · Mermaid lint</div>
             </div>
             <h3>One obvious place for every fact</h3>
-            <p>Each layer holds one kind of information, including per-layer <code>Decisions</code> with mandatory <code>Reason:</code> lines and optional Mermaid diagrams lint-checked for titles and keys.</p>
+            <p>Each layer contains a specific type of information. <code>Decisions</code> in each layer must include a <code>Reason:</code> line, and you can add Mermaid diagrams that are lint-checked for titles and keys.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -145,7 +145,7 @@
               <div class="art-foot"><span>open gap flagged</span><span>never guessed</span></div>
             </div>
             <h3>No silent guessing</h3>
-            <p>Unsettled facts are written explicitly as <code>Not supplied:</code>. Agents are forbidden from making up answers and surface open questions to you first.</p>
+            <p>Unsettled facts are clearly marked as <code>Not supplied:</code>. Agents are prohibited from guessing answers and must bring open questions to your attention first.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -154,7 +154,7 @@
               <div class="art-foot"><span>deepest: 1</span><span>append-only external IDs</span></div>
             </div>
             <h3>Edit continuously, cascade mechanically</h3>
-            <p>Not a frozen upfront doc: edit any Vision or Structure item as you pivot and run <code>--impact</code> to list every downstream path and rule that needs updating. Once approved specs are cited externally, append new items so external IDs never shift.</p>
+            <p>This is not a static document. Edit any Vision or Structure item as your needs change and use <code>--impact</code> to see which downstream paths and rules need updates. After specs are approved and cited externally, append new items to the end of lists so existing IDs never shift.</p>
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@
         <div class="section-head">
           <div class="section-label">15-Second Demo</div>
           <h2>One blueprint, three ways to use it</h2>
-          <p class="muted">Here is the real To-Do App blueprint from the repository: first as structured Markdown, then traced for change impact, and finally published as clean prose ready to paste into Word or Google Docs.</p>
+          <p class="muted">Here is the actual To-Do App blueprint from the repository. First, it appears as structured Markdown, then it is traced for change impact, and finally it is published as clean prose ready to paste into Word or Google Docs.</p>
         </div>
 
         <div class="tabs-shell" data-tabs>
@@ -203,7 +203,7 @@
           </div>
 
           <div class="tab-panel" role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" tabindex="0" hidden>
-            <p class="tab-caption">Edit <code>vision-3.1</code> and run <code>--impact</code>: the linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it.</p>
+            <p class="tab-caption">Edit <code>vision-3.1</code> and run <code>--impact</code>. The linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it.</p>
             <div class="code-block">
               <pre data-no-copy><code>$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
 
@@ -240,7 +240,7 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
         <div class="section-head">
           <div class="section-label">The Standard</div>
           <h2>Three zoom layers, top to bottom</h2>
-          <p class="muted">Use only the layers your subject needs. An early idea might stop at Vision and Structure, while software ready to build fills all three.</p>
+          <p class="muted">Use only the layers that fit your subject. Early ideas may only need Vision and Structure, while software ready to build should include all three layers.</p>
         </div>
 
         <div class="diagram-frame">
@@ -338,19 +338,19 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
             <div class="card-meta"><span class="badge badge--accent">Layer 1</span><span>rsb-vision.md</span></div>
             <h3>Vision</h3>
             <p><strong>Answers:</strong> Why does this exist?</p>
-            <p>Captures the problem, who it serves, value scenarios, scope boundaries, success measures, constraints, costs, risks, assumptions, and decisions.</p>
+            <p>It captures the problem, who it serves, value scenarios, scope boundaries, success measures, constraints, costs, risks, assumptions, and decisions.</p>
           </div>
           <div class="card">
             <div class="card-meta"><span class="badge badge--accent">Layer 2</span><span>rsb-structure.md</span></div>
             <h3>Structure</h3>
             <p><strong>Answers:</strong> What are its parts and how do they meet?</p>
-            <p>Breaks the subject into named parts, defines the seams between them and external systems, and maps how each Layer 1 scenario flows across parts.</p>
+            <p>It breaks the subject into named parts, defines the seams between them and external systems, and maps how each Layer 1 scenario moves through the parts.</p>
           </div>
           <div class="card">
             <div class="card-meta"><span class="badge badge--accent">Layer 3</span><span>rsb-detail-&lt;part&gt;.md</span></div>
             <h3>Detail</h3>
             <p><strong>Answers:</strong> How does one part do its job?</p>
-            <p>Specifies states, rules, hard limits, and construction notes for a single part, keeping implementation changes isolated from the layers above.</p>
+            <p>It specifies states, rules, hard limits, and construction notes for a single part, keeping implementation changes isolated from the layers above.</p>
           </div>
         </div>
       </div>
@@ -361,7 +361,7 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
         <div class="section-head">
           <div class="section-label">Export vs. Publish</div>
           <h2>Two distinct outputs from one source</h2>
-          <p class="muted">Keep one source of truth in your blueprint files, and generate whichever output format your reader needs.</p>
+          <p class="muted">Keep a single source of truth in your blueprint files and generate the output format your reader needs.</p>
         </div>
 
         <div class="diagram-frame">
@@ -443,7 +443,7 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
         <div class="grid-2">
           <div class="card">
             <h3>Export: one bundled blueprint</h3>
-            <p>Need to hand the raw technical spec to another engineer or drop it into a single prompt? <strong>Export</strong> deterministically condenses empty topics, merges your files in part order, adds a table of contents, and keeps every numbered ID intact.</p>
+            <p>If you need to share the raw technical spec with another engineer or use it in a single prompt, <strong>Export</strong> deterministically condenses empty topics, merges your files in part order, adds a table of contents, and keeps every numbered ID unchanged.</p>
             <div class="code-block">
               <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs export docs/blueprints/ --out blueprint-exported.md</code></pre>
             </div>
@@ -452,21 +452,21 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
 
           <div class="card">
             <h3>Publish: prose ready for Word &amp; Google Docs</h3>
-            <p>Need a technical whitepaper, executive brief, or the technical core of a formal proposal? <strong>Publish</strong> extracts every limit, cost, risk, and open blank first, rewrites the spec and reference notes into cohesive human prose, and lints the output to catch leaked blueprint syntax.</p>
+            <p>If you need a technical whitepaper, executive brief, or the technical core of a formal proposal, <strong>Publish</strong> extracts every limit, cost, risk, and open blank first. It then rewrites the spec and reference notes into clear, readable prose and checks the output for any leftover blueprint syntax.</p>
             <div class="code-block">
               <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-inventory.mjs docs/blueprints/ --ref docs/notes.md
 node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs docs/technical-writeup.md</code></pre>
             </div>
-            <p class="tech-note">Works with your own company outline or template verbatim, with no rigid document format required.</p>
+            <p class="tech-note">It works with your company's outline or template as is, so you do not need to follow a strict document format.</p>
           </div>
         </div>
         <div class="fit-grid fit-grid--spaced">
           <div class="card">
             <h3>What Blueprints is built for</h3>
             <ul class="check-list">
-              <li>Intent, value scenarios, component boundaries, hard limits, costs, risks, and decisions with rationale.</li>
+              <li>Intent, value scenarios, component boundaries, hard limits, costs, risks, and decisions with their reasons.</li>
               <li>Living change cascades via <code>--impact &lt;id&gt;</code> and citation-safe <code>insert</code>/<code>delete</code>.</li>
-              <li>Exporting single-file technical specs or publishing Word/Google Docs prose from one source.</li>
+              <li>Exporting single-file technical specs or publishing Word and Google Docs prose from one source.</li>
             </ul>
           </div>
           <div class="card">
@@ -511,7 +511,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" target="_blank" rel="noopener">Library booking</a></td>
                 <td>Single file (open-means)</td>
-                <td>Pins the need, parts, and hard limits while leaving implementation marked <code>Not supplied:</code> for implementers or vendors to answer.</td>
+                <td>Defines the need, parts, and hard limits while leaving implementation marked <code>Not supplied:</code> for implementers or vendors to answer.</td>
               </tr>
             </tbody>
           </table>
@@ -529,7 +529,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
         <div class="grid-2">
           <div class="card">
             <h3>Install as an agent skill</h3>
-            <p>Install through the Claude Code plugin marketplace, or copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (<code>~/.claude/skills/</code>, <code>.agents/skills/</code>, etc.).</p>
+            <p>Install it through the Claude Code plugin marketplace, or copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (such as <code>~/.claude/skills/</code> or <code>.agents/skills/</code>).</p>
             <div class="code-block">
               <pre><code>/plugin marketplace add TylerJPresley/riftspec-blueprints
 /plugin install riftspec-blueprints@riftspec-blueprints</code></pre>

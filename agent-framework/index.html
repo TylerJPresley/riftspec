@@ -63,9 +63,9 @@
       <div class="wrap hero-split">
         <div class="hero-copy">
           <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.3.0 · Public Beta</span>
-          <h1>Calm, verifiable engineering discipline for every AI coding tool you use.</h1>
+          <h1>Reliable, verifiable engineering practices for every AI coding tool you use.</h1>
           <p class="lead">
-            Keep local and cloud coding agents on plan without bloated prompt files. <strong>Riftspec Agent Framework</strong> pairs compact always-on rules with embedded Riftspec Blueprints, isolated specialist roles, and zero-dependency scripts that prove your tests, scope, and policies held up before anything merges.
+            Keep local and cloud coding agents on plan without bloated prompt files. <strong>Riftspec Agent Framework</strong> pairs compact always-on rules, embedded Riftspec Blueprints, isolated specialist roles, and zero-dependency scripts that verify your tests, scope, and policies hold up before merging.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#walkthrough">See a 5-Minute Walkthrough</a>
@@ -121,7 +121,7 @@
         <div class="section-head">
           <div class="section-label">Why This Framework</div>
           <h2>What changes the day you install it</h2>
-          <p class="muted">Giant instruction files wear models down, and single-thread agents happily grade their own diffs. Riftspec Agent Framework fixes both with structure instead of longer prompts.</p>
+          <p class="muted">Large instruction files dilute model attention, and single-thread agents end up grading their own changes. Riftspec Agent Framework solves both problems by adding structure instead of longer prompts.</p>
         </div>
 
         <div class="grid-3">
@@ -138,7 +138,7 @@
               <div class="art-foot"><span>compact rules</span><span>native skills &amp; roles</span></div>
             </div>
             <h3>Frontier-style discipline for local harnesses</h3>
-            <p>Gives lighter open harnesses (Pi, OpenCode, Qwen Code, Codex, Hermes) compact core rules, skills, and (where supported) native specialist roles alongside commercial cloud IDEs.</p>
+            <p>Provides lighter open harnesses (Pi, OpenCode, Qwen Code, Codex, Hermes) with compact core rules, skills, and (where supported) native specialist roles, just like commercial cloud IDEs.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -147,7 +147,7 @@
               <div class="art-foot"><span>spike/* isolated</span><span>Small · Planned</span></div>
             </div>
             <h3>Right-sized lanes: Spike, Small, Planned</h3>
-            <p>Prototype messy ideas freely on throwaway <code>spike/*</code> branches (mechanically blocked from pushing to <code>main</code>), ship quick 1–2 file fixes via Small Work, or run the full 5-stage loop for complex features.</p>
+            <p>Test new ideas freely on throwaway <code>spike/*</code> branches, which <code>push.mjs</code> mechanically blocks from pushing to <code>main</code>. Use Small Work for quick fixes to one or two files, or follow the full 5-stage process for complex features.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -160,7 +160,7 @@
               <div class="art-foot"><span>standalone Node.js</span><span>saved in _internal/</span></div>
             </div>
             <h3>Scripts check; models decide</h3>
-            <p>Branch sync, file scope, blueprint-drift nudges, weak-criteria warnings, test-diff audits, and security checks run in plain Node.js scripts and stay saved on disk.</p>
+            <p>Branch-sync checks, file scope checks, blueprint-drift nudges, weak-criteria warnings, test-diff audits, and security checks all run in zero-dependency Node.js scripts and stay saved on disk.</p>
           </div>
         </div>
       </div>
@@ -171,7 +171,7 @@
         <div class="section-head">
           <div class="section-label">5-Minute Walkthrough</div>
           <h2>Watch spec-led development handle a real change</h2>
-          <p class="muted">Compare what happens on <strong>Day 30 when a requirement changes</strong> (where free-form docs usually rot) versus <strong>Day 1 when building a new feature</strong>.</p>
+          <p class="muted">See the difference between changing a requirement on <strong>Day 30</strong>, when free-form documentation often becomes outdated, and building a new feature on <strong>Day 1</strong>.</p>
         </div>
 
         <div class="diagram-frame">
@@ -272,13 +272,13 @@
           </div>
 
           <div class="tab-panel is-active" role="tabpanel" id="panel-day30" aria-labelledby="tab-day30" tabindex="0">
-            <p class="tab-caption">Product shifts in the To-Do App example: <em>"Tasks can now appear in multiple groupings instead of only one group shown on its own."</em> Instead of guessing which files to touch, you lead from the blueprint:</p>
+            <p class="tab-caption">For example, in the To-Do App: <em>"Tasks can now appear in multiple groupings instead of only one group."</em> Instead of guessing which files to change, you start with the blueprint:</p>
             <ol class="story-list">
               <li class="story-step">
                 <div class="story-num">1</div>
                 <div>
                   <h3>Edit the blueprint first and run <code>--impact</code></h3>
-                  <p>The Architect updates <code>vision-3.2</code> in <code>rsb-vision.md</code> and runs <code>--impact vision-3.2</code>, mechanically surfacing <code>structure-6.2</code> and <code>detail.folders-4.1</code> in <code>Folders</code> while leaving the 5 other parts (Access, Ledger, Timing, Notifier, and Presence) untouched.</p>
+                  <p>The Architect updates <code>vision-3.2</code> in <code>rsb-vision.md</code> and runs <code>--impact vision-3.2</code>. This mechanically surfaces <code>structure-6.2</code> and <code>detail.folders-4.1</code> in <code>Folders</code>, while the other five parts (Access, Ledger, Timing, Notifier, and Presence) remain unchanged.</p>
                 </div>
               </li>
               <li class="story-step">
@@ -292,7 +292,7 @@
                 <div class="story-num">3</div>
                 <div>
                   <h3>Build test-first without touching unrelated parts</h3>
-                  <p>The Implementer works in an isolated branch or worktree, writes failing multi-grouping tests first, implements the change, and runs <code>verify-plan.mjs</code> to block out-of-scope edits and confirm blueprints stayed in sync.</p>
+                  <p>The Implementer works in an isolated branch or worktree, writes failing multi-grouping tests first, implements the change, and runs <code>verify-plan.mjs</code> to block out-of-scope edits and check blueprint sync.</p>
                 </div>
               </li>
               <li class="story-step">
@@ -306,7 +306,7 @@
                 <div class="story-num">5</div>
                 <div>
                   <h3>Docs &amp; published prose stay aligned, and you approve the merge</h3>
-                  <p>The Documenter updates <code>CHANGELOG.md</code> and docs (or re-publishes clean stakeholder prose from the updated blueprint), then prepares a clean squash-merge or opens a PR waiting for your approval.</p>
+                  <p>The Documenter updates <code>CHANGELOG.md</code> and documentation (or republishes clear stakeholder prose from the updated blueprint), then prepares a squash-merge or opens a PR for your approval.</p>
                 </div>
               </li>
             </ol>
@@ -319,35 +319,35 @@
                 <div class="story-num">1</div>
                 <div>
                   <h3>It asks what's missing instead of guessing</h3>
-                  <p>The Architect checks the project blueprint, spots the two unanswered limits (requests per minute and burst behavior), and asks you directly, recording your answers in the spec and checking impact before any code is planned.</p>
+                  <p>The Architect reviews the project blueprint, finds the two missing limits (requests per minute and burst behavior), and asks you for details. Your answers are recorded in the spec, and impact is checked before planning any code.</p>
                 </div>
               </li>
               <li class="story-step">
                 <div class="story-num">2</div>
                 <div>
                   <h3>It pins the plan, file scope, and acceptance checks</h3>
-                  <p>The Planner reads your codebase and any team policies, then writes a short plan naming the feature branch, the exact files allowed to change, and runnable acceptance commands so the builder makes no silent design calls.</p>
+                  <p>The Planner reviews your codebase and team policies, then writes a short plan with the feature branch name, the exact files allowed to change, and runnable acceptance commands. This way, the builder makes no unpinned design decisions.</p>
                 </div>
               </li>
               <li class="story-step">
                 <div class="story-num">3</div>
                 <div>
                   <h3>It builds test-first in an isolated branch</h3>
-                  <p>The Implementer works in a dedicated branch (or sibling git worktree), writes failing tests first, builds the change to pass, and runs mechanical scripts that block out-of-scope edits or weakened tests.</p>
+                  <p>The Implementer works in a dedicated branch or sibling git worktree, writes failing tests first, implements the change so they pass, and runs deterministic scripts that block out-of-scope edits or weakened tests.</p>
                 </div>
               </li>
               <li class="story-step">
                 <div class="story-num">4</div>
                 <div>
                   <h3>A fresh reviewer checks the cold diff</h3>
-                  <p>A separate Reviewer opens only the blueprint, the plan, and the git diff (with no builder commentary), runs the verification scripts, audits the tests, and writes a clear <code>PASS</code> or <code>FAIL</code> verdict alongside security or compliance checks when enabled.</p>
+                  <p>A separate Reviewer opens only the blueprint, the plan, and the git diff (with no builder commentary), runs the verification scripts, audits the tests, and writes a clear <code>PASS</code> or <code>FAIL</code> verdict alongside separate security or compliance reviews when enabled.</p>
                 </div>
               </li>
               <li class="story-step">
                 <div class="story-num">5</div>
                 <div>
-                  <h3>Docs stay current and you stay in charge of merging</h3>
-                  <p>The Documenter updates the changelog and docs (or publishes prose from the blueprint), then either prepares a clean local squash-merge or opens a pull request and waits for your sign-off.</p>
+                  <h3>Docs stay current, and you stay in charge of merging</h3>
+                  <p>The Documenter updates the changelog and documentation (or publishes prose from the blueprint), then prepares a local squash-merge or opens a pull request and waits for your approval.</p>
                 </div>
               </li>
             </ol>
@@ -361,7 +361,7 @@
         <div class="section-head">
           <div class="section-label">Progressive Context</div>
           <h2>Three rings that keep context small</h2>
-          <p class="muted">Always-on instructions stay near ~5k tokens so models keep paying attention. Deep guides, templates, and scripts load only when a stage needs them.</p>
+          <p class="muted">Always-on instructions stay around 5,000 tokens so models remain focused. Detailed guides, templates, and scripts load only when needed for a stage.</p>
         </div>
 
         <div class="diagram-frame">
@@ -439,12 +439,12 @@
                 <tr>
                   <td><strong>Ring 1 · Always-On</strong></td>
                   <td>Every session (~5k tokens)</td>
-                  <td>One shared rule file covering scope safety, concise human-friendly replies, and triggers that pull in deeper guides only when needed.</td>
+                  <td>A single shared rule file covering scope safety, concise human-friendly replies, and triggers that load deeper guides only when needed.</td>
                 </tr>
                 <tr>
                   <td><strong>Ring 2 · Triggered</strong></td>
                   <td>Names at startup; details on demand</td>
-                  <td>8 focused specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) plus 6 self-contained skills including Riftspec Blueprints v0.2.0.</td>
+                  <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.2.0.</td>
                 </tr>
                 <tr>
                   <td><strong>Ring 3 · On-Demand</strong></td>
@@ -463,23 +463,23 @@
         <div class="section-head">
           <div class="section-label">Team &amp; Org Controls</div>
           <h2>Light by default for solo repos, strict when teams opt in</h2>
-          <p class="muted">Solo projects work out of the box with zero extra setup. Teams and regulated environments can turn on stricter guardrails with a few plain lines in their repo docs.</p>
+          <p class="muted">Solo projects work immediately with no extra setup. Teams and regulated environments can enable stricter guardrails by adding a few lines to their repo documentation.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <h3>Org policies &amp; compliance checks</h3>
-            <p>Point a repository at your internal RFCs, org skills, or policy MCP servers. When compliance is required, the review gate automatically refuses to pass until the compliance specialist signs off, and custom MCP tools survive every framework upgrade.</p>
+            <p>Connect a repository to your internal RFCs, organization skills, or policy MCP servers. When compliance is required, the review gate automatically fails until the compliance specialist approves, and custom MCP tools continue to work after every framework upgrade.</p>
             <p class="tech-note">Configured via <code>## Governing Policies</code>, <code>Compliance: required</code>, and <code>extraTools</code>. <a href="https://github.com/TylerJPresley/riftspec-agent-framework#custom-policies--team-governance" target="_blank" rel="noopener">Read guide →</a></p>
           </div>
           <div class="card">
             <h3>Hard feature scope &amp; drift checks</h3>
-            <p>Every planned feature declares which files it may touch. Before review closes, a deterministic script verifies the git diff against the plan, flags static-only acceptance criteria on <code>--check</code>, and nudges when code changes without touching <code>docs/blueprints/</code>.</p>
+            <p>Each planned feature lists which files it can change. Before review ends, a deterministic script verifies the git diff against the plan, flags static-only acceptance criteria on <code>--check</code>, and nudges you if code changes without touching <code>docs/blueprints/</code>.</p>
             <p class="tech-note">Enforced by <code>verify-plan.mjs</code> (<code>scope-sync</code>, <code>INFO blueprint-drift</code>, and <code>WARN criteria-strength</code>).</p>
           </div>
           <div class="card">
             <h3>Isolated worktrees &amp; human PR approval</h3>
-            <p>Keep parallel features in sibling git worktrees so active branches never collide, and switch any repo to PR-only mode so agents push feature branches with review evidence and stop for a human merge.</p>
+            <p>Keep parallel features in sibling git worktrees so active working trees never collide. You can also set any repo to PR-only mode, so agents push feature branches with review evidence and wait for a human to merge.</p>
             <p class="tech-note">Set <code>Worktrees: recommended | required</code> and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code>.</p>
           </div>
         </div>
@@ -491,7 +491,7 @@
         <div class="section-head">
           <div class="section-label">Native Distribution &amp; Continuity</div>
           <h2>Install once, pick up the same work in any harness</h2>
-          <p class="muted">Because identical steering deploys into every installed tool while blueprints, plans, and <code>_internal/handoff.md</code> live on disk in your repo, switching from Claude Code or Kiro to a local model in Pi, OpenCode, or Qwen starts a fresh context window that picks up right where the last harness left off—with the same rules, active plan, and handoff state intact.</p>
+          <p class="muted">Identical steering is installed in every tool, while blueprints, plans, and <code>_internal/handoff.md</code> stay on disk in your repo. When you switch from Claude Code or Kiro to a local model in Pi, OpenCode, or Qwen, you start a fresh context window that continues from where the last harness stopped, with the same rules, active plan, and handoff state.</p>
         </div>
 
         <div class="diagram-frame">
@@ -570,7 +570,7 @@
 
         <div class="card">
           <h3>Works out of the box with</h3>
-          <p>Root instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>QWEN.md</code>, <code>GEMINI.md</code>, <code>SOUL.md</code>) use a cleanly fenced Riftspec block so anything you write above it stays completely untouched. Unchecking a harness later removes only Riftspec's managed files.</p>
+          <p>Root instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>QWEN.md</code>, <code>GEMINI.md</code>, <code>SOUL.md</code>) use a fenced Riftspec block, so anything you write above it stays untouched. Unchecking a harness in the distributor later deletes only Riftspec's managed files.</p>
           <div class="pill-grid">
             <span class="pill">kiro (~/.kiro)</span>
             <span class="pill">pi (~/.pi/agent)</span>
@@ -595,8 +595,8 @@
           <div class="card">
             <h3>Honest trade-offs to weigh</h3>
             <ul class="check-list check-list--pair">
-              <li>Multi-agent Planned Work adds extra model turns and latency compared to freehand prompting; use <code>spike/*</code> or <strong>Small Work</strong> when full staging is overkill.</li>
-              <li>Deterministic gates are only as strong as your <code>.criteria</code> and test assertions (<code>--check</code> flags static-only criteria early, but human taste still matters).</li>
+              <li>Multi-agent Planned Work adds extra model steps and some delay compared to freehand prompting; use <code>spike/*</code> or <strong>Small Work</strong> when full staging is not needed.</li>
+              <li>Deterministic gates depend on your <code>.criteria</code> and test assertions (<code>--check</code> flags static-only criteria early, but human judgment is still important).</li>
             </ul>
           </div>
         </div>
@@ -608,13 +608,13 @@
         <div class="section-head">
           <div class="section-label">Install &amp; Verify</div>
           <h2>Get running in two minutes</h2>
-          <p class="muted">Requires Node.js 20+ (Node.js 22+ recommended for blueprint linting) and Git. Zero npm install step.</p>
+          <p class="muted">Requires Node.js 20+ (Node.js 22+ recommended for blueprint linting) and Git. No npm install step needed.</p>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h3>1. Clone &amp; preview</h3>
-            <p>See exactly which files would be written across your installed harnesses before changing anything on disk.</p>
+            <p>Preview exactly which files will be written across your installed harnesses before making any changes on disk.</p>
             <div class="code-block">
               <pre><code>git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
 cd riftspec-agent-framework
@@ -624,7 +624,7 @@ node scripts/distribute.mjs --dry-run</code></pre>
 
           <div class="card">
             <h3>2. Deploy &amp; verify</h3>
-            <p>Pick your harnesses from the checklist, then verify zero drift or run the full unit-test gate anytime.</p>
+            <p>Choose your harnesses from the checklist, then check for zero drift or run the full unit-test gate at any time.</p>
             <div class="code-block">
               <pre><code>node scripts/distribute.mjs
 node scripts/distribute.mjs --check

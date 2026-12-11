@@ -67,7 +67,7 @@
           <span class="eyebrow">Public Beta · Agentic Development · MIT</span>
           <h1>Software is shifting to AI agents.<br>Our habits haven't caught up.</h1>
           <p class="lead">
-            Smaller teams and solo builders are directing AI agents across multi-session codebases, yet most workflows still lean on ephemeral chat threads, bloated prompt packs, and agents grading their own diffs. <strong>Riftspec</strong> is an open-source umbrella of standards and tools built to fix that: lead with a living spec, verify mechanically, and keep humans in charge of decisions.
+            Small teams and solo builders now guide AI agents through multi-session codebases. Still, most workflows rely on short-lived chat threads, large prompt files, and agents checking their own work. <strong>Riftspec</strong> is an open-source umbrella of standards and tools built to solve those problems: lead with a living spec, verify changes mechanically, and keep humans in control of decisions.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#industry">See Where Industry Breaks ↓</a>
@@ -138,7 +138,7 @@
         <div class="section-head">
           <div class="section-label">The Industry Problem</div>
           <h2>Four failure modes breaking agentic coding today</h2>
-          <p class="muted">Freehand prompting looks magical on Day 1. By Day 30, every multi-session project hits the same four structural walls—no matter how smart the underlying model gets.</p>
+          <p class="muted">Freehand prompting feels impressive at first. But after a month, every multi-session project runs into the same four structural problems, no matter how advanced the model is.</p>
         </div>
 
         <div class="bento-grid">
@@ -151,7 +151,7 @@
             <div class="bento-copy">
               <span class="bento-num">01</span>
               <h3>Ephemeral chat replaces real specs</h3>
-              <p>Intent gets buried in scrollback instead of living in the repository. When an agent hits an unanswered edge case two weeks later, it silently invents an answer instead of asking you.</p>
+              <p>Intent often gets lost in chat history instead of being stored in the repository. When an agent faces an unresolved edge case weeks later, it silently makes up an answer instead of checking with you.</p>
             </div>
           </article>
 
@@ -168,7 +168,7 @@
             <div class="bento-copy">
               <span class="bento-num">02</span>
               <h3>Docs freeze and rot on the first pivot</h3>
-              <p>Traditional PRDs and wikis assume you write once and move on. The moment reality shifts, the link between what was written and what is shipping quietly breaks.</p>
+              <p>Traditional PRDs and wikis expect you to write once and move on. As soon as things change, the connection between what you wrote and what is actually shipping breaks down.</p>
             </div>
           </article>
 
@@ -184,7 +184,7 @@
             <div class="bento-copy">
               <span class="bento-num">03</span>
               <h3>Prompt bloat &amp; vendor lock-in</h3>
-              <p>Teams stuff thousands of rules into giant prompt files until models stop listening, or tie their workflow to one cloud IDE while open local harnesses stay undisciplined.</p>
+              <p>Teams often add thousands of rules to huge prompt files until models stop listening, or lock their workflow to a single cloud IDE while open local tools stay undisciplined.</p>
             </div>
           </article>
 
@@ -197,7 +197,7 @@
             <div class="bento-copy">
               <span class="bento-num">04</span>
               <h3>Agents grading their own homework</h3>
-              <p>Left in one thread, the same model writes code, softens failing assertions to go green, wanders outside scope, and delivers a cheerful victory lap hiding what broke.</p>
+              <p>When everything happens in one thread, the same model writes code, weakens failing tests just to pass, drifts off scope, and reports success while hiding what actually failed.</p>
             </div>
           </article>
         </div>
@@ -209,7 +209,7 @@
         <div class="section-head">
           <div class="section-label">How Riftspec Sees Agentic Development</div>
           <h2>Four beliefs behind every tool we build</h2>
-          <p class="muted">As software shifts toward smaller teams and product orchestrators directing multiple AI agents, clarity and verification matter more, not less, because fewer humans are catching mistakes in real time.</p>
+          <p class="muted">As software moves to smaller teams and product leads managing several AI agents, clarity and verification become even more important. With fewer people checking work in real time, mistakes are easier to miss.</p>
         </div>
 
         <ol class="manifesto-list">
@@ -220,7 +220,7 @@
               <span class="manifesto-tag">Steering wheel, not waterfall</span>
             </div>
             <p class="manifesto-body">
-              Never treat specifications as an upfront freeze. Edit intent first whenever requirements shift so downstream paths, rules, and code seams cascade mechanically instead of accumulating silent drift.
+              Don't treat specifications as fixed from the start. Update intent first whenever requirements change so downstream paths, rules, and code seams trace mechanically instead of drifting out of sync.
             </p>
           </li>
 
@@ -231,7 +231,7 @@
               <span class="manifesto-tag">Small core, explicit blanks</span>
             </div>
             <p class="manifesto-body">
-              You cannot prompt-engineer your way out of attention dilution. Give every fact one obvious home, mark unknowns out loud so models ask instead of guessing, and load deep rules only when a stage calls for them.
+              Prompt engineering alone can't solve attention dilution. Give each fact one obvious home, mark unknowns explicitly so models ask questions instead of guessing, and load detailed rules only when needed.
             </p>
           </li>
 
@@ -242,7 +242,7 @@
               <span class="manifesto-tag">Proof over promises</span>
             </div>
             <p class="manifesto-body">
-              Separate deciding, building, and judging. Back every scope, diff, and test check with deterministic local scripts and fresh-context reviewers, while keeping humans firmly in charge of product decisions and merges.
+              Keep decision-making, building, and reviewing as separate steps. Back every scope, diff, and test check with deterministic local scripts and fresh-context reviewers, and always let humans make the final product decisions and merges.
             </p>
           </li>
 
@@ -253,7 +253,7 @@
               <span class="manifesto-tag">Shared steering · repo memory</span>
             </div>
             <p class="manifesto-body">
-              Because the same steering installs natively across every harness and project memory lives in plain repo files (blueprints, plans, and handoffs) instead of a vendor's chat cloud, you can start a feature in one tool and pick up right where you left off in a fresh session on another, local or cloud, without losing state, rules, or momentum.
+              Since the same steering installs natively in every tool and project memory lives in plain repo files (blueprints, plans, and handoffs), you can start a feature in one tool and pick up right where you left off in a fresh session on another, local or cloud, without losing your progress or rules.
             </p>
           </li>
         </ol>
@@ -265,7 +265,7 @@
         <div class="section-head">
           <div class="section-label">The Riftspec Umbrella</div>
           <h2>Open-source projects built from this thesis</h2>
-          <p class="muted"><strong>Riftspec</strong> is an extensible family of focused tools and standards for spec-led agentic development. Adopt any project standalone or combine them as your workflow grows.</p>
+          <p class="muted"><strong>Riftspec</strong> offers a flexible set of tools and standards for spec-driven agent development. Use each project on its own or combine them as your workflow expands.</p>
         </div>
 
         <div class="grid-2">
@@ -318,7 +318,7 @@
             </div>
             <h3>Riftspec Blueprints</h3>
             <p>
-              A lightweight requirements dependency graph in plain Markdown: three zoom layers where every fact has one home and changes cascade mechanically.
+              A lightweight requirements dependency graph in plain Markdown with three zoom layers. Every fact has one home, and changes trace mechanically downstream.
             </p>
             <ul class="check-list">
               <li>Edit any requirement and run <code>--impact</code> to find every downstream path and rule</li>
@@ -383,11 +383,11 @@
             </div>
             <h3>Riftspec Agent Framework</h3>
             <p>
-              Turns blueprint changes into planned, test-first, independently verified code across local open models and cloud coding harnesses. Riftspec Blueprints is included.
+              Turns blueprint changes into planned, test-driven, and independently verified code across both local models and cloud coding tools. Riftspec Blueprints comes included.
             </p>
             <ul class="check-list">
               <li>Keeps always-on rules compact (~5k tokens) and loads deep guides only on trigger</li>
-              <li>Separates planning, coding, and fresh-context review so models never grade themselves</li>
+              <li>Keeps planning, coding, and fresh-context review separate so models never check their own work</li>
               <li>Supports right-sized lanes (<code>spike/*</code>, Small Work, Planned Work) plus script gates</li>
               <li>Deploys into Kiro, Pi, Claude Code, Qwen, OpenCode, Gemini, Codex, and Hermes</li>
             </ul>
@@ -402,15 +402,15 @@
           <div class="card">
             <h3>When Riftspec is a strong fit</h3>
             <ul class="check-list">
-              <li>You need living specs for software, technical proposals, or policies that stay traceable across pivots and publish cleanly to Word or Google Docs.</li>
-              <li>You direct AI coding agents across multiple sessions as a solo builder or small team and want proof that tests, scope, and docs held up.</li>
-              <li>You run local/self-hosted models or open CLI harnesses (Pi, OpenCode, Qwen Code, Codex, Hermes) alongside cloud tools (Kiro, Claude Code, Gemini) and want portable discipline.</li>
+              <li>You need living specs for software, technical proposals, or policies that stay traceable through changes and publish cleanly to Word or Google Docs.</li>
+              <li>You guide AI coding agents over several sessions as a solo builder or small team and want verifiable proof that tests, scope, and documentation held up.</li>
+              <li>You use local or self-hosted models or open CLI tools (like Pi, OpenCode, Qwen Code, Codex, Hermes) along with cloud tools (such as Kiro, Claude Code, Gemini) and want consistent, portable workflows.</li>
             </ul>
           </div>
           <div class="card">
             <h3>When to skip Riftspec</h3>
             <ul class="check-list check-list--muted">
-              <li>You are writing a quick throwaway script where structured specs, plans, and independent review add unnecessary overhead.</li>
+              <li>You are writing a quick, disposable script where structured specs, plans, and independent review would just slow you down.</li>
               <li>You need a hosted agent runtime or LLM orchestration server (Riftspec builds tools for human-and-agent engineering, not production runtime pipelines).</li>
               <li>You prefer hands-off auto-pilot coding over explicit human decision points and verifiable gates.</li>
             </ul>
