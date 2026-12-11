@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/agent-framework/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=6">
+  <link rel="stylesheet" href="/assets/styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,6 +82,12 @@
             <a class="btn btn-primary" href="#walkthrough">See a 5-Minute Walkthrough</a>
             <a class="btn" href="#install">Install &amp; Distribute</a>
           </div>
+          <p class="trust-strip" aria-label="Non-invasive design highlights">
+            <span>Not invasive</span>
+            <span>Just Markdown skills &amp; docs</span>
+            <span>No daemon or API proxy</span>
+            <span>Clean manifest uninstall</span>
+          </p>
         </div>
 
         <aside class="sim-card" data-lane-sim aria-label="Interactive right-sized work lane selector">
@@ -275,6 +281,44 @@
           </div>
         </div>
 
+        <div class="card stage-inspector" data-stage-inspector>
+          <div class="picker-head">
+            <div>
+              <span class="picker-kicker">Interactive · Role Write Boundaries</span>
+              <h3>Click any stage to see what that role can write, cannot touch, and how it is checked</h3>
+            </div>
+            <span class="sim-pill sim-pill--amber" data-st-badge>BLIND REVIEW · READ-ONLY</span>
+          </div>
+
+          <div class="picker-pills" role="group" aria-label="Select workflow stage to inspect">
+            <button class="picker-btn" type="button" data-st-key="spec" aria-pressed="false">1. Spec (Architect)</button>
+            <button class="picker-btn" type="button" data-st-key="plan" aria-pressed="false">2. Plan (Planner)</button>
+            <button class="picker-btn" type="button" data-st-key="build" aria-pressed="false">3. Build (Implementer)</button>
+            <button class="picker-btn is-active" type="button" data-st-key="review" aria-pressed="true">4. Cold Review (Reviewer)</button>
+            <button class="picker-btn" type="button" data-st-key="fail" aria-pressed="false">FAIL → Loop Back</button>
+            <button class="picker-btn" type="button" data-st-key="docs" aria-pressed="false">5. Docs &amp; Merge</button>
+          </div>
+
+          <dl class="inspector-grid" aria-live="polite" aria-atomic="true">
+            <div>
+              <dt>Role</dt>
+              <dd data-st-role><code>riftspec-reviewer</code> (fresh context, zero builder explanation)</dd>
+            </div>
+            <div>
+              <dt>Allowed writes</dt>
+              <dd data-st-allow><code>_internal/plans/&lt;slug&gt;.review.md</code> and scratch probes only</dd>
+            </div>
+            <div>
+              <dt>Hard denies</dt>
+              <dd data-st-deny>Read-only on source code, tests, blueprints, plans, and docs</dd>
+            </div>
+            <div>
+              <dt>Script gate</dt>
+              <dd data-st-gate><code>verify-plan.mjs --require-review</code> · <code>test-diff.mjs</code> · <code>gate.mjs</code></dd>
+            </div>
+          </dl>
+        </div>
+
         <div class="tabs-shell" data-tabs>
           <div class="tab-bar" role="tablist" aria-label="Walkthrough scenarios">
             <button class="tab-btn is-active" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-day30" id="tab-day30" data-tab="panel-day30">Day 30: A Requirement Changes</button>
@@ -412,57 +456,64 @@
           </div>
         </div>
 
-        <div class="rings-layout">
+        <div class="rings-layout" data-ring-inspector>
           <div class="diagram-frame">
-            <svg class="diagram-svg" viewBox="0 0 360 360" role="img" aria-label="Concentric three-ring context diagram showing Ring 1 always-on core (~5k tokens), Ring 2 triggered specialists and skills, and Ring 3 on-demand scripts and deep docs">
+            <svg class="diagram-svg" viewBox="0 0 360 360" role="img" aria-label="Interactive concentric three-ring context diagram showing Ring 1 always-on core (~5k tokens), Ring 2 triggered specialists and skills, and Ring 3 on-demand scripts and deep docs">
               <!-- Ring 3 outer -->
-              <circle cx="180" cy="180" r="166" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 4"/>
-              <text x="180" y="49" class="svg-mono" font-size="10" font-weight="700" fill="var(--green)" text-anchor="middle">RING 3 · ON-DEMAND (0%)</text>
-              <text x="180" y="65" font-size="11" fill="var(--text-muted)" text-anchor="middle">Scripts, templates &amp; deep guides</text>
+              <circle cx="180" cy="180" r="166" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 4" class="ring-hit" data-ring-pick="3" tabindex="0" role="button" aria-label="Inspect Ring 3 On-Demand"/>
+              <text x="180" y="49" class="svg-mono" font-size="10" font-weight="700" fill="var(--green)" text-anchor="middle" pointer-events="none">RING 3 · ON-DEMAND (0%)</text>
+              <text x="180" y="65" font-size="11" fill="var(--text-muted)" text-anchor="middle" pointer-events="none">Scripts, templates &amp; deep guides</text>
 
               <!-- Ring 2 middle -->
-              <circle cx="180" cy="192" r="114" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1.5"/>
-              <text x="180" y="111" class="svg-mono" font-size="10" font-weight="700" fill="var(--accent)" text-anchor="middle">RING 2 · TRIGGERED</text>
-              <text x="180" y="127" font-size="11" fill="var(--text-muted)" text-anchor="middle">8 specialists &amp; 6 skills</text>
+              <circle cx="180" cy="192" r="114" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1.5" class="ring-hit" data-ring-pick="2" tabindex="0" role="button" aria-label="Inspect Ring 2 Triggered"/>
+              <text x="180" y="111" class="svg-mono" font-size="10" font-weight="700" fill="var(--accent)" text-anchor="middle" pointer-events="none">RING 2 · TRIGGERED</text>
+              <text x="180" y="127" font-size="11" fill="var(--text-muted)" text-anchor="middle" pointer-events="none">8 specialists &amp; 6 skills</text>
 
               <!-- Ring 1 inner core -->
-              <circle cx="180" cy="208" r="64" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
-              <text x="180" y="197" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--amber)" text-anchor="middle">RING 1 CORE</text>
-              <text x="180" y="216" font-size="13.5" font-weight="700" fill="var(--text)" text-anchor="middle">Always-On</text>
-              <text x="180" y="233" class="svg-mono" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">~5k tokens</text>
+              <circle cx="180" cy="208" r="64" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" class="ring-hit is-selected" data-ring-pick="1" tabindex="0" role="button" aria-label="Inspect Ring 1 Core"/>
+              <text x="180" y="197" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--amber)" text-anchor="middle" pointer-events="none">RING 1 CORE</text>
+              <text x="180" y="216" font-size="13.5" font-weight="700" fill="var(--text)" text-anchor="middle" pointer-events="none">Always-On</text>
+              <text x="180" y="233" class="svg-mono" font-size="10.5" fill="var(--text-muted)" text-anchor="middle" pointer-events="none">~5k tokens</text>
 
               <!-- Bottom label inside Ring 3 -->
-              <text x="180" y="320" class="svg-mono" font-size="10" fill="var(--text-faint)" text-anchor="middle">Disk memory: _internal/</text>
+              <text x="180" y="320" class="svg-mono" font-size="10" fill="var(--text-faint)" text-anchor="middle" pointer-events="none">Click any ring to inspect</text>
             </svg>
           </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ring</th>
-                  <th>Loaded</th>
-                  <th>What lives here</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Ring 1 · Always-On</strong></td>
-                  <td>Every session (~5k tokens)</td>
-                  <td>A single shared rule file covering scope safety, concise human-friendly replies, and triggers that load deeper guides only when needed.</td>
-                </tr>
-                <tr>
-                  <td><strong>Ring 2 · Triggered</strong></td>
-                  <td>Names at startup; details on demand</td>
-                  <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.2.1.</td>
-                </tr>
-                <tr>
-                  <td><strong>Ring 3 · On-Demand</strong></td>
-                  <td>Zero tokens until invoked</td>
-                  <td>Full lifecycle guides, starter templates, security checklists, and zero-dependency Node.js verification scripts.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="rings-right">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ring</th>
+                    <th>Loaded</th>
+                    <th>What lives here</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="ring-row is-selected" data-ring-row="1" tabindex="0">
+                    <td><strong>Ring 1 · Always-On</strong></td>
+                    <td>Every session (~5k tokens)</td>
+                    <td>A single shared rule file covering scope safety, concise human-friendly replies, and triggers that load deeper guides only when needed.</td>
+                  </tr>
+                  <tr class="ring-row" data-ring-row="2" tabindex="0">
+                    <td><strong>Ring 2 · Triggered</strong></td>
+                    <td>Names at startup; details on demand</td>
+                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.2.1.</td>
+                  </tr>
+                  <tr class="ring-row" data-ring-row="3" tabindex="0">
+                    <td><strong>Ring 3 · On-Demand</strong></td>
+                    <td>Zero tokens until invoked</td>
+                    <td>Full lifecycle guides, starter templates, security checklists, and zero-dependency Node.js verification scripts.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ring-detail" aria-live="polite" aria-atomic="true">
+              <span class="sim-pill sim-pill--amber" data-ring-badge>RING 1 · ~5K TOKENS</span>
+              <p data-ring-desc>Plain file on disk: <code>templates/AGENTS.md</code> → appended inside a fenced <code>&lt;!-- RIFTSPEC:START --&gt;</code> block in your tool's root rules file (or <code>steering/riftspec.md</code> for Kiro). Zero background code—just Markdown rules.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -578,19 +629,59 @@
           </div>
         </div>
 
-        <div class="card">
-          <h3>Works out of the box with</h3>
-          <p>Root instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>QWEN.md</code>, <code>GEMINI.md</code>, <code>SOUL.md</code>) use a fenced Riftspec block, so anything you write above it stays untouched. Unchecking a harness in the distributor later deletes only Riftspec's managed files.</p>
-          <div class="pill-grid">
-            <span class="pill">kiro (~/.kiro)</span>
-            <span class="pill">pi (~/.pi/agent)</span>
-            <span class="pill">claude (~/.claude)</span>
-            <span class="pill">qwen (~/.qwen)</span>
-            <span class="pill">opencode (~/.config/opencode)</span>
-            <span class="pill">gemini (~/.gemini)</span>
-            <span class="pill">codex (~/.codex)</span>
-            <span class="pill">hermes (~/.hermes)</span>
-            <span class="pill">custom (--add &lt;dir&gt;)</span>
+        <div class="card harness-inspector" data-harness-inspector>
+          <div class="picker-head">
+            <div>
+              <span class="picker-kicker">Interactive · Not Invasive (Just Skills &amp; Documents)</span>
+              <h3>Click a tool to inspect the exact files installed on disk</h3>
+            </div>
+            <span class="sim-pill sim-pill--green" data-hi-tier>FULL NATIVE SUBAGENTS</span>
+          </div>
+          <p>Nothing runs in the background, nothing proxies your model calls, and there is no <code>npm install</code>. Riftspec only drops plain Markdown skills, documents, and small check scripts into your tool's native directory. Anything you wrote above the <code>&lt;!-- RIFTSPEC:START --&gt;</code> fence stays untouched, and unchecking a tool removes only Riftspec's manifest-tracked files.</p>
+
+          <div class="picker-pills" role="group" aria-label="Select harness to inspect installed files">
+            <button class="picker-btn is-active" type="button" data-hi-key="claude" aria-pressed="true">claude (~/.claude)</button>
+            <button class="picker-btn" type="button" data-hi-key="kiro" aria-pressed="false">kiro (~/.kiro)</button>
+            <button class="picker-btn" type="button" data-hi-key="pi" aria-pressed="false">pi (~/.pi/agent)</button>
+            <button class="picker-btn" type="button" data-hi-key="qwen" aria-pressed="false">qwen (~/.qwen)</button>
+            <button class="picker-btn" type="button" data-hi-key="opencode" aria-pressed="false">opencode (~/.config/opencode)</button>
+            <button class="picker-btn" type="button" data-hi-key="gemini" aria-pressed="false">gemini (~/.gemini)</button>
+            <button class="picker-btn" type="button" data-hi-key="codex" aria-pressed="false">codex (~/.codex)</button>
+            <button class="picker-btn" type="button" data-hi-key="hermes" aria-pressed="false">hermes (~/.hermes)</button>
+            <button class="picker-btn" type="button" data-hi-key="custom" aria-pressed="false">custom (--add &lt;dir&gt;)</button>
+          </div>
+
+          <div class="hi-panel" aria-live="polite" aria-atomic="true">
+            <div class="hi-facts">
+              <span class="hi-fact">0 background daemons</span>
+              <span class="hi-fact">0 API proxies</span>
+              <span class="hi-fact">0 npm dependencies</span>
+              <span class="hi-fact" data-hi-uninstall>Manifest-tracked clean uninstall</span>
+            </div>
+            <div class="hi-grid">
+              <div class="hi-tree-box">
+                <span class="ie-col-label">Files written on disk</span>
+                <pre data-no-copy><code data-hi-tree>~/.claude/
+├── CLAUDE.md                  # fenced &lt;!-- RIFTSPEC:START --&gt; block appended only
+├── agents/riftspec-*.md       # 8 compiled Markdown specialist profiles
+├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts
+└── .riftspec-manifest.json    # tracks managed files for clean uninstall</code></pre>
+              </div>
+              <dl class="hi-notes">
+                <div>
+                  <dt>What stays untouched</dt>
+                  <dd data-hi-untouched>Everything you wrote above the Riftspec fence in <code>CLAUDE.md</code>, your own skills, MCP settings, and project repos.</dd>
+                </div>
+                <div>
+                  <dt>Stage 4 review</dt>
+                  <dd data-hi-review>Deploys native <code>riftspec-*</code> specialist profiles for fresh-context cold review.</dd>
+                </div>
+                <div>
+                  <dt>Deploy or preview</dt>
+                  <dd><code data-hi-cmd>node scripts/distribute.mjs --dry-run</code></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
 
@@ -659,6 +750,6 @@ node gate.mjs</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=6"></script>
+  <script src="/assets/site.js?v=8"></script>
 </body>
 </html>

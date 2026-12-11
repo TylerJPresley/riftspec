@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/blueprints/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=6">
+  <link rel="stylesheet" href="/assets/styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,6 +82,12 @@
             <a class="btn btn-primary" href="#preview">See a Real Example</a>
             <a class="btn" href="#install">Quickstart &amp; Install</a>
           </div>
+          <p class="trust-strip" aria-label="Non-invasive design highlights">
+            <span>Plain Markdown files</span>
+            <span>Zero dependencies</span>
+            <span>No lock-in</span>
+            <span>Works with any agent or by hand</span>
+          </p>
         </div>
 
         <aside class="sim-card" data-layer-zoom aria-label="Interactive three-layer blueprint zoom inspector">
@@ -344,6 +350,60 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
           </div>
         </div>
 
+        <div class="card impact-explorer" data-impact-explorer>
+          <div class="picker-head">
+            <div>
+              <span class="picker-kicker">Interactive · Live To-Do App Dependency Graph</span>
+              <h3>Click a requirement ID to trace what an edit reopens</h3>
+            </div>
+            <span class="sim-pill sim-pill--amber" data-ie-badge>3 REACHED · 4 PARTS UNTOUCHED</span>
+          </div>
+
+          <div class="picker-pills" role="group" aria-label="Select blueprint ID to trace">
+            <button class="picker-btn is-active" type="button" data-ie-id="vision-3.1" aria-pressed="true"><code>vision-3.1</code> · Capture task</button>
+            <button class="picker-btn" type="button" data-ie-id="vision-3.2" aria-pressed="false"><code>vision-3.2</code> · Group tasks</button>
+            <button class="picker-btn" type="button" data-ie-id="vision-3.6" aria-pressed="false"><code>vision-3.6</code> · Device sync</button>
+            <button class="picker-btn" type="button" data-ie-id="detail.ledger-4.1" aria-pressed="false"><code>detail.ledger-4.1</code> · Layer 3 edit</button>
+          </div>
+
+          <div class="ie-map" aria-label="Impacted blueprint layers and parts">
+            <div class="ie-col">
+              <span class="ie-col-label">Layer 1 · Vision</span>
+              <span class="ie-chip is-source" data-ie-node="vision">rsb-vision.md</span>
+            </div>
+            <span class="ie-arrow" aria-hidden="true">→</span>
+            <div class="ie-col">
+              <span class="ie-col-label">Layer 2 · Structure</span>
+              <span class="ie-chip is-hit" data-ie-node="structure">structure-6.1</span>
+            </div>
+            <span class="ie-arrow" aria-hidden="true">→</span>
+            <div class="ie-col ie-col--parts">
+              <span class="ie-col-label">Layer 3 · 6 Isolated Parts</span>
+              <div class="ie-parts">
+                <span class="ie-chip is-hit" data-ie-node="access">Access</span>
+                <span class="ie-chip is-hit" data-ie-node="ledger">Ledger</span>
+                <span class="ie-chip is-dim" data-ie-node="folders">Folders</span>
+                <span class="ie-chip is-dim" data-ie-node="timing">Timing</span>
+                <span class="ie-chip is-dim" data-ie-node="notifier">Notifier</span>
+                <span class="ie-chip is-dim" data-ie-node="presence">Presence</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="ie-note" data-ie-note aria-live="polite">Editing <code>vision-3.1</code> reopens <code>structure-6.1</code>, <code>Access</code>, and <code>Ledger</code>. The other four parts stay untouched.</p>
+
+          <div class="code-block">
+            <pre data-no-copy><code data-ie-cli>$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
+
+impact vision-3.1: defined in Layer 1, rsb-vision.md line 27
+vision-3.1
+  d1  rsb-structure.md line 50       Layer 2 &gt; Scenario paths         structure-6.1
+  d1  rsb-detail-access.md line 28   Layer 3 &gt; Access (part) &gt; Rules  detail.access-4.1
+  d1  rsb-detail-ledger.md line 30   Layer 3 &gt; Ledger (part) &gt; Rules  detail.ledger-4.1
+INFO impact: 3 element(s) reached, deepest 1</code></pre>
+          </div>
+        </div>
+
         <div class="grid-3">
           <div class="card">
             <div class="card-meta"><span class="badge badge--accent">Layer 1</span><span>rsb-vision.md</span></div>
@@ -577,6 +637,6 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=6"></script>
+  <script src="/assets/site.js?v=8"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=6">
+  <link rel="stylesheet" href="/assets/styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,6 +84,12 @@
             <a class="btn btn-primary" href="#industry">See Where Industry Breaks ↓</a>
             <a class="btn" href="#projects">Explore Projects</a>
           </div>
+          <p class="trust-strip" aria-label="Non-invasive design highlights">
+            <span>Not invasive</span>
+            <span>Just Markdown skills &amp; docs</span>
+            <span>No daemon or proxy</span>
+            <span>No <code>npm install</code></span>
+          </p>
         </div>
 
         <aside class="sim-card" data-drift-sim aria-label="Interactive Day 1 to Day 30 project drift comparison">
@@ -200,15 +206,27 @@
           </article>
 
           <article class="bento-card bento-card--wide">
-            <div class="artifact-box artifact-box--diff" aria-hidden="true">
-              <div class="art-head"><span>tests/auth.test.ts · SAME CONTEXT</span><span class="art-tag art-tag--danger">SELF-APPROVED ✓</span></div>
-              <div class="art-diff-line art-diff-del">- expect(res.status).toBe(403);</div>
-              <div class="art-diff-line art-diff-add">+ expect(res.status).toBeTruthy(); // fixed flaky check</div>
+            <div class="artifact-box artifact-box--diff" data-review-sim>
+              <div class="art-head">
+                <span data-rv-meta>tests/auth.test.ts · SAME CONTEXT</span>
+                <div class="mini-toggle" role="group" aria-label="Review mode comparison">
+                  <button class="mini-toggle-btn is-active" type="button" data-rv-mode="self" aria-pressed="true">Same-Thread</button>
+                  <button class="mini-toggle-btn" type="button" data-rv-mode="cold" aria-pressed="false">Cold Review</button>
+                </div>
+              </div>
+              <div class="rv-body" aria-live="polite" aria-atomic="true">
+                <div class="art-diff-line art-diff-del" data-rv-line1>- expect(res.status).toBe(403);</div>
+                <div class="art-diff-line art-diff-add" data-rv-line2>+ expect(res.status).toBeTruthy(); // fixed flaky check</div>
+                <div class="rv-verdict rv-verdict--danger" data-rv-verdict>
+                  <span class="rv-tag" data-rv-badge>SELF-APPROVED ✓</span>
+                  <span data-rv-note>agent&gt; "Tests pass (also tweaked src/billing.ts). Ready to merge!"</span>
+                </div>
+              </div>
             </div>
             <div class="bento-copy">
               <span class="bento-num">04</span>
               <h3>Agents grading their own homework</h3>
-              <p>When a model reviews its own code in the same chat, it already knows what it meant to write. It reads its own intent instead of what is actually on screen. Asking it to "be careful" does not fix that. It will still soften a failing test to get a green checkmark, wander into files it should not touch, and tell you everything is ready to merge.</p>
+              <p>When a model reviews its own code in the same chat, it already knows what it meant to write. It reads its own intent instead of what is actually on screen. Asking it to "be careful" does not fix that. Flip the toggle above to see what a cold reviewer and local scripts catch instead.</p>
             </div>
           </article>
         </div>
@@ -264,7 +282,7 @@
               <span class="manifesto-tag">Shared steering · repo memory</span>
             </div>
             <p class="manifesto-body">
-              Since the same steering installs natively in every tool and project memory lives in plain repo files (blueprints, plans, and handoffs), you can start a feature in one tool and pick up right where you left off in a fresh session on another, local or cloud, without losing your progress or rules.
+              Riftspec is not invasive: no background daemon, no API proxy, and no wrapper around your editor. It is just plain Markdown skills, documents, and small scripts deployed into each tool's native folder. Because your blueprints, plans, and handoffs live as plain files in the repo, you can switch between local and cloud tools—or delete Riftspec entirely—without losing your project history.
             </p>
           </li>
         </ol>
@@ -409,6 +427,58 @@
           </article>
         </div>
 
+        <div class="card picker-card" data-lane-picker>
+          <div class="picker-head">
+            <div>
+              <span class="picker-kicker">Interactive · 2-Click Guide</span>
+              <h3>Which lane fits what you are working on?</h3>
+            </div>
+            <span class="sim-pill sim-pill--green" data-lp-badge>PLANNED WORK</span>
+          </div>
+
+          <div class="picker-controls">
+            <div class="picker-group">
+              <span class="picker-label">1. What are you doing?</span>
+              <div class="picker-pills" role="group" aria-label="Task type">
+                <button class="picker-btn" type="button" data-lp-task="script" aria-pressed="false">Quick 1-off script</button>
+                <button class="picker-btn" type="button" data-lp-task="spike" aria-pressed="false">Throwaway prototype</button>
+                <button class="picker-btn" type="button" data-lp-task="small" aria-pressed="false">1–2 file fix</button>
+                <button class="picker-btn is-active" type="button" data-lp-task="planned" aria-pressed="true">Multi-session feature</button>
+                <button class="picker-btn" type="button" data-lp-task="doc" aria-pressed="false">Proposal / RFP / Policy</button>
+              </div>
+            </div>
+
+            <div class="picker-group">
+              <span class="picker-label">2. Which harness?</span>
+              <div class="picker-pills" role="group" aria-label="Harness capability">
+                <button class="picker-btn is-active" type="button" data-lp-harness="native" aria-pressed="true">Kiro / Claude Code / Pi / OpenCode / Qwen</button>
+                <button class="picker-btn" type="button" data-lp-harness="single" aria-pressed="false">Gemini / Codex / Hermes</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="picker-output" aria-live="polite" aria-atomic="true">
+            <div class="picker-out-main">
+              <strong data-lp-title>Use Riftspec Agent Framework · Planned Work</strong>
+              <p data-lp-summary>Update the blueprint first, pin allowed files and acceptance criteria, build test-first in an isolated branch or worktree, and run a cold independent review before merging.</p>
+            </div>
+            <dl class="picker-meta">
+              <div>
+                <dt>Checks that run</dt>
+                <dd data-lp-checks><code>riftspec-blueprints-lint.mjs</code> · <code>verify-plan.mjs</code> · <code>test-diff.mjs</code> · <code>gate.mjs</code></dd>
+              </div>
+              <div>
+                <dt>Review behavior</dt>
+                <dd data-lp-review>Spawns a fresh-context <code>riftspec-reviewer</code> with zero builder narrative (PASS/FAIL).</dd>
+              </div>
+            </dl>
+            <div class="picker-foot">
+              <a class="btn btn-primary" href="/agent-framework/" data-lp-cta>See the 5-Stage Walkthrough →</a>
+              <span class="picker-footnote">Still just plain Markdown skills &amp; scripts — adopt only the lane you need.</span>
+            </div>
+          </div>
+        </div>
+
         <div class="fit-grid fit-grid--spaced">
           <div class="card">
             <h3>When Riftspec is a strong fit</h3>
@@ -479,6 +549,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=6"></script>
+  <script src="/assets/site.js?v=8"></script>
 </body>
 </html>
