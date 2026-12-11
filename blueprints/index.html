@@ -540,10 +540,11 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
         <div class="grid-2">
           <div class="card">
             <h3>Install as an agent skill</h3>
-            <p>Install it through the Claude Code plugin marketplace, or copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (such as <code>~/.claude/skills/</code> or <code>.agents/skills/</code>).</p>
+            <p>Clone the repository and copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (such as <code>~/.claude/skills/</code> or <code>.agents/skills/</code>).</p>
             <div class="code-block">
-              <pre><code>/plugin marketplace add TylerJPresley/riftspec-blueprints
-/plugin install riftspec-blueprints@riftspec-blueprints</code></pre>
+              <pre><code>git clone https://github.com/TylerJPresley/riftspec-blueprints.git
+mkdir -p ~/.claude/skills
+cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></pre>
             </div>
           </div>
 
