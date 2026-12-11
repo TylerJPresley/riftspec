@@ -1,6 +1,6 @@
 # Riftspec
 
-> Riftspec (Public Beta) is an open-source umbrella of standards and tools for spec-led agentic software development, built around four beliefs: lead with a living spec, replace prompt bloat with structure, verify mechanically with cold review, and continue the same work seamlessly across any local or cloud harness via shared steering and plain-text repo memory. Public trial, zero external runtime dependencies, MIT licensed.
+> Riftspec (Public Beta) is a one-person open-source set of Markdown specs and check scripts for spec-led agentic software development, built across homelab projects and independent apps to stop multi-session rework and cleanup drift. Core ideas: lead with a living spec, replace prompt bloat with structure, verify mechanically with cold review (reporting `UNVERIFIED` when a harness cannot run an independent review), and continue the same work across any local or cloud harness via shared steering and plain-text repo memory. Public beta looking for feedback, zero external runtime dependencies, MIT licensed, no third-party benchmarks yet.
 
 ## The Industry Problems Riftspec Addresses
 
@@ -11,11 +11,11 @@
 
 ## Projects
 
-- [Riftspec Blueprints](https://riftspec.com/blueprints/) (v0.2.0) — Lightweight requirements dependency graph in plain Markdown (Vision, Structure, Detail) with zero-dependency lint, continuous `--impact` cascading, condense, single-file `export`, citation-safe `insert`/`delete` CLI, and prose-first `PUBLISH` workflow for Word/Google Docs.
+- [Riftspec Blueprints](https://riftspec.com/blueprints/) (v0.2.1) — Lightweight requirements dependency graph in plain Markdown (Vision, Structure, Detail) with zero-dependency lint, continuous `--impact` cascading, condense, single-file `export`, citation-safe `insert`/`delete` CLI, and prose-first `PUBLISH` workflow for Word/Google Docs.
   - Repo: https://github.com/TylerJPresley/riftspec-blueprints
   - Install: clone the repo and copy `skills/riftspec-blueprints/` into your agent's skills folder (such as `~/.claude/skills/` or `.agents/skills/`).
   - Requirements: Node.js 22+ for lint/CLI scripts.
-- [Riftspec Agent Framework](https://riftspec.com/agent-framework/) (v0.3.0) — Harness-agnostic AI coding framework with 3-ring progressive context (~5k-token Ring 1), embedded Riftspec Blueprints (v0.2.0), 8 isolated specialist subagents (including optional `riftspec-compliance-reviewer`), Spike exploration lane (`spike/*` push guard), Small Work & Planned Work lanes, Scope Lock, enforced plan scope-diff, blueprint-drift nudges, `.criteria` strength lint, sibling git worktrees, human-in-the-loop PR merge mode (`Merge: pr-required`), upgrade-safe org MCP `extraTools`, and deterministic verification gates. Native subagents deploy to Kiro, Pi, Claude Code, Qwen Code, and OpenCode; managed root rules + skills deploy to Gemini CLI, Codex, and Hermes.
+- [Riftspec Agent Framework](https://riftspec.com/agent-framework/) (v0.3.1) — Harness-agnostic AI coding framework with 3-ring progressive context (~5k-token Ring 1), embedded Riftspec Blueprints (v0.2.1), 8 isolated specialist subagents (including optional `riftspec-compliance-reviewer`), Spike exploration lane (`spike/*` push guard), Small Work & Planned Work lanes, Scope Lock, enforced plan scope-diff, blueprint-drift nudges, `.criteria` strength lint, sibling git worktrees, human-in-the-loop PR merge mode (`Merge: pr-required`), upgrade-safe org MCP `extraTools`, and deterministic verification gates. Native subagents deploy to Kiro, Pi, Claude Code, Qwen Code, and OpenCode; managed root rules + skills deploy to Gemini CLI, Codex, and Hermes.
   - Repo: https://github.com/TylerJPresley/riftspec-agent-framework
   - Custom Policies & Governance Guide: https://github.com/TylerJPresley/riftspec-agent-framework#custom-policies--team-governance
   - Install: `git clone https://github.com/TylerJPresley/riftspec-agent-framework.git && cd riftspec-agent-framework && node scripts/distribute.mjs`
@@ -25,9 +25,15 @@
 
 - Living specs for software, technical proposals, policies, or stakeholder write-ups where changes need mechanical impact tracing (Riftspec Blueprints).
 - Multi-session software projects where specs, plans, git branches, tests, and changelogs must stay synced (Riftspec Agent Framework).
-- Running local/self-hosted models or open CLI harnesses (Pi, OpenCode, Qwen Code, Codex, Hermes) alongside cloud tools (Kiro, Claude Code, Gemini CLI).
+- Running local/self-hosted models or open CLI harnesses (Pi, OpenCode, Qwen Code, Hermes) alongside cloud tools (Kiro, Claude Code, Codex, Gemini CLI).
 
 ## When to skip Riftspec tools
 
 - Throwaway one-off scripts where specifications and independent review add unnecessary overhead.
 - Production LLM orchestration servers or agent runtime SDKs (Riftspec tools focus on spec-led planning and agentic software development, not hosted runtime pipelines).
+
+## Feedback & Status
+
+- Status: Early one-person Public Beta developed on homelab projects and independent apps; no published user counts or third-party benchmarks yet.
+- Feedback on Blueprints: https://github.com/TylerJPresley/riftspec-blueprints/issues
+- Feedback on Agent Framework: https://github.com/TylerJPresley/riftspec-agent-framework/issues

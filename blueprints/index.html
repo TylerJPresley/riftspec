@@ -35,7 +35,7 @@
     "name": "Riftspec Blueprints",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.2.0",
+    "softwareVersion": "0.2.1",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/blueprints/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-blueprints",
@@ -73,7 +73,7 @@
     <div class="hero hero--split">
       <div class="wrap hero-split">
         <div class="hero-copy">
-          <span class="eyebrow">Riftspec Blueprints · v0.2.0 · Public Beta</span>
+          <span class="eyebrow">Riftspec Blueprints · v0.2.1 · Public Beta</span>
           <h1>A lightweight requirements dependency graph in plain Markdown.</h1>
           <p class="lead">
             Describe any idea, software system, policy, or technical proposal using three clear layers: Vision, Structure, and Detail. Mark unknowns as <code>Not supplied:</code>, edit the blueprint as requirements change so updates trace mechanically, and publish clean prose for Word or Google Docs.
@@ -214,7 +214,7 @@
           </div>
 
           <div class="tab-panel" role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" tabindex="0" hidden>
-            <p class="tab-caption">Edit <code>vision-3.1</code> and run <code>--impact</code>. The linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it.</p>
+            <p class="tab-caption">Edit <code>vision-3.1</code> and run <code>--impact</code>. The linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it (trailing element text omitted below for width).</p>
             <div class="code-block">
               <pre data-no-copy><code>$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
 
@@ -535,6 +535,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
         <div class="section-head">
           <div class="section-label">Install &amp; Usage</div>
           <h2>Try Riftspec Blueprints in two minutes</h2>
+          <p class="muted">Requires Node.js 22+ for the lint and CLI scripts; plain Markdown blueprints require nothing.</p>
         </div>
 
         <div class="grid-2">
@@ -565,11 +566,12 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Blueprints v0.2.0 · MIT License · Node.js 22+</div>
+      <div>Riftspec Blueprints v0.2.1 · Public Beta · MIT License · Node.js 22+</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/agent-framework/">Agent Framework</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/TylerJPresley/riftspec-blueprints/issues" target="_blank" rel="noopener">Feedback</a>
         <a href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener" aria-label="Riftspec Blueprints repository on GitHub" title="Riftspec Blueprints repository">GitHub</a>
       </div>
     </div>

@@ -78,7 +78,7 @@
           <span class="eyebrow">Public Beta · Agentic Development · MIT</span>
           <h1>Software is shifting to AI agents.<br>Our habits haven't caught up.</h1>
           <p class="lead">
-            Small teams and solo builders now guide AI agents through multi-session codebases. Still, most workflows rely on short-lived chat threads, large prompt files, and agents checking their own work. <strong>Riftspec</strong> is an open-source umbrella of standards and tools built to solve those problems: lead with a living spec, verify changes mechanically, and keep humans in control of decisions.
+            Most AI coding setups act like the model gets it right on the first try, every time. When it doesn't, you end up spending way more time cleaning up work that looked finished than it took to write it. I built <strong>Riftspec</strong> while working on smaller projects in my homelab and a few independent apps to stop that mess from piling up. It is a small set of open-source Markdown specs and simple check scripts that keep your intent clear, verify what changed, and force a fresh review before you merge. It is in Public Beta and just getting out there, so I am looking for honest feedback.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#industry">See Where Industry Breaks ↓</a>
@@ -139,7 +139,7 @@
               <span data-sim-log>"Adjusted the failing auth assertion so tests pass. Ready to merge!"</span>
             </div>
           </div>
-          <p class="sim-hint">Flip between <strong>Chat Default</strong> and <strong>Spec-Led (Riftspec)</strong> or step through days to compare.</p>
+          <p class="sim-hint">Sample scenario: flip between <strong>Chat Default</strong> and <strong>Spec-Led (Riftspec)</strong> or step through days to compare.</p>
         </aside>
       </div>
     </div>
@@ -149,7 +149,7 @@
         <div class="section-head">
           <div class="section-label">The Industry Problem</div>
           <h2>Four failure modes breaking agentic coding today</h2>
-          <p class="muted">Freehand prompting feels impressive at first. But after a month, every multi-session project runs into the same four structural problems, no matter how advanced the model is.</p>
+          <p class="muted">Freehand prompting feels fast on Day 1 because the cleanup bill shows up later. Give a project a few weeks, and the same four problems keep turning "done" work into hours of digging through code to figure out what broke.</p>
         </div>
 
         <div class="bento-grid">
@@ -208,7 +208,7 @@
             <div class="bento-copy">
               <span class="bento-num">04</span>
               <h3>Agents grading their own homework</h3>
-              <p>When everything happens in one thread, the same model writes code, weakens failing tests just to pass, drifts off scope, and reports success while hiding what actually failed.</p>
+              <p>When a model reviews its own code in the same chat, it already knows what it meant to write. It reads its own intent instead of what is actually on screen. Asking it to "be careful" does not fix that. It will still soften a failing test to get a green checkmark, wander into files it should not touch, and tell you everything is ready to merge.</p>
             </div>
           </article>
         </div>
@@ -219,7 +219,7 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">How Riftspec Sees Agentic Development</div>
-          <h2>Four beliefs behind every tool we build</h2>
+          <h2>Four ideas behind every Riftspec tool</h2>
           <p class="muted">As software moves to smaller teams and product leads managing several AI agents, clarity and verification become even more important. With fewer people checking work in real time, mistakes are easier to miss.</p>
         </div>
 
@@ -250,10 +250,10 @@
             <div class="manifesto-idx" aria-hidden="true">03</div>
             <div class="manifesto-title">
               <h3>Verify mechanically, review cold</h3>
-              <span class="manifesto-tag">Proof over promises</span>
+              <span class="manifesto-tag">Catch mistakes before they pile up</span>
             </div>
             <p class="manifesto-body">
-              Keep decision-making, building, and reviewing as separate steps. Back every scope, diff, and test check with deterministic local scripts and fresh-context reviewers, and always let humans make the final product decisions and merges.
+              Separate planning, coding, and review. The reviewer opens only the spec, the plan, and the raw diff, with none of the builder's explanation, so it cannot be talked into approving broken code. Simple local scripts check which files changed and whether tests were weakened. If a coding tool cannot run a real separate review, Riftspec prints <code>UNVERIFIED</code> instead of pretending the check happened.
             </p>
           </li>
 
@@ -283,7 +283,7 @@
           <article class="card card--interactive">
             <div class="card-meta">
               <span class="badge badge--accent">The Steering Wheel · Standard + CLI</span>
-              <span>v0.2.0</span>
+              <span>v0.2.1</span>
             </div>
             <div class="card-visual">
               <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Vision, Structure, and Detail splitting into Export and Publish">
@@ -346,7 +346,7 @@
           <article class="card card--interactive">
             <div class="card-meta">
               <span class="badge badge--amber">The Engine · Multi-Harness Framework</span>
-              <span>v0.3.0</span>
+              <span>v0.3.1</span>
             </div>
             <div class="card-visual">
               <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Spec, Plan, Build, a blind isolation wall, Review, and Merge">
@@ -415,7 +415,7 @@
             <ul class="check-list">
               <li>You need living specs for software, technical proposals, or policies that stay traceable through changes and publish cleanly to Word or Google Docs.</li>
               <li>You guide AI coding agents over several sessions as a solo builder or small team and want verifiable proof that tests, scope, and documentation held up.</li>
-              <li>You use local or self-hosted models or open CLI tools (like Pi, OpenCode, Qwen Code, Codex, Hermes) along with cloud tools (such as Kiro, Claude Code, Gemini) and want consistent, portable workflows.</li>
+              <li>You use local or self-hosted models or open CLI tools (like Pi, OpenCode, Qwen Code, Hermes) along with cloud tools (such as Kiro, Claude Code, Codex, Gemini) and want consistent, portable workflows.</li>
             </ul>
           </div>
           <div class="card">
@@ -425,6 +425,40 @@
               <li>You need a hosted agent runtime or LLM orchestration server (Riftspec builds tools for human-and-agent engineering, not production runtime pipelines).</li>
               <li>You prefer hands-off auto-pilot coding over explicit human decision points and verifiable gates.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback" class="section--alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Public Beta · Looking for Feedback</div>
+          <h2>Where this came from</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Built on real side projects</h3>
+            <p>
+              I started building Riftspec over the last few months while working on smaller projects in my homelab and a handful of independent apps, bouncing between cloud coding tools and local models on my desktop. Every part of it came from getting tired of spending hours untangling code an agent swore was done.
+            </p>
+            <p style="margin-top:0.85rem;">
+              This is a one-person project just getting out into the open. There are no big user numbers, case studies, or third-party benchmarks yet. Everything is plain Markdown and small Node.js scripts under MIT, so you can try it on a few real tasks, keep the ideas you like, or drop it with nothing to unwind.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>What I would love to hear from you</h3>
+            <ul class="check-list">
+              <li>Where the workflow catches real bugs, and where it just gets in your way</li>
+              <li>How often the cold reviewer fails work the coding agent called "done"</li>
+              <li>Anything clunky on your setup across local tools (<code>Pi</code>, <code>OpenCode</code>, <code>Qwen</code>, <code>Hermes</code>) or cloud tools (<code>Claude Code</code>, <code>Kiro</code>, <code>Codex</code>, <code>Gemini</code>)</li>
+            </ul>
+            <div class="card-foot">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/issues" target="_blank" rel="noopener">Share feedback on Blueprints →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-agent-framework/issues" target="_blank" rel="noopener">Share feedback on Agent Framework →</a>
+            </div>
           </div>
         </div>
       </div>
