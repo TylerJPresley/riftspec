@@ -1017,7 +1017,7 @@
       "2": {
         badge: "RING 2 · METADATA ONLY AT STARTUP",
         tone: "accent",
-        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.2.1). Bodies load only when triggered.",
+        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.3.0). Bodies load only when triggered.",
       },
       "3": {
         badge: "RING 3 · 0 TOKENS UNTIL INVOKED",

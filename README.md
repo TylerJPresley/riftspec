@@ -4,8 +4,8 @@ Website for **Riftspec** (Public Beta) — a one-person open-source set of plain
 
 ## Projects
 
-- **[Riftspec Blueprints](https://github.com/TylerJPresley/riftspec-blueprints)** (`v0.2.1`, [riftspec.com/blueprints/](https://riftspec.com/blueprints/)) — 3-layer specification standard (Vision, Structure, Detail) with zero-dependency lint, mechanical `--impact` tracing, single-file `export` CLI, and prose-first `PUBLISH` workflow.
-- **[Riftspec Agent Framework](https://github.com/TylerJPresley/riftspec-agent-framework)** (`v0.3.1`, [riftspec.com/agent-framework/](https://riftspec.com/agent-framework/)) — Harness-agnostic framework for AI coding agents with 3-ring progressive context (~5k-token Ring 1), embedded Riftspec Blueprints (`v0.2.1`), 8 specialist subagents (including optional compliance review), Spike (`spike/*`) / Small / Planned lanes, enforced plan scope, blueprint-drift nudges, `.criteria` strength lint, worktrees, PR gates, `UNVERIFIED` fallback for harnesses without subagents, and deterministic verification scripts.
+- **[Riftspec Blueprints](https://github.com/TylerJPresley/riftspec-blueprints)** (`v0.3.0`, [riftspec.com/blueprints/](https://riftspec.com/blueprints/)) — 3-layer specification standard (Vision, Structure, Detail) with zero-dependency lint, mechanical `--impact` tracing, single-file `export` CLI, and prose-first `PUBLISH` workflow.
+- **[Riftspec Agent Framework](https://github.com/TylerJPresley/riftspec-agent-framework)** (`v0.4.0`, [riftspec.com/agent-framework/](https://riftspec.com/agent-framework/)) — Harness-agnostic framework for AI coding agents with 3-ring progressive context (~5k-token Ring 1), embedded Riftspec Blueprints (`v0.3.0`), 8 specialist subagents (including optional compliance review), Spike (`spike/*`) / Small / Planned lanes, enforced plan scope, blueprint-drift nudges, `.criteria` strength lint, worktrees, PR gates, `UNVERIFIED` fallback for harnesses without subagents, and deterministic verification scripts.
 
 ## Local Preview
 
