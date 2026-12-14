@@ -293,10 +293,10 @@
 
     /* Auto-tour playback showing Day 1 -> Day 30 drift vs Spec-Led recovery (pauses on user interaction) */
     const TOUR_STEPS = [
-      { mode: "riftspec", day: "30", ms: 3800 },
-      { mode: "chat", day: "1", ms: 2900 },
-      { mode: "chat", day: "14", ms: 3100 },
-      { mode: "chat", day: "30", ms: 3500 },
+      { mode: "riftspec", day: "30", ms: 4500 },
+      { mode: "chat", day: "1", ms: 4500 },
+      { mode: "chat", day: "14", ms: 4500 },
+      { mode: "chat", day: "30", ms: 4500 },
     ];
     let tourIdx = 0;
     let tourTimer = null;
@@ -331,8 +331,10 @@
         if (tourFill) tourFill.classList.remove("is-running");
         return;
       }
+      if (bodyEl) bodyEl.setAttribute("aria-live", "off");
       restartRail(delayMs);
       tourTimer = setTimeout(() => {
+        if (bodyEl) bodyEl.setAttribute("aria-live", "off");
         const step = TOUR_STEPS[tourIdx];
         currentMode = step.mode;
         currentDay = step.day;
@@ -351,6 +353,7 @@
     };
 
     if (!reducedMotion && bodyEl) {
+      bodyEl.setAttribute("aria-live", "off");
       const rail = document.createElement("div");
       rail.className = "sim-tour-rail";
       rail.setAttribute("aria-hidden", "true");
@@ -371,7 +374,8 @@
           tourHoverPaused = false;
           syncAutoBtn();
           if (tourPlaying) {
-            scheduleNext(2600);
+            bodyEl.setAttribute("aria-live", "off");
+            scheduleNext(4500);
           } else {
             clearTimeout(tourTimer);
             if (tourFill) tourFill.classList.remove("is-running");
@@ -396,14 +400,15 @@
         if (!tourPlaying || !tourHoverPaused) return;
         tourHoverPaused = false;
         syncAutoBtn();
-        scheduleNext(2600);
+        scheduleNext(4500);
       });
-      scheduleNext(2400);
+      scheduleNext(4500);
     }
 
     for (const b of modeBtns) {
       b.addEventListener("click", () => {
         stopTourByUser();
+        if (bodyEl) bodyEl.setAttribute("aria-live", "polite");
         currentMode = b.getAttribute("data-sim-mode");
         render(true);
       });
@@ -411,6 +416,7 @@
     for (const b of dayBtns) {
       b.addEventListener("click", () => {
         stopTourByUser();
+        if (bodyEl) bodyEl.setAttribute("aria-live", "polite");
         currentDay = b.getAttribute("data-sim-day");
         render(true);
       });
@@ -740,7 +746,7 @@
         reviewNative: "No workflow overhead needed.",
         reviewSingle: "No workflow overhead needed.",
         ctaText: "When to Use vs. Skip ↓",
-        ctaHref: "#projects",
+        ctaHref: "#fit",
       },
       spike: {
         badge: "SPIKE LANE (spike/*)",
@@ -771,7 +777,7 @@
         summary: "Update the blueprint first, pin allowed files and acceptance criteria, build test-first in an isolated branch or worktree, and verify before merging.",
         checks: "<code>riftspec-blueprints-lint.mjs</code> · <code>verify-plan.mjs</code> · <code>test-diff.mjs</code> · <code>gate.mjs</code>",
         reviewNative: "Spawns a fresh-context <code>riftspec-reviewer</code> with zero builder narrative (PASS/FAIL).",
-        reviewSingle: "Runs all deterministic scripts and explicitly reports <code>UNVERIFIED: no subagent tool for fresh-context review</code> rather than faking a blind review.",
+        reviewSingle: "Hermes uses <code>delegate_task</code> when available; Codex and Gemini run all deterministic scripts and report <code>UNVERIFIED: no subagent tool for fresh-context review</code> if no subagent tool is present.",
         ctaText: "See the 5-Stage Walkthrough →",
         ctaHref: "/agent-framework/",
       },
@@ -1017,7 +1023,7 @@
       "2": {
         badge: "RING 2 · METADATA ONLY AT STARTUP",
         tone: "accent",
-        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.3.0). Bodies load only when triggered.",
+        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.4.0). Bodies load only when triggered.",
       },
       "3": {
         badge: "RING 3 · 0 TOKENS UNTIL INVOKED",
@@ -1034,8 +1040,16 @@
     const selectRing = (num) => {
       const r = RINGS[num];
       if (!r) return;
-      for (const c of circles) c.classList.toggle("is-selected", c.getAttribute("data-ring-pick") === num);
-      for (const row of rows) row.classList.toggle("is-selected", row.getAttribute("data-ring-row") === num);
+      for (const c of circles) {
+        const active = c.getAttribute("data-ring-pick") === num;
+        c.classList.toggle("is-selected", active);
+        c.setAttribute("aria-pressed", String(active));
+      }
+      for (const row of rows) {
+        const active = row.getAttribute("data-ring-row") === num;
+        row.classList.toggle("is-selected", active);
+        row.setAttribute("aria-pressed", String(active));
+      }
       triggerSwap(detailEl);
       badgeEl.textContent = r.badge;
       badgeEl.className = `sim-pill sim-pill--${r.tone}`;
@@ -1187,7 +1201,7 @@
           "└── .riftspec-manifest.json    # tracks managed files for clean --remove",
         ].join("\n"),
         untouched: "Every other file in the target folder; pass <code>--remove &lt;dir&gt;</code> anytime to cleanly strip only managed files.",
-        review: "Matches whichever layout you infer or specify (<code>:kiro</code>, <code>:pi</code>, <code>:claude</code>, <code>:qwen</code>, <code>:opencode</code>, <code>:gemini</code>, <code>:codex</code>, <code>:hermes</code>, or <code>:agents</code>).",
+        review: "Matches whichever layout you infer or specify (<code>:kiro</code>, <code>:pi</code>, <code>:claude</code>, <code>:qwen</code>, <code>:opencode</code>, <code>:gemini</code>, <code>:codex</code>, <code>:hermes</code>, <code>:agents</code>, or <code>:agents-global</code>).",
         cmd: "node scripts/distribute.mjs --add ~/.config/my-agent:pi",
       },
     };

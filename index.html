@@ -11,9 +11,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riftspec — Agentic Software Development</title>
-  <meta name="description" content="Software is shifting to small teams and AI agents, but chat threads and prompt packs break after Day 1. Riftspec is an open-source umbrella of spec-led standards and tools built for verifiable agentic development.">
+  <meta name="description" content="Plain-Markdown specs and zero-dependency check scripts that keep AI coding agents on plan across local and cloud tools. MIT Public Beta.">
   <meta property="og:title" content="Riftspec — Agentic Software Development">
-  <meta property="og:description" content="How Riftspec sees agentic development: lead with a living spec, replace prompt bloat with structure, verify mechanically, and keep humans in charge of decisions.">
+  <meta property="og:description" content="Plain-Markdown specs and zero-dependency check scripts that keep AI coding agents on plan across local and cloud tools. MIT Public Beta.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://riftspec.com/">
   <meta property="og:image" content="https://riftspec.com/assets/og-card.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Riftspec — Lead agentic development with a living spec">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Riftspec — Agentic Software Development">
-  <meta name="twitter:description" content="How Riftspec sees agentic development: lead with a living spec, replace prompt bloat with structure, verify mechanically, and keep humans in charge of decisions.">
+  <meta name="twitter:description" content="Plain-Markdown specs and zero-dependency check scripts that keep AI coding agents on plan across local and cloud tools. MIT Public Beta.">
   <meta name="twitter:image" content="https://riftspec.com/assets/og-card.png">
   <link rel="canonical" href="https://riftspec.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -36,7 +36,7 @@
     "url": "https://riftspec.com/",
     "logo": "https://riftspec.com/assets/favicon.svg",
     "image": "https://riftspec.com/assets/og-card.png",
-    "description": "An open-source umbrella of standards and tools for spec-led agentic software development, including Riftspec Blueprints and Riftspec Agent Framework.",
+    "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development, including Riftspec Blueprints and Riftspec Agent Framework.",
     "sameAs": [
       "https://github.com/TylerJPresley/riftspec-blueprints",
       "https://github.com/TylerJPresley/riftspec-agent-framework",
@@ -76,13 +76,13 @@
       <div class="wrap hero-split">
         <div class="hero-copy">
           <span class="eyebrow">Public Beta · Agentic Development · MIT</span>
-          <h1>Software is shifting to AI agents.<br>Our habits haven't caught up.</h1>
+          <h1>Keep AI coding agents on spec after Day 1.</h1>
           <p class="lead">
-            Most AI coding setups act like the model gets it right on the first try, every time. When it doesn't, you end up spending way more time cleaning up work that looked finished than it took to write it. I built <strong>Riftspec</strong> while working on smaller projects in my homelab and a few independent apps to stop that mess from piling up. It is a small set of open-source Markdown specs and simple check scripts that keep your intent clear, verify what changed, and force a fresh review before you merge. It is in Public Beta and just getting out there, so I am looking for honest feedback.
+            <strong>Riftspec</strong> pairs plain-Markdown living specs with small local check scripts so AI coding agents stop drifting, guessing missing requirements, and grading their own work. Everything runs as plain files in your repo under MIT Public Beta, with no daemon or tool lock-in.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#industry">See Where Industry Breaks ↓</a>
-            <a class="btn" href="#projects">Explore Projects</a>
+            <a class="btn btn-primary" href="#projects">Explore the Two Tools ↓</a>
+            <a class="btn" href="#industry">Why Agents Drift</a>
           </div>
           <p class="trust-strip" aria-label="Non-invasive design highlights">
             <span>Not invasive</span>
@@ -108,7 +108,7 @@
             <button class="sim-day-btn is-active" type="button" data-sim-day="30" aria-pressed="true">Day 30 · Scale</button>
           </div>
 
-          <div class="sim-body" aria-live="polite" aria-atomic="true">
+          <div class="sim-body" aria-live="off" aria-atomic="true">
             <div class="sim-status-row">
               <strong data-sim-headline>Chat-Driven · Day 30</strong>
               <span class="sim-pill sim-pill--danger" data-sim-badge>HIGH DRIFT</span>
@@ -246,7 +246,7 @@
             <div class="manifesto-idx" aria-hidden="true">01</div>
             <div class="manifesto-title">
               <h3>Lead with a living spec</h3>
-              <span class="manifesto-tag">Steering wheel, not waterfall</span>
+              <span class="manifesto-tag">Edit intent first</span>
             </div>
             <p class="manifesto-body">
               Don't treat specifications as fixed from the start. Update intent first whenever requirements change so downstream paths, rules, and code seams trace mechanically instead of drifting out of sync.
@@ -260,7 +260,7 @@
               <span class="manifesto-tag">Small core, explicit blanks</span>
             </div>
             <p class="manifesto-body">
-              Prompt engineering alone can't solve attention dilution. Give each fact one obvious home, mark unknowns explicitly so models ask questions instead of guessing, and load detailed rules only when needed.
+              Prompt engineering alone can't solve attention dilution. Give each fact one obvious home, mark unknowns explicitly so models walk through one topic at a time instead of guessing or dumping 30-question walls of text, and load detailed rules only when needed.
             </p>
           </li>
 
@@ -292,16 +292,16 @@
     <section id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">The Riftspec Umbrella</div>
-          <h2>Open-source projects built from this thesis</h2>
-          <p class="muted"><strong>Riftspec</strong> offers a flexible set of tools and standards for spec-driven agent development. Use each project on its own or combine them as your workflow expands.</p>
+          <div class="section-label">The Two Projects</div>
+          <h2>Two plain-Markdown tools</h2>
+          <p class="muted">Use <strong>Riftspec Blueprints</strong> on its own for specs and prose publishing, or install <strong>Riftspec Agent Framework</strong> when you want specs, plans, and cold review wired into your coding tools.</p>
         </div>
 
         <div class="grid-2">
           <article class="card card--interactive">
             <div class="card-meta">
               <span class="badge badge--accent">The Steering Wheel · Standard + CLI</span>
-              <span>v0.3.0</span>
+              <span>v0.4.0</span>
             </div>
             <div class="card-visual">
               <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Vision, Structure, and Detail splitting into Export and Publish">
@@ -357,6 +357,7 @@
             </ul>
             <div class="card-foot">
               <a href="/blueprints/">Overview &amp; 15-Second Demo →</a>
+              <a href="/blueprints/#install">Quickstart</a>
               <a href="https://github.com/TylerJPresley/riftspec-blueprints" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
@@ -364,7 +365,7 @@
           <article class="card card--interactive">
             <div class="card-meta">
               <span class="badge badge--amber">The Engine · Multi-Harness Framework</span>
-              <span>v0.4.0</span>
+              <span>v0.5.0</span>
             </div>
             <div class="card-visual">
               <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Spec, Plan, Build, a blind isolation wall, Review, and Merge">
@@ -422,6 +423,7 @@
             </ul>
             <div class="card-foot">
               <a href="/agent-framework/">Overview &amp; Day-30 Walkthrough →</a>
+              <a href="/agent-framework/#install">Quickstart</a>
               <a href="https://github.com/TylerJPresley/riftspec-agent-framework" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
@@ -479,21 +481,19 @@
           </div>
         </div>
 
-        <div class="fit-grid fit-grid--spaced">
+        <div id="fit" class="fit-grid fit-grid--spaced">
           <div class="card">
-            <h3>When Riftspec is a strong fit</h3>
+            <h3>When Riftspec fits well</h3>
             <ul class="check-list">
-              <li>You need living specs for software, technical proposals, or policies that stay traceable through changes and publish cleanly to Word or Google Docs.</li>
-              <li>You guide AI coding agents over several sessions as a solo builder or small team and want verifiable proof that tests, scope, and documentation held up.</li>
-              <li>You use local or self-hosted models or open CLI tools (like Pi, OpenCode, Qwen Code, Hermes) along with cloud tools (such as Kiro, Claude Code, Codex, Gemini) and want consistent, portable workflows.</li>
+              <li>You switch between local/open CLI tools (Pi, OpenCode, Qwen Code, Hermes) and cloud tools (Kiro, Claude Code, Codex, Gemini) and want the same workflow and repo memory in both.</li>
+              <li>You want explicit human checkpoints, traceable specs, and script-backed proof that tests and scope held up across multi-session work.</li>
             </ul>
           </div>
           <div class="card">
             <h3>When to skip Riftspec</h3>
             <ul class="check-list check-list--muted">
-              <li>You are writing a quick, disposable script where structured specs, plans, and independent review would just slow you down.</li>
-              <li>You need a hosted agent runtime or LLM orchestration server (Riftspec builds tools for human-and-agent engineering, not production runtime pipelines).</li>
-              <li>You prefer hands-off auto-pilot coding over explicit human decision points and verifiable gates.</li>
+              <li>You need a hosted agent runtime or production LLM orchestration server; Riftspec stays in your repository as plain Markdown files and local check scripts.</li>
+              <li>You prefer hands-off autopilot coding or quick disposable scripts where explicit checkpoints and independent review only slow you down.</li>
             </ul>
           </div>
         </div>
@@ -549,6 +549,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=8"></script>
+  <script src="/assets/site.js?v=11"></script>
 </body>
 </html>

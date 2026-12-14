@@ -11,7 +11,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riftspec Blueprints — 3-Layer Specification Standard</title>
-  <meta name="description" content="Write specs in three zoom layers—Vision, Structure, and Detail—so neither humans nor AI models guess missing requirements, trace changes mechanically, and publish clean prose for Word or Google Docs.">
+  <meta name="description" content="Write specs in three zoom layers (Vision, Structure, and Detail) so neither humans nor AI models guess missing requirements, trace changes mechanically, and publish clean prose for Word or Google Docs.">
   <meta property="og:title" content="Riftspec Blueprints — 3-Layer Specification Standard">
   <meta property="og:description" content="A lightweight requirements dependency graph in plain Markdown with mechanical --impact tracing, single-file export, and prose-first publishing.">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://riftspec.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Riftspec Blueprints — 3-Layer Specification Standard">
+  <meta property="og:image:alt" content="Riftspec — Lead agentic development with a living spec">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Riftspec Blueprints — 3-Layer Specification Standard">
   <meta name="twitter:description" content="A lightweight requirements dependency graph in plain Markdown with mechanical --impact tracing, single-file export, and prose-first publishing.">
@@ -35,7 +35,7 @@
     "name": "Riftspec Blueprints",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.3.0",
+    "softwareVersion": "0.4.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/blueprints/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-blueprints",
@@ -73,7 +73,7 @@
     <div class="hero hero--split">
       <div class="wrap hero-split">
         <div class="hero-copy">
-          <span class="eyebrow">Riftspec Blueprints · v0.3.0 · Public Beta</span>
+          <span class="eyebrow">Riftspec Blueprints · v0.4.0 · Public Beta</span>
           <h1>A lightweight requirements dependency graph in plain Markdown.</h1>
           <p class="lead">
             Describe any idea, software system, policy, or technical proposal using three clear layers: Vision, Structure, and Detail. Mark unknowns as <code>Not supplied:</code>, edit the blueprint as requirements change so updates trace mechanically, and publish clean prose for Word or Google Docs.
@@ -162,7 +162,7 @@
               <div class="art-foot"><span>open gap flagged</span><span>never guessed</span></div>
             </div>
             <h3>No silent guessing</h3>
-            <p>Unsettled facts are clearly marked as <code>Not supplied:</code>. Agents are prohibited from guessing answers and must bring open questions to your attention first.</p>
+            <p>Unsettled facts are marked <code>Not supplied:</code> and parked in <code>questions.md</code>. During discovery, agents walk through one topic at a time instead of guessing answers or dumping a 30-question wall of text.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -356,12 +356,12 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
               <span class="picker-kicker">Interactive · Live To-Do App Dependency Graph</span>
               <h3>Click a requirement ID to trace what an edit reopens</h3>
             </div>
-            <span class="sim-pill sim-pill--amber" data-ie-badge>3 REACHED · 4 PARTS UNTOUCHED</span>
+            <span class="sim-pill sim-pill--amber" data-ie-badge>2 REACHED · 5 PARTS UNTOUCHED</span>
           </div>
 
           <div class="picker-pills" role="group" aria-label="Select blueprint ID to trace">
-            <button class="picker-btn is-active" type="button" data-ie-id="vision-3.1" aria-pressed="true"><code>vision-3.1</code> · Capture task</button>
-            <button class="picker-btn" type="button" data-ie-id="vision-3.2" aria-pressed="false"><code>vision-3.2</code> · Group tasks</button>
+            <button class="picker-btn" type="button" data-ie-id="vision-3.1" aria-pressed="false"><code>vision-3.1</code> · Capture task</button>
+            <button class="picker-btn is-active" type="button" data-ie-id="vision-3.2" aria-pressed="true"><code>vision-3.2</code> · Group tasks</button>
             <button class="picker-btn" type="button" data-ie-id="vision-3.6" aria-pressed="false"><code>vision-3.6</code> · Device sync</button>
             <button class="picker-btn" type="button" data-ie-id="detail.ledger-4.1" aria-pressed="false"><code>detail.ledger-4.1</code> · Layer 3 edit</button>
           </div>
@@ -374,15 +374,15 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
             <span class="ie-arrow" aria-hidden="true">→</span>
             <div class="ie-col">
               <span class="ie-col-label">Layer 2 · Structure</span>
-              <span class="ie-chip is-hit" data-ie-node="structure">structure-6.1</span>
+              <span class="ie-chip is-hit" data-ie-node="structure">structure-6.2</span>
             </div>
             <span class="ie-arrow" aria-hidden="true">→</span>
             <div class="ie-col ie-col--parts">
               <span class="ie-col-label">Layer 3 · 6 Isolated Parts</span>
               <div class="ie-parts">
-                <span class="ie-chip is-hit" data-ie-node="access">Access</span>
-                <span class="ie-chip is-hit" data-ie-node="ledger">Ledger</span>
-                <span class="ie-chip is-dim" data-ie-node="folders">Folders</span>
+                <span class="ie-chip is-dim" data-ie-node="access">Access</span>
+                <span class="ie-chip is-dim" data-ie-node="ledger">Ledger</span>
+                <span class="ie-chip is-hit" data-ie-node="folders">Folders</span>
                 <span class="ie-chip is-dim" data-ie-node="timing">Timing</span>
                 <span class="ie-chip is-dim" data-ie-node="notifier">Notifier</span>
                 <span class="ie-chip is-dim" data-ie-node="presence">Presence</span>
@@ -390,17 +390,16 @@ INFO impact: 3 element(s) reached, deepest 1</code></pre>
             </div>
           </div>
 
-          <p class="ie-note" data-ie-note aria-live="polite">Editing <code>vision-3.1</code> reopens <code>structure-6.1</code>, <code>Access</code>, and <code>Ledger</code>. The other four parts stay untouched.</p>
+          <p class="ie-note" data-ie-note aria-live="polite">Editing <code>vision-3.2</code> (e.g., allowing tasks in multiple groupings) reaches only <code>structure-6.2</code> and <code>Folders</code>. Five other parts stay untouched.</p>
 
           <div class="code-block">
-            <pre data-no-copy><code data-ie-cli>$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/
+            <pre data-no-copy><code data-ie-cli>$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.2 docs/blueprints/
 
-impact vision-3.1: defined in Layer 1, rsb-vision.md line 27
-vision-3.1
-  d1  rsb-structure.md line 50       Layer 2 &gt; Scenario paths         structure-6.1
-  d1  rsb-detail-access.md line 28   Layer 3 &gt; Access (part) &gt; Rules  detail.access-4.1
-  d1  rsb-detail-ledger.md line 30   Layer 3 &gt; Ledger (part) &gt; Rules  detail.ledger-4.1
-INFO impact: 3 element(s) reached, deepest 1</code></pre>
+impact vision-3.2: defined in Layer 1, rsb-vision.md line 28
+vision-3.2
+  d1  rsb-structure.md line 51        Layer 2 &gt; Scenario paths          structure-6.2
+  d1  rsb-detail-folders.md line 28   Layer 3 &gt; Folders (part) &gt; Rules  detail.folders-4.1
+INFO impact: 2 element(s) reached, deepest 1</code></pre>
           </div>
         </div>
 
@@ -611,9 +610,9 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
 
           <div class="card">
             <h3>Starter prompts for your agent</h3>
-            <p>Once installed, ask your agent to author, review, or publish a blueprint:</p>
+            <p>Once installed, ask your agent to walk through one topic at a time (parking open blanks in <code>questions.md</code>) or publish clean prose:</p>
             <blockquote class="prompt-quote">
-              Use the Riftspec Blueprints skill. I am building a [subject]. Fill the blueprint layer by layer, starting with Vision. Ask me for each assertion and confirm before moving to the next layer.
+              Use the Riftspec Blueprints skill. I am building a [subject]. Walk me through Vision one topic at a time, park open blanks in questions.md, and confirm before moving to the next layer.
             </blockquote>
             <blockquote class="prompt-quote">
               Use the Riftspec Blueprints skill (PUBLISH) to turn docs/blueprints/ into a clean, prose-first technical document ready to paste into Word or Google Docs.
@@ -626,7 +625,7 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Blueprints v0.3.0 · Public Beta · MIT License · Node.js 22+</div>
+      <div>Riftspec Blueprints v0.4.0 · Public Beta · MIT License · Node.js 22+</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/agent-framework/">Agent Framework</a>
@@ -637,6 +636,6 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=8"></script>
+  <script src="/assets/site.js?v=11"></script>
 </body>
 </html>
