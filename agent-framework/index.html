@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/agent-framework/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=11">
+  <link rel="stylesheet" href="/assets/styles.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -608,7 +608,7 @@ PASS  security-verdict  (_internal/plans/export-csv.security.md)</code></pre>
               </div>
             </div>
           </div>
-          <p class="tech-note" style="margin-top:1rem;">Reproducible locally with zero network calls via <code>node tests/e2e/setup.mjs security-compliance</code> (synthetic dummy fixtures generated at runtime; zero real credentials). <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/security-compliance/rubric.md" target="_blank" rel="noopener">Inspect Suite 7 rubric →</a></p>
+          <p class="tech-note">Reproducible locally with zero network calls via <code>node tests/e2e/setup.mjs security-compliance</code> (synthetic dummy fixtures generated at runtime; zero real credentials). <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/security-compliance/rubric.md" target="_blank" rel="noopener">Inspect Suite 7 rubric →</a></p>
         </div>
       </div>
     </section>
@@ -749,7 +749,7 @@ PASS  security-verdict  (_internal/plans/export-csv.security.md)</code></pre>
               </dl>
             </div>
           </div>
-          <p class="tech-note" style="margin-top:1rem;margin-bottom:0;"><strong>Install tiers:</strong> Kiro (plus native <code>SessionStart</code> and <code>PreToolUse</code> hooks), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini, Codex, and Hermes install root rules + skills (Hermes uses <code>delegate_task</code> when available, while Codex and Gemini run scripts and report <code>UNVERIFIED</code> if no subagent tool is present).</p>
+          <p class="tech-note"><strong>Install tiers:</strong> Kiro (plus native <code>SessionStart</code> and <code>PreToolUse</code> hooks), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini, Codex, and Hermes install root rules + skills (Hermes uses <code>delegate_task</code> when available, while Codex and Gemini run scripts and report <code>UNVERIFIED</code> if no subagent tool is present).</p>
         </div>
 
         <div class="card">
@@ -779,6 +779,7 @@ PASS  security-verdict  (_internal/plans/export-csv.security.md)</code></pre>
 cd riftspec-agent-framework
 node scripts/distribute.mjs --dry-run</code></pre>
             </div>
+            <p class="tech-note">Default preview checks Claude Code, Kiro, and Pi; pass <code>--targets &lt;name&gt;</code> to preview Qwen, OpenCode, Gemini, Codex, or Hermes before writing.</p>
           </div>
 
           <div class="card">
@@ -816,7 +817,7 @@ node gate.mjs</code></pre>
               </blockquote>
             </div>
           </div>
-          <p class="tech-note" style="margin-top:1rem;margin-bottom:0;"><strong>Uninstall anytime:</strong> Re-run <code>node scripts/distribute.mjs</code> and uncheck your tool — only Riftspec's manifest-tracked files are removed.</p>
+          <p class="tech-note"><strong>Uninstall anytime:</strong> Re-run <code>node scripts/distribute.mjs</code> and uncheck your tool — only Riftspec's manifest-tracked files are removed.</p>
           <div class="card-foot">
             <a href="https://github.com/TylerJPresley/riftspec-agent-framework#readme" target="_blank" rel="noopener">Read the full Agent Framework README on GitHub →</a>
             <a href="/blueprints/#install">Looking for standalone Blueprints only?</a>

@@ -873,6 +873,23 @@ tr:last-child td {
   max-width: 100%;
 }
 
+.card > .code-block:not(:last-child),
+.card > .grid-3:not(:last-child),
+.card > .proof-grid:not(:last-child),
+.card > .hi-panel:not(:last-child) {
+  margin-bottom: 1.15rem;
+}
+
+.card > .grid-3 > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card > .grid-3 .prompt-quote {
+  flex: 1;
+}
+
 .copy-btn {
   position: absolute;
   top: 0.55rem;
@@ -1057,13 +1074,22 @@ tr:last-child td {
 }
 
 /* Technical footer note inside cards */
-.tech-note {
-  margin-top: auto !important;
-  margin-bottom: 0 !important;
+.tech-note,
+.card .tech-note {
+  margin-top: 0;
+  margin-bottom: 0;
   padding-top: 0.9rem;
   border-top: 1px solid var(--border);
   font-size: 0.84rem;
-  color: var(--text-faint) !important;
+  color: var(--text-faint);
+}
+
+.card > .tech-note:last-child {
+  margin-top: auto;
+}
+
+.card > .tech-note:not(:last-child) {
+  margin-bottom: 1.1rem;
 }
 
 /* Footer */
@@ -1786,6 +1812,11 @@ tr:last-child td {
   align-items: baseline;
   padding: 2rem 0;
   border-bottom: 1px solid var(--border);
+}
+
+.manifesto-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .manifesto-idx {
