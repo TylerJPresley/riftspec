@@ -1044,7 +1044,7 @@
       "2": {
         badge: "RING 2 · METADATA ONLY AT STARTUP",
         tone: "accent",
-        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.5.0). Bodies load only when triggered.",
+        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (or <code>.json</code> for Kiro; 8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.5.0). Bodies load only when triggered.",
       },
       "3": {
         badge: "RING 3 · 0 TOKENS UNTIL INVOKED",
@@ -1157,7 +1157,7 @@
         ].join("\n"),
         untouched: "Your existing rules above the fence in <code>QWEN.md</code>, settings, and personal skills.",
         review: "Deploys native Qwen specialist profiles for fresh-context cold review.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+        cmd: "node scripts/distribute.mjs --dry-run --targets qwen",
       },
       opencode: {
         tier: "FULL NATIVE SUBAGENTS",
@@ -1171,7 +1171,7 @@
         ].join("\n"),
         untouched: "Your existing <code>AGENTS.md</code> rules above the fence, provider configs, and custom agents.",
         review: "Deploys native OpenCode specialist profiles for fresh-context cold review.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+        cmd: "node scripts/distribute.mjs --dry-run --targets opencode",
       },
       gemini: {
         tier: "ROOT RULES + SKILLS MODE",
@@ -1184,7 +1184,7 @@
         ].join("\n"),
         untouched: "Your existing <code>GEMINI.md</code> rules above the fence, auth, and other skills.",
         review: "Deploys root rules + skills (no <code>agents/</code> folder). If no subagent tool is present, Stage 4 runs scripts and reports <code>UNVERIFIED</code> honestly.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+        cmd: "node scripts/distribute.mjs --dry-run --targets gemini",
       },
       codex: {
         tier: "ROOT RULES + SKILLS MODE",
@@ -1197,7 +1197,7 @@
         ].join("\n"),
         untouched: "Your existing <code>AGENTS.md</code> rules above the fence, Codex config, and auth.",
         review: "Deploys root rules + skills (no <code>agents/</code> folder). If no subagent tool is present, Stage 4 runs scripts and reports <code>UNVERIFIED</code> honestly.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+        cmd: "node scripts/distribute.mjs --dry-run --targets codex",
       },
       hermes: {
         tier: "ROOT RULES + SKILLS MODE",
@@ -1210,7 +1210,7 @@
         ].join("\n"),
         untouched: "Your persona and rules above the fence in <code>SOUL.md</code> and your own Hermes skills.",
         review: "Deploys root rules + skills (uses <code>delegate_task</code> when available; otherwise runs scripts and reports <code>UNVERIFIED</code>).",
-        cmd: "node scripts/distribute.mjs --dry-run",
+        cmd: "node scripts/distribute.mjs --dry-run --targets hermes",
       },
       custom: {
         tier: "CUSTOM OR PROJECT FOLDER",
