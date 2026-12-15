@@ -11,9 +11,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riftspec Blueprints — 3-Layer Specification Standard</title>
-  <meta name="description" content="Write specs in three zoom layers (Vision, Structure, and Detail) so neither humans nor AI models guess missing requirements, trace changes mechanically, and publish clean prose for Word or Google Docs.">
+  <meta name="description" content="Extract cited intent from existing repos, RFPs, schemas, or notes, author specs in three zoom layers (Vision, Structure, and Detail), trace changes mechanically with --impact, and publish clean prose for Word or Google Docs.">
   <meta property="og:title" content="Riftspec Blueprints — 3-Layer Specification Standard">
-  <meta property="og:description" content="A lightweight requirements dependency graph in plain Markdown with mechanical --impact tracing, single-file export, and prose-first publishing.">
+  <meta property="og:description" content="A lightweight requirements dependency graph in plain Markdown with brownfield EXTRACT briefs, mechanical --impact tracing, single-file export, and prose-first publishing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://riftspec.com/blueprints/">
   <meta property="og:image" content="https://riftspec.com/assets/og-card.png">
@@ -22,12 +22,12 @@
   <meta property="og:image:alt" content="Riftspec — Lead agentic development with a living spec">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Riftspec Blueprints — 3-Layer Specification Standard">
-  <meta name="twitter:description" content="A lightweight requirements dependency graph in plain Markdown with mechanical --impact tracing, single-file export, and prose-first publishing.">
+  <meta name="twitter:description" content="A lightweight requirements dependency graph in plain Markdown with brownfield EXTRACT briefs, mechanical --impact tracing, single-file export, and prose-first publishing.">
   <meta name="twitter:image" content="https://riftspec.com/assets/og-card.png">
   <link rel="canonical" href="https://riftspec.com/blueprints/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=10">
+  <link rel="stylesheet" href="/assets/styles.css?v=11">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,11 +35,11 @@
     "name": "Riftspec Blueprints",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.5.0",
+    "softwareVersion": "0.6.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/blueprints/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-blueprints",
-    "description": "A lightweight requirements dependency graph in plain Markdown with three zoom layers (Vision, Structure, Detail), mechanical --impact tracing, single-file export, and prose-first publishing."
+    "description": "A lightweight requirements dependency graph in plain Markdown with a brownfield EXTRACT workflow, three zoom layers (Vision, Structure, Detail), mechanical --impact tracing, single-file export, and prose-first publishing."
   }
   </script>
 </head>
@@ -73,10 +73,10 @@
     <div class="hero hero--split">
       <div class="wrap hero-split">
         <div class="hero-copy">
-          <span class="eyebrow">Riftspec Blueprints · v0.5.0 · Public Beta</span>
+          <span class="eyebrow">Riftspec Blueprints · v0.6.0 · Public Beta</span>
           <h1>A lightweight requirements dependency graph in plain Markdown.</h1>
           <p class="lead">
-            Describe any idea, software system, policy, or technical proposal using three clear layers: Vision, Structure, and Detail. Mark unknowns as <code>Not supplied:</code>, edit the blueprint as requirements change so updates trace mechanically, and publish clean prose for Word or Google Docs.
+            Start from scratch or extract cited intent from an existing codebase, RFP, schema, or meeting notes with <code>EXTRACT</code> before authoring a single spec line. Structure any system or proposal across Vision, Structure, and Detail, mark unknowns as <code>Not supplied:</code>, trace edits mechanically with <code>--impact</code>, and publish clean prose for Word or Google Docs.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#preview">See a Real Example</a>
@@ -181,18 +181,54 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">15-Second Demo</div>
-          <h2>One blueprint, three ways to use it</h2>
-          <p class="muted">Here is the actual To-Do App blueprint from the repository. First, it appears as structured Markdown, then it is traced for change impact, and finally it is published as clean prose ready to paste into Word or Google Docs.</p>
+          <h2>From existing artifacts to published prose</h2>
+          <p class="muted">Here is the actual To-Do App example from the repository: starting with a cited brownfield <code>EXTRACT</code> brief, moving into structured 3-layer Markdown, tracing change impact mechanically, and publishing clean prose ready for Word or Google Docs.</p>
         </div>
 
         <div class="tabs-shell" data-tabs>
           <div class="tab-bar" role="tablist" aria-label="Blueprint walkthrough views">
-            <button class="tab-btn is-active" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-source" id="tab-source" data-tab="panel-source">1. Blueprint Source</button>
-            <button class="tab-btn" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-impact" id="tab-impact" data-tab="panel-impact">2. Impact Trace</button>
-            <button class="tab-btn" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-publish" id="tab-publish" data-tab="panel-publish">3. Published Prose</button>
+            <button class="tab-btn is-active" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-extract" id="tab-extract" data-tab="panel-extract">1. Extract Brief</button>
+            <button class="tab-btn" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-source" id="tab-source" data-tab="panel-source">2. Blueprint Source</button>
+            <button class="tab-btn" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-impact" id="tab-impact" data-tab="panel-impact">3. Impact Trace</button>
+            <button class="tab-btn" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-publish" id="tab-publish" data-tab="panel-publish">4. Published Prose</button>
           </div>
 
-          <div class="tab-panel is-active" role="tabpanel" id="panel-source" aria-labelledby="tab-source" tabindex="0">
+          <div class="tab-panel is-active" role="tabpanel" id="panel-extract" aria-labelledby="tab-extract" tabindex="0">
+            <p class="tab-caption">When you start from an existing repo, RFP, schema, or meeting notes, <code>EXTRACT</code> inventories sources with <code>sha256</code> digests, tags every candidate claim, flags contradictions and legacy accidents, and lints the brief across 17 checks before <code>AUTHOR</code> writes any blueprint file.</p>
+            <div class="code-block">
+              <pre><code># Intent Extraction Brief: To-Do App
+Status: Untrusted Draft — Pending Owner Triage
+
+## 2. Candidate Layer 1: Vision
+- [observed] Keepers need a trusted place to record each item in under five
+  seconds, group items their own way, and see what is due today or overdue.
+  Source: S2:stakeholder-alignment-2026-04-15.md:9
+- [hypothesis] Offline read and write support appears intended from the client
+  IndexedDB queue, though alignment notes omitted offline conflict precedence.
+  Source: S1:src/presence/offline-queue.mjs:14
+
+## 5. Contradictions, Accidents &amp; Gaps
+- [contradiction] Legacy sharing lets any member remove others, whereas notes
+  state only the grouping creator controls membership.
+  Sources: S1:src/folders/sharing.mjs:52, S2:stakeholder-alignment-2026-04-15.md:39
+- [accident] Completed tasks older than 30 days are pruned by a nightly cron
+  job, contradicting the goal that done items remain findable later.
+  Source: S1:src/ledger/cleanup.mjs:17
+- [gap] Whether a keeper may invite a non-account user is Not supplied: confirm?
+
+## 6. Owner Triage Queue
+| ID | Candidate Item                                | Tag           | Owner Action             | Decision |
+|----|-----------------------------------------------|---------------|--------------------------|----------|
+| T3 | Shared grouping membership authority          | contradiction | Keep / Accident / Change | Pending  |
+| T5 | Legacy 30-day nightly prune of completed tasks | accident      | Keep / Accident / Change | Pending  |</code></pre>
+            </div>
+            <div class="tab-links">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-extract-brief.md" target="_blank" rel="noopener">Read full Extract Brief example on GitHub →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" target="_blank" rel="noopener">How the EXTRACT workflow works →</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" tabindex="0" hidden>
             <p class="tab-caption">Short, numbered items in <code>rsb-vision.md</code> pin intent and flag missing answers with <code>Not supplied:</code> so nothing gets guessed.</p>
             <div class="code-block">
               <pre><code>## Layer 1: Vision
@@ -429,14 +465,17 @@ INFO impact: 2 element(s) reached, deepest 1</code></pre>
     <section id="mechanics">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">Export vs. Publish</div>
-          <h2>Two distinct outputs from one source</h2>
-          <p class="muted">Keep a single source of truth in your blueprint files and generate the output format your reader needs.</p>
+          <div class="section-label">Extract, Export &amp; Publish</div>
+          <h2>Three workflows around one living source</h2>
+          <p class="muted">Bring existing repos, RFPs, schemas, and notes into a blueprint with <strong>Extract</strong>, or generate the output format your reader needs from the same files with <strong>Export</strong> or <strong>Publish</strong>.</p>
         </div>
 
         <div class="diagram-frame">
-          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 248" role="img" aria-label="Fork diagram showing one blueprint stack producing either an exported single-file technical bundle or a published prose document for Word and Google Docs">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 248" role="img" aria-label="Workflow diagram showing Extract feeding existing docs, codebase, infra, and conversations into one Blueprint Stack, which forks into Exported single-file technical bundle or Published prose for Word and Google Docs">
             <defs>
+              <marker id="fork-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+              </marker>
               <marker id="fork-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
               </marker>
@@ -445,44 +484,63 @@ INFO impact: 2 element(s) reached, deepest 1</code></pre>
               </marker>
             </defs>
 
+            <!-- Extract on-ramp -->
+            <rect x="16" y="34" width="212" height="180" rx="12" fill="var(--bg-code)" stroke="var(--amber)" stroke-width="1.4"/>
+            <text x="32" y="59" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--amber)">EXTRACT (ON-RAMP)</text>
+            <rect x="32" y="72" width="180" height="28" rx="6" fill="var(--bg-card)" stroke="var(--amber-border)"/>
+            <text x="44" y="90" class="svg-mono" font-size="10.5" fill="var(--text)">docs · codebase · infra</text>
+            <rect x="32" y="106" width="180" height="28" rx="6" fill="var(--bg-card)" stroke="var(--amber-border)"/>
+            <text x="44" y="124" class="svg-mono" font-size="10.5" fill="var(--text)">conversations &amp; RFPs</text>
+            <text x="32" y="158" class="svg-mono" font-size="10.2" fill="var(--text-muted)">inventory + 17-check lint</text>
+            <text x="32" y="178" class="svg-mono" font-size="10.2" fill="var(--amber)">Owner triage: Keep / Change</text>
+            <text x="32" y="198" class="svg-mono" font-size="10" fill="var(--text-faint)">4 lazy source playbooks</text>
+
+            <line x1="228" y1="124" x2="264" y2="124" stroke="var(--amber)" stroke-width="2" marker-end="url(#fork-amber)"/>
+
             <!-- Source stack -->
-            <rect x="20" y="34" width="230" height="180" rx="12" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.4"/>
-            <text x="38" y="60" class="svg-mono" font-size="11" font-weight="600" fill="var(--text-faint)">SINGLE SOURCE OF TRUTH</text>
-            <rect x="38" y="74" width="194" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
-            <text x="50" y="92" class="svg-mono" font-size="11.5" fill="var(--text)">rsb-vision.md</text>
-            <rect x="38" y="108" width="194" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
-            <text x="50" y="126" class="svg-mono" font-size="11.5" fill="var(--text)">rsb-structure.md</text>
-            <rect x="38" y="142" width="194" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
-            <text x="50" y="160" class="svg-mono" font-size="11.5" fill="var(--text)">rsb-detail-*.md</text>
-            <text x="38" y="196" class="svg-mono" font-size="10.5" fill="var(--text-faint)">+ optional --ref notes.md</text>
+            <rect x="270" y="34" width="206" height="180" rx="12" fill="var(--bg-code)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <text x="286" y="59" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--text-faint)">SINGLE SOURCE OF TRUTH</text>
+            <rect x="286" y="74" width="174" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="298" y="92" class="svg-mono" font-size="11.2" fill="var(--text)">rsb-vision.md</text>
+            <rect x="286" y="108" width="174" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="298" y="126" class="svg-mono" font-size="11.2" fill="var(--text)">rsb-structure.md</text>
+            <rect x="286" y="142" width="174" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent-border)"/>
+            <text x="298" y="160" class="svg-mono" font-size="11.2" fill="var(--text)">rsb-detail-*.md</text>
+            <text x="286" y="196" class="svg-mono" font-size="10.2" fill="var(--text-faint)">+ optional --ref notes.md</text>
 
             <!-- Top branch: EXPORT -->
-            <path d="M 250 96 C 296 96, 296 66, 336 66" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#fork-cyan)"/>
-            <rect x="342" y="24" width="256" height="84" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)" stroke-width="1.4"/>
-            <text x="360" y="49" class="svg-mono" font-size="11" font-weight="700" fill="var(--accent)">EXPORT (DETERMINISTIC SCRIPT)</text>
-            <text x="360" y="71" font-size="13" fill="var(--text)">Condense + merge + add TOC</text>
-            <text x="360" y="92" class="svg-mono" font-size="10.8" fill="var(--text-faint)">riftspec-blueprints.mjs export</text>
+            <path d="M 476 96 C 504 96, 504 66, 524 66" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#fork-cyan)"/>
+            <rect x="530" y="24" width="200" height="84" rx="10" fill="var(--bg-code)" stroke="var(--accent-border)" stroke-width="1.4"/>
+            <text x="544" y="48" class="svg-mono" font-size="10.2" font-weight="700" fill="var(--accent)">EXPORT (SCRIPT)</text>
+            <text x="544" y="70" font-size="12.2" fill="var(--text)">Condense + merge + TOC</text>
+            <text x="544" y="91" class="svg-mono" font-size="10" fill="var(--text-faint)">riftspec-blueprints.mjs</text>
 
-            <line x1="598" y1="66" x2="648" y2="66" stroke="var(--accent)" stroke-width="2" marker-end="url(#fork-cyan)"/>
-            <rect x="654" y="24" width="306" height="84" rx="10" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.4"/>
-            <text x="672" y="51" font-size="15" font-weight="700" fill="var(--text)">blueprint-exported.md</text>
-            <text x="672" y="73" font-size="12.5" fill="var(--text-muted)">One bundled technical spec for devs &amp; AI</text>
-            <text x="672" y="93" class="svg-mono" font-size="10.5" fill="var(--accent)">Keeps numbered IDs &amp; Given/when/then</text>
+            <line x1="730" y1="66" x2="758" y2="66" stroke="var(--accent)" stroke-width="2" marker-end="url(#fork-cyan)"/>
+            <rect x="764" y="24" width="200" height="84" rx="10" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="778" y="49" font-size="13.5" font-weight="700" fill="var(--text)">blueprint-exported.md</text>
+            <text x="778" y="71" font-size="11.8" fill="var(--text-muted)">Bundled spec for devs &amp; AI</text>
+            <text x="778" y="91" class="svg-mono" font-size="9.8" fill="var(--accent)">Keeps IDs &amp; Given/when/then</text>
 
             <!-- Bottom branch: PUBLISH -->
-            <path d="M 250 152 C 296 152, 296 182, 336 182" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#fork-green)"/>
-            <rect x="342" y="140" width="256" height="84" rx="10" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.5" stroke-width="1.4"/>
-            <text x="360" y="165" class="svg-mono" font-size="11" font-weight="700" fill="var(--green)">PUBLISH (PROSE WORKFLOW + LINT)</text>
-            <text x="360" y="187" font-size="13" fill="var(--text)">Inventory → Rewrite → Leak lint</text>
-            <text x="360" y="208" class="svg-mono" font-size="10.8" fill="var(--text-faint)">publish-inventory + publish-lint</text>
+            <path d="M 476 152 C 504 152, 504 182, 524 182" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#fork-green)"/>
+            <rect x="530" y="140" width="200" height="84" rx="10" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.5" stroke-width="1.4"/>
+            <text x="544" y="164" class="svg-mono" font-size="10.2" font-weight="700" fill="var(--green)">PUBLISH (PROSE + LINT)</text>
+            <text x="544" y="186" font-size="12.2" fill="var(--text)">Inventory → Rewrite → Lint</text>
+            <text x="544" y="207" class="svg-mono" font-size="10" fill="var(--text-faint)">publish-inventory + lint</text>
 
-            <line x1="598" y1="182" x2="648" y2="182" stroke="var(--green)" stroke-width="2" marker-end="url(#fork-green)"/>
-            <rect x="654" y="140" width="306" height="84" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.4"/>
-            <text x="672" y="167" font-size="15" font-weight="700" fill="var(--text)">technical-writeup.md</text>
-            <text x="672" y="189" font-size="12.5" fill="var(--text-muted)">Cohesive narrative for Word &amp; Google Docs</text>
-            <text x="672" y="209" class="svg-mono" font-size="10.5" fill="var(--green)">✓ Clean prose · Lint-checked</text>
+            <line x1="730" y1="182" x2="758" y2="182" stroke="var(--green)" stroke-width="2" marker-end="url(#fork-green)"/>
+            <rect x="764" y="140" width="200" height="84" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="778" y="165" font-size="13.5" font-weight="700" fill="var(--text)">technical-writeup.md</text>
+            <text x="778" y="187" font-size="11.8" fill="var(--text-muted)">Prose for Word &amp; Google Docs</text>
+            <text x="778" y="207" class="svg-mono" font-size="9.8" fill="var(--green)">✓ Clean prose · Lint-checked</text>
           </svg>
           <div class="diagram-mobile m-viz">
+            <div class="m-node m-node--amber">
+              <span class="m-kicker m-kicker--amber">On-Ramp · Extract (brownfield &amp; RFPs)</span>
+              <strong>Cited Intent Extraction Brief</strong>
+              <span>Scans <code>docs</code>, <code>codebase</code>, <code>infra</code>, and <code>conversations</code> with 4 lazy playbooks, 17 mechanical lint checks, and Owner Triage before <code>AUTHOR</code>.</span>
+            </div>
+            <div class="m-arrow m-arrow--amber">↓ Triaged brief feeds AUTHOR</div>
             <div class="m-node">
               <span class="m-kicker">Single Source of Truth</span>
               <strong>Blueprint Stack</strong>
@@ -510,7 +568,17 @@ INFO impact: 2 element(s) reached, deepest 1</code></pre>
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
+          <div class="card">
+            <h3>Extract: existing repos, RFPs &amp; schemas</h3>
+            <p>Starting from pre-existing code, PRDs, Terraform/SQL schemas, or meeting notes? <strong>Extract</strong> builds a deterministic source inventory with <code>sha256</code> digests and secret/symlink guards, loads only the matching lazy source playbooks (<code>docs</code>, <code>codebase</code>, <code>infra</code>, <code>conversations</code>), and lints the cited brief across 17 mechanical checks before Owner triage.</p>
+            <div class="code-block">
+              <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-inventory.mjs path/to/repo/ notes.md -o source-inventory.md
+node skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-lint.mjs docs/intent-brief.md</code></pre>
+            </div>
+            <p class="tech-note">Blocks code-only Vision claims as <code>[observed]</code> and checks complete Owner Triage Queue coverage. <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" target="_blank" rel="noopener">EXTRACT guide →</a></p>
+          </div>
+
           <div class="card">
             <h3>Export: one bundled blueprint</h3>
             <p>If you need to share the raw technical spec with another engineer or use it in a single prompt, <strong>Export</strong> deterministically condenses empty topics, merges your files in part order, adds a table of contents, and keeps every numbered ID unchanged.</p>
@@ -527,16 +595,16 @@ INFO impact: 2 element(s) reached, deepest 1</code></pre>
               <pre><code>node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-inventory.mjs docs/blueprints/ --ref docs/notes.md
 node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs docs/technical-writeup.md</code></pre>
             </div>
-            <p class="tech-note">It works with your company's outline or template as is, so you do not need to follow a strict document format.</p>
+            <p class="tech-note">Works with your company's outline or template as is, so you do not need to follow a strict document format.</p>
           </div>
         </div>
         <div class="fit-grid fit-grid--spaced">
           <div class="card">
             <h3>What Blueprints is built for</h3>
             <ul class="check-list">
+              <li>Reverse-engineering existing repos, RFPs, schemas, and meeting notes into cited Intent Extraction Briefs before authoring.</li>
               <li>Intent, value scenarios, component boundaries, hard limits, costs, risks, and decisions with their reasons.</li>
-              <li>Living change cascades via <code>--impact &lt;id&gt;</code> and citation-safe <code>insert</code>/<code>delete</code>.</li>
-              <li>Exporting single-file technical specs or publishing Word and Google Docs prose from one source.</li>
+              <li>Living change cascades via <code>--impact &lt;id&gt;</code>, single-file <code>export</code>, and Word/Google Docs prose via <code>PUBLISH</code>.</li>
             </ul>
           </div>
           <div class="card">
@@ -576,7 +644,7 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" target="_blank" rel="noopener">To-do app</a></td>
                 <td>Separate files (Layers 1–3)</td>
-                <td>Full 3-layer software stack with side-by-side <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" target="_blank" rel="noopener">exported concat</a> and <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">published prose</a> outputs.</td>
+                <td>Full 3-layer software stack with side-by-side <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-extract-brief.md" target="_blank" rel="noopener">extracted intent brief</a>, <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" target="_blank" rel="noopener">exported concat</a>, and <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" target="_blank" rel="noopener">published prose</a> outputs.</td>
               </tr>
               <tr>
                 <td><a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" target="_blank" rel="noopener">Library booking</a></td>
@@ -610,7 +678,10 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
 
           <div class="card">
             <h3>2. Paste a starter prompt</h3>
-            <p>Open your project folder in your agent and walk through one topic at a time (parking open blanks in <code>questions.md</code>) or publish clean prose:</p>
+            <p>Open any existing repo or RFP to run <code>EXTRACT</code>, start a fresh spec one topic at a time, or publish clean prose:</p>
+            <blockquote class="prompt-quote">
+              Use the Riftspec Blueprints skill (EXTRACT). Inventory this repo and docs/, draft a cited Intent Extraction Brief in docs/intent-brief.md, lint it, and walk me through the Owner Triage Queue before authoring the blueprint.
+            </blockquote>
             <blockquote class="prompt-quote">
               Use the Riftspec Blueprints skill. I am building a [subject]. Walk me through Vision one topic at a time, park open blanks in questions.md, and confirm before moving to the next layer.
             </blockquote>
@@ -622,13 +693,15 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
 
         <div class="card" style="margin-top:1.35rem;">
           <h3>3. Lint &amp; trace changes</h3>
-          <p>Run the zero-dependency linter anytime to check structure, list open <code>Not supplied:</code> blanks, or trace downstream impact when a requirement changes:</p>
+          <p>Run the zero-dependency linters anytime to verify an Intent Extraction Brief (17 checks), check blueprint structure, list open <code>Not supplied:</code> blanks, or trace downstream impact when a requirement changes:</p>
           <div class="code-block">
-            <pre><code>node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+            <pre><code>node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-lint.mjs docs/intent-brief.md
+node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
 node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/</code></pre>
           </div>
           <div class="card-foot">
             <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" target="_blank" rel="noopener">Read the full Blueprints README on GitHub →</a>
+            <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" target="_blank" rel="noopener">EXTRACT workflow guide</a>
             <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" target="_blank" rel="noopener">Linter &amp; --impact reference</a>
           </div>
         </div>
@@ -638,7 +711,7 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Blueprints v0.5.0 · Public Beta · MIT License · Node.js 22+</div>
+      <div>Riftspec Blueprints v0.6.0 · Public Beta · MIT License · Node.js 22+</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/agent-framework/">Agent Framework</a>
@@ -649,6 +722,6 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=15"></script>
+  <script src="/assets/site.js?v=16"></script>
 </body>
 </html>

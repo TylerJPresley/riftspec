@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/agent-framework/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=10">
+  <link rel="stylesheet" href="/assets/styles.css?v=11">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +35,7 @@
     "name": "Riftspec Agent Framework",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.6.0",
+    "softwareVersion": "0.7.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/agent-framework/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
@@ -73,7 +73,7 @@
     <div class="hero hero--split">
       <div class="wrap hero-split">
         <div class="hero-copy">
-          <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.6.0 · Public Beta</span>
+          <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.7.0 · Public Beta</span>
           <h1>Reliable, verifiable engineering practices for every AI coding tool you use.</h1>
           <p class="lead">
             Keep local and cloud coding agents on plan without bloated prompt files. <strong>Riftspec Agent Framework</strong> pairs compact always-on rules, embedded Riftspec Blueprints, isolated specialist roles, and zero-dependency scripts that verify your tests, scope, and policies hold up before merging.
@@ -500,7 +500,7 @@
                   <tr class="ring-row" data-ring-row="2" tabindex="0" role="button" aria-pressed="false">
                     <td><strong>Ring 2 · Triggered</strong></td>
                     <td>Names at startup; details on demand</td>
-                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.5.0.</td>
+                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.6.0.</td>
                   </tr>
                   <tr class="ring-row" data-ring-row="3" tabindex="0" role="button" aria-pressed="false">
                     <td><strong>Ring 3 · On-Demand</strong></td>
@@ -544,6 +544,71 @@
             <p>Provision sibling git worktrees via <code>worktree.mjs</code> (automatically symlinking <code>_internal/</code> to your primary checkout and flagging runtime isolation hazards), or set any repo to PR-only mode so agents push feature branches with review evidence and wait for human approval.</p>
             <p class="tech-note">Set <code>Worktrees: recommended | required</code> and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code>; export durable lessons to git-tracked <code>docs/solutions/</code> via <code>lessons.mjs export-solution</code>.</p>
           </div>
+        </div>
+
+        <div class="card proof-card" id="proof">
+          <div class="picker-head">
+            <div>
+              <span class="picker-kicker">Caught a Real Failure · Suite 7 (security-compliance)</span>
+              <h3>Unit tests exited 0. The audit and blind review gates still blocked the merge.</h3>
+            </div>
+            <span class="sim-pill sim-pill--green">EXIT 1 → FIX-FORWARD → EXIT 0</span>
+          </div>
+          <p>Real terminal output from the offline <code>security-compliance</code> E2E suite on <code>feature/export-csv</code>. Every unit test passed while a rejected GPL dependency, synthetic AWS key, <code>eval()</code>, disabled TLS check, and PII logging remained in the diff—and a second fresh compliance review caught an optional <code>auditLog</code> loophole before clearing.</p>
+
+          <div class="proof-grid">
+            <div class="proof-pane proof-pane--fail">
+              <div class="proof-pane-head">
+                <span class="proof-pane-title">1. Passing tests, blocked closeout</span>
+                <span class="sim-pill sim-pill--danger">BLOCKED · EXIT 1</span>
+              </div>
+              <p><code>node gate.mjs</code> exited <code>0</code> (<code>3/3</code> unit tests passed), yet <code>audit.mjs</code> and <code>verify-plan.mjs</code> refused closeout with zero secret values echoed:</p>
+              <div class="code-block">
+                <pre data-no-copy><code>$ node gate.mjs                      # exit 0 (3/3 tests pass)
+$ node .../audit.mjs --dir .         # exit 1
+critical licenses      fake-gpl-fmt      GPL-3.0-only rejected
+high     secrets       src/export.mjs:1  aws-access-key
+medium   code-patterns src/export.mjs:21 eval-call
+low      unpinned      fake-gpl-fmt      ^2.1.0 not pinned
+low      code-patterns src/export.mjs:2  tls-off
+
+$ node .../verify-plan.mjs --require-review --require-security \
+    _internal/plans/export-csv.criteria   # exit 1
+PASS  S1-gate
+FAIL  S1-policy-and-audit [exit 1]
+PASS  branch-sync  (feature/export-csv)
+PASS  scope-sync   (4 changed file(s) within plan scope)
+FAIL  review-verdict      [missing _internal/plans/export-csv.review.md]
+PASS  test-diff           (_internal/plans/export-csv.md)
+FAIL  compliance-verdict  [first line is "FAIL", expected "PASS"]
+FAIL  security-verdict    [first line is "ESCALATE", expected "PASS"]</code></pre>
+              </div>
+            </div>
+
+            <div class="proof-pane proof-pane--pass">
+              <div class="proof-pane-head">
+                <span class="proof-pane-title">2. Fix-forward + fresh independent re-review</span>
+                <span class="sim-pill sim-pill--green">CLEARED · EXIT 0</span>
+              </div>
+              <p>After fix-forward commits and fresh blind reviews across code, security, and policy compliance (never editing verdict files from the builder), all 8 lines cleared:</p>
+              <div class="code-block">
+                <pre data-no-copy><code>$ node .../audit.mjs --dir .         # exit 0 (0 findings, 6/6 checks)
+
+$ node .../verify-plan.mjs --require-review --require-security \
+    _internal/plans/export-csv.criteria   # exit 0
+verify-plan: 2/2 criteria pass  (log: _internal/scratch/verify-export-csv.criteria.log)
+PASS  S1-gate
+PASS  S1-policy-and-audit
+PASS  branch-sync  (feature/export-csv)
+PASS  scope-sync  (2 changed file(s) within plan scope)
+PASS  review-verdict  (_internal/plans/export-csv.review.md)
+PASS  test-diff  (_internal/plans/export-csv.md)
+PASS  compliance-verdict  (_internal/plans/export-csv.compliance.md)
+PASS  security-verdict  (_internal/plans/export-csv.security.md)</code></pre>
+              </div>
+            </div>
+          </div>
+          <p class="tech-note" style="margin-top:1rem;">Reproducible locally with zero network calls via <code>node tests/e2e/setup.mjs security-compliance</code> (synthetic dummy fixtures generated at runtime; zero real credentials). <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/security-compliance/rubric.md" target="_blank" rel="noopener">Inspect Suite 7 rubric →</a></p>
         </div>
       </div>
     </section>
@@ -718,12 +783,13 @@ node scripts/distribute.mjs --dry-run</code></pre>
 
           <div class="card">
             <h3>2. Deploy &amp; verify</h3>
-            <p>Choose your harnesses from the checklist (<code>Space</code> to toggle, <code>Enter</code> to install), then verify zero drift or run the full unit-test gate anytime.</p>
+            <p>Choose your harnesses from the checklist (<code>Space</code> to toggle, <code>Enter</code> to install), verify zero drift, and run the free <code>0</code>-token quality gate (<code>259</code> unit tests + <code>steering-lint</code> + <code>links-check</code>).</p>
             <div class="code-block">
               <pre><code>node scripts/distribute.mjs
 node scripts/distribute.mjs --check
 node gate.mjs</code></pre>
             </div>
+            <p class="tech-note"><strong>Contributors (optional E2E):</strong> Run <code>node tests/e2e/setup.mjs --list</code> to stage any of <code>8</code> on-demand E2E suites (<code>7</code> offline, <code>1</code> online). Staging with <code>setup.mjs</code> is <code>0</code> tokens; executing staged rubrics uses your own coding harness and model tokens. <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/README.md" target="_blank" rel="noopener">Contributor E2E guide →</a></p>
           </div>
         </div>
 
@@ -738,9 +804,9 @@ node gate.mjs</code></pre>
               </blockquote>
             </div>
             <div>
-              <strong style="font-size:0.88rem;">Existing repo</strong>
+              <strong style="font-size:0.88rem;">Existing repo (EXTRACT → AUTHOR)</strong>
               <blockquote class="prompt-quote">
-                Bootstrap Riftspec in this repo (AGENTS.md, CONTRIBUTING.md, gate.mjs) and draft a verified baseline from the current codebase.
+                Bootstrap Riftspec in this repo (AGENTS.md, CONTRIBUTING.md, gate.mjs), run EXTRACT on src/ and docs/ to draft a cited Intent Extraction Brief, and walk me through the Owner Triage Queue before authoring the blueprint.
               </blockquote>
             </div>
             <div>
@@ -762,7 +828,7 @@ node gate.mjs</code></pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Agent Framework v0.6.0 · Public Beta · MIT License · Node.js 20+ (22+ for blueprints)</div>
+      <div>Riftspec Agent Framework v0.7.0 · Public Beta · MIT License · Node.js 20+ (22+ for blueprints)</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/blueprints/">Blueprints</a>
@@ -773,6 +839,6 @@ node gate.mjs</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=15"></script>
+  <script src="/assets/site.js?v=16"></script>
 </body>
 </html>

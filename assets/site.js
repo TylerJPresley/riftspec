@@ -803,13 +803,13 @@
         ctaHref: "/agent-framework/",
       },
       doc: {
-        badge: "BLUEPRINTS ONLY + PUBLISH",
+        badge: "BLUEPRINTS ONLY · EXTRACT + PUBLISH",
         tone: "accent",
         title: "Use Riftspec Blueprints standalone (no Agent Framework needed)",
-        summary: "Author Vision, Structure, and optional Detail in plain Markdown, keep unanswered questions marked Not supplied:, trace edits with --impact, and publish clean prose for Word or Google Docs.",
-        checks: "<code>riftspec-blueprints-lint.mjs</code> · <code>riftspec-blueprints-publish-inventory.mjs</code> · <code>riftspec-blueprints-publish-lint.mjs</code>",
-        reviewNative: "Zero code framework needed — just drop <code>skills/riftspec-blueprints/</code> into your skills folder.",
-        reviewSingle: "Works identically on Gemini, Codex, Hermes, or by hand — just plain Markdown and Node.js 22+ scripts.",
+        summary: "Extract cited intent from existing repos, RFPs, schemas, or notes into a lint-verified brief, author Vision, Structure, and optional Detail in plain Markdown with Not supplied: blanks, trace edits with --impact, and publish clean prose for Word or Google Docs.",
+        checks: "<code>riftspec-blueprints-extract-inventory.mjs</code> · <code>riftspec-blueprints-extract-lint.mjs</code> · <code>riftspec-blueprints-lint.mjs</code> · <code>riftspec-blueprints-publish-lint.mjs</code>",
+        reviewNative: "Try it on one existing repo or RFP in five minutes — drop <code>skills/riftspec-blueprints/</code> into your skills folder with zero code framework needed.",
+        reviewSingle: "Works identically on Gemini, Codex, Hermes, or by hand — plain Markdown and Node.js 22+ scripts with zero lock-in.",
         ctaText: "Explore Riftspec Blueprints →",
         ctaHref: "/blueprints/",
       },
@@ -955,12 +955,12 @@
   if (stageRoot) {
     const STAGES = {
       spec: {
-        badge: "STAGE 1 · INTENT FIRST",
+        badge: "STAGE 1 · EXTRACT & INTENT",
         tone: "accent",
-        role: "<code>riftspec-architect</code> (interviews you for missing answers)",
-        allow: "<code>**/rsb-*.md</code>, <code>**/*blueprint*.md</code>, and <code>questions.md</code>",
+        role: "<code>riftspec-architect</code> (extracts existing sources and interviews you for missing answers)",
+        allow: "<code>**/rsb-*.md</code>, <code>**/*blueprint*.md</code>, <code>questions.md</code>, and <code>_internal/research/findings/intent-brief-*.md</code>",
         deny: "Cannot guess <code>Not supplied:</code>; cannot edit source code, tests, or plans",
-        gate: "<code>riftspec-blueprints-lint.mjs --impact &lt;id&gt;</code>",
+        gate: "<code>riftspec-blueprints-extract-inventory.mjs</code> · <code>riftspec-blueprints-extract-lint.mjs</code> · <code>riftspec-blueprints-lint.mjs --impact &lt;id&gt;</code>",
       },
       plan: {
         badge: "STAGE 2 · PIN SCOPE & CRITERIA",
@@ -1044,12 +1044,12 @@
       "2": {
         badge: "RING 2 · METADATA ONLY AT STARTUP",
         tone: "accent",
-        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (or <code>.json</code> for Kiro; 8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.5.0). Bodies load only when triggered.",
+        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (or <code>.json</code> for Kiro; 8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.6.0). Bodies load only when triggered.",
       },
       "3": {
         badge: "RING 3 · 0 TOKENS UNTIL INVOKED",
         tone: "green",
-        desc: "Sharded per-stage guides (<code>stage-1-discovery.md</code>..<code>stage-5-closeout.md</code>), starter templates, and zero-dependency Node.js check scripts inside <code>skills/riftspec-*/{references,assets,scripts}/</code> (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>worktree.mjs</code>, <code>hook-helper.mjs</code>, <code>riftspec-blueprints-lint.mjs</code>).",
+        desc: "Sharded per-stage guides (<code>stage-1-discovery.md</code>..<code>stage-5-closeout.md</code>), starter templates, and zero-dependency Node.js check scripts inside <code>skills/riftspec-*/{references,assets,scripts}/</code> (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>worktree.mjs</code>, <code>hook-helper.mjs</code>, <code>audit.mjs</code>, <code>riftspec-blueprints-lint.mjs</code>, <code>riftspec-blueprints-extract-lint.mjs</code>) plus repo <code>scripts/links-check.mjs</code> in <code>gate.mjs</code>.",
       },
     };
     const circles = Array.from(ringRoot.querySelectorAll("[data-ring-pick]"));

@@ -124,6 +124,10 @@ pre {
   line-height: 1.6;
 }
 
+pre[data-no-copy] {
+  padding-right: 1.15rem;
+}
+
 pre code {
   background: none;
   border: none;
@@ -2763,6 +2767,71 @@ html.has-motion .diagram-frame.is-visible .m-bar-fill--r2 {
   margin: 0;
   display: grid;
   gap: 0.8rem;
+}
+
+.proof-card {
+  margin-top: 1.75rem;
+  border-color: var(--border-strong);
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.proof-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.proof-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.proof-pane-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.proof-pane p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.proof-pane .code-block {
+  margin-top: 0;
+  flex: 1;
+  display: flex;
+}
+
+.proof-pane pre {
+  width: 100%;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.proof-pane--fail pre {
+  border-left: 3px solid var(--danger);
+}
+
+.proof-pane--pass pre {
+  border-left: 3px solid var(--green);
+}
+
+@media (max-width: 920px) {
+  .proof-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 780px) {

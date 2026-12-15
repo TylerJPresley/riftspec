@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=10">
+  <link rel="stylesheet" href="/assets/styles.css?v=11">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -301,11 +301,14 @@
           <article class="card card--interactive">
             <div class="card-meta">
               <span class="badge badge--accent">The Steering Wheel · Standard + CLI</span>
-              <span>v0.5.0</span>
+              <span>v0.6.0</span>
             </div>
             <div class="card-visual">
-              <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Vision, Structure, and Detail splitting into Export and Publish">
+              <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Extract flowing into Vision, Structure, and Detail, then splitting into Export and Publish">
                 <defs>
+                  <marker id="mc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+                  </marker>
                   <marker id="mc-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
                   </marker>
@@ -313,31 +316,38 @@
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
                   </marker>
                 </defs>
-                <rect x="6" y="20" width="84" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.3"/>
-                <text x="48" y="42" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Vision</text>
-                <text x="48" y="57" class="svg-mono" font-size="9.5" fill="var(--text-faint)" text-anchor="middle">Layer 1</text>
+                <rect x="4" y="20" width="66" height="48" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.3"/>
+                <text x="37" y="42" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Extract</text>
+                <text x="37" y="57" class="svg-mono" font-size="8.6" fill="var(--amber)" text-anchor="middle">Repo / RFP</text>
 
-                <line x1="90" y1="44" x2="108" y2="44" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#mc-cyan)"/>
+                <line x1="70" y1="44" x2="83" y2="44" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#mc-amber)"/>
 
-                <rect x="112" y="20" width="90" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.3"/>
-                <text x="157" y="42" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Structure</text>
-                <text x="157" y="57" class="svg-mono" font-size="9.5" fill="var(--text-faint)" text-anchor="middle">Layer 2</text>
+                <rect x="85" y="20" width="64" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.3"/>
+                <text x="117" y="42" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Vision</text>
+                <text x="117" y="57" class="svg-mono" font-size="9" fill="var(--text-faint)" text-anchor="middle">Layer 1</text>
 
-                <line x1="202" y1="44" x2="220" y2="44" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#mc-cyan)"/>
+                <line x1="149" y1="44" x2="162" y2="44" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#mc-cyan)"/>
 
-                <rect x="224" y="20" width="82" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.3"/>
-                <text x="265" y="42" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Detail</text>
-                <text x="265" y="57" class="svg-mono" font-size="9.5" fill="var(--text-faint)" text-anchor="middle">Layer 3</text>
+                <rect x="164" y="20" width="74" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.3"/>
+                <text x="201" y="42" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Structure</text>
+                <text x="201" y="57" class="svg-mono" font-size="9" fill="var(--text-faint)" text-anchor="middle">Layer 2</text>
 
-                <path d="M 306 36 C 320 36, 320 26, 334 26" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#mc-cyan)"/>
-                <rect x="338" y="12" width="96" height="28" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
-                <text x="386" y="30" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">Export .md</text>
+                <line x1="238" y1="44" x2="251" y2="44" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#mc-cyan)"/>
 
-                <path d="M 306 52 C 320 52, 320 62, 334 62" fill="none" stroke="var(--green)" stroke-width="1.5" marker-end="url(#mc-green)"/>
-                <rect x="338" y="48" width="96" height="28" rx="7" fill="var(--bg-card)" stroke="var(--green)" stroke-opacity="0.65"/>
-                <text x="386" y="66" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--green)" text-anchor="middle">Publish doc</text>
+                <rect x="253" y="20" width="64" height="48" rx="8" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.3"/>
+                <text x="285" y="42" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">Detail</text>
+                <text x="285" y="57" class="svg-mono" font-size="9" fill="var(--text-faint)" text-anchor="middle">Layer 3</text>
+
+                <path d="M 317 36 C 330 36, 330 26, 342 26" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#mc-cyan)"/>
+                <rect x="346" y="12" width="90" height="28" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+                <text x="391" y="30" class="svg-mono" font-size="10" font-weight="600" fill="var(--accent)" text-anchor="middle">Export .md</text>
+
+                <path d="M 317 52 C 330 52, 330 62, 342 62" fill="none" stroke="var(--green)" stroke-width="1.5" marker-end="url(#mc-green)"/>
+                <rect x="346" y="48" width="90" height="28" rx="7" fill="var(--bg-card)" stroke="var(--green)" stroke-opacity="0.65"/>
+                <text x="391" y="66" class="svg-mono" font-size="10" font-weight="600" fill="var(--green)" text-anchor="middle">Publish doc</text>
               </svg>
-              <div class="m-mini-flow" role="img" aria-label="Vision flows to Structure and Detail, then forks into Export or Publish">
+              <div class="m-mini-flow" role="img" aria-label="Extract flows into Vision, Structure, and Detail, then forks into Export or Publish">
+                <span class="m-mini-chip m-mini-chip--amber">Extract</span><span aria-hidden="true">→</span>
                 <span class="m-mini-chip">Vision</span><span aria-hidden="true">→</span>
                 <span class="m-mini-chip">Structure</span><span aria-hidden="true">→</span>
                 <span class="m-mini-chip">Detail</span><span aria-hidden="true">→</span>
@@ -347,13 +357,13 @@
             </div>
             <h3>Riftspec Blueprints</h3>
             <p>
-              A lightweight requirements dependency graph in plain Markdown with three zoom layers. Use it by itself for specs and documents, or get it embedded inside the Agent Framework.
+              A lightweight requirements dependency graph in plain Markdown with a brownfield <code>EXTRACT</code> on-ramp and three zoom layers. Use it on its own for existing repos, RFPs, and specs, or get it embedded inside the Agent Framework.
             </p>
             <ul class="check-list">
+              <li>Start from an existing repo, RFP, schema, or meeting notes with <code>EXTRACT</code> to draft a cited, lint-verified brief before authoring</li>
               <li>Edit any requirement and run <code>--impact</code> to find every downstream path and rule</li>
               <li>Unknowns are marked <code>Not supplied:</code> so agents ask instead of inventing</li>
               <li>Export a bundled technical spec or publish clean prose for Word &amp; Google Docs</li>
-              <li>Works for software systems, technical proposals, policies, and early product specs</li>
             </ul>
             <div class="card-foot">
               <a href="/blueprints/">Overview &amp; 15-Second Demo →</a>
@@ -365,7 +375,7 @@
           <article class="card card--interactive">
             <div class="card-meta">
               <span class="badge badge--amber">The Engine · Multi-Harness Framework</span>
-              <span>v0.6.0</span>
+              <span>v0.7.0</span>
             </div>
             <div class="card-visual">
               <svg class="diagram-svg" viewBox="0 0 440 88" role="img" aria-label="Mini diagram of Spec, Plan, Build, a blind isolation wall, Review, and Merge">
@@ -413,7 +423,7 @@
             </div>
             <h3>Riftspec Agent Framework</h3>
             <p>
-              Turns blueprint changes into planned, test-driven, and independently verified code across both local models and cloud coding tools. Riftspec Blueprints comes embedded — no separate install needed.
+              Turns blueprint changes into planned, test-driven, and independently verified code across both local models and cloud coding tools. Riftspec Blueprints v0.6.0 comes embedded — no separate install needed.
             </p>
             <ul class="check-list">
               <li>Keeps always-on rules compact (~3.4k tokens, capped under 5k) and loads sharded stage guides only on trigger</li>
@@ -447,7 +457,7 @@
                 <button class="picker-btn" type="button" data-lp-task="small" aria-pressed="false">1–2 file fix</button>
                 <button class="picker-btn" type="button" data-lp-task="quick" aria-pressed="false">3–6 file fix</button>
                 <button class="picker-btn is-active" type="button" data-lp-task="planned" aria-pressed="true">Multi-session feature</button>
-                <button class="picker-btn" type="button" data-lp-task="doc" aria-pressed="false">Proposal / RFP / Policy</button>
+                <button class="picker-btn" type="button" data-lp-task="doc" aria-pressed="false">Brownfield spec / RFP / Policy</button>
               </div>
             </div>
 
@@ -505,17 +515,17 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Getting Started</div>
-          <h2>Pick one path and start in two minutes</h2>
-          <p class="muted">Requires Node.js 20+ (22+ for blueprint linting) and Git, with no <code>npm install</code>. You never need to install both: <strong>Blueprints</strong> works on its own, and <strong>Agent Framework</strong> already includes Blueprints embedded.</p>
+          <h2>Try it on one repo or RFP in five minutes</h2>
+          <p class="muted">Requires Node.js 20+ (22+ for blueprint linting) and Git, with zero <code>npm install</code> and zero lock-in. You never need to install both: try standalone <strong>Blueprints</strong> on one existing repo or RFP first, or install <strong>Agent Framework</strong> (which already embeds Blueprints v0.6.0).</p>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <div class="card-meta">
-              <span class="badge badge--amber">Full Workflow · Blueprints Embedded</span>
+              <span class="badge badge--amber">Full Workflow · Blueprints v0.6.0 Embedded</span>
             </div>
             <h3>Start with Agent Framework</h3>
-            <p>Clone the repo, run the checklist to install into your CLI tool(s), then open any project and ask your agent to bootstrap or plan a feature.</p>
+            <p>Clone the repo, run the checklist to install into your CLI tool(s), then open any project and ask your agent to extract, bootstrap, or plan a feature.</p>
             <div class="code-block">
               <pre><code>git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
 cd riftspec-agent-framework
@@ -530,16 +540,16 @@ node scripts/distribute.mjs</code></pre>
 
           <div class="card">
             <div class="card-meta">
-              <span class="badge">Standalone · Specs &amp; Docs Only</span>
+              <span class="badge">Standalone · 5-Min Try-It · Zero Lock-In</span>
             </div>
             <h3>Use Blueprints by itself</h3>
-            <p>Want living specs, <code>--impact</code> tracing, and clean Word/Google Docs publishing without the full coding workflow? Copy the skill folder into your agent.</p>
+            <p>Want to test Riftspec on one existing repository, RFP, or policy doc before changing your coding workflow? Drop the skill folder into your agent to run <code>EXTRACT</code>, trace edits with <code>--impact</code>, and publish Word/Google Docs prose.</p>
             <div class="code-block">
               <pre><code>git clone https://github.com/TylerJPresley/riftspec-blueprints.git
 mkdir -p ~/.claude/skills
 cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></pre>
             </div>
-            <p class="tech-note">Ask your agent: <em>"Use the Riftspec Blueprints skill. Walk me through Vision one topic at a time and park open questions in questions.md."</em></p>
+            <p class="tech-note">Ask your agent on any existing repo or RFP: <em>"Use the Riftspec Blueprints skill (EXTRACT). Inventory this repo and docs/, draft a cited Intent Extraction Brief, lint it, and walk me through the Owner Triage Queue."</em></p>
             <div class="card-foot">
               <a href="/blueprints/#install">Standalone prompts &amp; lint →</a>
               <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" target="_blank" rel="noopener">Full README on GitHub</a>
@@ -598,6 +608,6 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=15"></script>
+  <script src="/assets/site.js?v=16"></script>
 </body>
 </html>
