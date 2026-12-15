@@ -223,8 +223,8 @@
           badge: "LIGHT ON-RAMP",
           badgeTone: "green",
           spec: { pct: 90, text: "Clear · 1-page Vision + gaps", tone: "green" },
-          context: { pct: 88, text: "Open · ~5k Ring 1", tone: "green" },
-          trust: { pct: 88, text: "Strong · Small Work / spike/*", tone: "green" },
+          context: { pct: 91, text: "Open · ~3.4k Ring 1", tone: "green" },
+          trust: { pct: 88, text: "Strong · Small / Quick / spike/*", tone: "green" },
           speaker: "architect>",
           log: "\"Found 2 Not supplied: limits in rsb-vision.md—confirm before planning?\"",
         },
@@ -243,7 +243,7 @@
           badge: "VERIFIED PASS",
           badgeTone: "green",
           spec: { pct: 94, text: "High · living spec synced", tone: "green" },
-          context: { pct: 84, text: "Open · ~5k Ring 1, no bloat", tone: "green" },
+          context: { pct: 88, text: "Open · ~3.4k Ring 1, no bloat", tone: "green" },
           trust: { pct: 94, text: "Verified · cold review PASS", tone: "green" },
           speaker: "reviewer>",
           log: "\"Cold diff matches vision-3.2, tests intact, scope clean — PASS (awaiting merge).\"",
@@ -1023,7 +1023,7 @@
       "2": {
         badge: "RING 2 · METADATA ONLY AT STARTUP",
         tone: "accent",
-        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.4.0). Bodies load only when triggered.",
+        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.5.0). Bodies load only when triggered.",
       },
       "3": {
         badge: "RING 3 · 0 TOKENS UNTIL INVOKED",

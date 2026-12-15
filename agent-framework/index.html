@@ -35,7 +35,7 @@
     "name": "Riftspec Agent Framework",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.5.0",
+    "softwareVersion": "0.6.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/agent-framework/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
@@ -73,7 +73,7 @@
     <div class="hero hero--split">
       <div class="wrap hero-split">
         <div class="hero-copy">
-          <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.5.0 · Public Beta</span>
+          <span class="eyebrow eyebrow--amber">Riftspec Agent Framework · v0.6.0 · Public Beta</span>
           <h1>Reliable, verifiable engineering practices for every AI coding tool you use.</h1>
           <p class="lead">
             Keep local and cloud coding agents on plan without bloated prompt files. <strong>Riftspec Agent Framework</strong> pairs compact always-on rules, embedded Riftspec Blueprints, isolated specialist roles, and zero-dependency scripts that verify your tests, scope, and policies hold up before merging.
@@ -163,7 +163,7 @@
               <div class="art-foot"><span>spike/* isolated</span><span>Small · Planned</span></div>
             </div>
             <h3>Right-sized lanes: Spike, Small, Planned</h3>
-            <p>Test new ideas freely on throwaway <code>spike/*</code> branches, which <code>push.mjs</code> mechanically blocks from pushing to a remote. Use Small Work for quick fixes to one or two files, or follow the full 5-stage process for complex features.</p>
+            <p>Test new ideas freely on throwaway <code>spike/*</code> branches (blocked from pushing by <code>push.mjs</code>), use Small Work for 1–2 file edits, Quick Change for bounded 3–6 file bugfixes or refactors, or the full 5-stage process for architectural features.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -415,11 +415,11 @@
         <div class="section-head">
           <div class="section-label">Progressive Context</div>
           <h2>Three rings that keep context small</h2>
-          <p class="muted">Always-on instructions stay around 5,000 tokens so models remain focused. Detailed guides, templates, and scripts load only when needed for a stage.</p>
+          <p class="muted">Always-on instructions stay around 3,400 tokens (mechanically capped under 5,000) so models remain focused. Sharded stage guides, templates, and scripts load only when needed for a stage.</p>
         </div>
 
         <div class="diagram-frame">
-          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 184" role="img" aria-label="Context window comparison bar showing monolithic prompt packs consuming most of the context every turn versus Riftspec Agent Framework loading roughly 5k tokens always-on so most of the window stays free for code">
+          <svg class="diagram-svg diagram-desktop" viewBox="0 0 980 184" role="img" aria-label="Context window comparison bar showing monolithic prompt packs consuming most of the context every turn versus Riftspec Agent Framework loading roughly 3.4k tokens always-on so most of the window stays free for code">
             <text x="20" y="24" class="svg-mono" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--text-faint)">CONTEXT WINDOW BUDGET PER TURN</text>
 
             <!-- Row 1: Monolithic prompt pack -->
@@ -433,7 +433,7 @@
             <text x="20" y="124" font-size="13" font-weight="700" fill="var(--text)">Riftspec Agent Framework · 3-Ring Progressive Context</text>
             <rect x="20" y="134" width="940" height="34" rx="8" fill="var(--bg-code)" stroke="var(--border-strong)"/>
             <rect x="20" y="134" width="144" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.4"/>
-            <text x="92" y="155" class="svg-mono" font-size="11" font-weight="700" fill="var(--amber)" text-anchor="middle">~5k · Ring 1</text>
+            <text x="92" y="155" class="svg-mono" font-size="11" font-weight="700" fill="var(--amber)" text-anchor="middle">~3.4k · Ring 1</text>
 
             <rect x="170" y="134" width="152" height="34" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-dasharray="4 3"/>
             <text x="246" y="155" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent)" text-anchor="middle">Ring 2 on trigger</text>
@@ -451,14 +451,14 @@
             <div>
               <div class="m-bar-label">Riftspec Agent Framework · 3-Ring Progressive Context</div>
               <div class="m-bar-track"><div class="m-bar-fill--r1"></div><div class="m-bar-fill--r2"></div><div class="m-bar-fill--free"></div></div>
-              <div class="m-bar-note">~5k Ring 1 + Ring 2 on trigger · Ring 3 on demand (0% idle) · Most of the window stays free for code</div>
+              <div class="m-bar-note">~3.4k Ring 1 + Ring 2 on trigger · Sharded Ring 3 on demand (0% idle) · Most of the window stays free for code</div>
             </div>
           </div>
         </div>
 
         <div class="rings-layout" data-ring-inspector>
           <div class="diagram-frame">
-            <svg class="diagram-svg" viewBox="0 0 360 360" role="img" aria-label="Interactive concentric three-ring context diagram showing Ring 1 always-on core (~5k tokens), Ring 2 triggered specialists and skills, and Ring 3 on-demand scripts and deep docs">
+            <svg class="diagram-svg" viewBox="0 0 360 360" role="img" aria-label="Interactive concentric three-ring context diagram showing Ring 1 always-on core (~3.4k tokens), Ring 2 triggered specialists and skills, and Ring 3 on-demand scripts and sharded stage docs">
               <!-- Ring 3 outer -->
               <circle cx="180" cy="180" r="166" fill="var(--bg-code)" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 4" class="ring-hit" data-ring-pick="3" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Ring 3 On-Demand"/>
               <text x="180" y="49" class="svg-mono" font-size="10" font-weight="700" fill="var(--green)" text-anchor="middle" pointer-events="none">RING 3 · ON-DEMAND (0%)</text>
@@ -473,7 +473,7 @@
               <circle cx="180" cy="208" r="64" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" class="ring-hit is-selected" data-ring-pick="1" tabindex="0" role="button" aria-pressed="true" aria-label="Inspect Ring 1 Core"/>
               <text x="180" y="197" class="svg-mono" font-size="10.5" font-weight="700" fill="var(--amber)" text-anchor="middle" pointer-events="none">RING 1 CORE</text>
               <text x="180" y="216" font-size="13.5" font-weight="700" fill="var(--text)" text-anchor="middle" pointer-events="none">Always-On</text>
-              <text x="180" y="233" class="svg-mono" font-size="10.5" fill="var(--text-muted)" text-anchor="middle" pointer-events="none">~5k tokens</text>
+              <text x="180" y="233" class="svg-mono" font-size="10.5" fill="var(--text-muted)" text-anchor="middle" pointer-events="none">~3.4k tokens</text>
 
               <!-- Bottom label inside Ring 3 -->
               <text x="180" y="320" class="svg-mono" font-size="10" fill="var(--text-faint)" text-anchor="middle" pointer-events="none">Click any ring to inspect</text>
@@ -493,13 +493,13 @@
                 <tbody>
                   <tr class="ring-row is-selected" data-ring-row="1" tabindex="0" role="button" aria-pressed="true">
                     <td><strong>Ring 1 · Always-On</strong></td>
-                    <td>Every session (~5k tokens)</td>
+                    <td>Every session (~3.4k tokens)</td>
                     <td>A single shared rule file covering scope safety, guided-tour discovery pacing (one topic at a time, parking open blanks in <code>questions.md</code> and unscheduled items in <code>_internal/backlog.md</code>), concise replies, and triggers that load deeper guides only when needed.</td>
                   </tr>
                   <tr class="ring-row" data-ring-row="2" tabindex="0" role="button" aria-pressed="false">
                     <td><strong>Ring 2 · Triggered</strong></td>
                     <td>Names at startup; details on demand</td>
-                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.4.0.</td>
+                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints v0.5.0.</td>
                   </tr>
                   <tr class="ring-row" data-ring-row="3" tabindex="0" role="button" aria-pressed="false">
                     <td><strong>Ring 3 · On-Demand</strong></td>
@@ -689,7 +689,7 @@
         <div class="card">
           <h3>Honest trade-offs to weigh</h3>
           <ul class="check-list check-list--pair" style="margin-bottom:0;">
-            <li>Multi-agent Planned Work adds extra model steps and some delay compared to freehand prompting; use <code>spike/*</code> or <strong>Small Work</strong> when full staging is not needed.</li>
+            <li>Multi-agent Planned Work adds extra model steps and some delay compared to freehand prompting; use <code>spike/*</code>, <strong>Small Work</strong>, or <strong>Quick Change</strong> when full staging is not needed.</li>
             <li>Deterministic gates depend on your <code>.criteria</code> and test assertions (<code>--check</code> flags static-only criteria early, but human judgment is still important).</li>
           </ul>
         </div>
@@ -731,7 +731,7 @@ node gate.mjs</code></pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>Riftspec Agent Framework v0.5.0 · Public Beta · MIT License · Node.js 20+ (22+ for blueprints)</div>
+      <div>Riftspec Agent Framework v0.6.0 · Public Beta · MIT License · Node.js 20+ (22+ for blueprints)</div>
       <div class="footer-links">
         <a href="/">Riftspec Home</a>
         <a href="/blueprints/">Blueprints</a>
@@ -742,6 +742,6 @@ node gate.mjs</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=11"></script>
+  <script src="/assets/site.js?v=12"></script>
 </body>
 </html>
