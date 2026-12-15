@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,8 +81,8 @@
             <strong>Riftspec</strong> pairs plain-Markdown living specs with small local check scripts so AI coding agents stop drifting, guessing missing requirements, and grading their own work. Everything runs as plain files in your repo under MIT Public Beta, with no daemon or tool lock-in.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#projects">Explore the Two Tools ↓</a>
-            <a class="btn" href="#industry">Why Agents Drift</a>
+            <a class="btn btn-primary" href="#getting-started">Get Started ↓</a>
+            <a class="btn" href="#projects">Explore the Two Tools</a>
           </div>
           <p class="trust-strip" aria-label="Non-invasive design highlights">
             <span>Not invasive</span>
@@ -233,7 +233,7 @@
       </div>
     </section>
 
-    <section id="thesis" class="section--alt">
+    <section id="thesis">
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">How Riftspec Sees Agentic Development</div>
@@ -347,7 +347,7 @@
             </div>
             <h3>Riftspec Blueprints</h3>
             <p>
-              A lightweight requirements dependency graph in plain Markdown with three zoom layers. Every fact has one home, and changes trace mechanically downstream.
+              A lightweight requirements dependency graph in plain Markdown with three zoom layers. Use it by itself for specs and documents, or get it embedded inside the Agent Framework.
             </p>
             <ul class="check-list">
               <li>Edit any requirement and run <code>--impact</code> to find every downstream path and rule</li>
@@ -413,7 +413,7 @@
             </div>
             <h3>Riftspec Agent Framework</h3>
             <p>
-              Turns blueprint changes into planned, test-driven, and independently verified code across both local models and cloud coding tools. Riftspec Blueprints comes included.
+              Turns blueprint changes into planned, test-driven, and independently verified code across both local models and cloud coding tools. Riftspec Blueprints comes embedded — no separate install needed.
             </p>
             <ul class="check-list">
               <li>Keeps always-on rules compact (~3.4k tokens, capped under 5k) and loads sharded stage guides only on trigger</li>
@@ -445,6 +445,7 @@
                 <button class="picker-btn" type="button" data-lp-task="script" aria-pressed="false">Quick 1-off script</button>
                 <button class="picker-btn" type="button" data-lp-task="spike" aria-pressed="false">Throwaway prototype</button>
                 <button class="picker-btn" type="button" data-lp-task="small" aria-pressed="false">1–2 file fix</button>
+                <button class="picker-btn" type="button" data-lp-task="quick" aria-pressed="false">3–6 file fix</button>
                 <button class="picker-btn is-active" type="button" data-lp-task="planned" aria-pressed="true">Multi-session feature</button>
                 <button class="picker-btn" type="button" data-lp-task="doc" aria-pressed="false">Proposal / RFP / Policy</button>
               </div>
@@ -500,7 +501,55 @@
       </div>
     </section>
 
-    <section id="feedback" class="section--alt">
+    <section id="getting-started" class="section--action">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Getting Started</div>
+          <h2>Pick one path and start in two minutes</h2>
+          <p class="muted">Requires Node.js 20+ (22+ for blueprint linting) and Git, with no <code>npm install</code>. You never need to install both: <strong>Blueprints</strong> works on its own, and <strong>Agent Framework</strong> already includes Blueprints embedded.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-meta">
+              <span class="badge badge--amber">Full Workflow · Blueprints Embedded</span>
+            </div>
+            <h3>Start with Agent Framework</h3>
+            <p>Clone the repo, run the checklist to install into your CLI tool(s), then open any project and ask your agent to bootstrap or plan a feature.</p>
+            <div class="code-block">
+              <pre><code>git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
+cd riftspec-agent-framework
+node scripts/distribute.mjs</code></pre>
+            </div>
+            <p class="tech-note">Open your repo in <code>claude</code>, <code>kiro</code>, <code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>gemini</code>, <code>codex</code>, or <code>hermes</code> — Riftspec loads automatically. Re-run <code>distribute.mjs</code> and uncheck a tool anytime to uninstall cleanly.</p>
+            <div class="card-foot">
+              <a href="/agent-framework/#install">Extended setup &amp; prompts →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-agent-framework#readme" target="_blank" rel="noopener">Full README on GitHub</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-meta">
+              <span class="badge">Standalone · Specs &amp; Docs Only</span>
+            </div>
+            <h3>Use Blueprints by itself</h3>
+            <p>Want living specs, <code>--impact</code> tracing, and clean Word/Google Docs publishing without the full coding workflow? Copy the skill folder into your agent.</p>
+            <div class="code-block">
+              <pre><code>git clone https://github.com/TylerJPresley/riftspec-blueprints.git
+mkdir -p ~/.claude/skills
+cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></pre>
+            </div>
+            <p class="tech-note">Ask your agent: <em>"Use the Riftspec Blueprints skill. Walk me through Vision one topic at a time and park open questions in questions.md."</em></p>
+            <div class="card-foot">
+              <a href="/blueprints/#install">Standalone prompts &amp; lint →</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" target="_blank" rel="noopener">Full README on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback">
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Public Beta · Looking for Feedback</div>
@@ -549,6 +598,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=12"></script>
+  <script src="/assets/site.js?v=14"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/blueprints/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -162,7 +162,7 @@
               <div class="art-foot"><span>open gap flagged</span><span>never guessed</span></div>
             </div>
             <h3>No silent guessing</h3>
-            <p>Unsettled facts are marked <code>Not supplied:</code> and parked in <code>questions.md</code>. During discovery, agents walk through one topic at a time instead of guessing answers or dumping a 30-question wall of text.</p>
+            <p>Unsettled facts are marked <code>Not supplied:</code> and parked in tagged <code>questions.md</code> rows (separating Owner-only facts and security blanks from routine Layer 3 defaults). During discovery, agents confirm a brownfield <code>### Verified Baseline</code> from existing code first, compare 2–3 structural approaches before locking Layer 2, and walk through one topic at a time instead of guessing or dumping a 30-question wall of text.</p>
           </div>
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
@@ -589,18 +589,18 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
       </div>
     </section>
 
-    <section id="install">
+    <section id="install" class="section--action">
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Install &amp; Usage</div>
-          <h2>Try Riftspec Blueprints in two minutes</h2>
-          <p class="muted">Requires Node.js 22+ for the lint and CLI scripts; plain Markdown blueprints require nothing.</p>
+          <h2>Try Riftspec Blueprints in three steps</h2>
+          <p class="muted">Requires Node.js 22+ for the lint and CLI scripts; plain Markdown blueprints require nothing. Already installing <a href="/agent-framework/#install">Riftspec Agent Framework</a>? Blueprints is included — no separate install needed.</p>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <h3>Install as an agent skill</h3>
-            <p>Clone the repository and copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (such as <code>~/.claude/skills/</code> or <code>.agents/skills/</code>).</p>
+            <h3>1. Install as an agent skill</h3>
+            <p>Clone the repository and copy <code>skills/riftspec-blueprints/</code> into any agent's skills folder (such as <code>~/.claude/skills/</code> or <code>.agents/skills/</code>), or use the embedded copy inside <a href="/agent-framework/">Riftspec Agent Framework</a> (where <code>BUILD</code> hands off cleanly to Stage 2–5 planning and verification).</p>
             <div class="code-block">
               <pre><code>git clone https://github.com/TylerJPresley/riftspec-blueprints.git
 mkdir -p ~/.claude/skills
@@ -609,14 +609,27 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
           </div>
 
           <div class="card">
-            <h3>Starter prompts for your agent</h3>
-            <p>Once installed, ask your agent to walk through one topic at a time (parking open blanks in <code>questions.md</code>) or publish clean prose:</p>
+            <h3>2. Paste a starter prompt</h3>
+            <p>Open your project folder in your agent and walk through one topic at a time (parking open blanks in <code>questions.md</code>) or publish clean prose:</p>
             <blockquote class="prompt-quote">
               Use the Riftspec Blueprints skill. I am building a [subject]. Walk me through Vision one topic at a time, park open blanks in questions.md, and confirm before moving to the next layer.
             </blockquote>
             <blockquote class="prompt-quote">
               Use the Riftspec Blueprints skill (PUBLISH) to turn docs/blueprints/ into a clean, prose-first technical document ready to paste into Word or Google Docs.
             </blockquote>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.35rem;">
+          <h3>3. Lint &amp; trace changes</h3>
+          <p>Run the zero-dependency linter anytime to check structure, list open <code>Not supplied:</code> blanks, or trace downstream impact when a requirement changes:</p>
+          <div class="code-block">
+            <pre><code>node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/</code></pre>
+          </div>
+          <div class="card-foot">
+            <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" target="_blank" rel="noopener">Read the full Blueprints README on GitHub →</a>
+            <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" target="_blank" rel="noopener">Linter &amp; --impact reference</a>
           </div>
         </div>
       </div>
@@ -636,6 +649,6 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/</code></p
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=12"></script>
+  <script src="/assets/site.js?v=14"></script>
 </body>
 </html>

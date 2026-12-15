@@ -2,6 +2,7 @@
   --bg: #0a0e14;
   --bg-elev: #101620;
   --bg-card: #121925;
+  --bg-action: #0e1520;
   --bg-code: #0c1119;
   --border: #1e293b;
   --border-strong: #334155;
@@ -34,6 +35,7 @@
   --bg: #f8fafc;
   --bg-elev: #ffffff;
   --bg-card: #ffffff;
+  --bg-action: #eef4fa;
   --bg-code: #f1f5f9;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
@@ -1298,6 +1300,10 @@ tr:last-child td {
   margin-bottom: 1rem;
 }
 
+[data-lane-sim] .sim-days {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .sim-day-btn {
   padding: 0.45rem 0.5rem;
   border-radius: var(--radius-sm);
@@ -1752,9 +1758,14 @@ tr:last-child td {
   font-size: 0.94rem;
 }
 
-/* Editorial Manifesto Rows */
-.section--alt {
-  background: var(--bg-elev);
+/* Intentional Action Band (Getting Started / Install across all pages) */
+.section--action {
+  background: var(--bg-action);
+  border-top: 1px solid var(--accent-border);
+}
+
+.section--action .card {
+  border-color: var(--border-strong);
 }
 
 .manifesto-list {

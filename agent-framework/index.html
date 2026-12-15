@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://riftspec.com/agent-framework/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script>try{const t=localStorage.getItem("riftspec-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch{}</script>
-  <link rel="stylesheet" href="/assets/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/agent-framework/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
-    "description": "Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 8 specialist roles, Spike/Small/Planned lanes, and deterministic Node.js verification scripts."
+    "description": "Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 8 specialist roles, Spike/Small/Quick/Planned lanes, and deterministic Node.js verification scripts."
   }
   </script>
 </head>
@@ -97,8 +97,9 @@
           </div>
 
           <div class="sim-days" role="group" aria-label="Work lane">
-            <button class="sim-day-btn" type="button" data-lane-btn="spike" aria-pressed="false">Spike (spike/*)</button>
+            <button class="sim-day-btn" type="button" data-lane-btn="spike" aria-pressed="false">Spike</button>
             <button class="sim-day-btn" type="button" data-lane-btn="small" aria-pressed="false">Small Work</button>
+            <button class="sim-day-btn" type="button" data-lane-btn="quick" aria-pressed="false">Quick Change</button>
             <button class="sim-day-btn is-active" type="button" data-lane-btn="planned" aria-pressed="true">Planned Work</button>
           </div>
 
@@ -111,7 +112,7 @@
             <dl class="sim-kv-list">
               <div class="sim-kv">
                 <dt>Best For</dt>
-                <dd data-lane-fit>Features spanning files, sessions, blueprints, or team compliance policies</dd>
+                <dd data-lane-fit>Features spanning &gt;6 files, new architecture, blueprints, permissions, or team compliance policies</dd>
               </div>
               <div class="sim-kv">
                 <dt>Roles</dt>
@@ -119,13 +120,13 @@
               </div>
               <div class="sim-kv">
                 <dt>Guardrail</dt>
-                <dd data-lane-guard>verify-plan.mjs enforces branch-sync, scope-sync, drift nudge &amp; cold PASS</dd>
+                <dd data-lane-guard>verify-plan.mjs enforces branch/scope-sync, Reviewed Commit freshness, Evidence Quality &amp; auto test-diff.mjs</dd>
               </div>
             </dl>
 
             <div class="sim-terminal">
               <span class="sim-prompt" data-lane-speaker>verify-plan.mjs&gt;</span>
-              <span data-lane-log>PASS branch-sync · PASS scope-sync · PASS review-verdict (4/4 criteria).</span>
+              <span data-lane-log>PASS branch-sync · PASS scope-sync · PASS test-diff · PASS review-verdict (4/4 criteria).</span>
             </div>
           </div>
           <p class="sim-hint">Switch lanes to see how ceremony scales from throwaway spikes to full review.</p>
@@ -144,7 +145,7 @@
         <div class="grid-3">
           <div class="card">
             <div class="artifact-box" aria-hidden="true">
-              <div class="art-head"><span>LOCAL &amp; OPEN HARNESSES</span><span class="art-tag art-tag--accent">~5K CORE</span></div>
+              <div class="art-head"><span>LOCAL &amp; OPEN HARNESSES</span><span class="art-tag art-tag--accent">~3.4K CORE</span></div>
               <div class="art-pills">
                 <span class="art-pill">Pi</span>
                 <span class="art-pill">OpenCode</span>
@@ -160,9 +161,9 @@
             <div class="artifact-box" aria-hidden="true">
               <div class="art-head"><span>push.mjs · SPIKE GUARD</span><span class="art-tag art-tag--amber">BLOCKED</span></div>
               <div class="art-code-line art-code-line--amber">push: REFUSED [spike] throwaway branch</div>
-              <div class="art-foot"><span>spike/* isolated</span><span>Small · Planned</span></div>
+              <div class="art-foot"><span>spike/* isolated</span><span>Small · Quick · Planned</span></div>
             </div>
-            <h3>Right-sized lanes: Spike, Small, Planned</h3>
+            <h3>Right-sized lanes: Spike, Small, Quick, Planned</h3>
             <p>Test new ideas freely on throwaway <code>spike/*</code> branches (blocked from pushing by <code>push.mjs</code>), use Small Work for 1–2 file edits, Quick Change for bounded 3–6 file bugfixes or refactors, or the full 5-stage process for architectural features.</p>
           </div>
           <div class="card">
@@ -176,7 +177,7 @@
               <div class="art-foot"><span>standalone Node.js</span><span>saved in _internal/</span></div>
             </div>
             <h3>Scripts check; models decide</h3>
-            <p>Branch-sync checks, file scope checks, blueprint-drift nudges, weak-criteria warnings, test-diff audits, and security checks all run in zero-dependency Node.js scripts and stay saved on disk.</p>
+            <p>Branch-sync, file scope, <code>Reviewed Commit:</code> freshness, <code>Evidence Quality</code> / <code>NOT VERIFIED</code> disclosures, polyglot test-weakening audits, security scans, and <code>PreToolUse</code> secret/git guards (<code>hook-helper.mjs guard</code>, deployed natively on Kiro and wireable on other harnesses) all run in zero-dependency Node.js scripts.</p>
           </div>
         </div>
       </div>
@@ -504,15 +505,15 @@
                   <tr class="ring-row" data-ring-row="3" tabindex="0" role="button" aria-pressed="false">
                     <td><strong>Ring 3 · On-Demand</strong></td>
                     <td>Zero tokens until invoked</td>
-                    <td>Full lifecycle guides, starter templates, security checklists, and zero-dependency Node.js verification scripts.</td>
+                    <td>Sharded per-stage lifecycle guides (<code>stage-1</code>..<code>stage-5</code>), starter templates, security checklists, and zero-dependency Node.js verification scripts (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>worktree.mjs</code>, <code>hook-helper.mjs</code>).</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="ring-detail" aria-live="polite" aria-atomic="true">
-              <span class="sim-pill sim-pill--amber" data-ring-badge>RING 1 · ~5K TOKENS</span>
-              <p data-ring-desc>Plain file on disk: <code>templates/AGENTS.md</code> → appended inside a fenced <code>&lt;!-- RIFTSPEC:START --&gt;</code> block in your tool's root rules file (or <code>steering/riftspec.md</code> for Kiro). Zero background code—just Markdown rules.</p>
+              <span class="sim-pill sim-pill--amber" data-ring-badge>RING 1 · ~3.4K TOKENS (&lt; 5K CAP)</span>
+              <p data-ring-desc>Plain file on disk: <code>templates/AGENTS.md</code> → appended inside a fenced <code>&lt;!-- RIFTSPEC:START --&gt;</code> block in your tool's root rules file (or <code>steering/riftspec.md</code> for Kiro), mechanically capped under 5,000 tokens by <code>steering-lint.mjs</code>. Zero background code—just Markdown rules.</p>
             </div>
           </div>
         </div>
@@ -536,12 +537,12 @@
           <div class="card">
             <h3>Hard feature scope &amp; drift checks</h3>
             <p>Each planned feature lists which files it can change. Before review ends, a deterministic script verifies the git diff against the plan, flags static-only acceptance criteria on <code>--check</code>, and nudges you if code changes without touching <code>docs/blueprints/</code>.</p>
-            <p class="tech-note">Enforced by <code>verify-plan.mjs</code> (<code>scope-sync</code>, <code>INFO blueprint-drift</code>, and <code>WARN criteria-strength</code>).</p>
+            <p class="tech-note">Checked by <code>verify-plan.mjs</code> (enforced <code>scope-sync</code>, plus advisory <code>INFO blueprint-drift</code> and <code>WARN criteria-strength</code>).</p>
           </div>
           <div class="card">
             <h3>Isolated worktrees &amp; human PR approval</h3>
-            <p>Keep parallel features in sibling git worktrees so active working trees never collide. You can also set any repo to PR-only mode, so agents push feature branches with review evidence and wait for a human to merge.</p>
-            <p class="tech-note">Set <code>Worktrees: recommended | required</code> and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code>.</p>
+            <p>Provision sibling git worktrees via <code>worktree.mjs</code> (automatically symlinking <code>_internal/</code> to your primary checkout and flagging runtime isolation hazards), or set any repo to PR-only mode so agents push feature branches with review evidence and wait for human approval.</p>
+            <p class="tech-note">Set <code>Worktrees: recommended | required</code> and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code>; export durable lessons to git-tracked <code>docs/solutions/</code> via <code>lessons.mjs export-solution</code>.</p>
           </div>
         </div>
       </div>
@@ -683,7 +684,7 @@
               </dl>
             </div>
           </div>
-          <p class="tech-note" style="margin-top:1rem;margin-bottom:0;"><strong>Install tiers:</strong> Kiro (plus native <code>agentSpawn</code> hook), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini, Codex, and Hermes install root rules + skills (Hermes uses <code>delegate_task</code> when available, while Codex and Gemini run scripts and report <code>UNVERIFIED</code> if no subagent tool is present).</p>
+          <p class="tech-note" style="margin-top:1rem;margin-bottom:0;"><strong>Install tiers:</strong> Kiro (plus native <code>SessionStart</code> and <code>PreToolUse</code> hooks), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini, Codex, and Hermes install root rules + skills (Hermes uses <code>delegate_task</code> when available, while Codex and Gemini run scripts and report <code>UNVERIFIED</code> if no subagent tool is present).</p>
         </div>
 
         <div class="card">
@@ -696,7 +697,7 @@
       </div>
     </section>
 
-    <section id="install">
+    <section id="install" class="section--action">
       <div class="wrap">
         <div class="section-head">
           <div class="section-label">Install &amp; Verify</div>
@@ -717,12 +718,42 @@ node scripts/distribute.mjs --dry-run</code></pre>
 
           <div class="card">
             <h3>2. Deploy &amp; verify</h3>
-            <p>Choose your harnesses from the checklist, then check for zero drift or run the full unit-test gate at any time.</p>
+            <p>Choose your harnesses from the checklist (<code>Space</code> to toggle, <code>Enter</code> to install), then verify zero drift or run the full unit-test gate anytime.</p>
             <div class="code-block">
               <pre><code>node scripts/distribute.mjs
 node scripts/distribute.mjs --check
 node gate.mjs</code></pre>
             </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.35rem;">
+          <h3>3. Open a project &amp; paste your first prompt</h3>
+          <p>Move into any new or existing repo, launch your CLI tool (<code>claude</code>, <code>kiro</code>, <code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>gemini</code>, <code>codex</code>, or <code>hermes</code>), and steer it in plain English:</p>
+          <div class="grid-3" style="margin-top:0.85rem;">
+            <div>
+              <strong style="font-size:0.88rem;">New project</strong>
+              <blockquote class="prompt-quote">
+                Start a Riftspec Blueprint in docs/blueprints/ for [idea]. Walk me through Vision one topic at a time and park open questions in questions.md.
+              </blockquote>
+            </div>
+            <div>
+              <strong style="font-size:0.88rem;">Existing repo</strong>
+              <blockquote class="prompt-quote">
+                Bootstrap Riftspec in this repo (AGENTS.md, CONTRIBUTING.md, gate.mjs) and draft a verified baseline from the current codebase.
+              </blockquote>
+            </div>
+            <div>
+              <strong style="font-size:0.88rem;">Build a feature</strong>
+              <blockquote class="prompt-quote">
+                Plan and build [feature]. Pin the plan and criteria first, wait for my sign-off, then build test-first and run cold review.
+              </blockquote>
+            </div>
+          </div>
+          <p class="tech-note" style="margin-top:1rem;margin-bottom:0;"><strong>Uninstall anytime:</strong> Re-run <code>node scripts/distribute.mjs</code> and uncheck your tool — only Riftspec's manifest-tracked files are removed.</p>
+          <div class="card-foot">
+            <a href="https://github.com/TylerJPresley/riftspec-agent-framework#readme" target="_blank" rel="noopener">Read the full Agent Framework README on GitHub →</a>
+            <a href="/blueprints/#install">Looking for standalone Blueprints only?</a>
           </div>
         </div>
       </div>
@@ -742,6 +773,6 @@ node gate.mjs</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=12"></script>
+  <script src="/assets/site.js?v=14"></script>
 </body>
 </html>
