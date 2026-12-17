@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KW5PH42P');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Riftspec Webkit — Full DaisyUI v5 &amp; Obsidian Component Showcase</title>
+  <meta name="description" content="Complete interactive component showcase of Riftspec Webkit: all DaisyUI v5 component families paired with Layer 2 foundation primitives and the Layer 3 Obsidian dark/light theme." />
+  <meta property="og:title" content="Riftspec Webkit — Full DaisyUI v5 &amp; Obsidian Component Showcase" />
+  <meta property="og:description" content="Interactive DaisyUI v5 + Obsidian dark/light component catalog verified across 106 WCAG 2.1 AA + 1.4.11 contrast pairs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://riftspec.com/webkit/components.html" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://riftspec.com/webkit/components.html" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0e14" />
+  <script>
+    (() => {
+      const DARK = 'obsidian-dark', LIGHT = 'obsidian-light';
+      let mode = 'system';
+      try {
+        document.documentElement.setAttribute('data-hydrating', 'true');
+        const stored = localStorage.getItem('riftspec-v3-theme');
+        if (stored === 'light' || stored === LIGHT) mode = 'light';
+        else if (stored === 'dark' || stored === DARK) mode = 'dark';
+        if (localStorage.getItem('riftspec-v3-motion') === 'paused') {
+          document.documentElement.setAttribute('data-motion', 'paused');
+        }
+      } catch (_e) {}
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const active = mode === 'light' || (mode === 'system' && prefersLight) ? LIGHT : DARK;
+      document.documentElement.setAttribute('data-theme', active);
+      document.documentElement.style.colorScheme = active === LIGHT ? 'light' : 'dark';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
+    })();
+  </script>
+  <link href="./styles.css" rel="stylesheet" />
+</head>
+<body class="min-h-dvh bg-base-100 text-base-content antialiased selection:bg-primary/25 selection:text-base-content">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KW5PH42P"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="demo-toast-stack" class="toast toast-end toast-bottom z-50" aria-live="polite"></div>
+
+  <!-- Shared Riftspec Sticky Header -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <a href="/" class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold tracking-tight text-base-content">
+        <svg class="h-6 w-6 shrink-0" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 11.5L16 6l11 5.5L16 17 5 11.5Z" stroke="var(--color-primary)" stroke-width="1.85" stroke-linejoin="round" />
+          <path d="M5 16.5L16 22l11-5.5" stroke="var(--color-accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 21.5L16 27l11-5.5" stroke="var(--color-warning)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span translate="no" class="text-[1.02rem] font-semibold">Riftspec</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+        <a href="/" class="site-nav-link">Overview</a>
+        <a href="/blueprints/" class="site-nav-link">Blueprints</a>
+        <a href="/agent-framework/" class="site-nav-link">Agent Framework</a>
+        <a href="/webkit/" class="site-nav-link" aria-current="page">Webkit</a>
+        <a href="https://github.com/TylerJPresley/riftspec-webkit" class="site-nav-link gap-1.5" rel="noopener noreferrer" target="_blank">
+          <span>GitHub</span>
+          <svg class="h-3.5 w-3.5 opacity-70" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-1.5">
+        <button type="button" data-theme-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" aria-label="Switch to light theme" aria-pressed="false">
+          <svg data-icon-sun class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg data-icon-moon hidden class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content md:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" hidden class="mobile-nav-panel md:hidden">
+      <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
+        <a href="/" class="site-nav-link min-h-11">Overview</a>
+        <a href="/blueprints/" class="site-nav-link min-h-11">Blueprints</a>
+        <a href="/agent-framework/" class="site-nav-link min-h-11">Agent Framework</a>
+        <a href="/webkit/" class="site-nav-link min-h-11 font-semibold text-primary">← Webkit overview &amp; skills</a>
+        <div class="my-1 border-t border-base-300/60"></div>
+        <a href="#tokens" class="site-nav-link min-h-11">Tokens &amp; Typography</a>
+        <a href="#actions" class="site-nav-link min-h-11">Actions</a>
+        <a href="#display" class="site-nav-link min-h-11">Data Display</a>
+        <a href="#navigation" class="site-nav-link min-h-11">Navigation</a>
+        <a href="#feedback" class="site-nav-link min-h-11">Feedback</a>
+        <a href="#inputs" class="site-nav-link min-h-11">Data Input</a>
+        <a href="#layout" class="site-nav-link min-h-11">Layout &amp; Mockups</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Secondary component section jump strip -->
+  <div class="hidden border-b border-base-300/60 bg-base-200/70 md:block">
+    <nav aria-label="Component categories" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-2 text-xs" data-scrollspy-nav>
+      <div class="flex flex-wrap items-center gap-1">
+        <a href="/webkit/" class="site-nav-link min-h-11 md:min-h-8 text-xs font-semibold text-primary">← Webkit</a>
+        <a href="#tokens" aria-current="page" class="site-nav-link min-h-11 md:min-h-8 text-xs">Tokens</a>
+        <a href="#actions" class="site-nav-link min-h-11 md:min-h-8 text-xs">Actions</a>
+        <a href="#display" class="site-nav-link min-h-11 md:min-h-8 text-xs">Data Display</a>
+        <a href="#navigation" class="site-nav-link min-h-11 md:min-h-8 text-xs">Navigation</a>
+        <a href="#feedback" class="site-nav-link min-h-11 md:min-h-8 text-xs">Feedback</a>
+        <a href="#inputs" class="site-nav-link min-h-11 md:min-h-8 text-xs">Data Input</a>
+        <a href="#layout" class="site-nav-link min-h-11 md:min-h-8 text-xs">Layout</a>
+      </div>
+      <button type="button" data-motion-toggle aria-pressed="false" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-3 text-xs font-medium text-base-content">
+        <span data-motion-label>Pause motion</span>
+      </button>
+    </nav>
+  </div>
+
+  <main id="main" class="ui-editorial-main">
+    <!-- Hero Stage -->
+    <section id="top" class="ui-hero py-14 md:py-20">
+      <div class="relative z-10 mx-auto max-w-6xl px-5">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="min-w-0 lg:col-span-7">
+            <div class="mb-4 inline-flex items-center gap-2 font-mono text-xs text-primary">
+              <span class="ui-beacon" aria-hidden="true"></span>
+              <span translate="no">Riftspec Webkit v1.0.0 · Full DaisyUI v5 + Obsidian Dark &amp; Light</span>
+            </div>
+            <h1 class="ui-h1 text-base-content">Every DaisyUI v5 component, styled in Obsidian.</h1>
+          </div>
+          <div class="flex min-w-0 flex-col gap-4 lg:col-span-5">
+            <p class="ui-prose">
+              Full interactive showcase of DaisyUI v5 component families (Actions, Data Display, Navigation, Feedback, Data Input, and Layout) paired with Riftspec Webkit Layer 2 foundation guardrails and Layer 3 Obsidian tokens.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" data-open-dialog="demo-modal" class="btn btn-primary min-h-11 md:min-h-10 rounded-field px-5 font-semibold">
+                Open modal dialog
+              </button>
+              <button type="button" data-trigger-toast class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-field px-5 font-medium text-base-content">
+                Trigger toast
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-workbench mt-10 overflow-hidden">
+          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+            <div class="flex items-center gap-2 font-mono text-xs text-muted">
+              <span class="ui-beacon text-success" aria-hidden="true"></span>
+              <span>106/106 WCAG 2.1 AA + 1.4.11 contrast pairs verified · Zero CDN runtime</span>
+            </div>
+            <button type="button" data-copy-target="hero-cmd" aria-label="Copy Riftspec Webkit verify and test commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-3 font-mono text-xs text-base-content">
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <div class="min-w-0 p-4 sm:p-5">
+            <div class="ui-code-well min-w-0 overflow-x-auto p-4 font-mono text-xs leading-6">
+              <pre id="hero-cmd"><span class="tok-comment"># Verify contrast, lockfile, demo hygiene, and unit tests</span>
+<span class="tok-cmd">node</span> scripts/verify.mjs <span class="tok-flag">&amp;&amp;</span> <span class="tok-cmd">node</span> <span class="tok-flag">--test</span> tests/webkit.test.mjs
+<span class="tok-pass">PASS</span> Obsidian WCAG 2.1 AA + 1.4.11 contrast &amp; 28-token audit <span class="tok-str">(106 pairs across dark + light)</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. TOKENS & TYPOGRAPHY -->
+    <section id="tokens" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Tokens, surfaces &amp; typography</h2>
+          <p class="ui-prose mt-3">
+            Toggle the sun/moon icon in the header to test dark and light parity across every token, surface, and syntax color below.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <div class="ui-surface min-w-0 p-5 lg:col-span-7">
+            <h3 class="ui-h4 text-base-content">Obsidian elevation &amp; semantic palette</h3>
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div class="swatch-card bg-base-100"><span class="font-mono text-xs font-semibold">base-100</span><span class="ui-caption">Page canvas</span></div>
+              <div class="swatch-card bg-base-200"><span class="font-mono text-xs font-semibold">base-200</span><span class="ui-caption">Elevated panel</span></div>
+              <div class="swatch-card bg-base-300"><span class="font-mono text-xs font-semibold">base-300</span><span class="ui-caption">Quiet chrome</span></div>
+              <div class="swatch-card bg-primary text-primary-content"><span class="font-mono text-xs font-semibold">primary</span><span class="text-xs opacity-85">Sky cyan</span></div>
+              <div class="swatch-card bg-secondary text-secondary-content"><span class="font-mono text-xs font-semibold">secondary</span><span class="text-xs opacity-85">Warm amber</span></div>
+              <div class="swatch-card bg-accent text-accent-content"><span class="font-mono text-xs font-semibold">accent</span><span class="text-xs opacity-85">Cool teal</span></div>
+              <div class="swatch-card bg-neutral text-neutral-content"><span class="font-mono text-xs font-semibold">neutral</span><span class="text-xs opacity-85">Deep neutral</span></div>
+              <div class="swatch-card bg-info text-info-content"><span class="font-mono text-xs font-semibold">info</span><span class="text-xs opacity-85">Info</span></div>
+              <div class="swatch-card bg-success text-success-content"><span class="font-mono text-xs font-semibold">success</span><span class="text-xs opacity-85">Emerald</span></div>
+              <div class="swatch-card bg-warning text-warning-content"><span class="font-mono text-xs font-semibold">warning</span><span class="text-xs opacity-85">Amber</span></div>
+              <div class="swatch-card bg-error text-error-content"><span class="font-mono text-xs font-semibold">error</span><span class="text-xs opacity-85">Coral</span></div>
+              <div class="swatch-card swatch-card--control bg-base-200"><span class="font-mono text-xs font-semibold">control-border</span><span class="ui-caption">WCAG 1.4.11 &ge; 3:1</span></div>
+            </div>
+          </div>
+
+          <div class="ui-surface min-w-0 space-y-4 p-5 lg:col-span-5">
+            <h3 class="ui-h4 text-base-content">Typographic scale &amp; syntax tokens</h3>
+            <div class="space-y-3 border-t border-base-300/60 pt-4">
+              <div><div class="ui-caption font-mono">.ui-h2</div><div class="ui-h2 text-base-content">Section heading</div></div>
+              <div><div class="ui-caption font-mono">.ui-h3</div><div class="ui-h3 text-base-content">Subsection title</div></div>
+              <div><div class="ui-caption font-mono">.ui-h4</div><div class="ui-h4 text-base-content">Card heading</div></div>
+              <p class="ui-prose">Body prose (<code>65ch</code> max) with <code>inline code</code> respecting user browser font size.</p>
+              <div class="ui-code-well overflow-x-auto p-3 font-mono text-xs leading-6">
+<pre><span class="tok-comment">// 8 IDE syntax tokens (&ge; 5.0:1)</span>
+<span class="tok-cmd">verify</span> <span class="tok-flag">--strict</span> <span class="tok-str">"obsidian"</span>
+<span class="tok-key">gate:</span> <span class="tok-pass">PASS</span> · <span class="tok-warn">WARN</span> · <span class="tok-fail">FAIL</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACTIONS -->
+    <section id="actions" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Actions</h2>
+          <p class="ui-prose mt-3">
+            DaisyUI v5 buttons (solid, soft, outline, dash, ghost, link, sizes, icons, loading, disabled), dropdowns, native <code>&lt;dialog&gt;</code> modals, and swap toggles.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <!-- Buttons -->
+          <div class="ui-surface min-w-0 space-y-5 p-5 lg:col-span-8">
+            <div>
+              <h3 class="ui-h4 text-base-content">Button variants</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" class="btn">Default</button>
+                <button type="button" class="btn btn-neutral">Neutral</button>
+                <button type="button" class="btn btn-primary">Primary</button>
+                <button type="button" class="btn btn-secondary">Secondary</button>
+                <button type="button" class="btn btn-accent">Accent</button>
+                <button type="button" class="btn btn-info">Info</button>
+                <button type="button" class="btn btn-success">Success</button>
+                <button type="button" class="btn btn-warning">Warning</button>
+                <button type="button" class="btn btn-error">Error</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="ui-caption mb-2 font-mono">Soft · Outline · Dash · Ghost · Link · States</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="btn btn-soft btn-primary">Soft primary</button>
+                <button type="button" class="btn btn-soft btn-success">Soft success</button>
+                <button type="button" class="btn btn-outline btn-primary">Outline primary</button>
+                <button type="button" class="btn btn-dash btn-warning">Dash warning</button>
+                <button type="button" class="btn btn-ghost">Ghost</button>
+                <button type="button" class="btn btn-link">Link</button>
+                <button type="button" class="btn btn-primary" disabled>Disabled</button>
+                <button type="button" class="btn btn-primary"><span class="loading loading-spinner loading-xs" aria-hidden="true"></span>Saving</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="ui-caption mb-2 font-mono">Sizes &amp; shapes (xs / sm / md / lg / square / circle)</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="btn btn-xs btn-primary">XS</button>
+                <button type="button" class="btn btn-sm btn-primary">SM</button>
+                <button type="button" class="btn btn-md btn-primary">MD</button>
+                <button type="button" class="btn btn-lg btn-primary">LG</button>
+                <button type="button" class="btn btn-square btn-ghost ui-btn-outline" aria-label="Square icon button">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                </button>
+                <button type="button" class="btn btn-circle btn-primary" aria-label="Circle action button">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown, Modal, Swap -->
+          <div class="ui-surface min-w-0 space-y-5 p-5 lg:col-span-4">
+            <div>
+              <h3 class="ui-h4 text-base-content">Dropdown, Modal &amp; Swap</h3>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <details class="dropdown">
+                  <summary class="btn btn-ghost ui-btn-outline">Actions menu</summary>
+                  <ul class="menu dropdown-content z-30 mt-2 w-48 rounded-box border border-base-300 bg-base-200 p-2 shadow-lg">
+                    <li><button type="button" data-open-dialog="demo-modal">Open dialog</button></li>
+                    <li><button type="button" data-trigger-toast>Show toast</button></li>
+                    <li><a href="#inputs">Jump to inputs</a></li>
+                  </ul>
+                </details>
+
+                <button type="button" data-open-dialog="demo-modal" class="btn btn-primary">Modal</button>
+
+                <label class="swap swap-rotate btn btn-ghost btn-square ui-btn-outline" aria-label="Swap bookmark icon">
+                  <input type="checkbox" />
+                  <svg class="swap-off h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
+                  <svg class="swap-on h-4.5 w-4.5 text-warning" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
+                </label>
+              </div>
+            </div>
+
+            <div class="border-t border-base-300/60 pt-4">
+              <div class="ui-caption mb-2 font-mono">Lucide 1.75px icon chips</div>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="ui-icon-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" /></svg></span>
+                <span class="ui-icon-chip ui-icon-chip--amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg></span>
+                <span class="ui-icon-chip ui-icon-chip--accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg></span>
+                <span class="ui-icon-chip ui-icon-chip--success"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <span class="ui-icon-chip ui-icon-chip--muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h10" /><path d="M7 12h6" /></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DATA DISPLAY -->
+    <section id="display" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Data display</h2>
+          <p class="ui-prose mt-3">
+            Accordions, avatars, badges, cards, chat bubbles, countdown, kbd shortcuts, lists, stats, status dots, tables, timelines, and theme-token living SVG diagrams.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <!-- Badges, Avatars, Status, Kbd, Countdown -->
+          <div class="ui-surface min-w-0 space-y-5 p-5 lg:col-span-6">
+            <div>
+              <h3 class="ui-h4 text-base-content">Badges &amp; Status</h3>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="badge badge-primary">Primary</span>
+                <span class="badge badge-secondary">Secondary</span>
+                <span class="badge badge-accent">Accent</span>
+                <span class="badge badge-info">Info</span>
+                <span class="badge badge-success">Success</span>
+                <span class="badge badge-warning">Warning</span>
+                <span class="badge badge-error">Error</span>
+                <span class="badge badge-outline badge-primary">Outline</span>
+                <span class="badge badge-soft badge-success">Soft</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted">
+                <span class="inline-flex items-center gap-1.5"><span class="status status-success" aria-hidden="true"></span>Online</span>
+                <span class="inline-flex items-center gap-1.5"><span class="status status-warning" aria-hidden="true"></span>Degraded</span>
+                <span class="inline-flex items-center gap-1.5"><span class="status status-error" aria-hidden="true"></span>Offline</span>
+                <span class="inline-flex items-center gap-1.5"><span class="ui-beacon text-primary" aria-hidden="true"></span>Beacon</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-4">
+              <div>
+                <div class="ui-caption mb-2 font-mono">Avatars &amp; Avatar group</div>
+                <div class="flex items-center gap-4">
+                  <div class="avatar avatar-placeholder">
+                    <div class="w-10 rounded-full bg-primary text-primary-content"><span class="text-xs font-bold">TP</span></div>
+                  </div>
+                  <div class="avatar-group -space-x-3">
+                    <div class="avatar avatar-placeholder"><div class="w-9 bg-neutral text-neutral-content"><span class="text-xs">L1</span></div></div>
+                    <div class="avatar avatar-placeholder"><div class="w-9 bg-primary text-primary-content"><span class="text-xs">L2</span></div></div>
+                    <div class="avatar avatar-placeholder"><div class="w-9 bg-warning text-warning-content"><span class="text-xs">L3</span></div></div>
+                    <div class="avatar avatar-placeholder"><div class="w-9 bg-success text-success-content"><span class="text-xs">L4</span></div></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="ui-caption mb-2 font-mono">Kbd &amp; Countdown</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <kbd class="kbd kbd-sm">⌘</kbd><kbd class="kbd kbd-sm">K</kbd>
+                  <span class="countdown font-mono text-sm text-primary tabular"><span style="--value:12;" aria-live="polite">12</span>h&nbsp;<span style="--value:42;">42</span>m</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion / Collapse & Card -->
+          <div class="min-w-0 space-y-4 lg:col-span-6">
+            <div class="join join-vertical w-full rounded-box border border-base-300 bg-base-200">
+              <div class="collapse collapse-arrow join-item border-b border-base-300">
+                <input type="radio" name="webkit-accordion" checked="checked" aria-label="Accordion item 1" />
+                <div class="collapse-title text-sm font-semibold">Why separate Layer 2 Foundation from Layer 3 Branding?</div>
+                <div class="collapse-content text-sm text-muted">
+                  <p>Swapping a client palette never breaks structural spacing, ARIA tabs, dialogs, or mobile touch targets.</p>
+                </div>
+              </div>
+              <div class="collapse collapse-arrow join-item border-b border-base-300">
+                <input type="radio" name="webkit-accordion" aria-label="Accordion item 2" />
+                <div class="collapse-title text-sm font-semibold">How does upstream SHA-256 pinning work?</div>
+                <div class="collapse-content text-sm text-muted">
+                  <p><code>sync-upstream.mjs</code> fetches immutable 40-char commit SHAs from <code>upstream-lock.json</code> and rejects mismatches before writing.</p>
+                </div>
+              </div>
+              <div class="collapse collapse-arrow join-item">
+                <input type="radio" name="webkit-accordion" aria-label="Accordion item 3" />
+                <div class="collapse-title text-sm font-semibold">Does Riftspec Webkit collide with Riftspec Agent Framework?</div>
+                <div class="collapse-content text-sm text-muted">
+                  <p>No. <code>distribute.mjs</code> deploys unprefixed skill folders tracked in <code>.webkit-manifest.json</code> and blocks any <code>riftspec-*</code> path.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- DaisyUI Card + List -->
+            <div class="card border border-base-300 bg-base-200">
+              <div class="card-body p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="card-title text-base">DaisyUI Card + List</h3>
+                  <span class="badge badge-soft badge-primary">v5.8</span>
+                </div>
+                <ul class="list mt-2 rounded-box bg-base-100/60">
+                  <li class="list-row py-2.5">
+                    <span class="font-mono text-xs text-primary">01</span>
+                    <div class="text-sm"><div class="font-medium text-base-content">Compiled production CSS</div><div class="text-xs text-muted">Zero runtime Tailwind compiler</div></div>
+                    <span class="badge badge-soft badge-success">Pass</span>
+                  </li>
+                  <li class="list-row py-2.5">
+                    <span class="font-mono text-xs text-warning">02</span>
+                    <div class="text-sm"><div class="font-medium text-base-content">Multi-viewport audit</div><div class="text-xs text-muted">1440px · 768px · 375px · 320px</div></div>
+                    <span class="badge badge-soft badge-success">Pass</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats, Chat, Timeline -->
+          <div class="min-w-0 space-y-6 lg:col-span-6">
+            <div class="stats stats-vertical sm:stats-horizontal w-full border border-base-300 bg-base-200">
+              <div class="stat">
+                <div class="stat-title">WCAG pairs</div>
+                <div class="stat-value text-2xl text-primary tabular">106</div>
+                <div class="stat-desc">Dark + light AA &amp; 1.4.11</div>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Unit tests</div>
+                <div class="stat-value text-2xl text-success tabular">9 / 9</div>
+                <div class="stat-desc">Zero npm dependencies</div>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Harnesses</div>
+                <div class="stat-value text-2xl text-warning tabular">8</div>
+                <div class="stat-desc">Manifest tracked</div>
+              </div>
+            </div>
+
+            <div class="ui-surface p-5">
+              <h3 class="ui-h4 mb-3 text-base-content">Chat bubbles</h3>
+              <div class="chat chat-start">
+                <div class="chat-header text-xs text-faint">Reviewer <time datetime="2026-12-16">20:10</time></div>
+                <div class="chat-bubble bg-base-100 text-sm text-base-content">Mobile Copy button dropped to 32px under DaisyUI utilities.</div>
+              </div>
+              <div class="chat chat-end">
+                <div class="chat-header text-xs text-faint">Builder <time datetime="2026-12-16">20:12</time></div>
+                <div class="chat-bubble chat-bubble-primary text-sm">Moved to <strong class="font-mono">@layer utilities</strong> + <strong class="font-mono">min-h-11 md:min-h-8</strong> — verified 44px.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline & Table -->
+          <div class="min-w-0 space-y-6 lg:col-span-6">
+            <div class="ui-surface p-5">
+              <h3 class="ui-h4 mb-3 text-base-content">Timeline</h3>
+              <ul class="timeline timeline-vertical timeline-compact">
+                <li>
+                  <div class="timeline-middle text-primary">●</div>
+                  <div class="timeline-end timeline-box border-base-300 bg-base-100 text-xs"><strong>Layer 1:</strong> Visitor mode &amp; UX architecture</div>
+                  <hr class="bg-primary/40" />
+                </li>
+                <li>
+                  <hr class="bg-primary/40" />
+                  <div class="timeline-middle text-accent">●</div>
+                  <div class="timeline-end timeline-box border-base-300 bg-base-100 text-xs"><strong>Layer 2 + 3:</strong> Foundation CSS + Obsidian skin</div>
+                  <hr class="bg-success/40" />
+                </li>
+                <li>
+                  <hr class="bg-success/40" />
+                  <div class="timeline-middle text-success">●</div>
+                  <div class="timeline-end timeline-box border-base-300 bg-base-100 text-xs"><strong>Layer 4:</strong> Guidelines + multi-viewport visual QA</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ui-table-wrap" tabindex="0" role="region" aria-label="Riftspec Webkit skill verification table">
+              <table class="table table-zebra text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col">Skill</th>
+                    <th scope="col">Layer</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><button type="button" data-row-inspect="webkit" class="font-mono text-xs font-semibold hover:text-primary">webkit</button></td>
+                    <td>Layer 0</td>
+                    <td><span class="badge badge-soft badge-success badge-sm">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" data-row-inspect="tailwind-daisyui" class="font-mono text-xs font-semibold hover:text-primary">tailwind-daisyui</button></td>
+                    <td>Layer 2</td>
+                    <td><span class="badge badge-soft badge-success badge-sm">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td><button type="button" data-row-inspect="obsidian-theme" class="font-mono text-xs font-semibold hover:text-primary">obsidian-theme</button></td>
+                    <td>Layer 3</td>
+                    <td><span class="badge badge-soft badge-warning badge-sm">106 AA pairs</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="table-feedback" class="ui-caption">Select any row button above (semantic <code>&lt;button&gt;</code> inside <code>&lt;td&gt;</code>).</p>
+          </div>
+        </div>
+
+        <!-- Living SVG Diagram -->
+        <div class="ui-surface mt-8 overflow-x-auto p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="ui-h4 text-base-content">Theme-token living SVG diagram</h3>
+            <span class="ui-caption font-mono">.svg-flow-pulse + .svg-dash-flow</span>
+          </div>
+          <svg data-living-diagram class="h-auto w-full min-w-[680px]" viewBox="0 0 980 185" fill="none" role="img" aria-label="Four-layer Riftspec Webkit workflow diagram with screenshot feedback loop." xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="wk-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+              <marker id="wk-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-warning)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+              <marker id="wk-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+            </defs>
+            <rect x="8" y="20" width="204" height="88" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-primary)" stroke-opacity="0.55" stroke-width="1.3" />
+            <text x="24" y="47" fill="var(--color-primary)" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Layer 1 · UI / UX</text>
+            <text x="24" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Flow &amp; Aesthetics</text>
+            <text x="24" y="90" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11.5">UX, direction, motion</text>
+            <line x1="212" y1="64" x2="258" y2="64" stroke="var(--color-primary)" stroke-opacity="0.75" stroke-width="1.6" marker-end="url(#wk-sky)" />
+
+            <rect x="262" y="20" width="204" height="88" rx="10" fill="var(--ui-code-bg)" stroke="var(--ui-border-strong)" stroke-width="1.3" />
+            <text x="278" y="47" fill="var(--color-accent)" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Layer 2 · Foundation</text>
+            <text x="278" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Tailwind v4 + DaisyUI v5</text>
+            <text x="278" y="90" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11.5">Brand-neutral primitives</text>
+            <line x1="466" y1="64" x2="512" y2="64" stroke="var(--color-warning)" stroke-opacity="0.75" stroke-width="1.6" marker-end="url(#wk-amber)" />
+
+            <rect x="516" y="20" width="204" height="88" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-warning)" stroke-opacity="0.55" stroke-width="1.3" />
+            <text x="532" y="47" fill="var(--color-warning)" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Layer 3 · Branding</text>
+            <text x="532" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Obsidian Skin</text>
+            <text x="532" y="90" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11.5">Swappable dark/light</text>
+            <line x1="720" y1="64" x2="766" y2="64" stroke="var(--color-success)" stroke-opacity="0.75" stroke-width="1.6" marker-end="url(#wk-green)" />
+
+            <rect x="770" y="20" width="202" height="88" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-success)" stroke-opacity="0.55" stroke-width="1.3" />
+            <text x="786" y="47" fill="var(--color-success)" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Layer 4 · QA</text>
+            <text x="786" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Audit &amp; Visual Loop</text>
+            <text x="786" y="90" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11.5">Guidelines + pixels</text>
+
+            <path d="M 871 108 L 871 158 L 110 158 L 110 114" fill="none" stroke="var(--color-primary)" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#wk-sky)" />
+            <rect x="360" y="146" width="260" height="22" rx="11" fill="var(--color-base-200)" stroke="var(--ui-border-strong)" />
+            <text x="490" y="161" text-anchor="middle" fill="var(--color-primary)" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">Screenshot distill &amp; polish loop</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NAVIGATION -->
+    <section id="navigation" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Navigation</h2>
+          <p class="ui-prose mt-3">
+            Breadcrumbs, DaisyUI menus, pagination, steps, DaisyUI tabs (box / border / lift), links, and the concentric ARIA tablist with roving <code>tabindex</code>.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <!-- Breadcrumbs, Steps, Pagination, Links -->
+          <div class="ui-surface min-w-0 space-y-6 p-5 lg:col-span-6">
+            <div>
+              <div class="ui-caption mb-2 font-mono">Breadcrumbs</div>
+              <div class="breadcrumbs text-sm">
+                <ul>
+                  <li><a href="/">Riftspec</a></li>
+                  <li><a href="/webkit/">Webkit</a></li>
+                  <li aria-current="page" class="font-semibold text-base-content">Components</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="ui-caption mb-2 font-mono">Steps</div>
+              <ul class="steps w-full text-xs">
+                <li class="step step-primary">Plan UX</li>
+                <li class="step step-primary">Build UI</li>
+                <li class="step step-primary">Visual QA</li>
+                <li class="step">Ship</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-4">
+              <div>
+                <div class="ui-caption mb-2 font-mono">Pagination (join)</div>
+                <div class="join">
+                  <button type="button" class="join-item btn btn-sm">«</button>
+                  <button type="button" class="join-item btn btn-sm btn-primary">1</button>
+                  <button type="button" class="join-item btn btn-sm">2</button>
+                  <button type="button" class="join-item btn btn-sm">3</button>
+                  <button type="button" class="join-item btn btn-sm">»</button>
+                </div>
+              </div>
+              <div>
+                <div class="ui-caption mb-2 font-mono">Links</div>
+                <div class="flex gap-3 text-sm">
+                  <a href="#tokens" class="link link-primary">Primary</a>
+                  <a href="#actions" class="link link-accent">Accent</a>
+                  <a href="#inputs" class="link link-hover">Hover</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs + Menu -->
+          <div class="ui-surface min-w-0 space-y-6 p-5 lg:col-span-6">
+            <div>
+              <div class="ui-caption mb-2 font-mono">Concentric ARIA Tablist (arrow keys + roving tabindex)</div>
+              <div class="ui-segmented" role="tablist" aria-label="Riftspec Webkit layers" data-tablist>
+                <button id="tab-l1" type="button" role="tab" aria-selected="true" aria-controls="panel-l1" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-7 px-3 font-medium is-active">Layer 1 · UX</button>
+                <button id="tab-l2" type="button" role="tab" aria-selected="false" aria-controls="panel-l2" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-7 px-3 font-medium">Layer 2 · CSS</button>
+                <button id="tab-l3" type="button" role="tab" aria-selected="false" aria-controls="panel-l3" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-7 px-3 font-medium">Layer 3 · Brand</button>
+              </div>
+              <div class="mt-3">
+                <div id="panel-l1" role="tabpanel" aria-labelledby="tab-l1" class="ui-code-well p-3.5 text-xs leading-relaxed text-muted">Visitor modes, cognitive load budgets, async states, and multi-viewport screenshot critique.</div>
+                <div id="panel-l2" role="tabpanel" aria-labelledby="tab-l2" hidden class="ui-code-well p-3.5 text-xs leading-relaxed text-muted">Brand-neutral <code>foundation.css</code>, anti-FOUC theming, native dialogs, and ARIA patterns.</div>
+                <div id="panel-l3" role="tabpanel" aria-labelledby="tab-l3" hidden class="ui-code-well p-3.5 text-xs leading-relaxed text-muted">Swappable Obsidian dark/light skin verified across 106 WCAG 2.1 AA + 1.4.11 contrast pairs.</div>
+              </div>
+            </div>
+
+            <div class="grid gap-4 border-t border-base-300/60 pt-4 sm:grid-cols-2">
+              <div>
+                <div class="ui-caption mb-2 font-mono">DaisyUI Tabs (tabs-border)</div>
+                <div role="tablist" class="tabs tabs-border">
+                  <button type="button" role="tab" class="tab tab-active" data-daisy-tab>Overview</button>
+                  <button type="button" role="tab" class="tab" data-daisy-tab>Metrics</button>
+                  <button type="button" role="tab" class="tab" data-daisy-tab>Logs</button>
+                </div>
+              </div>
+              <div>
+                <div class="ui-caption mb-2 font-mono">DaisyUI Menu</div>
+                <ul class="menu menu-horizontal rounded-box bg-base-100 p-1 text-xs">
+                  <li><a href="#tokens" class="menu-active">Design</a></li>
+                  <li><a href="#inputs">Forms</a></li>
+                  <li><a href="#layout">Layout</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEEDBACK -->
+    <section id="feedback" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Feedback &amp; async states</h2>
+          <p class="ui-prose mt-3">
+            Alerts, loading indicators, progress &amp; radial progress, skeletons, interactive tooltips, and live toast notifications.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <!-- Alerts -->
+          <div class="min-w-0 space-y-3 lg:col-span-6">
+            <div role="alert" class="alert alert-info alert-soft">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+              <span class="text-sm">Info: New upstream commit available via <code>--update-lock</code>.</span>
+            </div>
+            <div role="alert" class="alert alert-success alert-soft">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              <span class="text-sm">Success: 106/106 WCAG 2.1 AA + 1.4.11 contrast pairs passed.</span>
+            </div>
+            <div role="alert" class="alert alert-warning alert-soft">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+              <span class="text-sm">Warning: Unmanaged skill detected—pass <code>--force</code> to overwrite.</span>
+            </div>
+            <div role="alert" class="alert alert-error alert-soft">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
+              <span class="text-sm">Error: SHA-256 mismatch blocked upstream write cleanly.</span>
+            </div>
+          </div>
+
+          <!-- Progress, Radial, Loading, Skeleton, Tooltip, Toast -->
+          <div class="ui-surface min-w-0 space-y-5 p-5 lg:col-span-6">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-2.5">
+                <div class="ui-caption font-mono">Progress bars</div>
+                <progress class="progress progress-primary w-full" value="78" max="100" aria-label="Build progress"></progress>
+                <progress class="progress progress-success w-full" value="100" max="100" aria-label="Tests progress"></progress>
+                <progress class="progress progress-warning w-full" value="45" max="100" aria-label="Audit progress"></progress>
+              </div>
+              <div class="flex items-center justify-around">
+                <div class="radial-progress text-primary font-mono text-xs font-semibold" style="--value:86; --size:4rem; --thickness:5px;" role="progressbar" aria-valuenow="86">86%</div>
+                <div class="radial-progress text-success font-mono text-xs font-semibold" style="--value:100; --size:4rem; --thickness:5px;" role="progressbar" aria-valuenow="100">100%</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-4">
+              <div class="flex items-center gap-3 text-primary" aria-label="Loading indicators">
+                <span class="loading loading-spinner loading-sm"></span>
+                <span class="loading loading-dots loading-sm"></span>
+                <span class="loading loading-ring loading-sm"></span>
+                <span class="loading loading-bars loading-sm"></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="tooltip" data-tip="Hover or keyboard focus to read">
+                  <button type="button" class="btn btn-sm btn-ghost ui-btn-outline">Tooltip</button>
+                </div>
+                <button type="button" data-trigger-toast class="btn btn-sm btn-primary">Show toast</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 border-t border-base-300/60 pt-4" aria-busy="true" aria-label="Skeleton preview">
+              <div class="skeleton h-12 rounded-field"></div>
+              <div class="col-span-2 space-y-2">
+                <div class="skeleton h-4 w-3/4"></div>
+                <div class="skeleton h-4 w-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DATA INPUT -->
+    <section id="inputs" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Data input &amp; forms</h2>
+          <p class="ui-prose mt-3">
+            Full DaisyUI v5 form control family—fieldset, text input, textarea, select, checkbox, radio, toggle, range slider, star rating, and file input—with WCAG 1.4.11 <code>--ui-control-border</code> (&ge; 3:1) and blur/submit validation.
+          </p>
+        </div>
+
+        <form id="demo-form" class="mt-10 grid gap-6 lg:grid-cols-12" novalidate>
+          <div class="ui-surface min-w-0 p-5 lg:col-span-6">
+            <fieldset class="fieldset space-y-4">
+              <legend class="mb-1 text-base font-semibold text-base-content">Account &amp; theme setup</legend>
+
+              <div>
+                <label for="demo-email" class="label text-sm font-medium text-base-content">Maintainer email</label>
+                <input id="demo-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="demo-email-hint demo-email-err" placeholder="you@example.com" class="input w-full text-base wdk-control-border" />
+                <p id="demo-email-hint" class="ui-caption mt-1">Validates on blur/submit, then live while editing.</p>
+                <p id="demo-email-err" class="mt-1 text-xs font-medium text-error" role="alert" hidden></p>
+              </div>
+
+              <div>
+                <label for="demo-skin" class="label text-sm font-medium text-base-content">Layer 3 brand skin</label>
+                <select id="demo-skin" name="skin" class="select w-full text-base wdk-control-border">
+                  <option value="obsidian">Obsidian Dark / Light (default)</option>
+                  <option value="client">Custom client theme</option>
+                  <option value="minimal">Brand-neutral DaisyUI stock</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="demo-notes" class="label text-sm font-medium text-base-content">Project notes</label>
+                <textarea id="demo-notes" rows="3" placeholder="Optional design brief notes…" class="textarea w-full text-base wdk-control-border"></textarea>
+              </div>
+
+              <div>
+                <label for="demo-file" class="label text-sm font-medium text-base-content">Attach brand tokens (JSON/CSS)</label>
+                <input id="demo-file" type="file" class="file-input w-full wdk-control-border" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" class="btn btn-primary">Validate form</button>
+                <span id="demo-form-status" class="text-xs font-medium text-success" aria-live="polite"></span>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="ui-surface min-w-0 p-5 lg:col-span-6">
+            <fieldset class="fieldset space-y-5">
+              <legend class="mb-1 text-base font-semibold text-base-content">Selection &amp; range controls</legend>
+
+              <div>
+                <div class="ui-caption mb-2 font-mono">Checkboxes</div>
+                <div class="flex flex-wrap gap-4">
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked class="checkbox checkbox-primary checkbox-sm" />Primary</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked class="checkbox checkbox-success checkbox-sm" />Success</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked class="checkbox checkbox-warning checkbox-sm" />Warning</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm" />Unchecked</label>
+                </div>
+              </div>
+
+              <div>
+                <div class="ui-caption mb-2 font-mono">Radio buttons</div>
+                <div class="flex flex-wrap gap-4">
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="demo-mode" checked class="radio radio-primary radio-sm" />Persuade</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="demo-mode" class="radio radio-primary radio-sm" />Read</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="demo-mode" class="radio radio-primary radio-sm" />Operate</label>
+                </div>
+              </div>
+
+              <div>
+                <div class="ui-caption mb-2 font-mono">Toggles</div>
+                <div class="flex flex-wrap gap-4">
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked class="toggle toggle-primary toggle-sm" />SHA-256 lock</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked class="toggle toggle-accent toggle-sm" />Anti-FOUC</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" />Strict CSP</label>
+                </div>
+              </div>
+
+              <div>
+                <label for="demo-range" class="ui-caption mb-2 block font-mono">Range slider (<span id="range-val" class="tabular text-base-content">65</span>ch measure)</label>
+                <input id="demo-range" type="range" min="45" max="80" value="65" class="range range-primary range-sm w-full" />
+              </div>
+
+              <div>
+                <div class="ui-caption mb-2 font-mono">Rating</div>
+                <div class="rating rating-sm">
+                  <input type="radio" name="demo-rating" class="mask mask-star-2 bg-warning" aria-label="1 star" />
+                  <input type="radio" name="demo-rating" class="mask mask-star-2 bg-warning" aria-label="2 stars" />
+                  <input type="radio" name="demo-rating" class="mask mask-star-2 bg-warning" aria-label="3 stars" />
+                  <input type="radio" name="demo-rating" class="mask mask-star-2 bg-warning" aria-label="4 stars" checked />
+                  <input type="radio" name="demo-rating" class="mask mask-star-2 bg-warning" aria-label="5 stars" />
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. LAYOUT & MOCKUPS -->
+    <section id="layout" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Layout, dividers, indicators &amp; mockups</h2>
+          <p class="ui-prose mt-3">
+            Dividers, indicators, join groups, and DaisyUI code/window mockups styled with Obsidian tokens.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <!-- Divider, Indicator, Join -->
+          <div class="ui-surface min-w-0 space-y-6 p-5 lg:col-span-5">
+            <div>
+              <div class="ui-caption mb-2 font-mono">Divider</div>
+              <div class="flex flex-col">
+                <div class="rounded-field bg-base-100 p-3 text-center text-xs text-muted">Top region</div>
+                <div class="divider my-2 text-xs text-faint">OR</div>
+                <div class="rounded-field bg-base-100 p-3 text-center text-xs text-muted">Bottom region</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-4">
+              <div>
+                <div class="ui-caption mb-2 font-mono">Indicator</div>
+                <div class="indicator">
+                  <span class="indicator-item badge badge-primary badge-xs">3</span>
+                  <button type="button" class="btn btn-sm btn-ghost ui-btn-outline">Inbox</button>
+                </div>
+              </div>
+              <div>
+                <div class="ui-caption mb-2 font-mono">Join group</div>
+                <div class="join">
+                  <input type="text" placeholder="Filter…" aria-label="Filter items" class="input input-sm join-item w-32 wdk-control-border" />
+                  <button type="button" class="btn btn-sm btn-primary join-item">Go</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup Code + Mockup Window -->
+          <div class="min-w-0 space-y-5 lg:col-span-7">
+            <div class="mockup-code border border-base-300 bg-neutral text-neutral-content text-xs">
+              <pre data-prefix="$"><code>node scripts/sync-upstream.mjs --check</code></pre>
+              <pre data-prefix="&gt;" class="text-warning"><code>verifying 7 pinned upstream files…</code></pre>
+              <pre data-prefix="&gt;" class="text-success"><code>OK: 7/7 SHA-256 checksums matched</code></pre>
+            </div>
+
+            <div class="mockup-window border border-base-300 bg-base-200">
+              <div class="border-t border-base-300 bg-base-100 px-5 py-6 text-sm text-muted">
+                <strong class="text-base-content">Window mockup</strong> — crisp surface contrast in both Obsidian Dark and Obsidian Light with zero noisy borders.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-10">
+    <div class="mx-auto flex max-w-6xl flex-col gap-5 px-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-col gap-1 text-sm text-muted">
+        <p class="font-medium text-base-content">
+          <span translate="no">Riftspec Webkit v1.0.0</span> — Full DaisyUI v5 + Obsidian Component Showcase
+        </p>
+        <p class="text-xs text-faint">MIT License · Zero CDN runtime · 106/106 WCAG 2.1 AA + 1.4.11 contrast pairs verified.</p>
+      </div>
+
+      <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted lg:flex-nowrap">
+        <a href="/webkit/" class="ui-link-inline whitespace-nowrap">Webkit overview</a>
+        <a href="/" class="ui-link-inline whitespace-nowrap">Riftspec home</a>
+        <a href="/blueprints/" class="ui-link-inline whitespace-nowrap">Blueprints</a>
+        <a href="/agent-framework/" class="ui-link-inline whitespace-nowrap">Agent Framework</a>
+        <a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-motion-toggle class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 rounded-md px-3 text-xs font-medium text-muted" aria-pressed="false">
+          <span data-motion-label>Pause motion</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Modal Demo -->
+  <dialog id="demo-modal" class="ui-dialog" aria-labelledby="demo-modal-title" aria-describedby="demo-modal-desc">
+    <form method="dialog" class="space-y-4 p-6">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="demo-modal-title" class="ui-h3 text-base-content">Native &lt;dialog&gt; modal</h2>
+        <button type="submit" value="cancel" aria-label="Close dialog" class="btn btn-ghost btn-sm btn-square min-h-11 min-w-11 md:min-h-8 md:min-w-8 rounded-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        </button>
+      </div>
+      <p id="demo-modal-desc" class="text-sm leading-relaxed text-muted">
+        Opened with <code>dialog.showModal()</code> for native browser focus trapping, <code>inert</code> background isolation, <code>Escape</code> dismissal, backdrop click close, and focus return.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="submit" value="cancel" class="btn btn-ghost min-h-11 md:min-h-9 rounded-field px-4 text-sm">Cancel</button>
+        <button type="submit" value="confirm" class="btn btn-primary min-h-11 md:min-h-9 rounded-field px-4 text-sm font-semibold">Looks good</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

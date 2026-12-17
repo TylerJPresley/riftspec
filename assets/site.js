@@ -1402,6 +1402,194 @@
     }
   });
 
+  // Webkit pages: scrollspy navigation, dropdown close, ARIA tablist, DaisyUI tabs, dialog, toast, form & table demo
+  const scrollspyLinks = Array.from(document.querySelectorAll('[data-scrollspy-nav] a[href^="#"]'));
+  if (scrollspyLinks.length) {
+    const spyIds = [...new Set(scrollspyLinks.map((a) => a.getAttribute('href').slice(1)))];
+    const spySections = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const setActiveSpy = (id) => {
+      if (!id) return;
+      scrollspyLinks.forEach((a) => {
+        if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    scrollspyLinks.forEach((a) => {
+      a.addEventListener('click', () => setActiveSpy(a.getAttribute('href').slice(1)));
+    });
+    if (spySections.length && 'IntersectionObserver' in window) {
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) setActiveSpy(visible[0].target.id);
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+      );
+      spySections.forEach((sec) => spyObserver.observe(sec));
+    }
+    if (window.location.hash) {
+      const hashId = window.location.hash.slice(1);
+      if (spyIds.includes(hashId)) setActiveSpy(hashId);
+    }
+  }
+
+  const navDropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+  if (navDropdowns.length) {
+    navDropdowns.forEach((dd) => {
+      dd.addEventListener('click', (e) => {
+        if (e.target.closest('a')) dd.open = false;
+      });
+    });
+    document.addEventListener('click', (e) => {
+      navDropdowns.forEach((dd) => {
+        if (dd.open && !dd.contains(e.target)) dd.open = false;
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navDropdowns.forEach((dd) => {
+          if (dd.open) {
+            dd.open = false;
+            const summary = dd.querySelector('summary');
+            if (summary) summary.focus();
+          }
+        });
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-tablist]').forEach((tablist) => {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const selectTab = (target, focusTab) => {
+      tabs.forEach((tab) => {
+        const active = tab === target;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.classList.toggle('is-active', active);
+        const panel = document.getElementById(tab.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !active;
+      });
+      if (focusTab) target.focus();
+    };
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectTab(tab, false));
+    });
+  });
+
+  document.querySelectorAll('[data-daisy-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const parent = tab.closest('[role="tablist"]');
+      if (!parent) return;
+      parent.querySelectorAll('[data-daisy-tab]').forEach((t) => {
+        t.classList.toggle('tab-active', t === tab);
+      });
+    });
+  });
+
+  let lastDialogTrigger = null;
+  document.querySelectorAll('[data-open-dialog]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const dlg = document.getElementById(trigger.getAttribute('data-open-dialog') || '');
+      if (dlg && typeof dlg.showModal === 'function') {
+        lastDialogTrigger = trigger;
+        dlg.showModal();
+      }
+    });
+  });
+  document.querySelectorAll('dialog.ui-dialog').forEach((dlg) => {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close('cancel');
+    });
+    dlg.addEventListener('close', () => {
+      if (lastDialogTrigger) lastDialogTrigger.focus();
+      announce(`Dialog closed (${dlg.returnValue || 'cancel'}).`);
+    });
+  });
+
+  const toastStack = document.getElementById('demo-toast-stack');
+  let toastCount = 0;
+  document.querySelectorAll('[data-trigger-toast]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!toastStack) return;
+      toastCount++;
+      const el = document.createElement('div');
+      el.className = 'alert alert-success border border-success/40 shadow-lg text-sm';
+      const msg = document.createElement('span');
+      msg.textContent = `Toast #${toastCount}: Theme tokens verified (106/106 AA).`;
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'btn btn-ghost btn-xs';
+      closeBtn.textContent = 'Dismiss';
+      closeBtn.addEventListener('click', () => el.remove());
+      el.append(msg, closeBtn);
+      toastStack.appendChild(el);
+      announce(msg.textContent);
+      window.setTimeout(() => {
+        if (el.isConnected) el.remove();
+      }, 4000);
+    });
+  });
+
+  const demoForm = document.getElementById('demo-form');
+  const demoEmail = document.getElementById('demo-email');
+  const demoEmailErr = document.getElementById('demo-email-err');
+  const demoFormStatus = document.getElementById('demo-form-status');
+  if (demoForm && demoEmail && demoEmailErr) {
+    let touched = false;
+    const validate = () => {
+      const val = demoEmail.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      demoEmail.setAttribute('aria-invalid', String(!valid));
+      if (!valid) {
+        demoEmailErr.textContent = val ? 'Enter a valid email address.' : 'Maintainer email is required.';
+        demoEmailErr.hidden = false;
+      } else {
+        demoEmailErr.textContent = '';
+        demoEmailErr.hidden = true;
+      }
+      return valid;
+    };
+    demoEmail.addEventListener('blur', () => {
+      touched = true;
+      validate();
+    });
+    demoEmail.addEventListener('input', () => {
+      if (touched) validate();
+    });
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      touched = true;
+      if (validate()) {
+        if (demoFormStatus) demoFormStatus.textContent = 'Form valid — ready to save.';
+        announce('Form validated successfully.');
+      } else {
+        if (demoFormStatus) demoFormStatus.textContent = '';
+        demoEmail.focus();
+      }
+    });
+  }
+
+  const demoRange = document.getElementById('demo-range');
+  const rangeVal = document.getElementById('range-val');
+  if (demoRange && rangeVal) {
+    demoRange.addEventListener('input', () => {
+      rangeVal.textContent = demoRange.value;
+    });
+  }
+
+  const tableFeedback = document.getElementById('table-feedback');
+  document.querySelectorAll('[data-row-inspect]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-row-inspect');
+      if (tableFeedback) {
+        tableFeedback.textContent = `Selected "${name}" via semantic <button> inside <td>.`;
+      }
+      announce(`Inspecting ${name}.`);
+    });
+  });
+
   // Safe 404 route display
   const missingPathEl = document.getElementById('missing-route-path');
   if (missingPathEl) {

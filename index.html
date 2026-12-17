@@ -59,10 +59,11 @@
     "url": "https://riftspec.com/",
     "logo": "https://riftspec.com/assets/favicon.svg",
     "image": "https://riftspec.com/assets/og-card.png",
-    "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development, including Riftspec Blueprints and Riftspec Agent Framework.",
+    "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development, including Riftspec Blueprints, Riftspec Agent Framework, and optional Riftspec Webkit.",
     "sameAs": [
       "https://github.com/TylerJPresley/riftspec-blueprints",
       "https://github.com/TylerJPresley/riftspec-agent-framework",
+      "https://github.com/TylerJPresley/riftspec-webkit",
       "https://github.com/TylerJPresley/riftspec"
     ]
   }
@@ -91,6 +92,7 @@
         <a href="/" class="site-nav-link" aria-current="page">Overview</a>
         <a href="/blueprints/" class="site-nav-link">Blueprints</a>
         <a href="/agent-framework/" class="site-nav-link">Agent Framework</a>
+        <a href="/webkit/" class="site-nav-link">Webkit</a>
         <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link gap-1.5" rel="noopener noreferrer" target="_blank">
           <span>GitHub</span>
           <svg class="h-3.5 w-3.5 opacity-70" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -122,6 +124,7 @@
         <a href="/" class="site-nav-link min-h-11" aria-current="page">Overview</a>
         <a href="/blueprints/" class="site-nav-link min-h-11">Blueprints</a>
         <a href="/agent-framework/" class="site-nav-link min-h-11">Agent Framework</a>
+        <a href="/webkit/" class="site-nav-link min-h-11">Webkit</a>
         <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link min-h-11" rel="noopener noreferrer" target="_blank">GitHub repositories</a>
       </nav>
     </div>
@@ -146,7 +149,7 @@
                 Get started
               </a>
               <a href="#projects" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">
-                Explore the two tools
+                Explore the tools
               </a>
             </div>
           </div>
@@ -449,9 +452,9 @@
     <section id="projects" class="py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Two plain-Markdown tools</h2>
+          <h2 class="ui-h2 text-base-content">Two core tools, plus an optional web design companion</h2>
           <p class="ui-prose mt-3">
-            Use <strong>Riftspec Blueprints</strong> on its own for living specs and stakeholder prose, or install <strong>Riftspec Agent Framework</strong> to get Blueprints embedded with plans, lanes, and cold review.
+            Use <strong>Riftspec Blueprints</strong> on its own for living specs and stakeholder prose, install <strong>Riftspec Agent Framework</strong> for plans, lanes, and cold review, and add <strong>Riftspec Webkit</strong> when building web interfaces.
           </p>
         </div>
 
@@ -566,6 +569,32 @@
             </div>
           </article>
         </div>
+
+        <!-- Optional Companion: Riftspec Webkit -->
+        <article class="ui-surface mt-6 flex min-w-0 flex-col justify-between gap-6 p-6 sm:p-7 lg:flex-row lg:items-center">
+          <div class="min-w-0 lg:max-w-2xl">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="ui-icon-chip ui-icon-chip--accent" aria-hidden="true">
+                <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-9 4.5 9 4.5 9-4.5Z" /><path d="m3 12 9 4.5 9-4.5" /><path d="m3 16.5 9 4.5 9-4.5" />
+                </svg>
+              </span>
+              <span class="ui-status-tag" data-tone="accent">Optional companion</span>
+              <span class="font-mono text-xs text-accent tabular" translate="no">v1.0.0</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Webkit</h3>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
+              Layered AI web design skill stack powering this site—separating human UX, Tailwind v4 + DaisyUI v5 foundation, swappable Obsidian dark/light branding, SHA-256 pinned upstream skills, and a 106-pair WCAG 2.1 AA + 1.4.11 check gate. Installs standalone or alongside Agent Framework with zero overlap.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+            <a href="/webkit/" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-semibold text-base-content">
+              Overview &amp; layers
+            </a>
+            <a href="/webkit/components.html" class="ui-link-inline font-medium">Component catalog</a>
+            <a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">GitHub repo</a>
+          </div>
+        </article>
 
         <!-- Interactive 2-Click Lane Picker -->
         <div id="lane-picker" class="ui-surface mt-10 overflow-hidden">
@@ -803,6 +832,7 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/"><code><s
               <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 <a href="https://github.com/TylerJPresley/riftspec-blueprints/issues" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Share feedback on Blueprints</a>
                 <a href="https://github.com/TylerJPresley/riftspec-agent-framework/issues" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Share feedback on Agent Framework</a>
+                <a href="https://github.com/TylerJPresley/riftspec-webkit/issues" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Share feedback on Webkit</a>
               </div>
             </div>
           </div>
@@ -823,9 +853,11 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/"><code><s
       <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted lg:flex-nowrap">
         <a href="/blueprints/" class="ui-link-inline whitespace-nowrap">Blueprints</a>
         <a href="/agent-framework/" class="ui-link-inline whitespace-nowrap">Agent Framework</a>
+        <a href="/webkit/" class="ui-link-inline whitespace-nowrap">Webkit</a>
         <a href="/llms.txt" class="ui-link-inline font-mono whitespace-nowrap" translate="no">llms.txt</a>
         <a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Blueprints GitHub</a>
         <a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Framework GitHub</a>
+        <a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Webkit GitHub</a>
         <a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Site source</a>
         <button type="button" data-motion-toggle class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 rounded-md px-3 text-xs font-medium text-muted" aria-pressed="false">
           <span data-motion-label>Pause motion</span>
