@@ -484,7 +484,7 @@
     };
 
     let task = readQueryParam('task');
-    if (!LANE_MAP[task]) task = 'planned';
+    if (!LANE_MAP[task]) task = 'quick';
     let harness = readQueryParam('harness') === 'single' ? 'single' : 'native';
 
     const taskBtns = Array.from(lanePicker.querySelectorAll('[data-lp-task]'));

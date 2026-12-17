@@ -364,98 +364,16 @@
       </div>
     </section>
 
-    <!-- Section 3: Mental Model — Theme-Token SVG Flow + Four Guiding Ideas -->
-    <section id="thesis" class="py-20 md:py-24">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Four ideas behind every Riftspec tool</h2>
-          <p class="ui-prose mt-3">
-            When smaller teams and solo builders direct multiple AI agents, mistakes pile up silently unless intent, execution, and verification stay separate.
-          </p>
-        </div>
-
-        <!-- Theme-Token SVG Flow Diagram -->
-        <div class="mt-10 overflow-x-auto pb-2">
-          <svg data-living-diagram class="h-auto w-full min-w-[680px]" viewBox="0 0 1040 164" fill="none" role="img" aria-label="Riftspec workflow: Living Spec feeds Scoped Plan, which feeds Test-First Build, separated by an isolation boundary from Cold Review and Local Gate." xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </marker>
-              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </marker>
-            </defs>
-
-            <rect x="8" y="24" width="214" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--color-warning)" stroke-opacity="0.5" stroke-width="1.25" />
-            <text x="26" y="54" fill="var(--color-warning)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">1. Living Spec</text>
-            <text x="26" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Vision, Structure, Detail</text>
-            <text x="26" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">Inward citations &amp; Not supplied:</text>
-            <text x="26" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">traced with --impact</text>
-
-            <line x1="222" y1="82" x2="268" y2="82" stroke="var(--color-primary)" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrow-sky)" />
-
-            <rect x="272" y="24" width="214" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--ui-border-strong)" stroke-width="1.25" />
-            <text x="290" y="54" fill="var(--color-primary)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">2. Scoped Plan</text>
-            <text x="290" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Right-Sized Lane</text>
-            <text x="290" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">~3,400 token Ring 1 rules</text>
-            <text x="290" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">pinned files &amp; criteria</text>
-
-            <line x1="486" y1="82" x2="532" y2="82" stroke="var(--color-primary)" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrow-sky)" />
-
-            <rect x="536" y="24" width="214" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--ui-border-strong)" stroke-width="1.25" />
-            <text x="554" y="54" fill="var(--color-accent)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">3. Test-First Build</text>
-            <text x="554" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Isolated Seams</text>
-            <text x="554" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">RED to GREEN per slice</text>
-            <text x="554" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">checked by gate.mjs</text>
-
-            <line x1="774" y1="12" x2="774" y2="152" stroke="var(--color-warning)" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 5" />
-            <line x1="750" y1="82" x2="806" y2="82" stroke="var(--color-success)" stroke-opacity="0.75" stroke-width="1.6" marker-end="url(#arrow-emerald)" />
-
-            <rect x="810" y="24" width="222" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--color-success)" stroke-opacity="0.5" stroke-width="1.25" />
-            <text x="828" y="54" fill="var(--color-success)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">4. Cold Review &amp; Gate</text>
-            <text x="828" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Fresh-Context Verdict</text>
-            <text x="828" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">Reads spec, plan &amp; diff only</text>
-            <text x="828" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">blocks merge on any FAIL</text>
-          </svg>
-        </div>
-
-        <!-- Four Guiding Ideas (Open Hairline Grid) -->
-        <div class="mt-10 grid gap-8 md:grid-cols-2">
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Lead with a living spec</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Update intent first whenever requirements shift so downstream paths, rules, and code seams trace mechanically instead of drifting out of sync.
-            </p>
-          </div>
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Structure beats longer prompts</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Give every fact one home, keep always-on rules near <span class="tabular">3,400</span> tokens (capped under <span class="tabular">5,000</span>), and mark unknowns with <code>Not supplied:</code> so models walk through one topic at a time instead of guessing or dumping 30-question walls.
-            </p>
-          </div>
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Verify mechanically, review cold</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Reviewers see only the spec, plan, and raw diff with zero builder narrative while local scripts audit scope and tests. If a harness lacks isolated subagents, Riftspec prints <code>UNVERIFIED</code> honestly.
-            </p>
-          </div>
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Continue the same work in any harness</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Blueprints, plans, and <code>_internal/handoff.md</code> live as plain Markdown files in your repo — no daemon, no proxy, no <code>npm install</code>, and clean manifest-tracked uninstall anytime.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Two Plain-Markdown Tools + Interactive 2-Click Lane Picker + Fit/Skip -->
+    <!-- Section 3: Two Plain-Markdown Tools + Interactive 2-Click Lane Picker + Fit/Skip -->
     <section id="projects" class="py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-2xl">
           <h2 class="ui-h2 text-base-content">Two core tools, plus an optional web design companion</h2>
           <p class="ui-prose mt-3">
             Use <strong>Riftspec Blueprints</strong> on its own for living specs and stakeholder prose, install <strong>Riftspec Agent Framework</strong> for plans, lanes, and cold review, and add <strong>Riftspec Webkit</strong> when building web interfaces.
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-faint">
+            Start with standalone Blueprints or Webkit in 60 seconds — add Agent Framework later with nothing to rewrite or unwind.
           </p>
         </div>
 
@@ -604,7 +522,7 @@
               <h3 class="text-lg font-bold tracking-tight text-base-content">Which lane fits what you are working on?</h3>
               <p class="mt-0.5 text-xs text-muted">Pick your task type and harness capability for the narrowest workflow and exact check scripts.</p>
             </div>
-            <span id="lp-badge" class="ui-status-tag" data-tone="success">Planned Work</span>
+            <span id="lp-badge" class="ui-status-tag" data-tone="primary">Quick Change</span>
           </div>
 
           <div class="grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
@@ -615,8 +533,8 @@
                   <button type="button" class="ui-chip-btn" data-lp-task="script" aria-pressed="false">Quick 1-off script</button>
                   <button type="button" class="ui-chip-btn" data-lp-task="spike" aria-pressed="false">Throwaway prototype</button>
                   <button type="button" class="ui-chip-btn" data-lp-task="small" aria-pressed="false">1–2 file fix</button>
-                  <button type="button" class="ui-chip-btn" data-lp-task="quick" aria-pressed="false">3–6 file fix</button>
-                  <button type="button" class="ui-chip-btn is-active" data-lp-task="planned" aria-pressed="true">Multi-session feature</button>
+                  <button type="button" class="ui-chip-btn is-active" data-lp-task="quick" aria-pressed="true">3–6 file fix</button>
+                  <button type="button" class="ui-chip-btn" data-lp-task="planned" aria-pressed="false">Multi-session feature</button>
                   <button type="button" class="ui-chip-btn" data-lp-task="doc" aria-pressed="false">Brownfield spec / RFP / Policy</button>
                 </div>
               </div>
@@ -632,28 +550,28 @@
 
             <div id="lp-output" class="ui-swap-panel ui-code-well flex min-w-0 flex-col justify-between gap-5 p-5 lg:col-span-6">
               <div>
-                <h4 id="lp-title" class="text-base font-semibold text-base-content">Use Riftspec Agent Framework — Planned Work</h4>
+                <h4 id="lp-title" class="text-base font-semibold text-base-content">Use Quick Change (3–6 bounded files, lightweight review)</h4>
                 <p id="lp-summary" class="mt-2 text-sm leading-relaxed text-muted">
-                  Update the blueprint first, pin allowed files and acceptance criteria, build test-first in an isolated branch or worktree, and verify before merging.
+                  For routine 3–6 file bugfixes or refactors (or &lt;= 2 modified test assertions) with zero architecture, blueprint, permission, or public API shifts: agree a 5-line inline scope, build test-first, and run a lightweight cold diff check.
                 </p>
 
                 <dl class="mt-4 space-y-3 border-t border-base-300/50 pt-4 text-xs">
                   <div>
                     <dt class="font-semibold text-base-content">Checks that run</dt>
-                    <dd id="lp-checks" class="mt-1 leading-relaxed text-muted"><code>riftspec-blueprints-lint.mjs</code>, <code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>gate.mjs</code></dd>
+                    <dd id="lp-checks" class="mt-1 leading-relaxed text-muted"><code>node gate.mjs</code>, <code>test-diff.mjs</code> (auto merge-base + <code>WEAKENED</code> scan)</dd>
                   </div>
                   <div>
                     <dt class="font-semibold text-base-content">Review behavior</dt>
-                    <dd id="lp-review" class="mt-1 leading-relaxed text-muted">Spawns a fresh-context <code>riftspec-reviewer</code> with zero builder narrative (PASS/FAIL).</dd>
+                    <dd id="lp-review" class="mt-1 leading-relaxed text-muted">One lightweight fresh-context <code>riftspec-reviewer</code> diff check — no 6-section plan or mandatory worktree.</dd>
                   </div>
                 </dl>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-3 border-t border-base-300/50 pt-4">
-                <a id="lp-cta" href="/agent-framework/#walkthrough" class="btn btn-primary btn-sm min-h-11 md:min-h-10 h-auto max-w-full whitespace-normal py-2 rounded-lg px-4 text-center text-xs font-semibold">
-                  See the 5-stage walkthrough
+                <a id="lp-cta" href="/agent-framework/#lanes" class="btn btn-primary btn-sm min-h-11 md:min-h-10 h-auto max-w-full whitespace-normal py-2 rounded-lg px-4 text-center text-xs font-semibold">
+                  See all 4 lanes
                 </a>
-                <span class="text-xs text-faint">Adopt only the lane you need.</span>
+                <span class="text-xs text-faint">Most people start with Quick Change or standalone Blueprints.</span>
               </div>
             </div>
           </div>
@@ -700,6 +618,139 @@
       </div>
     </section>
 
+    <!-- Section 4: Mental Model — Theme-Token SVG Flow + Four Guiding Ideas + Verifiable Repo Proof -->
+    <section id="thesis" class="py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="ui-h2 text-base-content">Four ideas behind every Riftspec tool</h2>
+          <p class="ui-prose mt-3">
+            When smaller teams and solo builders direct multiple AI agents, mistakes pile up silently unless intent, execution, and verification stay separate.
+          </p>
+        </div>
+
+        <!-- Theme-Token SVG Flow Diagram -->
+        <div class="mt-10 overflow-x-auto pb-2">
+          <svg data-living-diagram class="h-auto w-full min-w-[680px]" viewBox="0 0 1040 164" fill="none" role="img" aria-label="Riftspec workflow: Living Spec feeds Scoped Plan, which feeds Test-First Build, separated by an isolation boundary from Cold Review and Local Gate." xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+
+            <rect x="8" y="24" width="214" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--color-warning)" stroke-opacity="0.5" stroke-width="1.25" />
+            <text x="26" y="54" fill="var(--color-warning)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">1. Living Spec</text>
+            <text x="26" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Vision, Structure, Detail</text>
+            <text x="26" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">Inward citations &amp; Not supplied:</text>
+            <text x="26" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">traced with --impact</text>
+
+            <line x1="222" y1="82" x2="268" y2="82" stroke="var(--color-primary)" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrow-sky)" />
+
+            <rect x="272" y="24" width="214" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--ui-border-strong)" stroke-width="1.25" />
+            <text x="290" y="54" fill="var(--color-primary)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">2. Scoped Plan</text>
+            <text x="290" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Right-Sized Lane</text>
+            <text x="290" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">~3,400 token Ring 1 rules</text>
+            <text x="290" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">pinned files &amp; criteria</text>
+
+            <line x1="486" y1="82" x2="532" y2="82" stroke="var(--color-primary)" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrow-sky)" />
+
+            <rect x="536" y="24" width="214" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--ui-border-strong)" stroke-width="1.25" />
+            <text x="554" y="54" fill="var(--color-accent)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">3. Test-First Build</text>
+            <text x="554" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Isolated Seams</text>
+            <text x="554" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">RED to GREEN per slice</text>
+            <text x="554" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">checked by gate.mjs</text>
+
+            <line x1="774" y1="12" x2="774" y2="152" stroke="var(--color-warning)" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 5" />
+            <line x1="750" y1="82" x2="806" y2="82" stroke="var(--color-success)" stroke-opacity="0.75" stroke-width="1.6" marker-end="url(#arrow-emerald)" />
+
+            <rect x="810" y="24" width="222" height="116" rx="10" fill="var(--color-base-200)" stroke="var(--color-success)" stroke-opacity="0.5" stroke-width="1.25" />
+            <text x="828" y="54" fill="var(--color-success)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">4. Cold Review &amp; Gate</text>
+            <text x="828" y="80" fill="var(--color-base-content)" font-family="-apple-system, Inter, sans-serif" font-size="15.5" font-weight="650">Fresh-Context Verdict</text>
+            <text x="828" y="104" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">Reads spec, plan &amp; diff only</text>
+            <text x="828" y="122" fill="var(--ui-text-muted)" font-family="-apple-system, Inter, sans-serif" font-size="12.5">blocks merge on any FAIL</text>
+          </svg>
+        </div>
+
+        <!-- Four Guiding Ideas (Open Hairline Grid) -->
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          <div class="ui-hairline-item">
+            <h3 class="text-[1.02rem] font-semibold text-base-content">Lead with a living spec</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Update intent first whenever requirements shift so downstream paths, rules, and code seams trace mechanically instead of drifting out of sync.
+            </p>
+          </div>
+          <div class="ui-hairline-item">
+            <h3 class="text-[1.02rem] font-semibold text-base-content">Structure beats longer prompts</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Give every fact one home, keep always-on rules near <span class="tabular">3,400</span> tokens (capped under <span class="tabular">5,000</span>), and mark unknowns with <code>Not supplied:</code> so models walk through one topic at a time instead of guessing or dumping 30-question walls.
+            </p>
+          </div>
+          <div class="ui-hairline-item">
+            <h3 class="text-[1.02rem] font-semibold text-base-content">Verify mechanically, review cold</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Reviewers see only the spec, plan, and raw diff with zero builder narrative while local scripts audit scope and tests. If a harness lacks isolated subagents, Riftspec prints <code>UNVERIFIED</code> honestly.
+            </p>
+          </div>
+          <div class="ui-hairline-item">
+            <h3 class="text-[1.02rem] font-semibold text-base-content">Continue the same work in any harness</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Blueprints, plans, and <code>_internal/handoff.md</code> live as plain Markdown files in your repo — no daemon, no proxy, no <code>npm install</code>, and clean manifest-tracked uninstall anytime.
+            </p>
+          </div>
+        </div>
+
+        <!-- Verifiable Proof in the Repos (Open Editorial Hairline Strip) -->
+        <div id="proof" class="mt-14">
+          <div class="max-w-2xl">
+            <h3 class="text-base font-semibold text-base-content">Verifiable proof in the repos</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
+              Inspect the real artifacts, rubrics, and test suites directly on GitHub.
+            </p>
+          </div>
+
+          <div class="mt-6 grid gap-8 md:grid-cols-3">
+            <div class="ui-hairline-item">
+              <p class="font-mono text-xs text-warning tabular">3-layer example · --impact</p>
+              <h4 class="mt-2 text-[0.98rem] font-semibold text-base-content">Worked To-Do App blueprint</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Complete Vision, Structure, and Detail Markdown files with inward citations you can lint or trace locally with <code>--impact</code>.
+              </p>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" class="ui-link-inline mt-3 inline-flex items-center gap-1 text-sm font-medium" rel="noopener noreferrer" target="_blank">
+                <span>Inspect example blueprint</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="ui-hairline-item">
+              <p class="font-mono text-xs text-primary tabular">260 unit tests · 8 E2E suites</p>
+              <h4 class="mt-2 text-[0.98rem] font-semibold text-base-content">Security-compliance E2E rubric</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Tests pass green while the local gate still blocks closeout until cold security and compliance review files verify clean.
+              </p>
+              <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/security-compliance/rubric.md" class="ui-link-inline mt-3 inline-flex items-center gap-1 text-sm font-medium" rel="noopener noreferrer" target="_blank">
+                <span>Read security-compliance rubric</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="ui-hairline-item">
+              <p class="font-mono text-xs text-accent tabular">106/106 WCAG AA + 1.4.11</p>
+              <h4 class="mt-2 text-[0.98rem] font-semibold text-base-content">riftspec.com source built with Webkit</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                This site is authored with <code>riftspec-webkit</code>, compiled with Tailwind v4 + DaisyUI v5, and checked against all 106 contrast pairs.
+              </p>
+              <a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline mt-3 inline-flex items-center gap-1 text-sm font-medium" rel="noopener noreferrer" target="_blank">
+                <span>Browse riftspec.com source</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 5: Getting Started — Both Paths Side-by-Side -->
     <section id="getting-started" class="ui-action-band py-18 md:py-22">
       <div class="mx-auto max-w-6xl px-5">
@@ -707,6 +758,9 @@
           <h2 class="ui-h2 text-base-content">Try it on one repo or RFP in five minutes</h2>
           <p class="ui-prose mt-3">
             Requires Node.js&nbsp;20+ (22+ for blueprint linting) and Git, with zero <code>npm install</code> and zero lock-in. Install <strong>Agent Framework</strong> once to get both Blueprints <span translate="no">v0.6.0</span> and Webkit <span translate="no">v0.1.0</span> embedded across 8 harnesses—or drop either standalone skill folder into your agent on its own.
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-faint">
+            Start with standalone Blueprints or Webkit in 60 seconds — add Agent Framework later with nothing to rewrite or unwind.
           </p>
         </div>
 
