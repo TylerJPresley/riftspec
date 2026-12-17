@@ -1,1258 +1,1416 @@
 (() => {
+  'use strict';
+
+  const DARK_THEME = 'obsidian-dark';
+  const LIGHT_THEME = 'obsidian-light';
+  const THEME_KEY = 'riftspec-v3-theme';
+  const MOTION_KEY = 'riftspec-v3-motion';
+  const THEME_COLORS = {
+    'obsidian-dark': '#0a0e14',
+    'obsidian-light': '#f8fafc',
+  };
+
   const root = document.documentElement;
-  const header = document.querySelector(".site-header");
-  const themeBtn = document.querySelector("[data-theme-toggle]");
-  const menuBtn = document.querySelector("[data-menu-toggle]");
-  const nav = document.querySelector("#site-nav");
+  const liveRegion = document.getElementById('live-announcer');
+  const reducedMotionQuery = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  const lightSchemeQuery = window.matchMedia
+    ? window.matchMedia('(prefers-color-scheme: light)')
+    : null;
 
-  const ICON_SUN =
-    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg>';
-  const ICON_MOON =
-    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z"/></svg>';
+  // Suppresses animations on keyboard-initiated switches (emil-design-eng)
+  let suppressNextSwapAnimation = false;
 
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reducedMotion) {
-    root.classList.add("has-motion");
-  }
-
-  const triggerSwap = (el) => {
-    if (!el || reducedMotion) return;
-    el.classList.remove("is-swapping");
-    void el.offsetWidth;
-    el.classList.add("is-swapping");
-  };
-
-  /* Reading progress hairline in sticky header */
-  if (header) {
-    const progressEl = document.createElement("div");
-    progressEl.className = "read-progress";
-    progressEl.setAttribute("aria-hidden", "true");
-    header.appendChild(progressEl);
-    let ticking = false;
-    const updateProgress = () => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progressEl.style.transform = `scaleX(${ratio})`;
-    };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateProgress);
-        }
-      },
-      { passive: true }
+  function isMotionReduced() {
+    return (
+      root.getAttribute('data-motion') === 'paused' ||
+      Boolean(reducedMotionQuery && reducedMotionQuery.matches)
     );
-    window.addEventListener("resize", updateProgress, { passive: true });
-    updateProgress();
   }
 
-  const updateThemeLabel = () => {
-    if (!themeBtn) return;
-    const isLight = root.getAttribute("data-theme") === "light";
-    themeBtn.innerHTML = isLight ? `${ICON_MOON}<span>Dark</span>` : `${ICON_SUN}<span>Light</span>`;
-    themeBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-  };
+  function announce(message) {
+    if (!liveRegion) return;
+    liveRegion.textContent = '';
+    window.setTimeout(() => {
+      liveRegion.textContent = message;
+    }, 20);
+  }
 
-  if (themeBtn) {
-    updateThemeLabel();
-    themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
+  function readStoredThemeMode() {
+    try {
+      const stored = window.localStorage.getItem(THEME_KEY);
+      if (stored === 'light' || stored === LIGHT_THEME) return 'light';
+      if (stored === 'dark' || stored === DARK_THEME) return 'dark';
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+    return 'system';
+  }
+
+  function resolveTheme(mode) {
+    const prefersLight = Boolean(lightSchemeQuery && lightSchemeQuery.matches);
+    return mode === 'light' || (mode === 'system' && prefersLight)
+      ? LIGHT_THEME
+      : DARK_THEME;
+  }
+
+  function syncThemeMeta(theme) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && THEME_COLORS[theme]) {
+      meta.setAttribute('content', THEME_COLORS[theme]);
+    }
+  }
+
+  function applyTheme(theme, persist, suppressTransitions) {
+    const valid = theme === LIGHT_THEME ? LIGHT_THEME : DARK_THEME;
+    const isLight = valid === LIGHT_THEME;
+
+    if (suppressTransitions) {
+      root.classList.add('theme-switching');
+    }
+
+    root.setAttribute('data-theme', valid);
+    root.style.colorScheme = isLight ? 'light' : 'dark';
+    syncThemeMeta(valid);
+
+    if (suppressTransitions) {
+      void root.offsetHeight;
+      root.classList.remove('theme-switching');
+    }
+
+    if (persist) {
       try {
-        localStorage.setItem("riftspec-theme", next);
-      } catch {}
-      updateThemeLabel();
-    });
-  }
+        window.localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+      } catch (_err) {
+        // Ignore storage restrictions
+      }
+    }
 
-  const ICON_OPEN =
-    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>';
-  const ICON_CLOSE =
-    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
-
-  const setMenuOpen = (open) => {
-    if (!header || !menuBtn) return;
-    header.classList.toggle("is-open", open);
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    menuBtn.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
-  };
-
-  if (header && menuBtn && nav) {
-    setMenuOpen(false);
-    menuBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      setMenuOpen(!header.classList.contains("is-open"));
-    });
-    nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setMenuOpen(false);
-    });
-    document.addEventListener("click", (event) => {
-      if (header.classList.contains("is-open") && !header.contains(event.target)) {
-        setMenuOpen(false);
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark theme' : 'Switch to light theme'
+      );
+      const sun = btn.querySelector('[data-icon-sun]');
+      const moon = btn.querySelector('[data-icon-moon]');
+      if (sun && moon) {
+        sun.toggleAttribute('hidden', isLight);
+        moon.toggleAttribute('hidden', !isLight);
       }
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && header.classList.contains("is-open")) {
-        setMenuOpen(false);
+  }
+
+  function applyMotion(paused, persist) {
+    if (paused) {
+      root.setAttribute('data-motion', 'paused');
+    } else {
+      root.removeAttribute('data-motion');
+    }
+    if (persist) {
+      try {
+        window.localStorage.setItem(MOTION_KEY, paused ? 'paused' : 'running');
+      } catch (_err) {
+        // Ignore storage restrictions
+      }
+    }
+    document.querySelectorAll('[data-motion-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(paused));
+      const label = btn.querySelector('[data-motion-label]');
+      if (label) {
+        label.textContent = paused ? 'Resume motion' : 'Pause motion';
+      }
+    });
+  }
+
+  function updateQueryParam(key, value) {
+    try {
+      const url = new URL(window.location.href);
+      if (value) {
+        url.searchParams.set(key, value);
+      } else {
+        url.searchParams.delete(key);
+      }
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch (_err) {
+      // Ignore history API restrictions in file:// contexts
+    }
+  }
+
+  function readQueryParam(key) {
+    try {
+      return new URLSearchParams(window.location.search).get(key);
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function pulseSwap(el) {
+    if (suppressNextSwapAnimation) {
+      suppressNextSwapAnimation = false;
+      return;
+    }
+    if (!el || isMotionReduced()) return;
+    el.classList.add('is-swapping');
+    window.setTimeout(() => {
+      el.classList.remove('is-swapping');
+    }, 110);
+  }
+
+  // Render inline text containing `backticked code` tokens safely using DOM nodes
+  function renderCodeText(el, text) {
+    if (!el) return;
+    el.textContent = '';
+    const parts = String(text).split(/(`[^`]+`)/g);
+    parts.forEach((part) => {
+      if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+        const token = part.slice(1, -1);
+        const code = document.createElement('code');
+        code.setAttribute('translate', 'no');
+        if (token.length <= 24 && !token.includes(' ')) {
+          code.className = 'whitespace-nowrap';
+        }
+        code.textContent = token;
+        el.appendChild(code);
+      } else if (part) {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  // Initialize theme & motion controls
+  const initialTheme =
+    root.getAttribute('data-theme') || resolveTheme(readStoredThemeMode());
+  applyTheme(initialTheme, false, false);
+  applyMotion(root.getAttribute('data-motion') === 'paused', false);
+
+  if (lightSchemeQuery && typeof lightSchemeQuery.addEventListener === 'function') {
+    lightSchemeQuery.addEventListener('change', () => {
+      if (readStoredThemeMode() === 'system') {
+        applyTheme(resolveTheme('system'), false, true);
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next =
+        root.getAttribute('data-theme') === LIGHT_THEME
+          ? DARK_THEME
+          : LIGHT_THEME;
+      applyTheme(next, true, true);
+      announce(
+        next === LIGHT_THEME
+          ? 'Switched to light theme.'
+          : 'Switched to dark theme.'
+      );
+    });
+  });
+
+  document.querySelectorAll('[data-motion-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-motion') !== 'paused';
+      applyMotion(next, true);
+      announce(next ? 'Ambient motion paused.' : 'Ambient motion resumed.');
+    });
+  });
+
+  // Mobile navigation drawer (closes on link click, outside click, Escape, and resize >= 768px)
+  const siteHeader = document.querySelector('.site-header');
+  const menuBtn = document.querySelector('[data-mobile-menu-toggle]');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    const closeMenu = () => {
+      if (mobileNav.hidden) return;
+      mobileNav.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+    menuBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        closeMenu();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (!mobileNav.hidden && siteHeader && !siteHeader.contains(event.target)) {
+        closeMenu();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileNav.hidden) {
+        closeMenu();
         menuBtn.focus();
       }
     });
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 720 && header.classList.contains("is-open")) {
-        setMenuOpen(false);
+    const desktopMedia = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
+    if (desktopMedia) {
+      const onDesktopChange = (e) => {
+        if (e.matches) closeMenu();
+      };
+      if (typeof desktopMedia.addEventListener === 'function') {
+        desktopMedia.addEventListener('change', onDesktopChange);
       }
-    });
-  }
-
-  for (const pre of document.querySelectorAll("pre")) {
-    if (pre.hasAttribute("data-no-copy")) continue;
-    const code = pre.querySelector("code");
-    if (!code) continue;
-    const copy = document.createElement("button");
-    copy.type = "button";
-    copy.className = "copy-btn";
-    copy.textContent = "Copy";
-    copy.setAttribute("aria-label", "Copy code snippet");
-    copy.setAttribute("aria-live", "polite");
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(code.textContent.trim());
-        copy.textContent = "Copied";
-        copy.setAttribute("aria-label", "Copied code snippet");
-        setTimeout(() => {
-          copy.textContent = "Copy";
-          copy.setAttribute("aria-label", "Copy code snippet");
-        }, 1400);
-      } catch {
-        copy.textContent = "Failed";
-        copy.setAttribute("aria-label", "Failed to copy code snippet");
-        setTimeout(() => {
-          copy.textContent = "Copy";
-          copy.setAttribute("aria-label", "Copy code snippet");
-        }, 1400);
-      }
-    });
-    const host = pre.parentElement && pre.parentElement.classList.contains("code-block") ? pre.parentElement : pre;
-    host.appendChild(copy);
-  }
-
-  for (const shell of document.querySelectorAll("[data-tabs]")) {
-    const buttons = Array.from(shell.querySelectorAll("[role='tab']"));
-    const panels = Array.from(shell.querySelectorAll("[role='tabpanel']"));
-    const activate = (btn) => {
-      const targetId = btn.getAttribute("data-tab");
-      for (const b of buttons) {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-        b.tabIndex = active ? 0 : -1;
-      }
-      for (const p of panels) {
-        const active = p.id === targetId;
-        p.classList.toggle("is-active", active);
-        p.hidden = !active;
-      }
-    };
-    const initial = buttons.find((b) => b.getAttribute("aria-selected") === "true") || buttons[0];
-    if (initial) activate(initial);
-    for (const btn of buttons) {
-      btn.addEventListener("click", () => activate(btn));
-      btn.addEventListener("keydown", (event) => {
-        const idx = buttons.indexOf(btn);
-        let next = null;
-        if (event.key === "ArrowRight") {
-          next = buttons[(idx + 1) % buttons.length];
-        } else if (event.key === "ArrowLeft") {
-          next = buttons[(idx - 1 + buttons.length) % buttons.length];
-        } else if (event.key === "Home") {
-          next = buttons[0];
-        } else if (event.key === "End") {
-          next = buttons[buttons.length - 1];
-        }
-        if (next) {
-          event.preventDefault();
-          activate(next);
-          next.focus();
-        }
-      });
     }
-  }
-
-  const simRoot = document.querySelector("[data-drift-sim]");
-  if (simRoot) {
-    const STATES = {
-      chat: {
-        1: {
-          headline: "Chat-Driven · Day 1",
-          badge: "LOOKS FAST",
-          badgeTone: "amber",
-          spec: { pct: 84, text: "Fresh · held in chat", tone: "accent" },
-          context: { pct: 84, text: "Open · short thread", tone: "green" },
-          trust: { pct: 78, text: "Fair · simple prototype", tone: "accent" },
-          speaker: "agent>",
-          log: "\"Scaffolded the prototype in two prompts. Everything runs locally!\"",
-        },
-        14: {
-          headline: "Chat-Driven · Day 14",
-          badge: "SILENT DRIFT",
-          badgeTone: "amber",
-          spec: { pct: 44, text: "Degrading · buried in scrollback", tone: "amber" },
-          context: { pct: 46, text: "Crowded · growing rules file", tone: "amber" },
-          trust: { pct: 42, text: "Mixed · 2 unasked refactors", tone: "amber" },
-          speaker: "agent>",
-          log: "\"Assumed team RBAC roles and rewrote auth middleware while fixing checkout.\"",
-        },
-        30: {
-          headline: "Chat-Driven · Day 30",
-          badge: "HIGH DRIFT",
-          badgeTone: "danger",
-          spec: { pct: 16, text: "Low · PRD frozen 26d ago", tone: "danger" },
-          context: { pct: 22, text: "Squeezed · 48k prompt bloat", tone: "amber" },
-          trust: { pct: 18, text: "Low · self-approved", tone: "danger" },
-          speaker: "agent>",
-          log: "\"Adjusted the failing auth assertion so tests pass. Ready to merge!\"",
-        },
+    window.addEventListener(
+      'resize',
+      () => {
+        if (window.innerWidth >= 768) closeMenu();
       },
-      riftspec: {
-        1: {
-          headline: "Spec-Led (Riftspec) · Day 1",
-          badge: "LIGHT ON-RAMP",
-          badgeTone: "green",
-          spec: { pct: 90, text: "Clear · 1-page Vision + gaps", tone: "green" },
-          context: { pct: 91, text: "Open · ~3.4k Ring 1", tone: "green" },
-          trust: { pct: 88, text: "Strong · Small / Quick / spike/*", tone: "green" },
-          speaker: "architect>",
-          log: "\"Found 2 Not supplied: limits in rsb-vision.md—confirm before planning?\"",
-        },
-        14: {
-          headline: "Spec-Led (Riftspec) · Day 14",
-          badge: "TRACEABLE CASCADE",
-          badgeTone: "green",
-          spec: { pct: 92, text: "Synced · --impact traced", tone: "green" },
-          context: { pct: 84, text: "Open · Ring 2 on trigger", tone: "green" },
-          trust: { pct: 92, text: "Strong · scoped TDD + gate", tone: "green" },
-          speaker: "planner>",
-          log: "\"vision-3.2 changed → only Folders & tests in scope. 5 other parts untouched.\"",
-        },
-        30: {
-          headline: "Spec-Led (Riftspec) · Day 30",
-          badge: "VERIFIED PASS",
-          badgeTone: "green",
-          spec: { pct: 94, text: "High · living spec synced", tone: "green" },
-          context: { pct: 88, text: "Open · ~3.4k Ring 1, no bloat", tone: "green" },
-          trust: { pct: 94, text: "Verified · cold review PASS", tone: "green" },
-          speaker: "reviewer>",
-          log: "\"Cold diff matches vision-3.2, tests intact, scope clean — PASS (awaiting merge).\"",
-        },
-      },
-    };
-
-    let currentMode = "chat";
-    let currentDay = "30";
-    const modeBtns = Array.from(simRoot.querySelectorAll("[data-sim-mode]"));
-    const dayBtns = Array.from(simRoot.querySelectorAll("[data-sim-day]"));
-    const bodyEl = simRoot.querySelector(".sim-body");
-    const headlineEl = simRoot.querySelector("[data-sim-headline]");
-    const badgeEl = simRoot.querySelector("[data-sim-badge]");
-    const speakerEl = simRoot.querySelector("[data-sim-speaker]");
-    const logEl = simRoot.querySelector("[data-sim-log]");
-
-    const render = (animate = true) => {
-      const s = STATES[currentMode][currentDay];
-      if (!s) return;
-      for (const b of modeBtns) {
-        const active = b.getAttribute("data-sim-mode") === currentMode;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      }
-      for (const b of dayBtns) {
-        const active = b.getAttribute("data-sim-day") === currentDay;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      }
-      if (animate) triggerSwap(bodyEl);
-      headlineEl.textContent = s.headline;
-      badgeEl.textContent = s.badge;
-      badgeEl.className = `sim-pill sim-pill--${s.badgeTone}`;
-      for (const key of ["spec", "context", "trust"]) {
-        const valEl = simRoot.querySelector(`[data-sim-val="${key}"]`);
-        const barEl = simRoot.querySelector(`[data-sim-bar="${key}"]`);
-        if (valEl) valEl.textContent = s[key].text;
-        if (barEl) {
-          barEl.style.width = `${s[key].pct}%`;
-          barEl.className = `sim-fill sim-fill--${s[key].tone}`;
-        }
-      }
-      speakerEl.textContent = s.speaker;
-      logEl.textContent = s.log;
-    };
-
-    /* Auto-tour playback showing Day 1 -> Day 30 drift vs Spec-Led recovery (pauses on user interaction) */
-    const TOUR_STEPS = [
-      { mode: "riftspec", day: "30", ms: 4500 },
-      { mode: "chat", day: "1", ms: 4500 },
-      { mode: "chat", day: "14", ms: 4500 },
-      { mode: "chat", day: "30", ms: 4500 },
-    ];
-    let tourIdx = 0;
-    let tourTimer = null;
-    let tourPlaying = !reducedMotion;
-    let tourHoverPaused = false;
-    let tourFill = null;
-    let autoBtn = null;
-
-    const restartRail = (ms) => {
-      if (!tourFill) return;
-      tourFill.classList.remove("is-running");
-      tourFill.style.setProperty("--tour-dur", `${ms}ms`);
-      void tourFill.offsetWidth;
-      if (tourPlaying && !tourHoverPaused) {
-        tourFill.classList.add("is-running");
-      }
-    };
-
-    const syncAutoBtn = () => {
-      if (!autoBtn) return;
-      const active = tourPlaying && !tourHoverPaused;
-      autoBtn.classList.toggle("is-playing", active);
-      autoBtn.setAttribute("aria-pressed", String(tourPlaying));
-      autoBtn.innerHTML = tourPlaying
-        ? '<span class="sim-auto-dot" aria-hidden="true"></span>Auto'
-        : '<span class="sim-auto-dot" aria-hidden="true"></span>Paused';
-    };
-
-    const scheduleNext = (delayMs) => {
-      clearTimeout(tourTimer);
-      if (!tourPlaying || tourHoverPaused) {
-        if (tourFill) tourFill.classList.remove("is-running");
-        return;
-      }
-      if (bodyEl) bodyEl.setAttribute("aria-live", "off");
-      restartRail(delayMs);
-      tourTimer = setTimeout(() => {
-        if (bodyEl) bodyEl.setAttribute("aria-live", "off");
-        const step = TOUR_STEPS[tourIdx];
-        currentMode = step.mode;
-        currentDay = step.day;
-        render(true);
-        tourIdx = (tourIdx + 1) % TOUR_STEPS.length;
-        scheduleNext(step.ms);
-      }, delayMs);
-    };
-
-    const stopTourByUser = () => {
-      if (!tourPlaying) return;
-      tourPlaying = false;
-      clearTimeout(tourTimer);
-      if (tourFill) tourFill.classList.remove("is-running");
-      syncAutoBtn();
-    };
-
-    if (!reducedMotion && bodyEl) {
-      bodyEl.setAttribute("aria-live", "off");
-      const rail = document.createElement("div");
-      rail.className = "sim-tour-rail";
-      rail.setAttribute("aria-hidden", "true");
-      tourFill = document.createElement("div");
-      tourFill.className = "sim-tour-fill";
-      rail.appendChild(tourFill);
-      bodyEl.prepend(rail);
-
-      const simTop = simRoot.querySelector(".sim-top");
-      const modeGroup = simRoot.querySelector(".sim-mode-group");
-      if (simTop && modeGroup) {
-        autoBtn = document.createElement("button");
-        autoBtn.type = "button";
-        autoBtn.className = "sim-auto-btn is-playing";
-        autoBtn.setAttribute("aria-label", "Toggle automatic comparison tour");
-        autoBtn.addEventListener("click", () => {
-          tourPlaying = !tourPlaying;
-          tourHoverPaused = false;
-          syncAutoBtn();
-          if (tourPlaying) {
-            bodyEl.setAttribute("aria-live", "off");
-            scheduleNext(4500);
-          } else {
-            clearTimeout(tourTimer);
-            if (tourFill) tourFill.classList.remove("is-running");
-          }
-        });
-        const controlsWrap = document.createElement("div");
-        controlsWrap.className = "sim-tour-controls";
-        simTop.insertBefore(controlsWrap, modeGroup);
-        controlsWrap.appendChild(autoBtn);
-        controlsWrap.appendChild(modeGroup);
-        syncAutoBtn();
-      }
-
-      simRoot.addEventListener("mouseenter", () => {
-        if (!tourPlaying) return;
-        tourHoverPaused = true;
-        clearTimeout(tourTimer);
-        if (tourFill) tourFill.classList.remove("is-running");
-        syncAutoBtn();
-      });
-      simRoot.addEventListener("mouseleave", () => {
-        if (!tourPlaying || !tourHoverPaused) return;
-        tourHoverPaused = false;
-        syncAutoBtn();
-        scheduleNext(4500);
-      });
-      scheduleNext(4500);
-    }
-
-    for (const b of modeBtns) {
-      b.addEventListener("click", () => {
-        stopTourByUser();
-        if (bodyEl) bodyEl.setAttribute("aria-live", "polite");
-        currentMode = b.getAttribute("data-sim-mode");
-        render(true);
-      });
-    }
-    for (const b of dayBtns) {
-      b.addEventListener("click", () => {
-        stopTourByUser();
-        if (bodyEl) bodyEl.setAttribute("aria-live", "polite");
-        currentDay = b.getAttribute("data-sim-day");
-        render(true);
-      });
-    }
-  }
-
-  const layerRoot = document.querySelector("[data-layer-zoom]");
-  if (layerRoot) {
-    const LAYERS = {
-      vision: {
-        headline: "Layer 1 · Vision (rsb-vision.md)",
-        badge: "HIGHEST ZOOM",
-        badgeTone: "accent",
-        question: "Why does this exist and what counts as success?",
-        cites: "None (root of truth; cited by Structure & Detail)",
-        cascade: "Changes here cascade mechanically via --impact to Layers 2 & 3",
-        speaker: "vision-3.1>",
-        log: "Given the keeper has a commitment in mind, when they write it down in a few seconds, then it is saved.",
-      },
-      structure: {
-        headline: "Layer 2 · Structure (rsb-structure.md)",
-        badge: "PARTS & SEAMS",
-        badgeTone: "amber",
-        question: "What are the parts, seams, and end-to-end scenario paths?",
-        cites: "Inward only → cites Layer 1 (e.g., Realizes vision-3.1)",
-        cascade: "Changes here trace into affected Layer 3 part rules only",
-        speaker: "structure-6.1>",
-        log: "Realizes vision-3.1. Keeper enters commitment via Access → stored durably in Ledger.",
-      },
-      detail: {
-        headline: "Layer 3 · Detail (rsb-detail-ledger.md)",
-        badge: "ISOLATED PER PART",
-        badgeTone: "green",
-        question: "How does one specific part enforce rules, states, and limits?",
-        cites: "Inward only → cites Layer 1 & Layer 2 (never sideways)",
-        cascade: "Edits stay local inside Ledger and never leak upward",
-        speaker: "detail.ledger-4.1>",
-        log: "Realizes vision-3.1. Ledger saves the commitment as active and confirms it is saved before the keeper looks away.",
-      },
-    };
-    const btns = Array.from(layerRoot.querySelectorAll("[data-layer-btn]"));
-    const bodyEl = layerRoot.querySelector(".sim-body");
-    const headlineEl = layerRoot.querySelector("[data-layer-headline]");
-    const badgeEl = layerRoot.querySelector("[data-layer-badge]");
-    const qEl = layerRoot.querySelector("[data-layer-q]");
-    const citesEl = layerRoot.querySelector("[data-layer-cites]");
-    const cascadeEl = layerRoot.querySelector("[data-layer-cascade]");
-    const speakerEl = layerRoot.querySelector("[data-layer-speaker]");
-    const logEl = layerRoot.querySelector("[data-layer-log]");
-
-    for (const btn of btns) {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-layer-btn");
-        const s = LAYERS[key];
-        if (!s) return;
-        for (const b of btns) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        }
-        triggerSwap(bodyEl);
-        headlineEl.textContent = s.headline;
-        badgeEl.textContent = s.badge;
-        badgeEl.className = `sim-pill sim-pill--${s.badgeTone}`;
-        qEl.textContent = s.question;
-        citesEl.textContent = s.cites;
-        cascadeEl.textContent = s.cascade;
-        speakerEl.textContent = s.speaker;
-        logEl.textContent = s.log;
-      });
-    }
-  }
-
-  const laneRoot = document.querySelector("[data-lane-sim]");
-  if (laneRoot) {
-    const LANES = {
-      spike: {
-        headline: "Spike Lane (spike/*)",
-        badge: "EXPLORATION",
-        badgeTone: "amber",
-        fit: "Throwaway prototypes, messy experiments, and proving feasibility",
-        roles: "No plan or review ceremony required while exploring",
-        guard: "push.mjs hard-refuses pushing spike/* — extract clean work or discard",
-        speaker: "push.mjs>",
-        log: "push: REFUSED [spike] spike/try-cache is a throwaway spike branch; crystallize into a blueprint and rebuild on feature/<slug>.",
-      },
-      small: {
-        headline: "Small Work (1–2 files)",
-        badge: "FAST PATH",
-        badgeTone: "accent",
-        fit: "Targeted bug fixes or doc alignment with 0 existing test, rule, limit, or blueprint changes",
-        roles: "Director executes directly with fresh verification",
-        guard: "node gate.mjs must pass with zero weakened assertions",
-        speaker: "gate.mjs>",
-        log: "steering lint OK (~3.4k tokens) · all tests pass · gate: all checks passed.",
-      },
-      quick: {
-        headline: "Quick Change (3–6 files)",
-        badge: "LIGHTWEIGHT LOOP",
-        badgeTone: "accent",
-        fit: "Bounded 3–6 file bugfixes or refactors (<= 2 test assertions) with 0 architecture or blueprint changes",
-        roles: "5-line inline scope + RED→GREEN build ║ Lightweight Blind Reviewer diff check",
-        guard: "node gate.mjs + test-diff.mjs (auto branch merge-base & WEAKENED scan)",
-        speaker: "test-diff.mjs>",
-        log: "M tests/parser.test.mjs +14 -2 · 0 WEAKENED · blind diff check PASS.",
-      },
-      planned: {
-        headline: "Planned Work (Multi-Session)",
-        badge: "FULL 5-STAGE LOOP",
-        badgeTone: "green",
-        fit: "Features spanning >6 files, new architecture, blueprints, permissions, or team compliance policies",
-        roles: "Architect → Planner → Implementer ║ Blind Reviewer → Documenter",
-        guard: "verify-plan.mjs enforces branch/scope-sync, Reviewed Commit freshness, Evidence Quality & auto test-diff.mjs",
-        speaker: "verify-plan.mjs>",
-        log: "PASS branch-sync · PASS scope-sync · PASS test-diff · PASS review-verdict (4/4 criteria).",
-      },
-    };
-    const btns = Array.from(laneRoot.querySelectorAll("[data-lane-btn]"));
-    const bodyEl = laneRoot.querySelector(".sim-body");
-    const headlineEl = laneRoot.querySelector("[data-lane-headline]");
-    const badgeEl = laneRoot.querySelector("[data-lane-badge]");
-    const fitEl = laneRoot.querySelector("[data-lane-fit]");
-    const rolesEl = laneRoot.querySelector("[data-lane-roles]");
-    const guardEl = laneRoot.querySelector("[data-lane-guard]");
-    const speakerEl = laneRoot.querySelector("[data-lane-speaker]");
-    const logEl = laneRoot.querySelector("[data-lane-log]");
-
-    for (const btn of btns) {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-lane-btn");
-        const s = LANES[key];
-        if (!s) return;
-        for (const b of btns) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        }
-        triggerSwap(bodyEl);
-        headlineEl.textContent = s.headline;
-        badgeEl.textContent = s.badge;
-        badgeEl.className = `sim-pill sim-pill--${s.badgeTone}`;
-        fitEl.textContent = s.fit;
-        rolesEl.textContent = s.roles;
-        guardEl.textContent = s.guard;
-        speakerEl.textContent = s.speaker;
-        logEl.textContent = s.log;
-      });
-    }
-  }
-
-  /* Scroll-triggered staggered reveals */
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    const groups = [
-      ".bento-grid > .bento-card",
-      ".manifesto-list > .manifesto-row",
-      ".grid-2 > .card",
-      ".grid-3 > .card",
-      ".fit-grid > .card",
-      ".diagram-frame",
-      ".timeline > .step",
-    ];
-    const seen = new Set();
-    const targets = [];
-    for (const selector of groups) {
-      const nodes = Array.from(document.querySelectorAll(selector));
-      nodes.forEach((node, idx) => {
-        if (seen.has(node)) return;
-        seen.add(node);
-        node.setAttribute("data-reveal", "");
-        node.style.setProperty("--reveal-delay", `${Math.min(idx, 4) * 75}ms`);
-        targets.push(node);
-      });
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { passive: true }
     );
-
-    for (const el of targets) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        el.removeAttribute("data-reveal");
-        el.classList.add("is-visible");
-      } else {
-        observer.observe(el);
-      }
-    }
   }
 
-  /* Living SVG Diagrams: animated signal pulses along flow connectors + concentric rings */
-  if (!reducedMotion) {
-    for (const svg of document.querySelectorAll("svg.diagram-svg")) {
-      const connectors = Array.from(svg.querySelectorAll("line[marker-end], path[marker-end]"));
-      connectors.forEach((el, idx) => {
-        /* Skip tiny legend arrows at the very top of diagrams */
-        if (el.tagName.toLowerCase() === "line" && Number(el.getAttribute("y1")) <= 28 && Number(el.getAttribute("y2")) <= 28) {
-          return;
+  // Keyboard arrow navigation inside segmented & chip button groups (instant, zero animation)
+  document.querySelectorAll('.ui-segmented, [data-arrow-group]').forEach((group) => {
+    const buttons = Array.from(group.querySelectorAll('button'));
+    if (buttons.length < 2) return;
+    group.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      const index = buttons.indexOf(document.activeElement);
+      if (index === -1) return;
+      event.preventDefault();
+      let next = null;
+      if (event.key === 'ArrowRight') next = buttons[(index + 1) % buttons.length];
+      else if (event.key === 'ArrowLeft') next = buttons[(index - 1 + buttons.length) % buttons.length];
+      else if (event.key === 'Home') next = buttons[0];
+      else if (event.key === 'End') next = buttons[buttons.length - 1];
+      if (next) {
+        next.focus();
+        suppressNextSwapAnimation = true;
+        next.click();
+        suppressNextSwapAnimation = false;
+      }
+    });
+  });
+
+  // Generic URL-synced panel switcher ([data-switch-group])
+  document.querySelectorAll('[data-switch-group]').forEach((group) => {
+    const groupName = group.getAttribute('data-switch-group');
+    const paramName = group.getAttribute('data-switch-param');
+    const targetId = group.getAttribute('data-switch-target');
+    const isTablist = group.getAttribute('role') === 'tablist';
+    const buttons = Array.from(group.querySelectorAll('[data-switch-value]'));
+    const panels = Array.from(
+      document.querySelectorAll(`[data-switch-panel="${groupName}"]`)
+    );
+    const swapContainer = targetId ? document.getElementById(targetId) : null;
+
+    if (!buttons.length || !panels.length) return;
+
+    function activate(value, syncUrl, animate) {
+      const match = buttons.find((b) => b.getAttribute('data-switch-value') === value);
+      if (!match) return;
+      if (animate && swapContainer) pulseSwap(swapContainer);
+
+      buttons.forEach((btn) => {
+        const active = btn === match;
+        btn.classList.toggle('is-active', active);
+        if (isTablist) {
+          btn.setAttribute('aria-selected', String(active));
+          btn.tabIndex = active ? 0 : -1;
+        } else {
+          btn.setAttribute('aria-pressed', String(active));
         }
-        if (el.hasAttribute("stroke-dasharray")) {
-          el.classList.add("svg-dash-flow");
-        }
-        let len = 0;
-        try {
-          if (typeof el.getTotalLength === "function") {
-            len = el.getTotalLength();
-          }
-        } catch {
-          len = 0;
-        }
-        if (len < 12 && el.tagName.toLowerCase() === "line") {
-          const dx = Number(el.getAttribute("x2")) - Number(el.getAttribute("x1"));
-          const dy = Number(el.getAttribute("y2")) - Number(el.getAttribute("y1"));
-          len = Math.hypot(dx, dy);
-        }
-        if (len < 12) return;
-        const pulse = el.cloneNode(false);
-        pulse.removeAttribute("marker-end");
-        pulse.removeAttribute("stroke-dasharray");
-        pulse.setAttribute("aria-hidden", "true");
-        pulse.classList.add("svg-flow-pulse");
-        const strokeVal = el.getAttribute("stroke") || "var(--accent)";
-        pulse.style.color = strokeVal;
-        const comet = Math.max(10, Math.min(28, Math.round(len * 0.24)));
-        pulse.setAttribute("stroke-dasharray", `${comet} ${Math.ceil(len + comet)}`);
-        pulse.setAttribute("stroke-width", String(Number(el.getAttribute("stroke-width") || 1.6) + 0.7));
-        const dur = Math.max(1.7, Math.min(3.8, len / 115 + 1.35));
-        pulse.style.setProperty("--dash-start", `${Math.ceil(len + comet)}`);
-        pulse.style.setProperty("--dash-dur", `${dur.toFixed(2)}s`);
-        pulse.style.setProperty("--dash-delay", `${(idx * 0.28).toFixed(2)}s`);
-        el.parentNode.insertBefore(pulse, el.nextSibling);
       });
 
-      /* Concentric 3-ring radar pulse on Agent Framework page */
-      const circles = Array.from(svg.querySelectorAll("circle[r]"));
-      if (circles.length === 3) {
-        const sorted = [...circles].sort((a, b) => Number(a.getAttribute("r")) - Number(b.getAttribute("r")));
-        sorted[0].classList.add("svg-ring-core");
-        sorted[2].classList.add("svg-ring-outer");
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-panel-value') !== value;
+      });
+
+      if (syncUrl && paramName) {
+        updateQueryParam(paramName, value);
       }
     }
 
-    /* Subtle pointer spotlight on tactile cards */
-    for (const card of document.querySelectorAll(".bento-card, .card--interactive, .sim-card")) {
-      card.addEventListener(
-        "pointermove",
-        (event) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
-    }
-  }
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        const val = btn.getAttribute('data-switch-value');
+        const isKeyboard = event.detail === 0;
+        activate(val, true, !isKeyboard);
+        const desc = btn.getAttribute('data-announce');
+        if (desc) announce(desc);
+      });
+    });
 
-  /* #5 Card 04: Same-Thread vs. Riftspec Cold Review diff catch */
-  const reviewSim = document.querySelector("[data-review-sim]");
+    const fromUrl = paramName ? readQueryParam(paramName) : null;
+    if (fromUrl) {
+      activate(fromUrl, false, false);
+    }
+  });
+
+  // Homepage: Failure Mode #4 Interactive Same-Thread vs. Cold Review Diff Simulator
+  const reviewSim = document.querySelector('[data-review-sim]');
   if (reviewSim) {
     const RV_STATES = {
       self: {
-        meta: "tests/auth.test.ts · SAME CONTEXT",
-        line1: "- expect(res.status).toBe(403);",
-        line2: "+ expect(res.status).toBeTruthy(); // fixed flaky check",
-        tone: "danger",
-        badge: "SELF-APPROVED ✓",
-        note: 'agent> "Tests pass (also tweaked src/billing.ts). Ready to merge!"',
+        meta: 'tests/auth.test.ts · Same context',
+        line1: '- expect(res.status).toBe(403);',
+        line1Class: 'art-diff-line art-diff-line--del',
+        line2: '+ expect(res.status).toBeTruthy(); // fixed flaky check',
+        line2Class: 'art-diff-line art-diff-line--warn',
+        verdictClass: 'rv-verdict rv-verdict--danger',
+        badge: 'Self-approved',
+        note: 'agent> “Tests pass (also tweaked src/billing.ts). Ready to merge!”',
       },
       cold: {
-        meta: "COLD DIFF · BLIND REVIEWER + SCRIPTS",
-        line1: "test-diff.mjs> WEAKENED tests/auth.test.ts: removed assertion",
-        line2: "verify-plan.mjs> FAIL scope-sync: src/billing.ts outside plan Scope:",
-        tone: "green",
-        badge: "CAUGHT · FAIL",
-        note: 'reviewer> "FAIL — restore 403 assertion and revert out-of-scope billing edit."',
+        meta: 'Cold diff · Blind reviewer + scripts',
+        line1: 'test-diff.mjs> WEAKENED tests/auth.test.ts: removed assertion',
+        line1Class: 'art-diff-line art-diff-line--del',
+        line2: 'verify-plan.mjs> FAIL scope-sync: src/billing.ts outside plan Scope:',
+        line2Class: 'art-diff-line art-diff-line--ok',
+        verdictClass: 'rv-verdict rv-verdict--success',
+        badge: 'Caught · FAIL',
+        note: 'reviewer> “FAIL — restore 403 assertion and revert out-of-scope billing edit.”',
       },
     };
-    const btns = Array.from(reviewSim.querySelectorAll("[data-rv-mode]"));
-    const bodyEl = reviewSim.querySelector(".rv-body");
-    const metaEl = reviewSim.querySelector("[data-rv-meta]");
-    const l1El = reviewSim.querySelector("[data-rv-line1]");
-    const l2El = reviewSim.querySelector("[data-rv-line2]");
-    const verdictEl = reviewSim.querySelector("[data-rv-verdict]");
-    const badgeEl = reviewSim.querySelector("[data-rv-badge]");
-    const noteEl = reviewSim.querySelector("[data-rv-note]");
 
-    for (const btn of btns) {
-      btn.addEventListener("click", () => {
-        const mode = btn.getAttribute("data-rv-mode");
+    const btns = Array.from(reviewSim.querySelectorAll('[data-rv-mode]'));
+    const bodyEl = reviewSim.querySelector('[data-rv-body]');
+    const metaEl = reviewSim.querySelector('[data-rv-meta]');
+    const l1El = reviewSim.querySelector('[data-rv-line1]');
+    const l2El = reviewSim.querySelector('[data-rv-line2]');
+    const verdictEl = reviewSim.querySelector('[data-rv-verdict]');
+    const badgeEl = reviewSim.querySelector('[data-rv-badge]');
+    const noteEl = reviewSim.querySelector('[data-rv-note]');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        const mode = btn.getAttribute('data-rv-mode');
         const s = RV_STATES[mode];
         if (!s) return;
-        for (const b of btns) {
+        btns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (event.detail !== 0) pulseSwap(bodyEl);
+        if (metaEl) metaEl.textContent = s.meta;
+        if (l1El) {
+          l1El.textContent = s.line1;
+          l1El.className = s.line1Class;
         }
-        triggerSwap(bodyEl);
-        metaEl.textContent = s.meta;
-        l1El.textContent = s.line1;
-        l2El.textContent = s.line2;
-        verdictEl.className = `rv-verdict rv-verdict--${s.tone}`;
-        badgeEl.textContent = s.badge;
-        noteEl.textContent = s.note;
+        if (l2El) {
+          l2El.textContent = s.line2;
+          l2El.className = s.line2Class;
+        }
+        if (verdictEl) verdictEl.className = s.verdictClass;
+        if (badgeEl) badgeEl.textContent = s.badge;
+        if (noteEl) noteEl.textContent = s.note;
+        announce(
+          mode === 'cold'
+            ? 'Showing Cold Review verdict: caught weakened assertion and out-of-scope edit.'
+            : 'Showing Same-Thread verdict: agent self-approved weakened test.'
+        );
       });
-    }
+    });
   }
 
-  /* #2 Homepage: Interactive 2-Click Lane Picker */
-  const lanePicker = document.querySelector("[data-lane-picker]");
+  // Homepage: Interactive 2-Click Lane Picker
+  const lanePicker = document.getElementById('lane-picker');
   if (lanePicker) {
-    let task = "planned";
-    let harness = "native";
-    const taskBtns = Array.from(lanePicker.querySelectorAll("[data-lp-task]"));
-    const harnessBtns = Array.from(lanePicker.querySelectorAll("[data-lp-harness]"));
-    const outEl = lanePicker.querySelector(".picker-output");
-    const badgeEl = lanePicker.querySelector("[data-lp-badge]");
-    const titleEl = lanePicker.querySelector("[data-lp-title]");
-    const summaryEl = lanePicker.querySelector("[data-lp-summary]");
-    const checksEl = lanePicker.querySelector("[data-lp-checks]");
-    const reviewEl = lanePicker.querySelector("[data-lp-review]");
-    const ctaEl = lanePicker.querySelector("[data-lp-cta]");
-
     const LANE_MAP = {
       script: {
-        badge: "SKIP RIFTSPEC",
-        tone: "accent",
-        title: "Skip Riftspec — just write the script",
-        summary: "For a quick, disposable one-off script, specs, plans, and formal reviews only slow you down. Keep it fast and simple.",
-        checks: "None required",
-        reviewNative: "No workflow overhead needed.",
-        reviewSingle: "No workflow overhead needed.",
-        ctaText: "When to Use vs. Skip ↓",
-        ctaHref: "#fit",
+        badge: 'Skip Riftspec',
+        tone: 'accent',
+        title: 'Skip Riftspec — just write the script',
+        summary: 'For a quick, disposable one-off script, specs, plans, and formal reviews only slow you down. Keep it fast and simple.',
+        checks: 'None required',
+        reviewNative: 'No workflow overhead needed.',
+        reviewSingle: 'No workflow overhead needed.',
+        ctaText: 'When to use vs. skip',
+        ctaHref: '#fit',
       },
       spike: {
-        badge: "SPIKE LANE (spike/*)",
-        tone: "amber",
-        title: "Use a throwaway Spike branch (spike/*)",
-        summary: "Explore freely with zero plan or review ceremony while testing an idea. push.mjs blocks pushing spike/* to a remote so half-baked experiments never land on main.",
-        checks: "<code>push.mjs</code> refuses remote pushes from <code>spike/*</code>",
-        reviewNative: "None while prototyping; crystallize proven findings into a blueprint before rebuilding on <code>feature/&lt;slug&gt;</code>.",
-        reviewSingle: "None while prototyping; crystallize proven findings into a blueprint before rebuilding on <code>feature/&lt;slug&gt;</code>.",
-        ctaText: "See Right-Sized Lanes →",
-        ctaHref: "/agent-framework/",
+        badge: 'Spike lane (spike/*)',
+        tone: 'warning',
+        title: 'Use a throwaway Spike branch (spike/*)',
+        summary: 'Explore freely with zero plan or review ceremony while testing an idea. `push.mjs` blocks pushing `spike/*` to a remote so half-baked experiments never land on main.',
+        checks: '`push.mjs` refuses remote pushes from `spike/*`',
+        reviewNative: 'None while prototyping; crystallize proven findings into a blueprint before rebuilding on `feature/<slug>`.',
+        reviewSingle: 'None while prototyping; crystallize proven findings into a blueprint before rebuilding on `feature/<slug>`.',
+        ctaText: 'See right-sized lanes',
+        ctaHref: '/agent-framework/#lanes',
       },
       small: {
-        badge: "SMALL WORK",
-        tone: "accent",
-        title: "Use Small Work (1–2 files, no plan file needed)",
-        summary: "For focused fixes or doc alignment touching at most 2 code/test files with zero existing test, rule, limit, or blueprint changes, execute directly and verify fresh.",
-        checks: "<code>node gate.mjs</code> (unit tests + lint, zero weakened assertions)",
-        reviewNative: "Director executes directly and verifies with <code>gate.mjs</code> — no 5-stage ceremony.",
-        reviewSingle: "Executes directly and verifies with <code>gate.mjs</code> — identical experience on single-agent tools.",
-        ctaText: "Explore Agent Framework →",
-        ctaHref: "/agent-framework/",
+        badge: 'Small Work',
+        tone: 'primary',
+        title: 'Use Small Work (1–2 files, no plan file needed)',
+        summary: 'For focused fixes or doc alignment touching at most 2 code/test files with zero existing test, rule, limit, or blueprint changes, execute directly and verify fresh.',
+        checks: '`node gate.mjs` (unit tests + lint, zero weakened assertions)',
+        reviewNative: 'Director executes directly and verifies with `gate.mjs` — no 5-stage ceremony.',
+        reviewSingle: 'Executes directly and verifies with `gate.mjs` — identical experience on single-agent tools.',
+        ctaText: 'Explore Agent Framework',
+        ctaHref: '/agent-framework/',
       },
       quick: {
-        badge: "QUICK CHANGE",
-        tone: "accent",
-        title: "Use Quick Change (3–6 bounded files, lightweight review)",
-        summary: "For routine 3–6 file bugfixes or refactors (or <= 2 modified test assertions) with zero architecture, blueprint, permission, or public API shifts: agree a 5-line inline scope, build test-first, and run a lightweight cold diff check.",
-        checks: "<code>node gate.mjs</code> · <code>test-diff.mjs</code> (auto merge-base + <code>WEAKENED</code> scan)",
-        reviewNative: "One lightweight fresh-context <code>riftspec-reviewer</code> diff check — no 6-section plan or mandatory worktree.",
-        reviewSingle: "Hermes uses <code>delegate_task</code> when available; Codex and Gemini run all scripts and report <code>UNVERIFIED</code> if no subagent tool is present.",
-        ctaText: "See All 4 Lanes →",
-        ctaHref: "/agent-framework/",
+        badge: 'Quick Change',
+        tone: 'primary',
+        title: 'Use Quick Change (3–6 bounded files, lightweight review)',
+        summary: 'For routine 3–6 file bugfixes or refactors (or <= 2 modified test assertions) with zero architecture, blueprint, permission, or public API shifts: agree a 5-line inline scope, build test-first, and run a lightweight cold diff check.',
+        checks: '`node gate.mjs`, `test-diff.mjs` (auto merge-base + `WEAKENED` scan)',
+        reviewNative: 'One lightweight fresh-context `riftspec-reviewer` diff check — no 6-section plan or mandatory worktree.',
+        reviewSingle: 'Hermes uses `delegate_task` when available; Codex and Gemini run all scripts and report `UNVERIFIED` if no subagent tool is present.',
+        ctaText: 'See all 4 lanes',
+        ctaHref: '/agent-framework/#lanes',
       },
       planned: {
-        badge: "PLANNED WORK",
-        tone: "green",
-        title: "Use Riftspec Agent Framework · Planned Work",
-        summary: "Update the blueprint first, pin allowed files and acceptance criteria, build test-first in an isolated branch or worktree, and verify before merging.",
-        checks: "<code>riftspec-blueprints-lint.mjs</code> · <code>verify-plan.mjs</code> · <code>test-diff.mjs</code> · <code>gate.mjs</code>",
-        reviewNative: "Spawns a fresh-context <code>riftspec-reviewer</code> with zero builder narrative (PASS/FAIL).",
-        reviewSingle: "Hermes uses <code>delegate_task</code> when available; Codex and Gemini run all deterministic scripts and report <code>UNVERIFIED: no subagent tool for fresh-context review</code> if no subagent tool is present.",
-        ctaText: "See the 5-Stage Walkthrough →",
-        ctaHref: "/agent-framework/",
+        badge: 'Planned Work',
+        tone: 'success',
+        title: 'Use Riftspec Agent Framework — Planned Work',
+        summary: 'Update the blueprint first, pin allowed files and acceptance criteria, build test-first in an isolated branch or worktree, and verify before merging.',
+        checks: '`riftspec-blueprints-lint.mjs`, `verify-plan.mjs`, `test-diff.mjs`, `gate.mjs`',
+        reviewNative: 'Spawns a fresh-context `riftspec-reviewer` with zero builder narrative (PASS/FAIL).',
+        reviewSingle: 'Hermes uses `delegate_task` when available; Codex and Gemini run all deterministic scripts and report `UNVERIFIED: no subagent tool for fresh-context review` if no subagent tool is present.',
+        ctaText: 'See the 5-stage walkthrough',
+        ctaHref: '/agent-framework/#walkthrough',
       },
       doc: {
-        badge: "BLUEPRINTS ONLY · EXTRACT + PUBLISH",
-        tone: "accent",
-        title: "Use Riftspec Blueprints standalone (no Agent Framework needed)",
-        summary: "Extract cited intent from existing repos, RFPs, schemas, or notes into a lint-verified brief, author Vision, Structure, and optional Detail in plain Markdown with Not supplied: blanks, trace edits with --impact, and publish clean prose for Word or Google Docs.",
-        checks: "<code>riftspec-blueprints-extract-inventory.mjs</code> · <code>riftspec-blueprints-extract-lint.mjs</code> · <code>riftspec-blueprints-lint.mjs</code> · <code>riftspec-blueprints-publish-lint.mjs</code>",
-        reviewNative: "Try it on one existing repo or RFP in five minutes — drop <code>skills/riftspec-blueprints/</code> into your skills folder with zero code framework needed.",
-        reviewSingle: "Works identically on Gemini, Codex, Hermes, or by hand — plain Markdown and Node.js 22+ scripts with zero lock-in.",
-        ctaText: "Explore Riftspec Blueprints →",
-        ctaHref: "/blueprints/",
+        badge: 'Blueprints standalone',
+        tone: 'warning',
+        title: 'Use Riftspec Blueprints standalone (no Agent Framework needed)',
+        summary: 'Extract cited intent from existing repos, RFPs, schemas, or notes into a lint-verified brief, author Vision, Structure, and optional Detail in plain Markdown with `Not supplied:` blanks, trace edits with `--impact`, and publish clean prose for Word or Google Docs.',
+        checks: '`riftspec-blueprints-extract-inventory.mjs`, `riftspec-blueprints-extract-lint.mjs`, `riftspec-blueprints-lint.mjs`, `riftspec-blueprints-publish-lint.mjs`',
+        reviewNative: 'Try it on one existing repo or RFP in five minutes — drop `skills/riftspec-blueprints/` into your skills folder with zero code framework needed.',
+        reviewSingle: 'Works identically on Gemini, Codex, Hermes, or by hand — plain Markdown and Node.js 22+ scripts with zero lock-in.',
+        ctaText: 'Explore Riftspec Blueprints',
+        ctaHref: '/blueprints/',
       },
     };
 
-    const renderPicker = () => {
+    let task = readQueryParam('task');
+    if (!LANE_MAP[task]) task = 'planned';
+    let harness = readQueryParam('harness') === 'single' ? 'single' : 'native';
+
+    const taskBtns = Array.from(lanePicker.querySelectorAll('[data-lp-task]'));
+    const harnessBtns = Array.from(lanePicker.querySelectorAll('[data-lp-harness]'));
+    const outEl = document.getElementById('lp-output');
+    const badgeEl = document.getElementById('lp-badge');
+    const titleEl = document.getElementById('lp-title');
+    const summaryEl = document.getElementById('lp-summary');
+    const checksEl = document.getElementById('lp-checks');
+    const reviewEl = document.getElementById('lp-review');
+    const ctaEl = document.getElementById('lp-cta');
+
+    function renderLanePicker(syncUrl, animate) {
       const s = LANE_MAP[task];
       if (!s) return;
-      for (const b of taskBtns) {
-        const active = b.getAttribute("data-lp-task") === task;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      }
-      for (const b of harnessBtns) {
-        const active = b.getAttribute("data-lp-harness") === harness;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      }
-      triggerSwap(outEl);
-      badgeEl.textContent = s.badge;
-      badgeEl.className = `sim-pill sim-pill--${s.tone}`;
-      titleEl.textContent = s.title;
-      summaryEl.textContent = s.summary;
-      checksEl.innerHTML = s.checks;
-      reviewEl.innerHTML = harness === "native" ? s.reviewNative : s.reviewSingle;
-      ctaEl.textContent = s.ctaText;
-      ctaEl.setAttribute("href", s.ctaHref);
-    };
+      if (animate) pulseSwap(outEl);
 
-    for (const b of taskBtns) {
-      b.addEventListener("click", () => {
-        task = b.getAttribute("data-lp-task");
-        renderPicker();
+      taskBtns.forEach((b) => {
+        const active = b.getAttribute('data-lp-task') === task;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
-    }
-    for (const b of harnessBtns) {
-      b.addEventListener("click", () => {
-        harness = b.getAttribute("data-lp-harness");
-        renderPicker();
+      harnessBtns.forEach((b) => {
+        const active = b.getAttribute('data-lp-harness') === harness;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
+
+      if (badgeEl) {
+        badgeEl.textContent = s.badge;
+        badgeEl.setAttribute('data-tone', s.tone);
+      }
+      if (titleEl) titleEl.textContent = s.title;
+      renderCodeText(summaryEl, s.summary);
+      renderCodeText(checksEl, s.checks);
+      renderCodeText(reviewEl, harness === 'native' ? s.reviewNative : s.reviewSingle);
+      if (ctaEl) {
+        ctaEl.textContent = s.ctaText;
+        ctaEl.setAttribute('href', s.ctaHref);
+      }
+
+      if (syncUrl) {
+        updateQueryParam('task', task);
+        updateQueryParam('harness', harness);
+      }
     }
+
+    taskBtns.forEach((b) => {
+      b.addEventListener('click', (event) => {
+        task = b.getAttribute('data-lp-task');
+        renderLanePicker(true, event.detail !== 0);
+        announce(`Recommended lane: ${LANE_MAP[task].badge}.`);
+      });
+    });
+    harnessBtns.forEach((b) => {
+      b.addEventListener('click', (event) => {
+        harness = b.getAttribute('data-lp-harness');
+        renderLanePicker(true, event.detail !== 0);
+        announce(`Updated harness tier to ${harness === 'native' ? 'native subagents' : 'root rules and skills'}.`);
+      });
+    });
+
+    renderLanePicker(false, false);
   }
 
-  /* #1 Blueprints: Interactive --impact Cascade Explorer (real verified To-Do App outputs) */
-  const impactRoot = document.querySelector("[data-impact-explorer]");
+  // Blueprints: Interactive Three-Layer Zoom Inspector
+  const layerZoom = document.getElementById('layer-zoom');
+  if (layerZoom) {
+    const LAYERS = {
+      vision: {
+        headline: 'Layer 1 — Vision (rsb-vision.md)',
+        badge: 'Highest zoom',
+        tone: 'warning',
+        answers: 'Why does this exist and what counts as success?',
+        cites: 'None (root of truth; cited inward by Structure & Detail)',
+        cascade: 'Changes here cascade mechanically via `--impact` to Layers 2 & 3',
+        speaker: 'vision-3.1',
+        snippet: 'Given the keeper has a commitment in mind, when they write it down in a few seconds, then it is saved and shows up as something to do.',
+      },
+      structure: {
+        headline: 'Layer 2 — Structure (rsb-structure.md)',
+        badge: 'Parts & seams',
+        tone: 'primary',
+        answers: 'What are the parts, seams, and end-to-end scenario paths?',
+        cites: 'Inward only — cites Layer 1 (for example, `Realizes vision-3.1`)',
+        cascade: 'Changes here trace strictly into affected Layer 3 part rules',
+        speaker: 'structure-6.1',
+        snippet: 'Realizes vision-3.1. Keeper enters commitment via Access, then Ledger commits it durably before confirmation.',
+      },
+      detail: {
+        headline: 'Layer 3 — Detail (rsb-detail-ledger.md)',
+        badge: 'Isolated per part',
+        tone: 'success',
+        answers: 'How does one specific part enforce rules, states, and hard limits?',
+        cites: 'Inward only — cites Layer 1 & Layer 2 (never sideways across parts)',
+        cascade: 'Edits stay 100% local inside Ledger and never leak upward',
+        speaker: 'detail.ledger-4.1',
+        snippet: 'Realizes vision-3.1. Ledger saves the commitment as active and confirms it is saved before the keeper looks away.',
+      },
+    };
+
+    const btns = Array.from(layerZoom.querySelectorAll('[data-layer-btn]'));
+    const bodyEl = document.getElementById('lz-body');
+    const headlineEl = document.getElementById('lz-headline');
+    const badgeEl = document.getElementById('lz-badge');
+    const answersEl = document.getElementById('lz-answers');
+    const citesEl = document.getElementById('lz-cites');
+    const cascadeEl = document.getElementById('lz-cascade');
+    const speakerEl = document.getElementById('lz-speaker');
+    const snippetEl = document.getElementById('lz-snippet');
+
+    function renderLayer(key, syncUrl, animate) {
+      const s = LAYERS[key];
+      if (!s) return;
+      if (animate) pulseSwap(bodyEl);
+
+      btns.forEach((b) => {
+        const active = b.getAttribute('data-layer-btn') === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (headlineEl) headlineEl.textContent = s.headline;
+      if (badgeEl) {
+        badgeEl.textContent = s.badge;
+        badgeEl.setAttribute('data-tone', s.tone);
+      }
+      if (answersEl) answersEl.textContent = s.answers;
+      renderCodeText(citesEl, s.cites);
+      renderCodeText(cascadeEl, s.cascade);
+      if (speakerEl) speakerEl.textContent = s.speaker;
+      if (snippetEl) snippetEl.textContent = s.snippet;
+
+      if (syncUrl) updateQueryParam('layer', key);
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', (event) => {
+        const key = b.getAttribute('data-layer-btn');
+        renderLayer(key, true, event.detail !== 0);
+        announce(`Inspecting ${LAYERS[key].headline}.`);
+      });
+    });
+
+    const initialLayer = readQueryParam('layer');
+    renderLayer(LAYERS[initialLayer] ? initialLayer : 'vision', false, false);
+  }
+
+  // Blueprints: Interactive --impact Cascade Explorer (Verbatim To-Do App Outputs)
+  const impactRoot = document.getElementById('impact-tracer');
   if (impactRoot) {
-    const TRACES = {
-      "vision-3.1": {
-        badge: "3 REACHED · 4 PARTS UNTOUCHED",
-        tone: "amber",
-        structureLabel: "structure-6.1",
-        nodes: { vision: "source", structure: "hit", access: "hit", ledger: "hit", folders: "dim", timing: "dim", notifier: "dim", presence: "dim" },
-        note: "Editing <code>vision-3.1</code> reopens <code>structure-6.1</code>, <code>Access</code>, and <code>Ledger</code>. The other four parts stay untouched.",
-        cli: [
-          "$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/",
-          "",
-          "impact vision-3.1: defined in Layer 1, rsb-vision.md line 27",
-          "vision-3.1",
-          "  d1  rsb-structure.md line 50       Layer 2 > Scenario paths         structure-6.1",
-          "  d1  rsb-detail-access.md line 28   Layer 3 > Access (part) > Rules  detail.access-4.1",
-          "  d1  rsb-detail-ledger.md line 30   Layer 3 > Ledger (part) > Rules  detail.ledger-4.1",
-          "INFO impact: 3 element(s) reached, deepest 1",
-        ].join("\n"),
+    const IMPACTS = {
+      'vision-3.1': {
+        headline: 'Changing “Task capture” in Vision',
+        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/',
+        summary: '3 files affected · 4 parts safe',
+        tone: 'warning',
+        structureLabel: 'structure-6.1',
+        visionState: 'origin',
+        structureState: 'reached',
+        arrow1: 'cascades down to citing scenario',
+        arrow2: 'touches only Access and Ledger',
+        arrowActive: true,
+        origin: [],
+        reached: ['access', 'ledger'],
+        note: 'Editing `vision-3.1` (how a user captures a new task) affects only `structure-6.1`, `Access`, and `Ledger`. The other four parts stay completely untouched.',
+        lines: [
+          { type: 'key', text: 'impact vision-3.1: defined in Layer 1, rsb-vision.md line 27' },
+          { type: 'cmd', text: 'vision-3.1' },
+          { type: 'str', text: '  d1  rsb-structure.md line 50     Layer 2 > Scenario paths      structure-6.1' },
+          { type: 'str', text: '  d1  rsb-detail-access.md line 28 Layer 3 > Access > Rules      detail.access-4.1' },
+          { type: 'str', text: '  d1  rsb-detail-ledger.md line 30 Layer 3 > Ledger > Rules      detail.ledger-4.1' },
+          { type: 'pass', text: 'INFO impact: 3 element(s) reached, deepest 1' },
+        ],
       },
-      "vision-3.2": {
-        badge: "2 REACHED · 5 PARTS UNTOUCHED",
-        tone: "amber",
-        structureLabel: "structure-6.2",
-        nodes: { vision: "source", structure: "hit", access: "dim", ledger: "dim", folders: "hit", timing: "dim", notifier: "dim", presence: "dim" },
-        note: "Editing <code>vision-3.2</code> (e.g., allowing tasks in multiple groupings) reaches only <code>structure-6.2</code> and <code>Folders</code>. Five other parts stay untouched.",
-        cli: [
-          "$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.2 docs/blueprints/",
-          "",
-          "impact vision-3.2: defined in Layer 1, rsb-vision.md line 28",
-          "vision-3.2",
-          "  d1  rsb-structure.md line 51        Layer 2 > Scenario paths          structure-6.2",
-          "  d1  rsb-detail-folders.md line 28   Layer 3 > Folders (part) > Rules  detail.folders-4.1",
-          "INFO impact: 2 element(s) reached, deepest 1",
-        ].join("\n"),
+      'vision-3.2': {
+        headline: 'Changing “Multi-folder tasks” in Vision',
+        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.2 docs/blueprints/',
+        summary: '2 files affected · 5 parts safe',
+        tone: 'warning',
+        structureLabel: 'structure-6.2',
+        visionState: 'origin',
+        structureState: 'reached',
+        arrow1: 'cascades down to citing scenario',
+        arrow2: 'touches only Folders',
+        arrowActive: true,
+        origin: [],
+        reached: ['folders'],
+        note: 'Editing `vision-3.2` (allowing tasks in multiple folders) affects only `structure-6.2` and `Folders`. The other five parts stay completely untouched.',
+        lines: [
+          { type: 'key', text: 'impact vision-3.2: defined in Layer 1, rsb-vision.md line 28' },
+          { type: 'cmd', text: 'vision-3.2' },
+          { type: 'str', text: '  d1  rsb-structure.md line 51      Layer 2 > Scenario paths      structure-6.2' },
+          { type: 'str', text: '  d1  rsb-detail-folders.md line 28 Layer 3 > Folders > Rules     detail.folders-4.1' },
+          { type: 'pass', text: 'INFO impact: 2 element(s) reached, deepest 1' },
+        ],
       },
-      "vision-3.6": {
-        badge: "2 REACHED · 5 PARTS UNTOUCHED",
-        tone: "amber",
-        structureLabel: "structure-6.6",
-        nodes: { vision: "source", structure: "hit", access: "dim", ledger: "dim", folders: "dim", timing: "dim", notifier: "dim", presence: "hit" },
-        note: "Editing <code>vision-3.6</code> (cross-device sync) traces strictly to <code>structure-6.6</code> and <code>Presence</code>. Five other parts stay untouched.",
-        cli: [
-          "$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.6 docs/blueprints/",
-          "",
-          "impact vision-3.6: defined in Layer 1, rsb-vision.md line 32",
-          "vision-3.6",
-          "  d1  rsb-structure.md line 55         Layer 2 > Scenario paths           structure-6.6",
-          "  d1  rsb-detail-presence.md line 29   Layer 3 > Presence (part) > Rules  detail.presence-4.1",
-          "INFO impact: 2 element(s) reached, deepest 1",
-        ].join("\n"),
+      'vision-3.6': {
+        headline: 'Changing “Cross-device sync” in Vision',
+        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.6 docs/blueprints/',
+        summary: '2 files affected · 5 parts safe',
+        tone: 'warning',
+        structureLabel: 'structure-6.6',
+        visionState: 'origin',
+        structureState: 'reached',
+        arrow1: 'cascades down to citing scenario',
+        arrow2: 'touches only Presence',
+        arrowActive: true,
+        origin: [],
+        reached: ['presence'],
+        note: 'Editing `vision-3.6` (cross-device sync) affects only `structure-6.6` and `Presence`. The other five parts stay completely untouched.',
+        lines: [
+          { type: 'key', text: 'impact vision-3.6: defined in Layer 1, rsb-vision.md line 32' },
+          { type: 'cmd', text: 'vision-3.6' },
+          { type: 'str', text: '  d1  rsb-structure.md line 55       Layer 2 > Scenario paths      structure-6.6' },
+          { type: 'str', text: '  d1  rsb-detail-presence.md line 29 Layer 3 > Presence > Rules    detail.presence-4.1' },
+          { type: 'pass', text: 'INFO impact: 2 element(s) reached, deepest 1' },
+        ],
       },
-      "detail.ledger-4.1": {
-        badge: "0 UPSTREAM HITS · LOCAL ONLY",
-        tone: "green",
-        structureLabel: "rsb-structure.md",
-        nodes: { vision: "dim", structure: "dim", access: "dim", ledger: "local", folders: "dim", timing: "dim", notifier: "dim", presence: "dim" },
-        note: "Editing <code>detail.ledger-4.1</code> stays 100% isolated inside <code>Ledger</code>. Because citations only point inward, Layer 3 edits never leak upward into Structure or Vision.",
-        cli: [
-          "$ node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact detail.ledger-4.1 docs/blueprints/",
-          "",
-          "impact detail.ledger-4.1: defined in Layer 3, rsb-detail-ledger.md line 30",
-          "detail.ledger-4.1",
-          "INFO impact: 0 element(s) reached, deepest 0",
-        ].join("\n"),
+      'detail.ledger-4.1': {
+        headline: 'Changing an internal Layer 3 rule in Ledger',
+        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact detail.ledger-4.1 docs/blueprints/',
+        summary: '0 upstream hits · isolated to Ledger',
+        tone: 'success',
+        structureLabel: 'rsb-structure.md',
+        visionState: 'untouched',
+        structureState: 'untouched',
+        arrow1: 'isolated — Layer 3 never leaks up to Vision',
+        arrow2: 'isolated — no other part cites Ledger',
+        arrowActive: false,
+        origin: ['ledger'],
+        reached: [],
+        note: 'Editing `detail.ledger-4.1` stays 100% isolated inside `Ledger`. Because citations only point inward, Layer 3 edits never leak upward into Structure or Vision.',
+        lines: [
+          { type: 'key', text: 'impact detail.ledger-4.1: defined in Layer 3, rsb-detail-ledger.md line 30' },
+          { type: 'cmd', text: 'detail.ledger-4.1' },
+          { type: 'pass', text: 'INFO impact: 0 element(s) reached, deepest 0' },
+        ],
       },
     };
-    const btns = Array.from(impactRoot.querySelectorAll("[data-ie-id]"));
-    const badgeEl = impactRoot.querySelector("[data-ie-badge]");
-    const noteEl = impactRoot.querySelector("[data-ie-note]");
-    const cliEl = impactRoot.querySelector("[data-ie-cli]");
-    const structEl = impactRoot.querySelector('[data-ie-node="structure"]');
 
-    for (const btn of btns) {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-ie-id");
-        const t = TRACES[id];
-        if (!t) return;
-        for (const b of btns) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        }
-        badgeEl.textContent = t.badge;
-        badgeEl.className = `sim-pill sim-pill--${t.tone}`;
-        if (structEl) structEl.textContent = t.structureLabel;
-        for (const [k, state] of Object.entries(t.nodes)) {
-          const node = impactRoot.querySelector(`[data-ie-node="${k}"]`);
-          if (node) node.className = `ie-chip is-${state}`;
-        }
-        noteEl.innerHTML = t.note;
-        cliEl.textContent = t.cli;
+    const buttons = Array.from(impactRoot.querySelectorAll('[data-impact-id]'));
+    const parts = Array.from(impactRoot.querySelectorAll('[data-part]'));
+    const visionEl = document.getElementById('impact-vision-node');
+    const structEl = document.getElementById('impact-structure-node');
+    const structLabelEl = document.getElementById('impact-structure-label');
+    const arrow1El = document.getElementById('impact-arrow-1');
+    const arrow2El = document.getElementById('impact-arrow-2');
+    const headlineEl = document.getElementById('impact-headline');
+    const noteEl = document.getElementById('impact-note');
+    const outputEl = document.getElementById('impact-output');
+    const summaryEl = document.getElementById('impact-summary');
+    const cmdEl = document.getElementById('impact-cmd');
+
+    function renderImpact(id, syncUrl, animate) {
+      const data = IMPACTS[id];
+      if (!data) return;
+
+      if (animate) pulseSwap(outputEl);
+
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute('data-impact-id') === id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
+
+      if (visionEl) {
+        visionEl.setAttribute('data-state', data.visionState);
+        const visionBadge = visionEl.querySelector('[data-node-badge]');
+        if (visionBadge) {
+          visionBadge.textContent =
+            data.visionState === 'origin' ? 'Edited here' : 'Untouched';
+        }
+      }
+      if (structEl) {
+        structEl.setAttribute('data-state', data.structureState);
+        const structBadge = structEl.querySelector('[data-node-badge]');
+        if (structBadge) {
+          structBadge.textContent =
+            data.structureState === 'reached' ? 'Affected' : 'Untouched';
+        }
+      }
+      if (structLabelEl) structLabelEl.textContent = data.structureLabel;
+
+      [
+        [arrow1El, data.arrow1],
+        [arrow2El, data.arrow2],
+      ].forEach(([el, text]) => {
+        if (!el) return;
+        el.classList.toggle('text-warning', data.arrowActive);
+        el.classList.toggle('text-faint', !data.arrowActive);
+        const glyph = el.querySelector('span[aria-hidden]');
+        const label = el.querySelector('[data-arrow-text]');
+        if (glyph) glyph.textContent = data.arrowActive ? '↓' : '—';
+        if (label) label.textContent = text;
+      });
+
+      parts.forEach((partEl) => {
+        const partKey = partEl.getAttribute('data-part');
+        const badge = partEl.querySelector('[data-part-badge]');
+        if (data.origin.includes(partKey)) {
+          partEl.setAttribute('data-state', 'origin');
+          if (badge) badge.textContent = 'Edited here';
+        } else if (data.reached.includes(partKey)) {
+          partEl.setAttribute('data-state', 'reached');
+          if (badge) badge.textContent = 'Affected';
+        } else {
+          partEl.setAttribute('data-state', 'untouched');
+          if (badge) badge.textContent = 'Untouched';
+        }
+      });
+
+      if (headlineEl) headlineEl.textContent = data.headline;
+      if (summaryEl) {
+        summaryEl.textContent = data.summary;
+        summaryEl.setAttribute('data-tone', data.tone);
+      }
+      if (cmdEl) cmdEl.textContent = data.cmd;
+      renderCodeText(noteEl, data.note);
+
+      if (outputEl) {
+        outputEl.textContent = '';
+        data.lines.forEach((line, idx) => {
+          const span = document.createElement('span');
+          span.className = `tok-${line.type}`;
+          span.textContent = line.text;
+          outputEl.appendChild(span);
+          if (idx < data.lines.length - 1) {
+            outputEl.appendChild(document.createTextNode('\n'));
+          }
+        });
+      }
+
+      if (syncUrl) updateQueryParam('impact', id);
     }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        const id = btn.getAttribute('data-impact-id');
+        renderImpact(id, true, event.detail !== 0);
+        announce(`Tracing impact for ${id}: ${IMPACTS[id].summary}.`);
+      });
+    });
+
+    const initialImpact = readQueryParam('impact');
+    renderImpact(IMPACTS[initialImpact] ? initialImpact : 'vision-3.2', false, false);
   }
 
-  /* #4a Agent Framework: Clickable 5-Stage Loop Role Boundary Inspector */
-  const stageRoot = document.querySelector("[data-stage-inspector]");
+  // Agent Framework: Interactive Right-Sized Lane Selector
+  const laneExplorer = document.getElementById('lane-explorer');
+  if (laneExplorer) {
+    const LANES = {
+      spike: {
+        headline: 'Spike lane (spike/*)',
+        badge: 'Exploration',
+        tone: 'warning',
+        fit: 'Throwaway prototypes, messy experiments, and proving feasibility',
+        roles: 'No plan or review ceremony required while exploring',
+        guard: '`push.mjs` hard-refuses pushing `spike/*` — crystallize clean work into a blueprint or discard',
+        speaker: 'push.mjs',
+        log: 'push: REFUSED [spike] spike/try-cache is a throwaway spike branch; crystallize into a blueprint and rebuild on feature/<slug>.',
+        logTone: 'warn',
+      },
+      small: {
+        headline: 'Small Work (1–2 files)',
+        badge: 'Fast path',
+        tone: 'primary',
+        fit: 'Targeted bug fixes or doc alignment with 0 existing test, rule, limit, or blueprint changes',
+        roles: 'Director executes directly with fresh verification',
+        guard: '`node gate.mjs` must pass with zero weakened assertions',
+        speaker: 'gate.mjs',
+        log: 'steering lint OK (~3.4k tokens) | all tests pass | gate: all checks passed.',
+        logTone: 'pass',
+      },
+      quick: {
+        headline: 'Quick Change (3–6 files)',
+        badge: 'Lightweight loop',
+        tone: 'accent',
+        fit: 'Bounded 3–6 file bugfixes or refactors (<= 2 modified test assertions) with 0 architecture or blueprint changes',
+        roles: '5-line inline scope + RED-to-GREEN build, then lightweight cold diff check',
+        guard: '`node gate.mjs` + `test-diff.mjs` (auto branch merge-base & `WEAKENED` scan)',
+        speaker: 'test-diff.mjs',
+        log: 'M tests/parser.test.mjs +14 -2 | 0 WEAKENED | blind diff check PASS.',
+        logTone: 'pass',
+      },
+      planned: {
+        headline: 'Planned Work (multi-session)',
+        badge: 'Full 5-stage loop',
+        tone: 'success',
+        fit: 'Features spanning > 6 files, new architecture, blueprints, permissions, or team compliance policies',
+        roles: 'Architect, Planner, and Implementer (isolated from Blind Reviewer), then Documenter',
+        guard: '`verify-plan.mjs` enforces `branch-sync`, `scope-sync`, `Reviewed Commit:` freshness, `Evidence Quality`, and auto `test-diff.mjs`',
+        speaker: 'verify-plan.mjs',
+        log: 'PASS branch-sync | PASS scope-sync | PASS test-diff | PASS review-verdict (4/4 criteria).',
+        logTone: 'pass',
+      },
+    };
+
+    const btns = Array.from(laneExplorer.querySelectorAll('[data-lane-btn]'));
+    const bodyEl = document.getElementById('le-body');
+    const headlineEl = document.getElementById('le-headline');
+    const badgeEl = document.getElementById('le-badge');
+    const fitEl = document.getElementById('le-fit');
+    const rolesEl = document.getElementById('le-roles');
+    const guardEl = document.getElementById('le-guard');
+    const speakerEl = document.getElementById('le-speaker');
+    const logEl = document.getElementById('le-log');
+
+    function renderLane(key, syncUrl, animate) {
+      const s = LANES[key];
+      if (!s) return;
+      if (animate) pulseSwap(bodyEl);
+
+      btns.forEach((b) => {
+        const active = b.getAttribute('data-lane-btn') === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (headlineEl) headlineEl.textContent = s.headline;
+      if (badgeEl) {
+        badgeEl.textContent = s.badge;
+        badgeEl.setAttribute('data-tone', s.tone);
+      }
+      if (fitEl) fitEl.textContent = s.fit;
+      if (rolesEl) rolesEl.textContent = s.roles;
+      renderCodeText(guardEl, s.guard);
+      if (speakerEl) speakerEl.textContent = s.speaker;
+      if (logEl) {
+        logEl.textContent = s.log;
+        logEl.className = `tok-${s.logTone}`;
+      }
+
+      if (syncUrl) updateQueryParam('lane', key);
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', (event) => {
+        const key = b.getAttribute('data-lane-btn');
+        renderLane(key, true, event.detail !== 0);
+        announce(`Selected ${LANES[key].headline}.`);
+      });
+    });
+
+    const initialLane = readQueryParam('lane');
+    renderLane(LANES[initialLane] ? initialLane : 'planned', false, false);
+  }
+
+  // Agent Framework: Interactive 5-Stage Role Write Boundary Inspector
+  const stageRoot = document.getElementById('stage-inspector');
   if (stageRoot) {
     const STAGES = {
       spec: {
-        badge: "STAGE 1 · EXTRACT & INTENT",
-        tone: "accent",
-        role: "<code>riftspec-architect</code> (extracts existing sources and interviews you for missing answers)",
-        allow: "<code>**/rsb-*.md</code>, <code>**/*blueprint*.md</code>, <code>questions.md</code>, and <code>_internal/research/findings/intent-brief-*.md</code>",
-        deny: "Cannot guess <code>Not supplied:</code>; cannot edit source code, tests, or plans",
-        gate: "<code>riftspec-blueprints-extract-inventory.mjs</code> · <code>riftspec-blueprints-extract-lint.mjs</code> · <code>riftspec-blueprints-lint.mjs --impact &lt;id&gt;</code>",
+        badge: 'Stage 1 — extract & intent',
+        tone: 'primary',
+        role: '`riftspec-architect` (extracts existing sources and interviews you for missing answers)',
+        allow: '`**/rsb-*.md`, `**/*blueprint*.md`, `questions.md`, and `_internal/research/findings/intent-brief-*.md`',
+        deny: 'Cannot guess `Not supplied:`; cannot edit source code, tests, or plans',
+        gate: '`riftspec-blueprints-extract-inventory.mjs`, `riftspec-blueprints-extract-lint.mjs`, `riftspec-blueprints-lint.mjs --impact <id>`',
       },
       plan: {
-        badge: "STAGE 2 · PIN SCOPE & CRITERIA",
-        tone: "accent",
-        role: "<code>riftspec-planner</code> (plus optional fresh-context plan red-team)",
-        allow: "<code>_internal/plans/&lt;slug&gt;.md</code>, <code>&lt;slug&gt;.criteria</code>, and <code>_internal/proposals/**</code>",
-        deny: "No shell execution, no source code edits, no test edits, no doc edits",
-        gate: "<code>verify-plan.mjs --check</code> (flags syntax errors &amp; static-only criteria)",
+        badge: 'Stage 2 — pin scope & criteria',
+        tone: 'primary',
+        role: '`riftspec-planner` (plus optional fresh-context plan red-team)',
+        allow: '`_internal/plans/<slug>.md`, `<slug>.criteria`, and `_internal/proposals/**`',
+        deny: 'No shell execution, no source code edits, no test edits, no doc edits',
+        gate: '`verify-plan.mjs --check` (flags syntax errors & static-only criteria)',
       },
       build: {
-        badge: "STAGE 3 · TEST-FIRST BUILD",
-        tone: "accent",
-        role: "<code>riftspec-implementer</code> (isolated branch or sibling git worktree)",
-        allow: "Files inside plan <code>Scope:</code> / seam <code>Files:</code>, tests, and commits on <code>feature/&lt;slug&gt;</code>",
-        deny: "Cannot edit blueprints, <code>AGENTS.md</code>, <code>README.md</code>, or <code>*.review.md</code>",
-        gate: "<code>node gate.mjs</code> + <code>verify-plan.mjs</code> (enforces <code>branch-sync</code> &amp; <code>scope-sync</code>)",
+        badge: 'Stage 3 — test-first build',
+        tone: 'accent',
+        role: '`riftspec-implementer` (isolated branch or sibling git worktree)',
+        allow: 'Files inside plan `Scope:` / seam `Files:`, tests, and commits on `feature/<slug>`',
+        deny: 'Cannot edit blueprints, `AGENTS.md`, `README.md`, or `*.review.md`',
+        gate: '`node gate.mjs` + `verify-plan.mjs` (enforces `branch-sync` & `scope-sync`)',
       },
       review: {
-        badge: "BLIND REVIEW · READ-ONLY",
-        tone: "amber",
-        role: "<code>riftspec-reviewer</code> (fresh context, zero builder explanation)",
-        allow: "<code>_internal/plans/&lt;slug&gt;.review.md</code>, <code>.plan-review.md</code>, and scratch probes only",
-        deny: "Read-only on source code, tests, blueprints, plans, and docs",
-        gate: "<code>verify-plan.mjs --require-review</code> · <code>test-diff.mjs</code> · <code>gate.mjs</code>",
+        badge: 'Blind review — read-only',
+        tone: 'warning',
+        role: '`riftspec-reviewer` (fresh context, zero builder explanation)',
+        allow: '`_internal/plans/<slug>.review.md`, `.plan-review.md`, and scratch probes only',
+        deny: 'Read-only on source code, tests, blueprints, plans, and docs',
+        gate: '`verify-plan.mjs --require-review`, `test-diff.mjs`, `gate.mjs`',
       },
       fail: {
-        badge: "NO SELF-OVERRULING",
-        tone: "amber",
-        role: "Director routes defects back to <code>riftspec-implementer</code> or <code>riftspec-planner</code>",
-        allow: "Builder fixes the real defect or sends a cold <code>file:line</code> citation back to Reviewer",
-        deny: "Builder and Director can never edit <code>&lt;slug&gt;.review.md</code> or dismiss a <code>FAIL</code>",
-        gate: "Two-Strike Rule stops repeated failed fixes; halts with <code>CONFLICT</code> after 3 rounds",
+        badge: 'No self-overruling',
+        tone: 'error',
+        role: 'Director routes defects back to `riftspec-implementer` or `riftspec-planner`',
+        allow: 'Builder fixes the real defect or sends a cold `file:line` citation back to Reviewer',
+        deny: 'Builder and Director can never edit `<slug>.review.md` or dismiss a `FAIL`',
+        gate: 'Two-Strike Rule stops repeated failed fixes; halts with `CONFLICT` after 3 rounds',
       },
       docs: {
-        badge: "STAGE 5 · HUMAN MERGE",
-        tone: "green",
-        role: "<code>riftspec-documenter</code> + human merge approval",
-        allow: "<code>README.md</code>, <code>CONTRIBUTING.md</code>, <code>CHANGELOG.md</code>, and <code>docs/**</code>",
-        deny: "Cannot edit source code, tests, blueprints, or merge without your approval",
-        gate: "<code>push.mjs --dry-run</code> (local squash-merge or <code>Merge: pr-required</code> PR)",
+        badge: 'Stage 5 — human merge',
+        tone: 'success',
+        role: '`riftspec-documenter` + human merge approval',
+        allow: '`README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `docs/**`',
+        deny: 'Cannot edit source code, tests, blueprints, or merge without your approval',
+        gate: '`push.mjs --dry-run` (local squash-merge or `Merge: pr-required` PR)',
       },
     };
-    const btns = Array.from(stageRoot.querySelectorAll("[data-st-key]"));
-    const gridEl = stageRoot.querySelector(".inspector-grid");
-    const badgeEl = stageRoot.querySelector("[data-st-badge]");
-    const roleEl = stageRoot.querySelector("[data-st-role]");
-    const allowEl = stageRoot.querySelector("[data-st-allow]");
-    const denyEl = stageRoot.querySelector("[data-st-deny]");
-    const gateEl = stageRoot.querySelector("[data-st-gate]");
 
-    for (const btn of btns) {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-st-key");
-        const s = STAGES[key];
-        if (!s) return;
-        for (const b of btns) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        }
-        triggerSwap(gridEl);
-        badgeEl.textContent = s.badge;
-        badgeEl.className = `sim-pill sim-pill--${s.tone}`;
-        roleEl.innerHTML = s.role;
-        allowEl.innerHTML = s.allow;
-        denyEl.innerHTML = s.deny;
-        gateEl.innerHTML = s.gate;
+    const btns = Array.from(stageRoot.querySelectorAll('[data-st-key]'));
+    const bodyEl = document.getElementById('st-body');
+    const badgeEl = document.getElementById('st-badge');
+    const roleEl = document.getElementById('st-role');
+    const allowEl = document.getElementById('st-allow');
+    const denyEl = document.getElementById('st-deny');
+    const gateEl = document.getElementById('st-gate');
+
+    function renderStage(key, syncUrl, animate) {
+      const s = STAGES[key];
+      if (!s) return;
+      if (animate) pulseSwap(bodyEl);
+
+      btns.forEach((b) => {
+        const active = b.getAttribute('data-st-key') === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
+      if (badgeEl) {
+        badgeEl.textContent = s.badge;
+        badgeEl.setAttribute('data-tone', s.tone);
+      }
+      renderCodeText(roleEl, s.role);
+      renderCodeText(allowEl, s.allow);
+      renderCodeText(denyEl, s.deny);
+      renderCodeText(gateEl, s.gate);
+
+      if (syncUrl) updateQueryParam('stage', key);
     }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', (event) => {
+        const key = b.getAttribute('data-st-key');
+        renderStage(key, true, event.detail !== 0);
+        announce(`Inspecting ${STAGES[key].badge}.`);
+      });
+    });
+
+    const initialStage = readQueryParam('stage');
+    renderStage(STAGES[initialStage] ? initialStage : 'review', false, false);
   }
 
-  /* #4b Agent Framework: Clickable Concentric 3-Ring Inspector */
-  const ringRoot = document.querySelector("[data-ring-inspector]");
+  // Agent Framework: Interactive Concentric 3-Ring Inspector (semantic table buttons + SVG group)
+  const ringRoot = document.getElementById('ring-inspector');
   if (ringRoot) {
     const RINGS = {
-      "1": {
-        badge: "RING 1 · ~3.4K TOKENS (< 5K CAP)",
-        tone: "amber",
-        desc: "Plain file on disk: <code>templates/AGENTS.md</code> → appended inside a fenced <code>&lt;!-- RIFTSPEC:START --&gt;</code> block in your tool's root rules file (or <code>steering/riftspec.md</code> for Kiro), mechanically capped under 5,000 tokens by <code>steering-lint.mjs</code>. Zero background code—just Markdown rules.",
+      '1': {
+        badge: 'Ring 1 — ~3.4k tokens (< 5k cap)',
+        tone: 'warning',
+        desc: 'Plain file on disk: `templates/AGENTS.md` appended inside a fenced `<!-- RIFTSPEC:START -->` block in your tool’s root rules file (or `steering/riftspec.md` for Kiro), mechanically capped under 5,000 tokens by `steering-lint.mjs`. Zero background code — just Markdown rules.',
       },
-      "2": {
-        badge: "RING 2 · METADATA ONLY AT STARTUP",
-        tone: "accent",
-        desc: "Plain Markdown profiles &amp; skill headers: <code>agents/riftspec-*.md</code> (or <code>.json</code> for Kiro; 8 specialist roles, compiled per harness) and <code>skills/riftspec-*/SKILL.md</code> (6 skills, including Riftspec Blueprints v0.6.0). Bodies load only when triggered.",
+      '2': {
+        badge: 'Ring 2 — Metadata only at startup',
+        tone: 'primary',
+        desc: 'Plain Markdown profiles and skill headers: `agents/riftspec-*.md` (or `.json` for Kiro; 8 specialist roles compiled per harness) and `skills/riftspec-*/SKILL.md` (6 skills, including Riftspec Blueprints v0.6.0). Bodies load only when triggered.',
       },
-      "3": {
-        badge: "RING 3 · 0 TOKENS UNTIL INVOKED",
-        tone: "green",
-        desc: "Sharded per-stage guides (<code>stage-1-discovery.md</code>..<code>stage-5-closeout.md</code>), starter templates, and zero-dependency Node.js check scripts inside <code>skills/riftspec-*/{references,assets,scripts}/</code> (<code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>worktree.mjs</code>, <code>hook-helper.mjs</code>, <code>audit.mjs</code>, <code>riftspec-blueprints-lint.mjs</code>, <code>riftspec-blueprints-extract-lint.mjs</code>) plus repo <code>scripts/links-check.mjs</code> in <code>gate.mjs</code>.",
+      '3': {
+        badge: 'Ring 3 — 0 tokens until invoked',
+        tone: 'success',
+        desc: 'Sharded per-stage guides (`stage-1-discovery.md`…`stage-5-closeout.md`), starter templates, and zero-dependency Node.js check scripts inside `skills/riftspec-*/{references,assets,scripts}/` (`verify-plan.mjs`, `test-diff.mjs`, `worktree.mjs`, `hook-helper.mjs`, `audit.mjs`, `riftspec-blueprints-lint.mjs`, `riftspec-blueprints-extract-lint.mjs`) plus repo `scripts/links-check.mjs` in `gate.mjs`.',
       },
     };
-    const circles = Array.from(ringRoot.querySelectorAll("[data-ring-pick]"));
-    const rows = Array.from(ringRoot.querySelectorAll("[data-ring-row]"));
-    const detailEl = ringRoot.querySelector(".ring-detail");
-    const badgeEl = ringRoot.querySelector("[data-ring-badge]");
-    const descEl = ringRoot.querySelector("[data-ring-desc]");
 
-    const selectRing = (num) => {
+    const circles = Array.from(ringRoot.querySelectorAll('[data-ring-pick]'));
+    const rows = Array.from(ringRoot.querySelectorAll('[data-ring-row]'));
+    const rowBtns = Array.from(ringRoot.querySelectorAll('[data-ring-btn]'));
+    const detailEl = document.getElementById('ring-detail');
+    const badgeEl = document.getElementById('ring-badge');
+    const descEl = document.getElementById('ring-desc');
+
+    function selectRing(num, syncUrl, animate) {
       const r = RINGS[num];
       if (!r) return;
-      for (const c of circles) {
-        const active = c.getAttribute("data-ring-pick") === num;
-        c.classList.toggle("is-selected", active);
-        c.setAttribute("aria-pressed", String(active));
-      }
-      for (const row of rows) {
-        const active = row.getAttribute("data-ring-row") === num;
-        row.classList.toggle("is-selected", active);
-        row.setAttribute("aria-pressed", String(active));
-      }
-      triggerSwap(detailEl);
-      badgeEl.textContent = r.badge;
-      badgeEl.className = `sim-pill sim-pill--${r.tone}`;
-      descEl.innerHTML = r.desc;
-    };
+      if (animate) pulseSwap(detailEl);
 
-    for (const c of circles) {
-      c.addEventListener("click", () => selectRing(c.getAttribute("data-ring-pick")));
-      c.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
+      circles.forEach((c) => {
+        const active = c.getAttribute('data-ring-pick') === num;
+        c.classList.toggle('is-selected', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      rows.forEach((row) => {
+        const active = row.getAttribute('data-ring-row') === num;
+        row.classList.toggle('is-selected', active);
+      });
+      rowBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-ring-btn') === num;
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (badgeEl) {
+        badgeEl.textContent = r.badge;
+        badgeEl.setAttribute('data-tone', r.tone);
+      }
+      renderCodeText(descEl, r.desc);
+
+      if (syncUrl) updateQueryParam('ring', num);
+    }
+
+    circles.forEach((c) => {
+      c.addEventListener('click', (event) => {
+        const n = c.getAttribute('data-ring-pick');
+        selectRing(n, true, event.detail !== 0);
+        announce(`Inspecting ${RINGS[n].badge}.`);
+      });
+      c.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          selectRing(c.getAttribute("data-ring-pick"));
+          const n = c.getAttribute('data-ring-pick');
+          selectRing(n, true, false);
+          announce(`Inspecting ${RINGS[n].badge}.`);
         }
       });
-    }
-    for (const row of rows) {
-      row.addEventListener("click", () => selectRing(row.getAttribute("data-ring-row")));
-      row.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          selectRing(row.getAttribute("data-ring-row"));
-        }
+    });
+
+    rowBtns.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        const n = btn.getAttribute('data-ring-btn');
+        selectRing(n, true, event.detail !== 0);
+        announce(`Inspecting ${RINGS[n].badge}.`);
       });
-    }
+    });
+
+    rows.forEach((row) => {
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('button, a')) return;
+        const n = row.getAttribute('data-ring-row');
+        selectRing(n, true, true);
+        announce(`Inspecting ${RINGS[n].badge}.`);
+      });
+    });
+
+    const initialRing = readQueryParam('ring');
+    selectRing(RINGS[initialRing] ? initialRing : '1', false, false);
   }
 
-  /* #3 Agent Framework: Interactive "What Gets Installed" Harness File Inspector */
-  const harnessRoot = document.querySelector("[data-harness-inspector]");
+  // Agent Framework: Interactive 9-Harness File Inspector
+  const harnessRoot = document.getElementById('harness-inspector');
   if (harnessRoot) {
     const HARNESSES = {
       claude: {
-        tier: "FULL NATIVE SUBAGENTS",
-        tone: "green",
+        tier: 'Full native subagents',
+        tone: 'success',
         tree: [
-          "~/.claude/",
-          "├── CLAUDE.md                  # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── agents/riftspec-*.md       # 8 compiled Markdown specialist profiles",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Everything you wrote above the Riftspec fence in <code>CLAUDE.md</code>, your own skills, MCP settings, and project repos.",
-        review: "Deploys native <code>riftspec-*</code> specialist profiles for fresh-context cold review.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+          '~/.claude/',
+          '├── CLAUDE.md               # fenced <!-- RIFTSPEC:START --> block',
+          '├── agents/riftspec-*.md    # 8 compiled Markdown specialist profiles',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Everything you wrote above the Riftspec fence in `CLAUDE.md`, your own skills, MCP settings, and project repos.',
+        review: 'Deploys native `riftspec-*` specialist profiles for fresh-context cold review.',
+        cmd: 'node scripts/distribute.mjs --dry-run',
       },
       kiro: {
-        tier: "FULL NATIVE SUBAGENTS + HOOKS",
-        tone: "green",
+        tier: 'Full native subagents + hooks',
+        tone: 'success',
         tree: [
-          "~/.kiro/",
-          "├── steering/riftspec.md              # dedicated Ring 1 steering file (~3.4k tokens)",
-          "├── agents/riftspec-*.json            # 8 compiled specialist JSON configs (synced tool sets)",
-          "├── skills/riftspec-*/                # 6 plain-Markdown skills + .mjs check scripts",
-          "├── hooks/riftspec-handoff-start.json # loads _internal/handoff.md on start",
-          "├── hooks/riftspec-guard-pretool.json # PreToolUse secret & destructive-git guard",
-          "└── .riftspec-manifest.json           # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your own steering files, custom agents, and any MCP tools added via <code>extraTools</code> (preserved on upgrade).",
-        review: "Deploys native Kiro specialist JSON profiles with synced per-role tool sets (no shell tool on Planner) plus native SessionStart and PreToolUse guard hooks.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+          '~/.kiro/',
+          '├── steering/riftspec.md              # Ring 1 steering (~3.4k tokens)',
+          '├── agents/riftspec-*.json            # 8 specialist JSONs (synced tools)',
+          '├── skills/riftspec-*/                # 6 Markdown skills + .mjs scripts',
+          '├── hooks/riftspec-handoff-start.json # loads _internal/handoff.md',
+          '├── hooks/riftspec-guard-pretool.json # PreToolUse secret & git guard',
+          '└── .riftspec-manifest.json           # managed list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your own steering files, custom agents, and any MCP tools added via `extraTools` (preserved on upgrade).',
+        review: 'Deploys native Kiro specialist JSON profiles with synced per-role tool sets (no shell tool on Planner) plus native SessionStart and PreToolUse guard hooks.',
+        cmd: 'node scripts/distribute.mjs --dry-run',
       },
       pi: {
-        tier: "FULL NATIVE SUBAGENTS",
-        tone: "green",
+        tier: 'Full native subagents',
+        tone: 'success',
         tree: [
-          "~/.pi/agent/",
-          "├── AGENTS.md                  # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── agents/riftspec-*.md       # 8 compiled Pi specialist profiles",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your existing rules above the fence in <code>AGENTS.md</code>, model configs, and local extensions.",
-        review: "Deploys native Pi specialist profiles so local models run separate cold reviews.",
-        cmd: "node scripts/distribute.mjs --dry-run",
+          '~/.pi/agent/',
+          '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
+          '├── agents/riftspec-*.md    # 8 compiled Pi specialist profiles',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your existing rules above the fence in `AGENTS.md`, model configs, and local extensions.',
+        review: 'Deploys native Pi specialist profiles so local models run separate cold reviews.',
+        cmd: 'node scripts/distribute.mjs --dry-run',
       },
       qwen: {
-        tier: "FULL NATIVE SUBAGENTS",
-        tone: "green",
+        tier: 'Full native subagents',
+        tone: 'success',
         tree: [
-          "~/.qwen/",
-          "├── QWEN.md                    # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── agents/riftspec-*.md       # 8 compiled Qwen specialist profiles",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your existing rules above the fence in <code>QWEN.md</code>, settings, and personal skills.",
-        review: "Deploys native Qwen specialist profiles for fresh-context cold review.",
-        cmd: "node scripts/distribute.mjs --dry-run --targets qwen",
+          '~/.qwen/',
+          '├── QWEN.md                 # fenced <!-- RIFTSPEC:START --> block',
+          '├── agents/riftspec-*.md    # 8 compiled Qwen specialist profiles',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your existing rules above the fence in `QWEN.md`, settings, and personal skills.',
+        review: 'Deploys native Qwen specialist profiles for fresh-context cold review.',
+        cmd: 'node scripts/distribute.mjs --dry-run --targets qwen',
       },
       opencode: {
-        tier: "FULL NATIVE SUBAGENTS",
-        tone: "green",
+        tier: 'Full native subagents',
+        tone: 'success',
         tree: [
-          "~/.config/opencode/",
-          "├── AGENTS.md                  # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── agents/riftspec-*.md       # 8 compiled OpenCode specialist profiles",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your existing <code>AGENTS.md</code> rules above the fence, provider configs, and custom agents.",
-        review: "Deploys native OpenCode specialist profiles for fresh-context cold review.",
-        cmd: "node scripts/distribute.mjs --dry-run --targets opencode",
+          '~/.config/opencode/',
+          '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
+          '├── agents/riftspec-*.md    # 8 compiled OpenCode specialist profiles',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your existing `AGENTS.md` rules above the fence, provider configs, and custom agents.',
+        review: 'Deploys native OpenCode specialist profiles for fresh-context cold review.',
+        cmd: 'node scripts/distribute.mjs --dry-run --targets opencode',
       },
       gemini: {
-        tier: "ROOT RULES + SKILLS MODE",
-        tone: "accent",
+        tier: 'Root rules + skills mode',
+        tone: 'accent',
         tree: [
-          "~/.gemini/",
-          "├── GEMINI.md                  # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── config/skills/riftspec-*/  # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your existing <code>GEMINI.md</code> rules above the fence, auth, and other skills.",
-        review: "Deploys root rules + skills (no <code>agents/</code> folder). If no subagent tool is present, Stage 4 runs scripts and reports <code>UNVERIFIED</code> honestly.",
-        cmd: "node scripts/distribute.mjs --dry-run --targets gemini",
+          '~/.gemini/',
+          '├── GEMINI.md                 # fenced <!-- RIFTSPEC:START --> block',
+          '├── config/skills/riftspec-*/ # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json   # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your existing `GEMINI.md` rules above the fence, auth, and other skills.',
+        review: 'Deploys root rules + skills (no `agents/` folder). If no subagent tool is present, Stage 4 runs scripts and reports `UNVERIFIED` honestly.',
+        cmd: 'node scripts/distribute.mjs --dry-run --targets gemini',
       },
       codex: {
-        tier: "ROOT RULES + SKILLS MODE",
-        tone: "accent",
+        tier: 'Root rules + skills mode',
+        tone: 'accent',
         tree: [
-          "~/.codex/",
-          "├── AGENTS.md                  # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your existing <code>AGENTS.md</code> rules above the fence, Codex config, and auth.",
-        review: "Deploys root rules + skills (no <code>agents/</code> folder). If no subagent tool is present, Stage 4 runs scripts and reports <code>UNVERIFIED</code> honestly.",
-        cmd: "node scripts/distribute.mjs --dry-run --targets codex",
+          '~/.codex/',
+          '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your existing `AGENTS.md` rules above the fence, Codex config, and auth.',
+        review: 'Deploys root rules + skills (no `agents/` folder). If no subagent tool is present, Stage 4 runs scripts and reports `UNVERIFIED` honestly.',
+        cmd: 'node scripts/distribute.mjs --dry-run --targets codex',
       },
       hermes: {
-        tier: "ROOT RULES + SKILLS MODE",
-        tone: "accent",
+        tier: 'Root rules + skills mode',
+        tone: 'accent',
         tree: [
-          "~/.hermes/",
-          "├── SOUL.md                    # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean uninstall",
-        ].join("\n"),
-        untouched: "Your persona and rules above the fence in <code>SOUL.md</code> and your own Hermes skills.",
-        review: "Deploys root rules + skills (uses <code>delegate_task</code> when available; otherwise runs scripts and reports <code>UNVERIFIED</code>).",
-        cmd: "node scripts/distribute.mjs --dry-run --targets hermes",
+          '~/.hermes/',
+          '├── SOUL.md                 # fenced <!-- RIFTSPEC:START --> block',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed file list for clean uninstall',
+        ].join('\n'),
+        untouched: 'Your persona and rules above the fence in `SOUL.md` and your own Hermes skills.',
+        review: 'Deploys root rules + skills (uses `delegate_task` when available; otherwise runs scripts and reports `UNVERIFIED`).',
+        cmd: 'node scripts/distribute.mjs --dry-run --targets hermes',
       },
       custom: {
-        tier: "CUSTOM OR PROJECT FOLDER",
-        tone: "amber",
+        tier: 'Custom or project folder',
+        tone: 'warning',
         tree: [
-          "<your-folder>/",
-          "├── AGENTS.md (or layout root) # fenced <!-- RIFTSPEC:START --> block appended only",
-          "├── agents/riftspec-*.md       # included when layout supports subagents",
-          "├── skills/riftspec-*/         # 6 plain-Markdown skills + .mjs check scripts",
-          "└── .riftspec-manifest.json    # tracks managed files for clean --remove",
-        ].join("\n"),
-        untouched: "Every other file in the target folder; pass <code>--remove &lt;dir&gt;</code> anytime to cleanly strip only managed files.",
-        review: "Matches whichever layout you infer or specify (<code>:kiro</code>, <code>:pi</code>, <code>:claude</code>, <code>:qwen</code>, <code>:opencode</code>, <code>:gemini</code>, <code>:codex</code>, <code>:hermes</code>, <code>:agents</code>, or <code>:agents-global</code>).",
-        cmd: "node scripts/distribute.mjs --add ~/.config/my-agent:pi",
+          '<your-folder>/',
+          '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
+          '├── agents/riftspec-*.md    # included when layout supports subagents',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
+          '└── .riftspec-manifest.json # managed list for clean --remove',
+        ].join('\n'),
+        untouched: 'Every other file in the target folder; pass `--remove <dir>` anytime to cleanly strip only managed files.',
+        review: 'Matches whichever layout you infer or specify (`:kiro`, `:pi`, `:claude`, `:qwen`, `:opencode`, `:gemini`, `:codex`, `:hermes`, `:agents`, or `:agents-global`).',
+        cmd: 'node scripts/distribute.mjs --add ~/.config/my-agent:pi',
       },
     };
-    const btns = Array.from(harnessRoot.querySelectorAll("[data-hi-key]"));
-    const panelEl = harnessRoot.querySelector(".hi-panel");
-    const tierEl = harnessRoot.querySelector("[data-hi-tier]");
-    const treeEl = harnessRoot.querySelector("[data-hi-tree]");
-    const untouchedEl = harnessRoot.querySelector("[data-hi-untouched]");
-    const reviewEl = harnessRoot.querySelector("[data-hi-review]");
-    const cmdEl = harnessRoot.querySelector("[data-hi-cmd]");
 
-    for (const btn of btns) {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-hi-key");
-        const h = HARNESSES[key];
-        if (!h) return;
-        for (const b of btns) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        }
-        triggerSwap(panelEl);
-        tierEl.textContent = h.tier;
-        tierEl.className = `sim-pill sim-pill--${h.tone}`;
-        treeEl.textContent = h.tree;
-        untouchedEl.innerHTML = h.untouched;
-        reviewEl.innerHTML = h.review;
-        cmdEl.textContent = h.cmd;
+    const btns = Array.from(harnessRoot.querySelectorAll('[data-hi-key]'));
+    const bodyEl = document.getElementById('hi-body');
+    const tierEl = document.getElementById('hi-tier');
+    const treeEl = document.getElementById('hi-tree');
+    const untouchedEl = document.getElementById('hi-untouched');
+    const reviewEl = document.getElementById('hi-review');
+    const cmdEl = document.getElementById('hi-cmd');
+
+    function renderHarness(key, syncUrl, animate) {
+      const h = HARNESSES[key];
+      if (!h) return;
+      if (animate) pulseSwap(bodyEl);
+
+      btns.forEach((b) => {
+        const active = b.getAttribute('data-hi-key') === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
+      if (tierEl) {
+        tierEl.textContent = h.tier;
+        tierEl.setAttribute('data-tone', h.tone);
+      }
+      if (treeEl) treeEl.textContent = h.tree;
+      renderCodeText(untouchedEl, h.untouched);
+      renderCodeText(reviewEl, h.review);
+      if (cmdEl) {
+        cmdEl.textContent = h.cmd;
+        cmdEl.setAttribute('data-copy-raw', h.cmd);
+      }
+
+      if (syncUrl) updateQueryParam('target', key);
     }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', (event) => {
+        const key = b.getAttribute('data-hi-key');
+        renderHarness(key, true, event.detail !== 0);
+        announce(`Inspecting installed files for ${key}.`);
+      });
+    });
+
+    const initialHarness = readQueryParam('target');
+    renderHarness(HARNESSES[initialHarness] ? initialHarness : 'claude', false, false);
   }
+
+  // Copy-to-clipboard buttons (honest success/failure feedback)
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    const labelEl = btn.querySelector('[data-copy-label]');
+    const originalText = labelEl ? labelEl.textContent : 'Copy';
+    let resetTimer = null;
+
+    btn.addEventListener('click', async () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      const text = (targetEl.getAttribute('data-copy-raw') || targetEl.textContent || '').trim();
+      if (!text) return;
+
+      let ok = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_err) {
+        ok = false;
+      }
+
+      if (!ok) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          ok = Boolean(document.execCommand('copy'));
+          document.body.removeChild(area);
+        } catch (_err) {
+          ok = false;
+        }
+      }
+
+      if (labelEl) labelEl.textContent = ok ? 'Copied' : 'Copy failed';
+      announce(ok ? 'Copied to clipboard.' : 'Unable to copy to clipboard.');
+
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        if (labelEl) labelEl.textContent = originalText;
+      }, 1800);
+    });
+  });
+
+  // Living SVG Diagrams: glowing length-matched signal pulses + marching return loops + 3-ring orbit
+  document.querySelectorAll('svg[data-living-diagram]').forEach((svg) => {
+    const connectors = Array.from(svg.querySelectorAll('line[marker-end], path[marker-end]'));
+    connectors.forEach((el, idx) => {
+      if (el.hasAttribute('stroke-dasharray')) {
+        el.classList.add('svg-dash-flow');
+      }
+      let len = 0;
+      try {
+        if (typeof el.getTotalLength === 'function') {
+          len = el.getTotalLength();
+        }
+      } catch (_err) {
+        len = 0;
+      }
+      if (len < 12 && el.tagName.toLowerCase() === 'line') {
+        const dx = Number(el.getAttribute('x2')) - Number(el.getAttribute('x1'));
+        const dy = Number(el.getAttribute('y2')) - Number(el.getAttribute('y1'));
+        len = Math.hypot(dx, dy);
+      }
+      if (len < 12) return;
+
+      const pulse = el.cloneNode(false);
+      pulse.removeAttribute('marker-end');
+      pulse.removeAttribute('stroke-dasharray');
+      pulse.removeAttribute('stroke-opacity');
+      pulse.setAttribute('aria-hidden', 'true');
+      pulse.classList.remove('svg-dash-flow');
+      pulse.classList.add('svg-flow-pulse');
+
+      const strokeVal = el.getAttribute('stroke') || 'var(--color-primary)';
+      pulse.style.color = strokeVal;
+      const comet = Math.max(10, Math.min(44, Math.round(len * 0.24)));
+      const gap = Math.ceil(len + comet);
+      pulse.setAttribute('stroke-dasharray', `${comet} ${gap}`);
+      pulse.setAttribute('stroke-width', String(Number(el.getAttribute('stroke-width') || 1.6) + 0.75));
+
+      const dur = Math.max(1.8, Math.min(4.2, len / 145 + 1.55));
+      pulse.style.setProperty('--dash-start', `${Math.ceil(len + 2 * comet)}`);
+      pulse.style.setProperty('--dash-end', `${comet}`);
+      pulse.style.setProperty('--dash-dur', `${dur.toFixed(2)}s`);
+      pulse.style.setProperty('--dash-delay', `${(idx * 0.34).toFixed(2)}s`);
+      el.parentNode.insertBefore(pulse, el.nextSibling);
+    });
+  });
+
+  document.querySelectorAll('svg[data-living-rings]').forEach((svg) => {
+    const circles = Array.from(svg.querySelectorAll('circle[r]'));
+    if (circles.length === 3) {
+      const sorted = [...circles].sort(
+        (a, b) => Number(a.getAttribute('r')) - Number(b.getAttribute('r'))
+      );
+      sorted[0].classList.add('svg-ring-core');
+      sorted[2].classList.add('svg-ring-outer');
+    }
+  });
+
+  // Safe 404 route display
+  const missingPathEl = document.getElementById('missing-route-path');
+  if (missingPathEl) {
+    missingPathEl.textContent = window.location.pathname || '/unknown';
+  }
+
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      root.removeAttribute('data-hydrating');
+    });
+  });
 })();
