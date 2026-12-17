@@ -181,7 +181,7 @@
           <article class="ui-hairline-item">
             <h3 class="text-base font-semibold text-base-content">Consistent discipline for local harnesses</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">
-              Gives lighter open harnesses (Pi, OpenCode, Qwen Code, Hermes) compact core rules (~3.4k tokens), skills, and native specialist roles alongside commercial cloud tools (Kiro, Claude Code, Codex, Gemini).
+              Gives lighter open harnesses (Pi, OpenCode, Qwen Code) compact core rules (~3.4k tokens), skills, and native specialist roles alongside commercial cloud tools (Kiro, Claude Code, Codex, Gemini).
             </p>
           </article>
 
@@ -701,7 +701,6 @@
               <button type="button" class="ui-chip-btn font-mono" data-hi-key="opencode" aria-pressed="false" translate="no">opencode</button>
               <button type="button" class="ui-chip-btn font-mono" data-hi-key="gemini" aria-pressed="false" translate="no">gemini</button>
               <button type="button" class="ui-chip-btn font-mono" data-hi-key="codex" aria-pressed="false" translate="no">codex</button>
-              <button type="button" class="ui-chip-btn font-mono" data-hi-key="hermes" aria-pressed="false" translate="no">hermes</button>
               <button type="button" class="ui-chip-btn font-mono" data-hi-key="custom" aria-pressed="false" translate="no">custom (--add)</button>
             </div>
 
@@ -711,7 +710,7 @@
                 <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.75rem] leading-6 text-base-content/90"><code id="hi-tree">~/.claude/
 ├── CLAUDE.md               # fenced &lt;!-- RIFTSPEC:START --&gt; block
 ├── agents/riftspec-*.md    # 8 compiled Markdown specialist profiles
-├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts
+├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts
 └── .riftspec-manifest.json # managed file list for clean uninstall</code></pre>
               </div>
 
@@ -739,7 +738,7 @@
             </div>
 
             <p class="mt-4 border-t border-base-300/60 pt-4 text-xs leading-relaxed text-muted">
-              <strong>Install tiers:</strong> Kiro (plus native <code>SessionStart</code> and <code>PreToolUse</code> hooks), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini, Codex, and Hermes install root rules + skills (Hermes uses <code>delegate_task</code> when available, while Codex and Gemini run scripts and report <code>UNVERIFIED</code> if no subagent tool is present).
+              <strong>Install tiers:</strong> Kiro (plus native <code>SessionStart</code> and <code>PreToolUse</code> hooks), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini and Codex install root rules + skills and run scripts, reporting <code>UNVERIFIED</code> if no subagent tool is present.
             </p>
           </div>
         </div>
@@ -797,7 +796,7 @@ node scripts/distribute.mjs --dry-run"><code><span class="tok-cmd">git</span> cl
 <span class="tok-cmd">cd</span> riftspec-agent-framework
 <span class="tok-cmd">node</span> scripts/distribute.mjs <span class="tok-flag">--dry-run</span></code></pre>
             <p class="mt-3 text-xs leading-relaxed text-muted">
-              Default preview checks Claude Code, Kiro, and Pi; pass <code class="whitespace-nowrap">--targets &lt;name&gt;</code> to preview Qwen, OpenCode, Gemini, Codex, or Hermes before writing.
+              Default preview checks Claude Code, Kiro, and Pi; pass <code class="whitespace-nowrap">--targets &lt;name&gt;</code> to preview Qwen, OpenCode, Gemini, or Codex before writing.
             </p>
           </div>
 
@@ -831,7 +830,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
         <div class="ui-surface mt-6 min-w-0 p-5 sm:p-6">
           <h3 class="text-base font-bold text-base-content">3. Open a project and paste your first prompt</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            Move into any new or existing repo, launch your CLI tool (<code>claude</code>, <code>kiro</code>, <code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>gemini</code>, <code>codex</code>, or <code>hermes</code>), and steer it in plain English:
+            Move into any new or existing repo, launch your CLI tool (<code>claude</code>, <code>kiro</code>, <code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>gemini</code>, or <code>codex</code>), and steer it in plain English:
           </p>
 
           <div class="mt-5 grid gap-4 lg:grid-cols-3">
