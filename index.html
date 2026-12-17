@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261217" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -700,14 +700,14 @@
           </div>
 
           <div class="px-5 pt-4 sm:px-6">
-            <div class="flex min-h-[3.5rem] flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-base-300/60 bg-base-200/50 px-3.5 py-2 text-xs sm:min-h-[2.5rem]">
+            <div class="flex min-h-[3.5rem] flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-base-300/60 bg-base-200/50 px-3.5 py-2 text-xs sm:min-h-[2.5rem]" style="min-height: 2.5rem;">
               <span id="bp-replay-tag" class="font-mono font-semibold text-primary">01 EXTRACT</span>
               <span id="bp-replay-caption" class="text-muted">Scan an existing repo or docs into a hashed, lint-verified spec</span>
             </div>
           </div>
 
           <div class="p-5 sm:p-6">
-            <div id="bp-replay-screen" class="ui-code-well h-[348px] overflow-auto p-4 sm:p-5 font-mono text-[0.79rem] leading-6 text-base-content/90">
+            <div id="bp-replay-screen" class="ui-code-well h-[348px] overflow-auto p-4 sm:p-5 font-mono text-[0.79rem] leading-6 text-base-content/90" style="height: 348px; overflow: auto;">
               <div class="whitespace-pre font-semibold"><span class="text-primary">$ </span>node riftspec-blueprints-extract-inventory.mjs ./todo-app</div>
               <div class="mt-2.5 space-y-1">
                 <div class="whitespace-pre"><span class="font-semibold text-warning">  S1  </span>./todo-app  <span class="text-muted">9 files · 35,629 bytes · sha256: b2fbb2d4...</span></div>
@@ -1024,6 +1024,6 @@ cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span clas
     </div>
   </footer>
 
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261217" defer></script>
 </body>
 </html>
