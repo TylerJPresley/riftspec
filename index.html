@@ -530,7 +530,7 @@
 
               <h3 class="mt-5 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Agent Framework</h3>
               <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                Turns blueprint changes into planned, test-driven, and independently verified code across local models and cloud tools. Blueprints <span translate="no">v0.6.0</span> comes embedded — no separate install needed.
+                Turns blueprint changes into planned, test-driven, and independently verified code across local models and cloud tools. Blueprints <span translate="no">v0.6.0</span> and Webkit <span translate="no">v1.0.0</span> come embedded — no separate install needed.
               </p>
 
               <ul class="mt-5 space-y-2.5 text-sm text-muted">
@@ -580,12 +580,12 @@
                   <path d="m12 3-9 4.5 9 4.5 9-4.5Z" /><path d="m3 12 9 4.5 9-4.5" /><path d="m3 16.5 9 4.5 9-4.5" />
                 </svg>
               </span>
-              <span class="ui-status-tag" data-tone="accent">Optional companion</span>
+              <span class="ui-status-tag" data-tone="accent">Embedded in AF · Standalone skill</span>
               <span class="font-mono text-xs text-accent tabular" translate="no">v1.0.0</span>
             </div>
             <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Webkit</h3>
             <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-              Layered AI web design skill stack powering this site—separating human UX, Tailwind v4 + DaisyUI v5 foundation, swappable Obsidian dark/light branding, SHA-256 pinned upstream skills, and a 106-pair WCAG 2.1 AA + 1.4.11 check gate. Installs standalone or alongside Agent Framework with zero overlap.
+              Single self-contained web design skill powering this site—separating human UX, Tailwind v4 + DaisyUI v5 foundation, swappable Obsidian dark/light branding, optional SHA-256 pinned upstream references, and a 106-pair WCAG 2.1 AA + 1.4.11 check gate. Ships embedded inside Agent Framework or installs standalone just like Blueprints.
             </p>
           </div>
           <div class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3 text-sm">
@@ -706,16 +706,16 @@
         <div class="max-w-3xl">
           <h2 class="ui-h2 text-base-content">Try it on one repo or RFP in five minutes</h2>
           <p class="ui-prose mt-3">
-            Requires Node.js&nbsp;20+ (22+ for blueprint linting) and Git, with zero <code>npm install</code> and zero lock-in. You never need to install both: try standalone Blueprints on one existing repo or RFP first, or install Agent Framework (which already embeds Blueprints <span translate="no">v0.6.0</span>).
+            Requires Node.js&nbsp;20+ (22+ for blueprint linting) and Git, with zero <code>npm install</code> and zero lock-in. Install <strong>Agent Framework</strong> once to get both Blueprints <span translate="no">v0.6.0</span> and Webkit <span translate="no">v1.0.0</span> embedded across 8 harnesses—or drop either standalone skill folder into your agent on its own.
           </p>
         </div>
 
-        <div class="mt-8 grid gap-6 lg:grid-cols-2">
-          <!-- Path 1: Agent Framework -->
+        <div class="mt-8 space-y-6">
+          <!-- Path 1: Agent Framework (embeds Blueprints + Webkit) -->
           <div class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-primary">Blueprints v0.6.0 included</span>
+                <span class="text-xs font-semibold text-primary">Blueprints v0.6.0 + Webkit v1.0.0 included</span>
                 <button type="button" data-copy-target="home-cmd-af" aria-label="Copy Agent Framework install commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
                   <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
@@ -725,13 +725,12 @@
               </div>
               <h3 class="mt-3 text-lg font-bold text-base-content">Start with Agent Framework</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                Clone the repo, run the checklist to install into your CLI tools, then open any project to extract, bootstrap, or plan a feature.
+                Clone the repo, run the checklist to install into your CLI tools, then open any project to extract, bootstrap, plan, or design a UI.
               </p>
 
               <pre id="home-cmd-af" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
 cd riftspec-agent-framework
-node scripts/distribute.mjs"><code><span class="tok-cmd">git</span> clone \
-  <span class="tok-str">https://github.com/TylerJPresley/riftspec-agent-framework.git</span>
+node scripts/distribute.mjs"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-agent-framework.git</span>
 <span class="tok-cmd">cd</span> riftspec-agent-framework
 <span class="tok-cmd">node</span> scripts/distribute.mjs</code></pre>
 
@@ -746,6 +745,7 @@ node scripts/distribute.mjs"><code><span class="tok-cmd">git</span> clone \
             </div>
           </div>
 
+          <div class="grid gap-6 lg:grid-cols-2">
           <!-- Path 2: Standalone Blueprints -->
           <div class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
             <div class="min-w-0">
@@ -787,6 +787,51 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/"><code><s
               <a href="/blueprints/#install" class="ui-link-inline font-medium">Standalone prompts &amp; lint</a>
               <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Full README on GitHub</a>
             </div>
+          </div>
+
+          <!-- Path 3: Standalone Webkit -->
+          <div class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-accent">Standalone skill</span>
+                <button type="button" data-copy-target="home-cmd-wk" aria-label="Copy standalone Webkit install commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
+                  <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-base-content">Use Webkit by itself</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Install the layered web design skill on its own—identical to Blueprints. Copy <code class="whitespace-nowrap">skills/riftspec-webkit/</code> into your agent's skills folder for UX, Tailwind v4 + DaisyUI v5, Obsidian skinning, and WCAG verification.
+              </p>
+
+              <pre id="home-cmd-wk" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-webkit.git
+mkdir -p ~/.claude/skills
+cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span class="tok-cmd">git</span> clone \
+  <span class="tok-str">https://github.com/TylerJPresley/riftspec-webkit.git</span>
+<span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.claude/skills
+<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-webkit/skills/riftspec-webkit \
+  ~/.claude/skills/</code></pre>
+
+              <div class="ui-prompt-box mt-3.5">
+                <div class="flex items-start justify-between gap-2">
+                  <p id="home-prompt-wk" class="min-w-0 text-xs leading-relaxed text-muted">
+                    “Use the Riftspec Webkit skill. Pick the visitor mode first, plan the layout and async states, build with compiled Tailwind v4 + DaisyUI v5, and run multi-viewport screenshot critique before finishing.”
+                  </p>
+                  <button type="button" data-copy-target="home-prompt-wk" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content" aria-label="Copy Webkit starter prompt">
+                    <span data-copy-label>Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-base-300/60 pt-4 text-sm">
+              <a href="/webkit/#quickstart" class="ui-link-inline font-medium">Webkit layers &amp; verify</a>
+              <a href="/webkit/components.html" class="ui-link-inline">Component catalog</a>
+              <a href="https://github.com/TylerJPresley/riftspec-webkit#readme" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Full README on GitHub</a>
+            </div>
+          </div>
           </div>
         </div>
       </div>

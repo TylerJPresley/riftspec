@@ -175,8 +175,8 @@
           </div>
           <div class="min-w-0 p-4 sm:p-5">
             <div class="ui-code-well min-w-0 overflow-x-auto p-4 font-mono text-xs leading-6">
-              <pre id="hero-cmd"><span class="tok-comment"># Verify contrast, lockfile, demo hygiene, and unit tests</span>
-<span class="tok-cmd">node</span> scripts/verify.mjs <span class="tok-flag">&amp;&amp;</span> <span class="tok-cmd">node</span> <span class="tok-flag">--test</span> tests/webkit.test.mjs
+              <pre id="hero-cmd"><span class="tok-comment"># Verify contrast, lockfile, CSS braces, and unit tests</span>
+<span class="tok-cmd">node</span> skills/riftspec-webkit/scripts/riftspec-webkit-verify.mjs <span class="tok-flag">&amp;&amp;</span> <span class="tok-cmd">node</span> <span class="tok-flag">--test</span> tests/webkit.test.mjs
 <span class="tok-pass">PASS</span> Obsidian WCAG 2.1 AA + 1.4.11 contrast &amp; 28-token audit <span class="tok-str">(106 pairs across dark + light)</span></pre>
             </div>
           </div>
@@ -407,9 +407,9 @@
               </div>
               <div class="collapse collapse-arrow join-item">
                 <input type="radio" name="webkit-accordion" aria-label="Accordion item 3" />
-                <div class="collapse-title text-sm font-semibold">Does Riftspec Webkit collide with Riftspec Agent Framework?</div>
+                <div class="collapse-title text-sm font-semibold">How does Riftspec Webkit install?</div>
                 <div class="collapse-content text-sm text-muted">
-                  <p>No. <code>distribute.mjs</code> deploys unprefixed skill folders tracked in <code>.webkit-manifest.json</code> and blocks any <code>riftspec-*</code> path.</p>
+                  <p>Identically to Riftspec Blueprints: copy <code>skills/riftspec-webkit/</code> into your agent's skills folder for standalone use, or install Riftspec Agent Framework where it ships embedded across all 8 harnesses.</p>
                 </div>
               </div>
             </div>
@@ -447,7 +447,7 @@
               </div>
               <div class="stat">
                 <div class="stat-title">Unit tests</div>
-                <div class="stat-value text-2xl text-success tabular">9 / 9</div>
+                <div class="stat-value text-2xl text-success tabular">5 / 5</div>
                 <div class="stat-desc">Zero npm dependencies</div>
               </div>
               <div class="stat">
@@ -505,7 +505,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><button type="button" data-row-inspect="webkit" class="font-mono text-xs font-semibold hover:text-primary">webkit</button></td>
+                    <td><button type="button" data-row-inspect="riftspec-webkit" class="font-mono text-xs font-semibold hover:text-primary">riftspec-webkit</button></td>
                     <td>Layer 0</td>
                     <td><span class="badge badge-soft badge-success badge-sm">Verified</span></td>
                   </tr>
@@ -881,7 +881,7 @@
           <!-- Mockup Code + Mockup Window -->
           <div class="min-w-0 space-y-5 lg:col-span-7">
             <div class="mockup-code border border-base-300 bg-neutral text-neutral-content text-xs">
-              <pre data-prefix="$"><code>node scripts/sync-upstream.mjs --check</code></pre>
+              <pre data-prefix="$"><code>node skills/riftspec-webkit/scripts/riftspec-webkit-sync-upstream.mjs --check</code></pre>
               <pre data-prefix="&gt;" class="text-warning"><code>verifying 7 pinned upstream files…</code></pre>
               <pre data-prefix="&gt;" class="text-success"><code>OK: 7/7 SHA-256 checksums matched</code></pre>
             </div>
