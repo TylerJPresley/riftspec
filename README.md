@@ -1,6 +1,12 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-horizontal-light.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="brand/logo-horizontal-dark.svg" />
+  <img alt="RIFTSPEC" src="brand/logo-horizontal-light.svg" height="48" />
+</picture>
+
 # Riftspec (`riftspec.com`)
 
-Website for **Riftspec** (Public Beta) — a one-person open-source set of plain-Markdown specs and zero-dependency check scripts for spec-led agentic software development. Feedback is welcome via GitHub Issues on either project below.
+Website and brand home for **Riftspec** (Public Beta) — a one-person open-source set of plain-Markdown specs, zero-dependency check scripts, and layered web design skills for spec-led agentic software development. Official brand guidelines, tokens, and vector logos live in [brand/BRAND.md](brand/BRAND.md).
 
 ## Projects
 

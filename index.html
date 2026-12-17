@@ -28,16 +28,16 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/assets/manifest.webmanifest" />
-  <meta name="theme-color" content="#0a0e14" />
+  <meta name="theme-color" content="#14181d" />
   <script>
     (() => {
-      const DARK = 'obsidian-dark', LIGHT = 'obsidian-light';
+      const DARK = 'riftspec-dark', LIGHT = 'riftspec-light';
       let mode = 'system';
       try {
         document.documentElement.setAttribute('data-hydrating', 'true');
         const stored = localStorage.getItem('riftspec-v3-theme');
-        if (stored === 'light' || stored === LIGHT) mode = 'light';
-        else if (stored === 'dark' || stored === DARK) mode = 'dark';
+        if (stored === 'light' || stored === LIGHT || stored === 'obsidian-light') mode = 'light';
+        else if (stored === 'dark' || stored === DARK || stored === 'obsidian-dark') mode = 'dark';
         if (localStorage.getItem('riftspec-v3-motion') === 'paused') {
           document.documentElement.setAttribute('data-motion', 'paused');
         }
@@ -47,7 +47,7 @@
       document.documentElement.setAttribute('data-theme', active);
       document.documentElement.style.colorScheme = active === LIGHT ? 'light' : 'dark';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
+      if (meta) meta.setAttribute('content', active === LIGHT ? '#f4f6f8' : '#14181d');
     })();
   </script>
   <link href="/assets/styles.css" rel="stylesheet" />
@@ -78,14 +78,15 @@
   <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
-      <a href="/" class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold tracking-tight text-base-content">
-        <svg class="h-6 w-6 shrink-0" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M5 11.5L16 6l11 5.5L16 17 5 11.5Z" stroke="var(--color-primary)" stroke-width="1.85" stroke-linejoin="round" />
-          <path d="M5 16.5L16 22l11-5.5" stroke="var(--color-accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M5 21.5L16 27l11-5.5" stroke="var(--color-warning)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+    <div class="mx-auto flex min-h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5">
+      <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
+        <svg class="h-7 w-7 shrink-0" width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
+          <path d="M59.5 16H61.5L46.6 54H44.6L59.5 16Z" fill="#00D2FF" />
+          <path d="M60.5 28H74.5L52.5 84H38.5L60.5 28Z" fill="currentColor" />
+          <path d="M53.4 46H55.4L40.5 84H38.5L53.4 46Z" fill="#00D2FF" />
         </svg>
-        <span translate="no" class="text-[1.02rem] font-semibold">Riftspec</span>
+        <span translate="no" class="rs-brand-wordmark">RIFTSPEC</span>
       </a>
 
       <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
@@ -855,6 +856,7 @@ cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/"><code><s
         <a href="/agent-framework/" class="ui-link-inline whitespace-nowrap">Agent Framework</a>
         <a href="/webkit/" class="ui-link-inline whitespace-nowrap">Webkit</a>
         <a href="/llms.txt" class="ui-link-inline font-mono whitespace-nowrap" translate="no">llms.txt</a>
+        <a href="/brand/BRAND.md" class="ui-link-inline whitespace-nowrap">Brand</a>
         <a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Blueprints GitHub</a>
         <a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Framework GitHub</a>
         <a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline whitespace-nowrap" rel="noopener noreferrer" target="_blank">Webkit GitHub</a>

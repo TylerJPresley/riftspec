@@ -1,0 +1,19 @@
+:root {
+  /* Core Palette */
+  --rs-slate: #1e242b;
+  --rs-surface-dark: #14181d;
+  --rs-cyan: #00d2ff;
+  --rs-cyan-light: #006e8a; /* WCAG 2.1 AA 5.39:1 on #F4F6F8 / 5.84:1 on #FFFFFF */
+  --rs-offwhite: #f4f6f8;
+
+  /* Borders & Dividers */
+  --rs-border-dark: rgba(244, 246, 248, 0.12);
+  --rs-border-light: rgba(30, 36, 43, 0.12);
+
+  /* Typography */
+  --rs-font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --rs-header-height: 72px;
+  --rs-radius-sharp: 0px;
+}
