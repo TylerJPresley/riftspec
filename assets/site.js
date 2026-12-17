@@ -1,13 +1,13 @@
 (() => {
   'use strict';
 
-  const DARK_THEME = 'riftspec-dark';
-  const LIGHT_THEME = 'riftspec-light';
+  const DARK_THEME = 'obsidian-dark';
+  const LIGHT_THEME = 'obsidian-light';
   const THEME_KEY = 'riftspec-v3-theme';
   const MOTION_KEY = 'riftspec-v3-motion';
   const THEME_COLORS = {
-    'riftspec-dark': '#14181d',
-    'riftspec-light': '#f4f6f8',
+    'obsidian-dark': '#0a0e14',
+    'obsidian-light': '#f8fafc',
   };
 
   const root = document.documentElement;
@@ -40,8 +40,8 @@
   function readStoredThemeMode() {
     try {
       const stored = window.localStorage.getItem(THEME_KEY);
-      if (stored === 'light' || stored === LIGHT_THEME || stored === 'obsidian-light') return 'light';
-      if (stored === 'dark' || stored === DARK_THEME || stored === 'obsidian-dark') return 'dark';
+      if (stored === 'light' || stored === LIGHT_THEME || stored === 'riftspec-light') return 'light';
+      if (stored === 'dark' || stored === DARK_THEME || stored === 'riftspec-dark') return 'dark';
     } catch (_err) {
       // Ignore storage restrictions
     }

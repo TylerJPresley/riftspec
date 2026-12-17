@@ -28,16 +28,16 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/assets/manifest.webmanifest" />
-  <meta name="theme-color" content="#14181d" />
+  <meta name="theme-color" content="#0a0e14" />
   <script>
     (() => {
-      const DARK = 'riftspec-dark', LIGHT = 'riftspec-light';
+      const DARK = 'obsidian-dark', LIGHT = 'obsidian-light';
       let mode = 'system';
       try {
         document.documentElement.setAttribute('data-hydrating', 'true');
         const stored = localStorage.getItem('riftspec-v3-theme');
-        if (stored === 'light' || stored === LIGHT || stored === 'obsidian-light') mode = 'light';
-        else if (stored === 'dark' || stored === DARK || stored === 'obsidian-dark') mode = 'dark';
+        if (stored === 'light' || stored === LIGHT || stored === 'riftspec-light') mode = 'light';
+        else if (stored === 'dark' || stored === DARK || stored === 'riftspec-dark') mode = 'dark';
         if (localStorage.getItem('riftspec-v3-motion') === 'paused') {
           document.documentElement.setAttribute('data-motion', 'paused');
         }
@@ -47,7 +47,7 @@
       document.documentElement.setAttribute('data-theme', active);
       document.documentElement.style.colorScheme = active === LIGHT ? 'light' : 'dark';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', active === LIGHT ? '#f4f6f8' : '#14181d');
+      if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
   <link href="./styles.css" rel="stylesheet" />
@@ -76,7 +76,7 @@
 
   <!-- Shared Riftspec Sticky Header -->
   <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex min-h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
       <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
         <svg class="h-7 w-7 shrink-0" width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
@@ -413,7 +413,7 @@
             <div class="font-mono text-xs font-semibold text-warning">Layer 3 · obsidian-theme (MIT · Swappable)</div>
             <h2 class="ui-h2 mt-1.5 text-base-content">Swappable Obsidian dark &amp; light skin</h2>
             <p class="ui-prose mt-3">
-              Ships a default Obsidian skin (<code>obsidian-daisyui-theme.css</code>) verified across <strong>106 WCAG 2.1 AA + 1.4.11 contrast pairs</strong>—and swaps cleanly per brand. This site itself swaps Layer 3 to the sharp charcoal/cyan <a href="/brand/BRAND.md" class="ui-link-inline font-medium">Riftspec Brand Theme</a> without touching Layers 0, 1, 2, or 4.
+              The exact design system powering <code>riftspec.com</code>: a self-contained DaisyUI v5 theme skin (<code>obsidian-daisyui-theme.css</code>) verified across <strong>106 WCAG 2.1 AA + 1.4.11 contrast pairs</strong>. Swap it for any client palette without touching Layers 0, 1, 2, or 4.
             </p>
           </div>
           <a href="./components.html#tokens" class="btn btn-ghost btn-sm ui-btn-outline min-h-11 md:min-h-9 rounded-field px-4 text-xs font-medium text-base-content">

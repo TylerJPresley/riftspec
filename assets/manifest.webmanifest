@@ -4,8 +4,8 @@
   "description": "Plain-Markdown living specs, zero-dependency check scripts, and layered web design skills for AI coding agents.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14181d",
-  "theme_color": "#14181d",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
   "icons": [
     {
       "src": "/assets/favicon.svg",
