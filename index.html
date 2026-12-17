@@ -673,6 +673,63 @@
           </svg>
         </div>
 
+        <!-- Interactive Blueprint Terminal Replay (Real todo-app CLI outputs) -->
+        <div id="bp-terminal-replay" class="ui-surface mt-10 overflow-hidden">
+          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
+            <div class="flex min-w-0 items-center gap-2.5">
+              <svg class="h-5 w-5 shrink-0 text-base-content" width="20" height="20" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
+                <path d="M59.5 16H61.5L46.6 54H44.6L59.5 16Z" fill="#00D2FF" />
+                <path d="M60.5 28H74.5L52.5 84H38.5L60.5 28Z" fill="currentColor" />
+                <path d="M53.4 46H55.4L40.5 84H38.5L53.4 46Z" fill="#00D2FF" />
+              </svg>
+              <span class="font-mono text-xs font-semibold text-base-content">Watch Blueprints run on a real repo</span>
+              <span class="hidden font-mono text-xs text-faint sm:inline" translate="no">· ./todo-app</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Blueprint workflow stages" data-arrow-group>
+                <button type="button" role="tab" class="ui-chip-btn is-active font-mono text-xs" data-bp-step="0" aria-selected="true">01 EXTRACT</button>
+                <button type="button" role="tab" class="ui-chip-btn font-mono text-xs" data-bp-step="1" aria-selected="false">02 TRIAGE</button>
+                <button type="button" role="tab" class="ui-chip-btn font-mono text-xs" data-bp-step="2" aria-selected="false">03 --impact</button>
+              </div>
+              <button type="button" id="bp-replay-toggle" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 font-mono text-xs text-muted" aria-pressed="false">
+                Pause
+              </button>
+            </div>
+          </div>
+
+          <div class="px-5 pt-4 sm:px-6">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-base-300/60 bg-base-200/50 px-3.5 py-2 text-xs">
+              <span id="bp-replay-tag" class="font-mono font-semibold text-primary">01 EXTRACT</span>
+              <span id="bp-replay-caption" class="text-muted">Scan an existing repo or docs into a hashed, lint-verified spec</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <div id="bp-replay-screen" class="ui-code-well min-h-[268px] overflow-x-auto p-4 sm:p-5 font-mono text-[0.79rem] leading-6 text-base-content/90">
+              <div class="whitespace-pre font-semibold"><span class="text-primary">$ </span>node riftspec-blueprints-extract-inventory.mjs ./todo-app</div>
+              <div class="mt-2.5 space-y-1">
+                <div class="whitespace-pre"><span class="font-semibold text-warning">  S1  </span>./todo-app  <span class="text-muted">9 files · 35,629 bytes · sha256: b2fbb2d4...</span></div>
+                <div class="whitespace-pre"><span class="text-faint">  ├── </span><span class="text-primary">rsb-vision.md       </span><span class="text-muted">Layer 1 · Vision (Approved)</span></div>
+                <div class="whitespace-pre"><span class="text-faint">  ├── </span><span class="text-primary">rsb-structure.md    </span><span class="text-muted">Layer 2 · Structure (Approved)</span></div>
+                <div class="whitespace-pre"><span class="text-faint">  └── </span><span class="text-primary">rsb-detail-*.md     </span><span class="text-muted">Layer 3 · 6 parts (access, folders, ledger, notifier...)</span></div>
+                <div class="h-2.5"></div>
+                <div class="whitespace-pre"><span class="font-semibold text-primary">$ </span><span class="font-semibold">node riftspec-blueprints-lint.mjs ./todo-app</span></div>
+                <div class="whitespace-pre"><span class="font-semibold text-primary">  INFO </span><span class="text-muted">status: blueprint Review; vision Approved; structure Approved</span></div>
+                <div class="whitespace-pre"><span class="font-semibold text-warning">  INFO not-supplied: 5</span><span class="text-faint">   # open unknowns marked explicitly</span></div>
+                <div class="whitespace-pre"><span class="font-semibold text-success">  PASS riftspec-blueprints-lint: 0 warning(s)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex flex-wrap items-center justify-between gap-2 border-t border-base-300/60 px-5 py-2.5 text-xs text-faint sm:px-6">
+            <span>Real output from <span translate="no">riftspec-blueprints v0.6.0</span> · zero <code>npm install</code></span>
+            <span>Click any stage above to jump</span>
+            <div id="bp-replay-progress" class="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-primary transition-[width] duration-300" style="width: 33.333%"></div>
+          </div>
+        </div>
+
         <!-- Four Guiding Ideas (Open Hairline Grid) -->
         <div class="mt-10 grid gap-8 md:grid-cols-2">
           <div class="ui-hairline-item">

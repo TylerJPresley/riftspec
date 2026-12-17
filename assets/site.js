@@ -122,6 +122,7 @@
         label.textContent = paused ? 'Resume motion' : 'Pause motion';
       }
     });
+    window.dispatchEvent(new CustomEvent('riftspec:motion-change', { detail: { paused } }));
   }
 
   function updateQueryParam(key, value) {
@@ -1589,6 +1590,230 @@
       announce(`Inspecting ${name}.`);
     });
   });
+
+  // Interactive Blueprint Terminal Replay on Overview (#bp-terminal-replay)
+  const bpReplay = document.getElementById('bp-terminal-replay');
+  if (bpReplay) {
+    const BP_SCENES = [
+      {
+        label: '01 EXTRACT',
+        caption: 'Scan an existing repo or docs into a hashed, lint-verified spec',
+        cmd: 'node riftspec-blueprints-extract-inventory.mjs ./todo-app',
+        lines: [
+          [['  S1  ', 'font-semibold text-warning'], ['./todo-app  ', ''], ['9 files · 35,629 bytes · sha256: b2fbb2d4...', 'text-muted']],
+          [['  ├── ', 'text-faint'], ['rsb-vision.md       ', 'text-primary'], ['Layer 1 · Vision (Approved)', 'text-muted']],
+          [['  ├── ', 'text-faint'], ['rsb-structure.md    ', 'text-primary'], ['Layer 2 · Structure (Approved)', 'text-muted']],
+          [['  └── ', 'text-faint'], ['rsb-detail-*.md     ', 'text-primary'], ['Layer 3 · 6 parts (access, folders, ledger, notifier...)', 'text-muted']],
+          [],
+          [['$ ', 'font-semibold text-primary'], ['node riftspec-blueprints-lint.mjs ./todo-app', 'font-semibold']],
+          [['  INFO ', 'font-semibold text-primary'], ['status: blueprint Review; vision Approved; structure Approved', 'text-muted']],
+          [['  INFO not-supplied: 5', 'font-semibold text-warning'], ['   # open unknowns marked explicitly', 'text-faint']],
+          [['  PASS riftspec-blueprints-lint: 0 warning(s)', 'font-semibold text-success']],
+        ],
+      },
+      {
+        label: '02 TRIAGE',
+        caption: 'Agents stop at Not supplied: blanks instead of guessing auth rules',
+        cmd: 'grep -rn "Not supplied:" ./todo-app/rsb-*.md',
+        lines: [
+          [['  rsb-vision.md:87        Not supplied:', 'font-semibold text-warning'], [' invite non-account users to shared group?', '']],
+          [['  rsb-structure.md:79     Not supplied:', 'font-semibold text-warning'], [' owner-only unshare, or any member?', '']],
+          [['  rsb-detail-access.md:47 Not supplied:', 'font-semibold text-warning'], [' session timeout before re-auth', '']],
+          [],
+          [['  ### Decisions  ', 'font-semibold text-primary'], ['Focus: access & sharing — 1 of 5 open', 'text-muted']],
+          [['    a* ', 'font-semibold text-success'], ['Existing keepers only ', 'font-semibold'], ['(Recommended — avoids unverified invite flow)', 'text-muted']],
+          [['    b  Allow email invites for people without an account', 'text-muted']],
+          [['    c  defer — keep Not supplied: until launch', 'text-faint']],
+          [],
+          [['  > owner: ', 'font-semibold text-primary'], ['a', 'font-semibold text-success'], ['   → recorded in rsb-vision.md:87 (zero code mutated)', 'text-success']],
+        ],
+      },
+      {
+        label: '03 --impact',
+        caption: 'Edit a requirement and trace every downstream layer before coding',
+        cmd: 'node riftspec-blueprints-lint.mjs --impact vision-3.7,vision-3.4 ./todo-app',
+        lines: [
+          [['  impact ', 'font-semibold text-primary'], ['vision-3.7', 'font-semibold text-warning'], [': defined in Layer 1, rsb-vision.md line 33', 'text-muted']],
+          [['    d1  ', 'font-semibold text-accent'], ['rsb-structure.md:56       ', ''], ['structure-6.7       ', 'text-primary'], ['Scenario path (shared group)', 'text-muted']],
+          [['    d1  ', 'font-semibold text-accent'], ['rsb-detail-folders.md:29  ', ''], ['detail.folders-4.2  ', 'text-primary'], ['Folders > Rules', 'text-muted']],
+          [],
+          [['  impact ', 'font-semibold text-primary'], ['vision-3.4', 'font-semibold text-warning'], [': defined in Layer 1, rsb-vision.md line 30', 'text-muted']],
+          [['    d1  ', 'font-semibold text-accent'], ['rsb-structure.md:53       ', ''], ['structure-6.4       ', 'text-primary'], ['Scenario path (due alert)', 'text-muted']],
+          [['    d1  ', 'font-semibold text-accent'], ['rsb-detail-notifier.md:28 ', ''], ['detail.notifier-4.1 ', 'text-primary'], ['Notifier > Rules', 'text-muted']],
+          [],
+          [['  INFO 4 downstream elements traced across 3 files — exact scope pinned for plan', 'font-semibold text-success']],
+        ],
+      },
+    ];
+
+    const stepBtns = Array.from(bpReplay.querySelectorAll('[data-bp-step]'));
+    const toggleBtn = document.getElementById('bp-replay-toggle');
+    const tagEl = document.getElementById('bp-replay-tag');
+    const captionEl = document.getElementById('bp-replay-caption');
+    const screenEl = document.getElementById('bp-replay-screen');
+    const progressEl = document.getElementById('bp-replay-progress');
+
+    const prefersReduced = () =>
+      root.getAttribute('data-motion') === 'paused' ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    let bpStep = 0;
+    let bpPlaying = !prefersReduced();
+    let bpInView = false;
+    let bpTimer = null;
+
+    function syncPlayBtn() {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = bpPlaying ? 'Pause' : 'Play';
+      toggleBtn.setAttribute('aria-pressed', String(!bpPlaying));
+    }
+
+    function buildLine(segs) {
+      const row = document.createElement('div');
+      if (!segs.length) {
+        row.className = 'h-2.5';
+        return row;
+      }
+      row.className = 'whitespace-pre';
+      segs.forEach(([text, cls]) => {
+        const span = document.createElement('span');
+        if (cls) span.className = cls;
+        span.textContent = text;
+        row.appendChild(span);
+      });
+      return row;
+    }
+
+    function renderBpStep(idx, instant) {
+      window.clearTimeout(bpTimer);
+      bpStep = idx;
+      const sc = BP_SCENES[bpStep];
+      if (!sc || !screenEl) return;
+
+      stepBtns.forEach((btn, i) => {
+        const active = i === bpStep;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      if (tagEl) tagEl.textContent = sc.label;
+      if (captionEl) captionEl.textContent = sc.caption;
+      if (progressEl) progressEl.style.width = `${((bpStep + 1) / BP_SCENES.length) * 100}%`;
+
+      const useInstant = instant || prefersReduced();
+
+      const renderFrame = (typedChars, lineCount) => {
+        screenEl.textContent = '';
+        const cmdRow = document.createElement('div');
+        cmdRow.className = 'whitespace-pre font-semibold';
+        const promptSpan = document.createElement('span');
+        promptSpan.className = 'text-primary';
+        promptSpan.textContent = '$ ';
+        cmdRow.appendChild(promptSpan);
+        cmdRow.appendChild(document.createTextNode(sc.cmd.slice(0, typedChars)));
+        if (!useInstant && lineCount === 0 && typedChars < sc.cmd.length) {
+          const cur = document.createElement('span');
+          cur.className = 'ml-0.5 inline-block h-3.5 w-2 align-middle bg-primary';
+          cmdRow.appendChild(cur);
+        }
+        screenEl.appendChild(cmdRow);
+
+        if (lineCount > 0) {
+          const outWrap = document.createElement('div');
+          outWrap.className = 'mt-2.5 space-y-1';
+          for (let i = 0; i < Math.min(lineCount, sc.lines.length); i++) {
+            outWrap.appendChild(buildLine(sc.lines[i]));
+          }
+          screenEl.appendChild(outWrap);
+        }
+      };
+
+      if (useInstant) {
+        renderFrame(sc.cmd.length, sc.lines.length);
+        if (bpPlaying && bpInView && !prefersReduced()) {
+          bpTimer = window.setTimeout(() => renderBpStep((bpStep + 1) % BP_SCENES.length, false), 5200);
+        }
+        return;
+      }
+
+      let charIdx = 0;
+      const typeNext = () => {
+        charIdx = Math.min(sc.cmd.length, charIdx + 3);
+        renderFrame(charIdx, 0);
+        if (charIdx < sc.cmd.length) {
+          bpTimer = window.setTimeout(typeNext, 26);
+        } else {
+          bpTimer = window.setTimeout(() => revealLine(1), 240);
+        }
+      };
+
+      const revealLine = (count) => {
+        renderFrame(sc.cmd.length, count);
+        if (count < sc.lines.length) {
+          bpTimer = window.setTimeout(() => revealLine(count + 1), 95);
+        } else if (bpPlaying && bpInView && !prefersReduced()) {
+          bpTimer = window.setTimeout(() => renderBpStep((bpStep + 1) % BP_SCENES.length, false), 4800);
+        }
+      };
+
+      typeNext();
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-bp-step'));
+        if (!Number.isNaN(target)) {
+          renderBpStep(target, false);
+        }
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        bpPlaying = !bpPlaying;
+        syncPlayBtn();
+        if (bpPlaying) {
+          renderBpStep((bpStep + 1) % BP_SCENES.length, false);
+        } else {
+          window.clearTimeout(bpTimer);
+          renderBpStep(bpStep, true);
+        }
+      });
+    }
+
+    window.addEventListener('riftspec:motion-change', (ev) => {
+      const paused = Boolean(ev.detail && ev.detail.paused);
+      bpPlaying = !paused;
+      syncPlayBtn();
+      if (paused) {
+        window.clearTimeout(bpTimer);
+        renderBpStep(bpStep, true);
+      } else if (bpInView) {
+        renderBpStep(bpStep, false);
+      }
+    });
+
+    syncPlayBtn();
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            bpInView = entry.isIntersecting;
+            if (bpInView && bpPlaying && !prefersReduced()) {
+              renderBpStep(bpStep, false);
+            } else if (!bpInView) {
+              window.clearTimeout(bpTimer);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(bpReplay);
+    } else {
+      bpInView = true;
+      renderBpStep(0, prefersReduced());
+    }
+  }
 
   // Safe 404 route display
   const missingPathEl = document.getElementById('missing-route-path');
