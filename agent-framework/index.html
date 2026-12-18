@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218c" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,7 +58,7 @@
     "name": "Riftspec Agent Framework",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.7.0",
+    "softwareVersion": "0.8.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://riftspec.com/agent-framework/",
     "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
@@ -143,7 +143,7 @@
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-primary">
           <span class="inline-flex items-center gap-2">
             <span class="ui-beacon" aria-hidden="true"></span>
-            <span translate="no">Riftspec Agent Framework v0.7.0</span>
+            <span translate="no">Riftspec Agent Framework v0.8.0</span>
           </span>
           <span class="hidden text-faint sm:inline" aria-hidden="true">/</span>
           <span class="text-muted">Embeds Riftspec Blueprints v0.6.0 · Native Interfaces, Engineering &amp; Lifecycle</span>
@@ -461,14 +461,14 @@
                       <button type="button" class="ui-ring-btn" data-ring-btn="2" aria-pressed="false">Ring 2 — Triggered</button>
                     </td>
                     <td class="sm:whitespace-nowrap">Names at startup</td>
-                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills: Blueprints <span translate="no">v0.6.0</span>, Interfaces <span translate="no">v0.1.0</span>, Engineering, Lifecycle, plus <code>riftspec-optimization-loop</code> and <code>riftspec-teach</code>.</td>
+                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills: Blueprints <span translate="no">v0.6.0</span>, Interfaces, Engineering, Lifecycle, plus <code>riftspec-optimization-loop</code> and <code>riftspec-teach</code>.</td>
                   </tr>
                   <tr class="ui-ring-row" data-ring-row="3">
                     <td class="whitespace-nowrap">
                       <button type="button" class="ui-ring-btn" data-ring-btn="3" aria-pressed="false">Ring 3 — On-Demand</button>
                     </td>
                     <td class="tabular sm:whitespace-nowrap">0 idle tokens</td>
-                    <td>Sharded per-stage lifecycle guides (<code class="whitespace-nowrap">stage-1</code>…<code class="whitespace-nowrap">stage-5</code>), starter templates, security checklists, and zero-dependency scripts (<code class="whitespace-nowrap">verify-plan.mjs</code>, <code class="whitespace-nowrap">test-diff.mjs</code>, <code class="whitespace-nowrap">worktree.mjs</code>, <code class="whitespace-nowrap">hook-helper.mjs</code>).</td>
+                    <td>Sharded per-stage lifecycle guides (<code class="whitespace-nowrap">stage-1</code>…<code class="whitespace-nowrap">stage-5</code>), starter templates, security checklists, and local scripts (<code class="whitespace-nowrap">verify-plan.mjs</code>, <code class="whitespace-nowrap">test-diff.mjs</code>, <code class="whitespace-nowrap">worktree.mjs</code>, <code class="whitespace-nowrap">hook-helper.mjs</code>).</td>
                   </tr>
                 </tbody>
               </table>
@@ -642,7 +642,7 @@
           <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
             <div>
               <h3 class="text-base font-bold text-base-content">Inspect the exact files installed on disk</h3>
-              <p class="mt-0.5 text-xs text-muted">Zero background daemons, zero API proxies, zero npm dependencies — manifest-tracked clean uninstall.</p>
+              <p class="mt-0.5 text-xs text-muted">No background daemons, no API proxies — plain Markdown and local scripts with manifest-tracked clean uninstall.</p>
             </div>
             <span id="hi-tier" class="ui-status-tag" data-tone="success">Full native subagents</span>
           </div>
@@ -872,7 +872,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
             <span translate="no" class="rs-brand-wordmark text-sm">RIFTSPEC</span>
           </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-            Embeds Riftspec Blueprints v0.6.0 &amp; Riftspec Interfaces v0.1.0. Zero npm dependencies.
+            Plain-Markdown specs and local verification scripts across local and cloud CLI coding agents.
           </p>
         </div>
 
@@ -910,7 +910,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
       </div>
 
       <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-6 text-xs text-faint">
-        <p><span translate="no">Riftspec Agent Framework v0.7.0</span> — Public Beta, MIT License, Node.js&nbsp;20+ (22+ for blueprints)</p>
+        <p><span translate="no">Riftspec Agent Framework v0.8.0</span> — Public Beta, MIT License, Node.js&nbsp;20+ (22+ for blueprints)</p>
         <button type="button" data-motion-toggle class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 rounded-md px-3 text-xs font-medium text-muted" aria-pressed="false">
           <span data-motion-label>Pause motion</span>
         </button>
@@ -918,6 +918,6 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261218a" defer></script>
+  <script src="/assets/site.js?v=20261218c" defer></script>
 </body>
 </html>

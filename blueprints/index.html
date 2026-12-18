@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218c" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -142,7 +142,7 @@
       <div class="relative z-10 mx-auto max-w-6xl px-5">
         <div class="inline-flex items-start gap-2 font-mono text-xs text-warning">
           <span class="ui-beacon mt-1.5" aria-hidden="true"></span>
-          <span translate="no">01 · Standalone or inside Agent Framework · MIT</span>
+          <span translate="no">01 · v0.6.0 · Standalone or inside Agent Framework · MIT</span>
         </div>
 
         <h1 class="ui-h1-read mt-4 max-w-4xl text-base-content">A lightweight requirements dependency graph in plain Markdown.</h1>
@@ -157,7 +157,6 @@
 
         <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-faint" aria-label="Design highlights">
           <li>Plain Markdown files</li>
-          <li>Zero dependencies</li>
           <li>No lock-in</li>
           <li>Works with any agent or by hand</li>
         </ul>
@@ -363,125 +362,106 @@
       </div>
     </section>
 
-    <!-- Section 3: Interactive --impact Cascade Explorer -->
+    <!-- Section 3: Guided --impact Change Traceability -->
     <section id="impact" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
         <div class="ui-section-head">
           <div>
-            <div class="font-mono text-xs font-semibold text-primary">Change traceability</div>
-            <h2 class="ui-h2 mt-1.5 text-base-content">See which files a requirement change actually touches</h2>
+            <div class="font-mono text-xs font-semibold text-warning">Change traceability</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Know what a spec change touches before editing a line</h2>
           </div>
           <p class="ui-prose">
-            Pick a real change in our 6-part To-Do App blueprint. The linter traces every downstream file that cites it—and proves everything else stays untouched.
+            Run <code>--impact</code> on any changed requirement in our 6-part To-Do App. It lists the exact downstream files to reopen—and proves internal rules stay isolated.
           </p>
         </div>
 
-        <div id="impact-tracer" class="ui-workbench mt-8 overflow-hidden">
-          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Select a requirement change to trace" data-arrow-group>
-              <button type="button" class="ui-chip-btn ui-chip-btn--amber" data-impact-id="vision-3.1" aria-pressed="false">Task capture</button>
-              <button type="button" class="ui-chip-btn ui-chip-btn--amber is-active" data-impact-id="vision-3.2" aria-pressed="true">Multi-folder tasks</button>
-              <button type="button" class="ui-chip-btn ui-chip-btn--amber" data-impact-id="vision-3.6" aria-pressed="false">Cross-device sync</button>
-              <button type="button" class="ui-chip-btn ui-chip-btn--amber" data-impact-id="detail.ledger-4.1" aria-pressed="false">Ledger rule (Layer 3)</button>
-            </div>
-
-            <span id="impact-summary" class="ui-status-tag tabular" data-tone="warning">2 files affected · 5 parts safe</span>
-          </div>
-
-          <div class="ui-split-panes grid lg:grid-cols-12">
-            <!-- Top-to-Bottom Cascade Map -->
-            <div class="min-w-0 p-4 sm:p-5 lg:col-span-5">
-              <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.72rem] text-muted" aria-label="Impact status legend">
-                <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>Edited here</span>
-                <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-full bg-warning" aria-hidden="true"></span>Affected</span>
-                <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-full bg-base-300" aria-hidden="true"></span>Untouched</span>
-              </div>
-
-              <!-- Layer 1 -->
-              <div id="impact-vision-node" class="impact-part flex items-center justify-between gap-3" data-state="origin">
-                <div class="min-w-0">
-                  <div class="text-[0.7rem] text-faint">Layer 1 — Vision</div>
-                  <div class="mt-0.5 font-mono text-xs font-semibold" translate="no">rsb-vision.md</div>
-                </div>
-                <span class="shrink-0 font-mono text-[0.72rem] font-semibold" data-node-badge>Edited here</span>
-              </div>
-
-              <div id="impact-arrow-1" class="my-1.5 flex items-center gap-2 px-3 font-mono text-[0.7rem] text-warning">
-                <span aria-hidden="true">↓</span>
-                <span data-arrow-text>cascades down to citing scenario</span>
-              </div>
-
-              <!-- Layer 2 -->
-              <div id="impact-structure-node" class="impact-part flex items-center justify-between gap-3" data-state="reached">
-                <div class="min-w-0">
-                  <div class="text-[0.7rem] text-faint">Layer 2 — Structure</div>
-                  <div id="impact-structure-label" class="mt-0.5 font-mono text-xs font-semibold" translate="no">structure-6.2</div>
-                </div>
-                <span class="shrink-0 font-mono text-[0.72rem] font-semibold" data-node-badge>Affected</span>
-              </div>
-
-              <div id="impact-arrow-2" class="my-1.5 flex items-center gap-2 px-3 font-mono text-[0.7rem] text-warning">
-                <span aria-hidden="true">↓</span>
-                <span data-arrow-text>touches only matching Layer 3 part(s)</span>
-              </div>
-
-              <!-- Layer 3: 6 Isolated Parts -->
-              <div class="mb-2 flex items-center justify-between">
-                <span class="text-[0.72rem] font-medium text-faint">Layer 3 — 6 isolated parts</span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                <div class="impact-part" data-part="access" data-state="untouched">
-                  <div class="font-mono text-xs font-semibold" translate="no">Access</div>
-                  <div class="mt-0.5 text-[0.7rem]" data-part-badge>Untouched</div>
-                </div>
-                <div class="impact-part" data-part="ledger" data-state="untouched">
-                  <div class="font-mono text-xs font-semibold" translate="no">Ledger</div>
-                  <div class="mt-0.5 text-[0.7rem]" data-part-badge>Untouched</div>
-                </div>
-                <div class="impact-part" data-part="folders" data-state="reached">
-                  <div class="font-mono text-xs font-semibold" translate="no">Folders</div>
-                  <div class="mt-0.5 text-[0.7rem]" data-part-badge>Affected</div>
-                </div>
-                <div class="impact-part" data-part="timing" data-state="untouched">
-                  <div class="font-mono text-xs font-semibold" translate="no">Timing</div>
-                  <div class="mt-0.5 text-[0.7rem]" data-part-badge>Untouched</div>
-                </div>
-                <div class="impact-part" data-part="notifier" data-state="untouched">
-                  <div class="font-mono text-xs font-semibold" translate="no">Notifier</div>
-                  <div class="mt-0.5 text-[0.7rem]" data-part-badge>Untouched</div>
-                </div>
-                <div class="impact-part" data-part="presence" data-state="untouched">
-                  <div class="font-mono text-xs font-semibold" translate="no">Presence</div>
-                  <div class="mt-0.5 text-[0.7rem]" data-part-badge>Untouched</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Plain-English Takeaway + Verbatim CLI Proof -->
-            <div class="flex min-w-0 flex-col gap-4 p-4 sm:p-5 lg:col-span-7">
-              <div class="rounded-lg border border-base-300 bg-base-100/60 p-4">
-                <div class="text-xs font-semibold text-base-content" id="impact-headline">Changing “Multi-folder tasks” in Vision</div>
-                <p id="impact-note" class="mt-1.5 text-sm leading-relaxed text-muted">
-                  Editing <code>vision-3.2</code> (allowing tasks in multiple folders) affects only <code>structure-6.2</code> and <code>Folders</code>. The other five parts stay completely untouched.
-                </p>
-              </div>
-
-              <div class="flex min-w-0 flex-1 flex-col">
-                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-medium text-base-content">Verbatim <code>--impact</code> linter output</span>
-                  <span class="font-mono text-[0.72rem] text-faint">d1 = directly cites this ID</span>
-                </div>
-                <div class="ui-code-well flex-1 p-4 font-mono text-[0.69rem] leading-6">
-                  <div class="mb-2.5 overflow-x-auto border-b border-base-300/60 pb-2.5 text-muted">
-                    <span class="tok-cmd">$ </span><span id="impact-cmd" translate="no">node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.2 docs/blueprints/</span>
+        <div id="impact-tracer" class="ui-surface mt-8 overflow-hidden">
+          <div class="grid lg:grid-cols-12">
+            <!-- Left: Step 1 — Pick a change -->
+            <div class="border-b border-base-300/60 p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
+              <div class="font-mono text-xs font-semibold text-faint">1. Suppose you make this change</div>
+              <div class="mt-4 space-y-2.5" role="group" aria-label="Select a requirement change to trace" data-arrow-group>
+                <button type="button" class="impact-choice" data-impact-id="vision-3.1" data-tone="warning" aria-pressed="true">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[0.7rem] text-warning">Product change · Vision</span>
+                    <span class="font-mono text-[0.7rem] text-faint tabular">3 files</span>
                   </div>
-                  <pre id="impact-output" class="ui-swap-panel overflow-x-auto"><span class="tok-key">impact vision-3.2: defined in Layer 1, rsb-vision.md line 28</span>
-<span class="tok-cmd">vision-3.2</span>
-<span class="tok-str">  d1  rsb-structure.md:51       Layer 2 &gt; Scenario paths          structure-6.2</span>
-<span class="tok-str">  d1  rsb-detail-folders.md:28  Layer 3 &gt; Folders (part) &gt; Rules  detail.folders-4.1</span>
-<span class="tok-pass">INFO impact: 2 element(s) reached, deepest 1</span></pre>
+                  <div class="mt-1 text-sm font-semibold text-base-content">Change how users capture a new task</div>
+                  <div class="mt-0.5 font-mono text-[0.72rem] text-muted" translate="no">rsb-vision.md · vision-3.1</div>
+                </button>
+
+                <button type="button" class="impact-choice" data-impact-id="vision-3.2" data-tone="warning" aria-pressed="false">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[0.7rem] text-warning">Product change · Vision</span>
+                    <span class="font-mono text-[0.7rem] text-faint tabular">2 files</span>
+                  </div>
+                  <div class="mt-1 text-sm font-semibold text-base-content">Allow a task to live in multiple folders</div>
+                  <div class="mt-0.5 font-mono text-[0.72rem] text-muted" translate="no">rsb-vision.md · vision-3.2</div>
+                </button>
+
+                <button type="button" class="impact-choice" data-impact-id="detail.ledger-4.1" data-tone="success" aria-pressed="false">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[0.7rem] text-success">Internal rule · Layer 3</span>
+                    <span class="font-mono text-[0.7rem] text-success tabular">0 other files</span>
+                  </div>
+                  <div class="mt-1 text-sm font-semibold text-base-content">Change an internal storage rule in Ledger</div>
+                  <div class="mt-0.5 font-mono text-[0.72rem] text-muted" translate="no">rsb-detail-ledger.md · detail.ledger-4.1</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Step 2 — What reopens -->
+            <div class="flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-6 lg:col-span-7">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-faint">2. What <code class="text-base-content">--impact</code> reopens</span>
+                  <span id="impact-summary" class="ui-status-tag tabular" data-tone="warning">3 files reopen · 4 parts untouched</span>
                 </div>
+
+                <div id="impact-files" class="mt-4 space-y-2.5">
+                  <div class="impact-file-row flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-mono text-xs font-semibold text-base-content" translate="no">rsb-structure.md</div>
+                      <div class="mt-0.5 text-xs text-muted">Task capture scenario path (<code>structure-6.1</code>)</div>
+                    </div>
+                    <span class="font-mono text-[0.68rem] text-warning">Layer 2</span>
+                  </div>
+                  <div class="impact-file-row flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-mono text-xs font-semibold text-base-content" translate="no">rsb-detail-access.md</div>
+                      <div class="mt-0.5 text-xs text-muted">Input &amp; auth rules for creating tasks (<code>detail.access-4.1</code>)</div>
+                    </div>
+                    <span class="font-mono text-[0.68rem] text-warning">Layer 3 · Access</span>
+                  </div>
+                  <div class="impact-file-row flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-mono text-xs font-semibold text-base-content" translate="no">rsb-detail-ledger.md</div>
+                      <div class="mt-0.5 text-xs text-muted">Task storage &amp; write rules (<code>detail.ledger-4.1</code>)</div>
+                    </div>
+                    <span class="font-mono text-[0.68rem] text-warning">Layer 3 · Ledger</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-base-300/60 pt-4">
+                  <span class="font-mono text-xs text-faint">Stays untouched:</span>
+                  <div id="impact-safe" class="flex flex-wrap gap-1.5">
+                    <span class="impact-safe-pill">Folders</span>
+                    <span class="impact-safe-pill">Timing</span>
+                    <span class="impact-safe-pill">Notifier</span>
+                    <span class="impact-safe-pill">Presence</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ui-code-well p-3.5 font-mono text-[0.7rem] leading-5">
+                <div class="mb-2 overflow-x-auto border-b border-base-300/60 pb-2 text-muted">
+                  <span class="tok-cmd">$ </span><span id="impact-cmd" translate="no">riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/</span>
+                </div>
+                <pre id="impact-output" class="ui-swap-panel overflow-x-auto"><span class="tok-key">impact vision-3.1: Layer 1, rsb-vision.md:27</span>
+<span class="tok-str">  d1  rsb-structure.md:50       structure-6.1</span>
+<span class="tok-str">  d1  rsb-detail-access.md:28   detail.access-4.1</span>
+<span class="tok-str">  d1  rsb-detail-ledger.md:30   detail.ledger-4.1</span>
+<span class="tok-pass">INFO impact: 3 element(s) reached, deepest 1</span></pre>
               </div>
             </div>
           </div>
@@ -586,20 +566,22 @@
               </button>
             </div>
             <p class="text-sm leading-relaxed text-muted">
-              Clone the repo, drop <code>skills/riftspec-blueprints/</code> into your agent’s skills folder, then lint or trace <code class="whitespace-nowrap">--impact</code> locally.
+              Clone the repo, drop <code>skills/riftspec-blueprints/</code> into <code>~/.agents/skills/</code> (read natively by Kiro, Codex, Gemini CLI, OpenCode, Pi, and Qwen Code—or copy into <code>~/.claude/skills/</code> for Claude Code), then lint or trace <code class="whitespace-nowrap">--impact</code> locally.
             </p>
             <pre id="bp-install" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-blueprints.git
-mkdir -p ~/.claude/skills
-cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/
+mkdir -p ~/.agents/skills
+cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.agents/skills/
+# Claude Code: also copy or symlink into ~/.claude/skills/
 
-node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
-<span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.claude/skills
-<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/
+node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
+<span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.agents/skills
+<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-blueprints/skills/riftspec-blueprints ~/.agents/skills/
+<span class="tok-comment"># Claude Code: also copy or symlink into ~/.claude/skills/</span>
 
 <span class="tok-comment"># Verify structure and trace downstream impact</span>
-<span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-<span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/</code></pre>
+<span class="tok-cmd">node</span> ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+<span class="tok-cmd">node</span> ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/</code></pre>
           </div>
 
           <!-- Column 2: Starter Prompt + Guides -->
@@ -658,7 +640,7 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
             <span translate="no" class="rs-brand-wordmark text-sm">RIFTSPEC</span>
           </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-            Plain-Markdown living specs and zero-dependency local check scripts for cloud and local CLI agents.
+            Plain-Markdown specs and local check scripts for local and cloud CLI coding agents.
           </p>
         </div>
 
@@ -704,6 +686,6 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261218a" defer></script>
+  <script src="/assets/site.js?v=20261218c" defer></script>
 </body>
 </html>

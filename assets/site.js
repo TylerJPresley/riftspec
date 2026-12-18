@@ -633,111 +633,65 @@
     renderLayer(LAYERS[initialLayer] ? initialLayer : 'vision', false, false);
   }
 
-  // Blueprints: Interactive --impact Cascade Explorer (Verbatim To-Do App Outputs)
+  // Blueprints: Guided 2-Column --impact Change Traceability (Verbatim To-Do App Outputs)
   const impactRoot = document.getElementById('impact-tracer');
   if (impactRoot) {
     const IMPACTS = {
       'vision-3.1': {
-        headline: 'Changing “Task capture” in Vision',
-        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/',
-        summary: '3 files affected · 4 parts safe',
+        summary: '3 files reopen · 4 parts untouched',
         tone: 'warning',
-        structureLabel: 'structure-6.1',
-        visionState: 'origin',
-        structureState: 'reached',
-        arrow1: 'cascades down to citing scenario',
-        arrow2: 'touches only Access and Ledger',
-        arrowActive: true,
-        origin: [],
-        reached: ['access', 'ledger'],
-        note: 'Editing `vision-3.1` (how a user captures a new task) affects only `structure-6.1`, `Access`, and `Ledger`. The other four parts stay completely untouched.',
+        cmd: 'riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/',
+        reopened: [
+          { file: 'rsb-structure.md', layer: 'Layer 2', why: 'Task capture scenario path (`structure-6.1`)' },
+          { file: 'rsb-detail-access.md', layer: 'Layer 3 · Access', why: 'Input & auth rules for creating tasks (`detail.access-4.1`)' },
+          { file: 'rsb-detail-ledger.md', layer: 'Layer 3 · Ledger', why: 'Task storage & write rules (`detail.ledger-4.1`)' },
+        ],
+        safe: ['Folders', 'Timing', 'Notifier', 'Presence'],
         lines: [
-          { type: 'key', text: 'impact vision-3.1: defined in Layer 1, rsb-vision.md line 27' },
-          { type: 'cmd', text: 'vision-3.1' },
-          { type: 'str', text: '  d1  rsb-structure.md line 50     Layer 2 > Scenario paths      structure-6.1' },
-          { type: 'str', text: '  d1  rsb-detail-access.md line 28 Layer 3 > Access > Rules      detail.access-4.1' },
-          { type: 'str', text: '  d1  rsb-detail-ledger.md line 30 Layer 3 > Ledger > Rules      detail.ledger-4.1' },
+          { type: 'key', text: 'impact vision-3.1: Layer 1, rsb-vision.md:27' },
+          { type: 'str', text: '  d1  rsb-structure.md:50       structure-6.1' },
+          { type: 'str', text: '  d1  rsb-detail-access.md:28   detail.access-4.1' },
+          { type: 'str', text: '  d1  rsb-detail-ledger.md:30   detail.ledger-4.1' },
           { type: 'pass', text: 'INFO impact: 3 element(s) reached, deepest 1' },
         ],
       },
       'vision-3.2': {
-        headline: 'Changing “Multi-folder tasks” in Vision',
-        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.2 docs/blueprints/',
-        summary: '2 files affected · 5 parts safe',
+        summary: '2 files reopen · 5 parts untouched',
         tone: 'warning',
-        structureLabel: 'structure-6.2',
-        visionState: 'origin',
-        structureState: 'reached',
-        arrow1: 'cascades down to citing scenario',
-        arrow2: 'touches only Folders',
-        arrowActive: true,
-        origin: [],
-        reached: ['folders'],
-        note: 'Editing `vision-3.2` (allowing tasks in multiple folders) affects only `structure-6.2` and `Folders`. The other five parts stay completely untouched.',
-        lines: [
-          { type: 'key', text: 'impact vision-3.2: defined in Layer 1, rsb-vision.md line 28' },
-          { type: 'cmd', text: 'vision-3.2' },
-          { type: 'str', text: '  d1  rsb-structure.md line 51      Layer 2 > Scenario paths      structure-6.2' },
-          { type: 'str', text: '  d1  rsb-detail-folders.md line 28 Layer 3 > Folders > Rules     detail.folders-4.1' },
-          { type: 'pass', text: 'INFO impact: 2 element(s) reached, deepest 1' },
+        cmd: 'riftspec-blueprints-lint.mjs --impact vision-3.2 docs/blueprints/',
+        reopened: [
+          { file: 'rsb-structure.md', layer: 'Layer 2', why: 'Multi-folder scenario path (`structure-6.2`)' },
+          { file: 'rsb-detail-folders.md', layer: 'Layer 3 · Folders', why: 'Folder membership rules (`detail.folders-4.1`)' },
         ],
-      },
-      'vision-3.6': {
-        headline: 'Changing “Cross-device sync” in Vision',
-        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.6 docs/blueprints/',
-        summary: '2 files affected · 5 parts safe',
-        tone: 'warning',
-        structureLabel: 'structure-6.6',
-        visionState: 'origin',
-        structureState: 'reached',
-        arrow1: 'cascades down to citing scenario',
-        arrow2: 'touches only Presence',
-        arrowActive: true,
-        origin: [],
-        reached: ['presence'],
-        note: 'Editing `vision-3.6` (cross-device sync) affects only `structure-6.6` and `Presence`. The other five parts stay completely untouched.',
+        safe: ['Access', 'Ledger', 'Timing', 'Notifier', 'Presence'],
         lines: [
-          { type: 'key', text: 'impact vision-3.6: defined in Layer 1, rsb-vision.md line 32' },
-          { type: 'cmd', text: 'vision-3.6' },
-          { type: 'str', text: '  d1  rsb-structure.md line 55       Layer 2 > Scenario paths      structure-6.6' },
-          { type: 'str', text: '  d1  rsb-detail-presence.md line 29 Layer 3 > Presence > Rules    detail.presence-4.1' },
+          { type: 'key', text: 'impact vision-3.2: Layer 1, rsb-vision.md:28' },
+          { type: 'str', text: '  d1  rsb-structure.md:51       structure-6.2' },
+          { type: 'str', text: '  d1  rsb-detail-folders.md:28  detail.folders-4.1' },
           { type: 'pass', text: 'INFO impact: 2 element(s) reached, deepest 1' },
         ],
       },
       'detail.ledger-4.1': {
-        headline: 'Changing an internal Layer 3 rule in Ledger',
-        cmd: 'node skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact detail.ledger-4.1 docs/blueprints/',
-        summary: '0 upstream hits · isolated to Ledger',
+        summary: '0 other files reopen · isolated',
         tone: 'success',
-        structureLabel: 'rsb-structure.md',
-        visionState: 'untouched',
-        structureState: 'untouched',
-        arrow1: 'isolated — Layer 3 never leaks up to Vision',
-        arrow2: 'isolated — no other part cites Ledger',
-        arrowActive: false,
-        origin: ['ledger'],
-        reached: [],
-        note: 'Editing `detail.ledger-4.1` stays 100% isolated inside `Ledger`. Because citations only point inward, Layer 3 edits never leak upward into Structure or Vision.',
+        cmd: 'riftspec-blueprints-lint.mjs --impact detail.ledger-4.1 docs/blueprints/',
+        reopened: [],
+        isolatedTitle: '0 other files affected — safely isolated inside Ledger',
+        isolatedNote: 'Because links only point inward, Layer 3 edits never leak upward into Structure, Vision, or sibling parts.',
+        safe: ['Vision', 'Structure', 'Access', 'Folders', 'Timing', 'Notifier', 'Presence'],
         lines: [
-          { type: 'key', text: 'impact detail.ledger-4.1: defined in Layer 3, rsb-detail-ledger.md line 30' },
-          { type: 'cmd', text: 'detail.ledger-4.1' },
+          { type: 'key', text: 'impact detail.ledger-4.1: Layer 3, rsb-detail-ledger.md:30' },
           { type: 'pass', text: 'INFO impact: 0 element(s) reached, deepest 0' },
         ],
       },
     };
 
     const buttons = Array.from(impactRoot.querySelectorAll('[data-impact-id]'));
-    const parts = Array.from(impactRoot.querySelectorAll('[data-part]'));
-    const visionEl = document.getElementById('impact-vision-node');
-    const structEl = document.getElementById('impact-structure-node');
-    const structLabelEl = document.getElementById('impact-structure-label');
-    const arrow1El = document.getElementById('impact-arrow-1');
-    const arrow2El = document.getElementById('impact-arrow-2');
-    const headlineEl = document.getElementById('impact-headline');
-    const noteEl = document.getElementById('impact-note');
-    const outputEl = document.getElementById('impact-output');
     const summaryEl = document.getElementById('impact-summary');
+    const filesEl = document.getElementById('impact-files');
+    const safeEl = document.getElementById('impact-safe');
     const cmdEl = document.getElementById('impact-cmd');
+    const outputEl = document.getElementById('impact-output');
 
     function renderImpact(id, syncUrl, animate) {
       const data = IMPACTS[id];
@@ -747,63 +701,64 @@
 
       buttons.forEach((btn) => {
         const active = btn.getAttribute('data-impact-id') === id;
-        btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
 
-      if (visionEl) {
-        visionEl.setAttribute('data-state', data.visionState);
-        const visionBadge = visionEl.querySelector('[data-node-badge]');
-        if (visionBadge) {
-          visionBadge.textContent =
-            data.visionState === 'origin' ? 'Edited here' : 'Untouched';
-        }
-      }
-      if (structEl) {
-        structEl.setAttribute('data-state', data.structureState);
-        const structBadge = structEl.querySelector('[data-node-badge]');
-        if (structBadge) {
-          structBadge.textContent =
-            data.structureState === 'reached' ? 'Affected' : 'Untouched';
-        }
-      }
-      if (structLabelEl) structLabelEl.textContent = data.structureLabel;
-
-      [
-        [arrow1El, data.arrow1],
-        [arrow2El, data.arrow2],
-      ].forEach(([el, text]) => {
-        if (!el) return;
-        el.classList.toggle('text-warning', data.arrowActive);
-        el.classList.toggle('text-faint', !data.arrowActive);
-        const glyph = el.querySelector('span[aria-hidden]');
-        const label = el.querySelector('[data-arrow-text]');
-        if (glyph) glyph.textContent = data.arrowActive ? '↓' : '—';
-        if (label) label.textContent = text;
-      });
-
-      parts.forEach((partEl) => {
-        const partKey = partEl.getAttribute('data-part');
-        const badge = partEl.querySelector('[data-part-badge]');
-        if (data.origin.includes(partKey)) {
-          partEl.setAttribute('data-state', 'origin');
-          if (badge) badge.textContent = 'Edited here';
-        } else if (data.reached.includes(partKey)) {
-          partEl.setAttribute('data-state', 'reached');
-          if (badge) badge.textContent = 'Affected';
-        } else {
-          partEl.setAttribute('data-state', 'untouched');
-          if (badge) badge.textContent = 'Untouched';
-        }
-      });
-
-      if (headlineEl) headlineEl.textContent = data.headline;
       if (summaryEl) {
         summaryEl.textContent = data.summary;
         summaryEl.setAttribute('data-tone', data.tone);
       }
+
+      if (filesEl) {
+        filesEl.textContent = '';
+        if (data.reopened.length === 0) {
+          const card = document.createElement('div');
+          card.className = 'impact-safe-card';
+          const title = document.createElement('div');
+          title.className = 'text-sm font-semibold text-success';
+          title.textContent = data.isolatedTitle;
+          const desc = document.createElement('p');
+          desc.className = 'mt-1 text-xs leading-relaxed text-muted';
+          desc.textContent = data.isolatedNote;
+          card.appendChild(title);
+          card.appendChild(desc);
+          filesEl.appendChild(card);
+        } else {
+          data.reopened.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'impact-file-row flex flex-wrap items-baseline justify-between gap-2';
+            const left = document.createElement('div');
+            left.className = 'min-w-0';
+            const fileEl = document.createElement('div');
+            fileEl.className = 'font-mono text-xs font-semibold text-base-content';
+            fileEl.setAttribute('translate', 'no');
+            fileEl.textContent = item.file;
+            const whyEl = document.createElement('div');
+            whyEl.className = 'mt-0.5 text-xs text-muted';
+            renderCodeText(whyEl, item.why);
+            left.appendChild(fileEl);
+            left.appendChild(whyEl);
+            const layerEl = document.createElement('span');
+            layerEl.className = 'font-mono text-[0.68rem] text-warning';
+            layerEl.textContent = item.layer;
+            row.appendChild(left);
+            row.appendChild(layerEl);
+            filesEl.appendChild(row);
+          });
+        }
+      }
+
+      if (safeEl) {
+        safeEl.textContent = '';
+        data.safe.forEach((part) => {
+          const pill = document.createElement('span');
+          pill.className = 'impact-safe-pill';
+          pill.textContent = part;
+          safeEl.appendChild(pill);
+        });
+      }
+
       if (cmdEl) cmdEl.textContent = data.cmd;
-      renderCodeText(noteEl, data.note);
 
       if (outputEl) {
         outputEl.textContent = '';
@@ -830,7 +785,7 @@
     });
 
     const initialImpact = readQueryParam('impact');
-    renderImpact(IMPACTS[initialImpact] ? initialImpact : 'vision-3.2', false, false);
+    renderImpact(IMPACTS[initialImpact] ? initialImpact : 'vision-3.1', false, false);
   }
 
   // Agent Framework: Interactive Right-Sized Lane Selector
@@ -1040,12 +995,12 @@
       '2': {
         badge: 'Ring 2 — Metadata only at startup',
         tone: 'primary',
-        desc: 'Plain Markdown profiles and skill headers: `agents/riftspec-*.md` (or `.json` for Kiro; 8 specialist roles compiled per harness) and `skills/riftspec-*/SKILL.md` (6 skills: Blueprints v0.6.0, Interfaces v0.1.0, Engineering, Lifecycle, plus `riftspec-optimization-loop` and `riftspec-teach`). Bodies load only when triggered.',
+        desc: 'Plain Markdown profiles and skill headers: `agents/riftspec-*.md` (or `.json` for Kiro; 8 specialist roles compiled per harness) and `skills/riftspec-*/SKILL.md` (6 skills: Blueprints v0.6.0, Interfaces, Engineering, Lifecycle, plus `riftspec-optimization-loop` and `riftspec-teach`). Bodies load only when triggered.',
       },
       '3': {
         badge: 'Ring 3 — 0 tokens until invoked',
         tone: 'success',
-        desc: 'Sharded per-stage guides (`stage-1-discovery.md`…`stage-5-closeout.md`), starter templates, and zero-dependency Node.js check scripts inside `skills/riftspec-*/{references,assets,scripts}/` (`verify-plan.mjs`, `test-diff.mjs`, `worktree.mjs`, `hook-helper.mjs`, `audit.mjs`, `riftspec-blueprints-lint.mjs`, `riftspec-blueprints-extract-lint.mjs`) plus repo `scripts/links-check.mjs` in `gate.mjs`.',
+        desc: 'Sharded per-stage guides (`stage-1-discovery.md`…`stage-5-closeout.md`), starter templates, and local Node.js check scripts inside `skills/riftspec-*/{references,assets,scripts}/` (`verify-plan.mjs`, `test-diff.mjs`, `worktree.mjs`, `hook-helper.mjs`, `audit.mjs`, `riftspec-blueprints-lint.mjs`, `riftspec-blueprints-extract-lint.mjs`) plus repo `scripts/links-check.mjs` in `gate.mjs`.',
       },
     };
 
