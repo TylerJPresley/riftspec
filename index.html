@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218b" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -642,23 +642,61 @@
       </div>
     </section>
 
-    <!-- Section 5: Built in Public Closing Band -->
-    <section id="built-in-public" class="ui-action-band py-16 md:py-20">
+    <!-- Section 5: Built in Public — Personal Story + Ask Feedback Card -->
+    <section id="built-in-public" class="ui-action-band py-18 md:py-22">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="flex min-w-0 flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div class="min-w-0 max-w-2xl">
-            <h2 class="ui-h2 text-base-content">Built in public</h2>
-            <p class="ui-prose mt-3">
-              Built in the open across real homelab and app projects. Public beta, MIT licensed, zero lock-in—start with Blueprints in 60 seconds or install the full Agent Framework.
-            </p>
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="min-w-0 lg:col-span-7">
+            <div class="font-mono text-xs font-semibold text-primary">Built in public</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Why I built this—and where it stands</h2>
+
+            <div class="mt-6 space-y-5">
+              <div>
+                <h3 class="text-sm font-semibold text-base-content">Where this came from</h3>
+                <p class="ui-prose mt-1.5 text-[0.95rem]">
+                  I started building Riftspec across homelab projects and independent apps, bouncing between cloud coding tools and local models on my desktop. Every part of it came from getting tired of spending hours untangling code an agent swore was done—and wanting local models to hold the same bar as cloud tools.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-base-content">An honest public beta</h3>
+                <p class="ui-prose mt-1.5 text-[0.95rem]">
+                  This is a one-person project just getting out into the open—no big user numbers, case studies, or third-party benchmarks yet. Everything is plain Markdown and small Node.js scripts under MIT, so you can try it on real tasks, keep what helps, or drop it with nothing to unwind.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="flex shrink-0 flex-wrap items-center gap-3 text-sm">
-            <a href="/agent-framework/#install" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
-              Get started
-            </a>
-            <a href="https://github.com/TylerJPresley/riftspec-agent-framework/issues" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content" rel="noopener noreferrer" target="_blank">
-              GitHub issues
-            </a>
+
+          <div class="ui-surface min-w-0 p-6 sm:p-7 lg:col-span-5">
+            <div class="font-mono text-xs font-semibold text-success">The ask</div>
+            <h3 class="mt-1.5 text-lg font-bold tracking-tight text-base-content">What I would love to hear</h3>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Where it catches real bugs—and where it gets in your way</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>How often cold review fails work the agent called “done”</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Anything clunky on Pi, OpenCode, Qwen, Claude Code, Kiro, Codex, or Gemini</span>
+              </li>
+            </ul>
+            <div class="mt-6 flex min-w-0 max-w-full flex-wrap items-center gap-3 border-t border-base-300/60 pt-5 text-sm">
+              <a href="/agent-framework/#install" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
+                Get started
+              </a>
+              <a href="https://github.com/TylerJPresley/riftspec-agent-framework/issues" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content" rel="noopener noreferrer" target="_blank">
+                Share feedback
+              </a>
+            </div>
           </div>
         </div>
       </div>
