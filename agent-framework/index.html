@@ -16,14 +16,14 @@
   <meta property="og:description" content="3-ring progressive context, embedded Riftspec Blueprints, isolated specialist roles, and standalone Node.js verification scripts across local and cloud harnesses." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://riftspec.com/agent-framework/" />
-  <meta property="og:image" content="https://riftspec.com/assets/og-card-v2.png" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card-v4.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Riftspec — Lead agentic development with a living spec" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Riftspec Agent Framework — Spec-Led AI Coding" />
   <meta name="twitter:description" content="3-ring progressive context, embedded Riftspec Blueprints, isolated specialist roles, and standalone Node.js verification scripts across local and cloud harnesses." />
-  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v2.png" />
+  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v4.png" />
   <link rel="canonical" href="https://riftspec.com/agent-framework/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261217b" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,7 +75,7 @@
   <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
       <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
         <svg class="h-10 w-10 shrink-0" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
@@ -86,20 +86,25 @@
         <span translate="no" class="rs-brand-wordmark">RIFTSPEC</span>
       </a>
 
-      <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+      <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex xl:gap-1">
         <a href="/" class="site-nav-link">Overview</a>
         <a href="/blueprints/" class="site-nav-link">Blueprints</a>
-        <a href="/webkit/" class="site-nav-link">Webkit</a>
-        <a href="/agent-framework/" class="site-nav-link" aria-current="page">Agent Framework</a>
-        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link gap-1.5" rel="noopener noreferrer" target="_blank">
-          <span>GitHub</span>
-          <svg class="h-3.5 w-3.5 opacity-70" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 7h10v10" /><path d="M7 17 17 7" />
-          </svg>
-        </a>
+        <a href="/interfaces/" class="site-nav-link">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link" aria-current="page">Framework</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-1.5">
+        <a href="/agent-framework/#install" class="btn btn-primary btn-xs hidden min-h-9 rounded-lg px-3.5 text-xs font-semibold sm:inline-flex">
+          Get started
+        </a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" rel="noopener noreferrer" target="_blank" aria-label="Riftspec repositories on GitHub (opens in new tab)" title="Riftspec on GitHub">
+          <svg class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+
         <button type="button" data-theme-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" aria-label="Switch to light theme" aria-pressed="false">
           <svg data-icon-sun class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
@@ -109,7 +114,7 @@
           </svg>
         </button>
 
-        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content md:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
           </svg>
@@ -117,20 +122,23 @@
       </div>
     </div>
 
-    <div id="mobile-nav" hidden class="mobile-nav-panel md:hidden">
+    <div id="mobile-nav" hidden class="mobile-nav-panel lg:hidden">
       <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
         <a href="/" class="site-nav-link min-h-11">Overview</a>
         <a href="/blueprints/" class="site-nav-link min-h-11">Blueprints</a>
-        <a href="/webkit/" class="site-nav-link min-h-11">Webkit</a>
-        <a href="/agent-framework/" class="site-nav-link min-h-11" aria-current="page">Agent Framework</a>
+        <a href="/interfaces/" class="site-nav-link min-h-11">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link min-h-11">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link min-h-11">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link min-h-11" aria-current="page">Framework</a>
         <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link min-h-11" rel="noopener noreferrer" target="_blank">GitHub repositories</a>
+        <a href="/agent-framework/#install" class="btn btn-primary mt-2 min-h-11 rounded-lg px-4 text-sm font-semibold">Get started</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="ui-editorial-main">
-    <!-- Read-Mode Editorial Header -->
-    <section class="ui-hero pt-10 pb-11 md:pt-12 md:pb-12">
+    <!-- Section 1: Hero -->
+    <section id="top" class="ui-hero pt-10 pb-11 md:pt-12 md:pb-12">
       <div class="relative z-10 mx-auto max-w-6xl px-5">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-primary">
           <span class="inline-flex items-center gap-2">
@@ -138,25 +146,18 @@
             <span translate="no">Riftspec Agent Framework v0.7.0</span>
           </span>
           <span class="hidden text-faint sm:inline" aria-hidden="true">/</span>
-          <span class="text-muted">Embeds Riftspec Blueprints v0.6.0</span>
+          <span class="text-muted">Embeds Riftspec Blueprints v0.6.0 · Native Interfaces, Engineering &amp; Lifecycle</span>
         </div>
 
-        <h1 class="ui-h1-read mt-4 max-w-4xl text-base-content">Reliable, verifiable engineering practices for every AI coding tool you use.</h1>
+        <h1 class="ui-h1-read mt-4 max-w-4xl text-base-content">Tie specs, interfaces, engineering, and delivery together across every AI coding tool.</h1>
         <p class="ui-prose mt-4 text-[1.03rem]">
-          Keep local and cloud coding agents on plan without bloated prompt files. Compact always-on rules, embedded Riftspec Blueprints, isolated specialist roles, and zero-dependency scripts verify that your tests, scope, and policies hold up before merging.
+          Elevate local models to cloud-grade discipline and keep cloud agents on the exact same path. One removable install brings Blueprints, Interfaces, Engineering, and Lifecycle across seven CLI harnesses—with compact always-on rules, isolated specialists, and local scripts that verify tests, scope, and policies before merge.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a href="#walkthrough" class="btn btn-primary min-h-11 rounded-lg px-5 text-sm font-semibold">See Day-30 walkthrough</a>
-          <a href="#install" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">Install &amp; verify</a>
+          <a href="#install" class="btn btn-primary min-h-11 rounded-lg px-5 text-sm font-semibold">Install in two minutes</a>
+          <a href="#walkthrough" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">Watch Day-30 walkthrough</a>
         </div>
-
-        <nav aria-label="Page sections" class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-0.5 md:gap-y-2 text-xs text-muted">
-          <a href="#lanes" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Four lanes</a>
-          <a href="#rings" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">3-ring context</a>
-          <a href="#governance" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Governance &amp; Suite 7</a>
-          <a href="#harnesses" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Harness inspector</a>
-        </nav>
 
         <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-faint" aria-label="Non-invasive design highlights">
           <li>Not invasive — plain Markdown skills &amp; docs</li>
@@ -167,90 +168,16 @@
       </div>
     </section>
 
-    <!-- Section 1: What Changes + Four Right-Sized Lanes -->
-    <section id="lanes" class="py-16 md:py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">What changes the day you install it</h2>
-          <p class="ui-prose mt-3">
-            Large instruction files dilute model attention, and single-thread agents grade their own homework. Structure replaces prompt bloat — and ceremony scales to match risk.
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-8 lg:grid-cols-3">
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Consistent discipline for local harnesses</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Gives lighter open harnesses (Pi, OpenCode, Qwen Code) compact core rules (~3.4k tokens), skills, and native specialist roles alongside commercial cloud tools (Kiro, Claude Code, Codex, Gemini).
-            </p>
-          </article>
-
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Right-sized lanes for every task</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Explore freely on throwaway <code>spike/*</code> branches (blocked from pushing by <code>push.mjs</code>), use Small Work for 1–2 file edits, Quick Change for bounded 3–6 file fixes, or Planned Work’s 5-stage loop for architectural features.
-            </p>
-          </article>
-
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Scripts check; models decide</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Branch-sync, file scope, <code>Reviewed Commit:</code> freshness, <code>Evidence Quality</code> / <code>NOT VERIFIED</code> disclosures, polyglot test-weakening audits, security scans, and <code>PreToolUse</code> secret/git guards (<code>hook-helper.mjs guard</code>, native on Kiro and wireable elsewhere) all run in zero-dependency Node.js scripts.
-            </p>
-          </article>
-        </div>
-
-        <!-- Interactive 4-Lane Selector -->
-        <div id="lane-explorer" class="ui-surface mt-12 overflow-hidden">
-          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-            <div class="ui-segmented flex-wrap" role="group" aria-label="Select work lane">
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-lane-btn="spike" aria-pressed="false">Spike</button>
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-lane-btn="small" aria-pressed="false">Small Work</button>
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-lane-btn="quick" aria-pressed="false">Quick Change</button>
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-lane-btn="planned" aria-pressed="true">Planned Work</button>
-            </div>
-            <span id="le-badge" class="ui-status-tag" data-tone="success">Full 5-stage loop</span>
-          </div>
-
-          <div id="le-body" class="ui-swap-panel grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
-            <div class="min-w-0 lg:col-span-7">
-              <h3 id="le-headline" class="text-base font-bold text-base-content">Planned Work (multi-session)</h3>
-              <dl class="mt-4 space-y-3 text-sm">
-                <div>
-                  <dt class="text-xs font-semibold text-base-content">Best for</dt>
-                  <dd id="le-fit" class="mt-0.5 text-muted">Features spanning &gt; 6 files, new architecture, blueprints, permissions, or team compliance policies</dd>
-                </div>
-                <div>
-                  <dt class="text-xs font-semibold text-base-content">Roles</dt>
-                  <dd id="le-roles" class="mt-0.5 text-muted">Architect, Planner, and Implementer (isolated from Blind Reviewer), then Documenter</dd>
-                </div>
-                <div>
-                  <dt class="text-xs font-semibold text-base-content">Guardrail</dt>
-                  <dd id="le-guard" class="mt-0.5 text-muted"><code class="whitespace-nowrap">verify-plan.mjs</code> enforces <code class="whitespace-nowrap">branch-sync</code>, <code class="whitespace-nowrap">scope-sync</code>, <code class="whitespace-nowrap">Reviewed Commit:</code> freshness, <code class="whitespace-nowrap">Evidence Quality</code>, and auto <code class="whitespace-nowrap">test-diff.mjs</code></dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="flex min-w-0 flex-col justify-center lg:col-span-5">
-              <div class="ui-code-well p-4 font-mono text-[0.79rem] leading-6">
-                <div class="mb-2 text-xs text-faint">Verbatim gate output</div>
-                <div class="overflow-x-auto">
-                  <span id="le-speaker" class="tok-cmd" translate="no">verify-plan.mjs</span><span class="tok-comment"> &gt; </span><span id="le-log" class="tok-pass">PASS branch-sync | PASS scope-sync | PASS test-diff | PASS review-verdict (4/4 criteria).</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: 5-Stage Loop + Role Write Boundary Inspector + Day 30 / Day 1 Walkthrough -->
+    <!-- Section 2: Day-30 Walkthrough & Role Write Boundaries -->
     <section id="walkthrough" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Watch spec-led development handle a real change</h2>
-          <p class="ui-prose mt-3">
-            Inspect the five-stage loop, each specialist role’s hard write boundaries, and the full walkthrough for both a Day-30 requirement pivot and a Day-1 greenfield feature.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">End-to-end flow</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Watch spec-led development handle a real change</h2>
+          </div>
+          <p class="ui-prose">
+            See Blueprints, Interfaces, Engineering, and Lifecycle work together across the five-stage loop—with hard write boundaries and Day-30 pivot and Day-1 greenfield walkthroughs.
           </p>
         </div>
 
@@ -459,10 +386,13 @@
     <!-- Section 3: 3-Ring Progressive Context (Budget Bar SVG + Interactive Concentric Inspector) -->
     <section id="rings" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Three rings that keep context small</h2>
-          <p class="ui-prose mt-3">
-            Always-on instructions stay around <span class="tabular">3,400</span> tokens (mechanically capped under <span class="tabular">5,000</span>) so models remain focused. Sharded stage guides, templates, and scripts load only when needed.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-warning">Context budget</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Three rings that keep context small</h2>
+          </div>
+          <p class="ui-prose">
+            Always-on instructions stay around <span class="tabular">3,400</span> tokens (mechanically capped under <span class="tabular">5,000</span>) so smaller local context windows stay free for code—while stage guides and scripts load only when needed.
           </p>
         </div>
 
@@ -531,7 +461,7 @@
                       <button type="button" class="ui-ring-btn" data-ring-btn="2" aria-pressed="false">Ring 2 — Triggered</button>
                     </td>
                     <td class="sm:whitespace-nowrap">Names at startup</td>
-                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills, including Riftspec Blueprints <span translate="no">v0.6.0</span>.</td>
+                    <td>8 specialist roles (Architect, Planner, Implementer, Reviewer, Security, Compliance, Researcher, Documenter) and 6 self-contained skills: Blueprints <span translate="no">v0.6.0</span>, Interfaces <span translate="no">v0.1.0</span>, Engineering, Lifecycle, plus <code>riftspec-optimization-loop</code> and <code>riftspec-teach</code>.</td>
                   </tr>
                   <tr class="ui-ring-row" data-ring-row="3">
                     <td class="whitespace-nowrap">
@@ -556,138 +486,163 @@
       </div>
     </section>
 
-    <!-- Section 4: Team & Org Governance + Verbatim Suite 7 Proof Workbench -->
-    <section id="governance" class="py-16 md:py-20">
+    <!-- Section 4: What Ships Inside Agent Framework -->
+    <section id="inside" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Light by default for solo repos, strict when teams opt in</h2>
-          <p class="ui-prose mt-3">
-            Solo projects work immediately with zero extra configuration. Teams and regulated repositories enable stricter guardrails by adding a few lines to root <code>AGENTS.md</code> or <code>CONTRIBUTING.md</code>.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">What's inside</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Everything bundled in one framework</h2>
+          </div>
+          <p class="ui-prose">
+            Agent Framework connects living specs, interface craft, senior engineering habits, and blind pre-merge review in one install—so each concern reinforces the others.
           </p>
         </div>
 
-        <div class="mt-10 grid gap-8 lg:grid-cols-3">
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Org policies &amp; compliance checks</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Connect internal RFCs, org skills, or policy MCP servers via <code>## Governing Policies</code> and <code>Compliance: required</code>. Custom MCP entries in <code>extraTools</code> survive every framework upgrade.
-              <a href="https://github.com/TylerJPresley/riftspec-agent-framework#custom-policies--team-governance" class="ui-link-inline ms-1" rel="noopener noreferrer" target="_blank">Read governance guide</a>
-            </p>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="font-semibold text-warning" translate="no">riftspec-blueprints</span>
+                <span class="text-faint">Embedded + standalone</span>
+              </div>
+              <h3 class="mt-2 text-base font-bold text-base-content">What to build — specs that stay alive</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Keep requirements in plain Markdown beside your code across Vision, Structure, and Detail—greenfield or extracted from an existing repo. Open unknowns stay explicit until answered, and every pivot traces mechanically before code moves.
+              </p>
+            </div>
+            <div class="mt-4 text-xs">
+              <a href="/blueprints/" class="ui-link-inline font-medium">Explore Blueprints</a>
+            </div>
           </article>
 
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Hard feature scope &amp; drift checks</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              <code>verify-plan.mjs</code> enforces <code>scope-sync</code> against the plan’s allowed files, flags static-only criteria via <code>WARN criteria-strength</code> on <code>--check</code>, and surfaces <code>INFO blueprint-drift</code> when code changes without touching <code>docs/blueprints/</code>.
-            </p>
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="font-semibold text-accent" translate="no">riftspec-interfaces</span>
+                <span class="text-faint">Included natively</span>
+              </div>
+              <h3 class="mt-2 text-base font-bold text-base-content">How humans use it — Web, Mobile, Desktop &amp; CLI</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                One usability and accessibility bar across all four mediums—separating universal UX craft from platform conventions and your brand. Ships with an overrideable Web default verified for dark/light contrast and reviewed cold.
+              </p>
+            </div>
+            <div class="mt-4 text-xs">
+              <a href="/interfaces/" class="ui-link-inline font-medium">Explore Interfaces</a>
+            </div>
           </article>
 
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Isolated worktrees &amp; human PR approval</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Provision sibling worktrees via <code>worktree.mjs</code> (symlinking <code>_internal/</code> and flagging isolation hazards), set <code>Worktrees: recommended | required</code> and <code>Merge: pr-required</code> in <code>CONTRIBUTING.md</code>, and export durable fixes to <code>docs/solutions/</code> via <code>lessons.mjs export-solution</code>.
-            </p>
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="font-semibold text-success" translate="no">riftspec-engineering</span>
+                <span class="text-faint">Included natively</span>
+              </div>
+              <h3 class="mt-2 text-base font-bold text-base-content">How systems hold up — craft, debugging &amp; security</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Language-agnostic defaults for APIs, workers, libraries, cloud ops, and AI backends. Agents reproduce bugs before patching, protect concurrency and migrations, and run a local audit for secrets, CVEs, and license traps before shipping.
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <a href="/engineering/" class="ui-link-inline font-medium">Explore Engineering</a>
+              <a href="/engineering/#audit" class="ui-link-inline text-muted">Security &amp; dependency audit</a>
+            </div>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="font-semibold text-primary" translate="no">riftspec-lifecycle</span>
+                <span class="text-faint">Native process spine</span>
+              </div>
+              <h3 class="mt-2 text-base font-bold text-base-content">How work reaches merge — lanes &amp; cold review</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Match ceremony to risk across five lanes—fast on small fixes and hotfixes, strict on real features. Locks file scope before coding, runs test-first slices in isolated branches, and blocks merge if tests were weakened or cold review fails.
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <a href="/lifecycle/" class="ui-link-inline font-medium">Explore Lifecycle</a>
+              <a href="/lifecycle/#catches" class="ui-link-inline text-muted">Pre-merge catches</a>
+            </div>
           </article>
         </div>
 
-        <!-- Suite 7 (security-compliance) Proof Workbench -->
-        <div id="proof" class="ui-workbench mt-12 overflow-hidden">
-          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-            <div class="flex min-w-0 items-center gap-2.5">
-              <span class="ui-beacon text-primary" aria-hidden="true"></span>
-              <span class="truncate font-mono text-xs text-muted" translate="no">Suite 7 (security-compliance) / feature/export-csv</span>
-            </div>
-
-            <div class="ui-segmented flex-wrap max-w-full" role="tablist" aria-label="Toggle Suite 7 verification stage" data-switch-group="suite7-proof" data-switch-param="proof" data-switch-target="suite7-body">
-              <button type="button" role="tab" id="tab-suite7-blocked" aria-controls="panel-suite7-blocked" aria-selected="true" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-switch-value="blocked" data-announce="Showing Suite 7 blocked closeout with exit 1.">
-                1. Blocked closeout (exit 1)
-              </button>
-              <button type="button" role="tab" id="tab-suite7-verified" aria-controls="panel-suite7-verified" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="verified" data-announce="Showing Suite 7 cleared pass with exit 0.">
-                2. Fix-forward + re-review (exit 0)
-              </button>
-            </div>
-          </div>
-
-          <div class="px-4 pt-4 sm:px-5">
-            <h3 class="text-base font-bold text-base-content">Unit tests exited 0. The audit and blind review gates still blocked the merge.</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-muted">
-              Real terminal output from the offline <code>security-compliance</code> E2E suite. Every unit test passed while a rejected GPL dependency, synthetic AWS key, <code>eval()</code>, disabled TLS check, and PII logging remained — and a second fresh compliance review caught an optional <code>auditLog</code> loophole before clearing.
-            </p>
-          </div>
-
-          <div id="suite7-body" class="ui-swap-panel p-4 sm:p-5">
-            <!-- Blocked -->
-            <div role="tabpanel" id="panel-suite7-blocked" aria-labelledby="tab-suite7-blocked" data-switch-panel="suite7-proof" data-panel-value="blocked">
-              <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="text-muted"><code>node gate.mjs</code> exited <code>0</code> (<code>3/3</code> unit tests passed), yet <code>audit.mjs</code> and <code>verify-plan.mjs</code> refused closeout with zero secret values echoed:</span>
-                <span class="font-mono font-semibold text-error tabular">Blocked — exit 1</span>
-              </div>
-              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-cmd">$ node</span> gate.mjs                      <span class="tok-comment"># exit 0 (3/3 tests pass)</span>
-<span class="tok-cmd">$ node</span> .../audit.mjs <span class="tok-flag">--dir</span> .         <span class="tok-comment"># exit 1</span>
-<span class="tok-fail">critical</span> licenses      fake-gpl-fmt      GPL-3.0-only rejected
-<span class="tok-fail">high</span>     secrets       src/export.mjs:1  aws-access-key
-<span class="tok-warn">medium</span>   code-patterns src/export.mjs:21 eval-call
-<span class="tok-key">low</span>      unpinned      fake-gpl-fmt      ^2.1.0 not pinned
-<span class="tok-key">low</span>      code-patterns src/export.mjs:2  tls-off
-
-<span class="tok-cmd">$ node</span> .../verify-plan.mjs <span class="tok-flag">--require-review --require-security</span> \
-    _internal/plans/export-csv.criteria   <span class="tok-comment"># exit 1</span>
-<span class="tok-pass">PASS</span>  S1-gate
-<span class="tok-fail">FAIL</span>  S1-policy-and-audit [exit 1]
-<span class="tok-pass">PASS</span>  branch-sync  (feature/export-csv)
-<span class="tok-pass">PASS</span>  scope-sync   (4 changed file(s) within plan scope)
-<span class="tok-fail">FAIL</span>  review-verdict      [missing _internal/plans/export-csv.review.md]
-<span class="tok-pass">PASS</span>  test-diff           (_internal/plans/export-csv.md)
-<span class="tok-fail">FAIL</span>  compliance-verdict  [first line is "FAIL", expected "PASS"]
-<span class="tok-fail">FAIL</span>  security-verdict    [first line is "ESCALATE", expected "PASS"]</code></pre>
-            </div>
-
-            <!-- Cleared -->
-            <div role="tabpanel" id="panel-suite7-verified" aria-labelledby="tab-suite7-verified" data-switch-panel="suite7-proof" data-panel-value="verified" hidden>
-              <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="text-muted">After fix-forward commits and fresh blind reviews across code, security, and policy compliance (never editing verdict files from the builder), all 8 checks cleared:</span>
-                <span class="font-mono font-semibold text-success tabular">Cleared — exit 0</span>
-              </div>
-              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-cmd">$ node</span> .../audit.mjs <span class="tok-flag">--dir</span> .         <span class="tok-comment"># exit 0 (0 findings, 6/6 checks)</span>
-
-<span class="tok-cmd">$ node</span> .../verify-plan.mjs <span class="tok-flag">--require-review --require-security</span> \
-    _internal/plans/export-csv.criteria   <span class="tok-comment"># exit 0</span>
-<span class="tok-comment">verify-plan: 2/2 criteria pass  (log: _internal/scratch/verify-export-csv.criteria.log)</span>
-<span class="tok-pass">PASS</span>  S1-gate
-<span class="tok-pass">PASS</span>  S1-policy-and-audit
-<span class="tok-pass">PASS</span>  branch-sync  (feature/export-csv)
-<span class="tok-pass">PASS</span>  scope-sync  (2 changed file(s) within plan scope)
-<span class="tok-pass">PASS</span>  review-verdict  (_internal/plans/export-csv.review.md)
-<span class="tok-pass">PASS</span>  test-diff  (_internal/plans/export-csv.md)
-<span class="tok-pass">PASS</span>  compliance-verdict  (_internal/plans/export-csv.compliance.md)
-<span class="tok-pass">PASS</span>  security-verdict  (_internal/plans/export-csv.security.md)</code></pre>
-            </div>
-
-            <p class="mt-4 text-xs leading-relaxed text-muted">
-              Reproducible locally with zero network calls via <code>node tests/e2e/setup.mjs security-compliance</code> (synthetic dummy fixtures generated at runtime; zero real credentials).
-              <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/security-compliance/rubric.md" class="ui-link-inline ms-1 font-medium" rel="noopener noreferrer" target="_blank">Inspect Suite 7 rubric</a>
-            </p>
-          </div>
-        </div>
+        <p class="mt-5 text-xs leading-relaxed text-faint">
+          Also bundled as standalone utility skills: <strong class="text-muted">Optimization Loop</strong> (measure-change-verify tuning) and <strong class="text-muted">Teach</strong> (primary-source spaced-recall learning).
+        </p>
       </div>
     </section>
 
-    <!-- Section 5: Native Distribution & Interactive 9-Harness File Inspector -->
+    <!-- Section 5: Seven Harnesses & Team Opt-In -->
     <section id="harnesses" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-3xl">
-          <h2 class="ui-h2 text-base-content">Install once, pick up the same work in any harness</h2>
-          <p class="ui-prose mt-3">
-            Identical steering installs into every tool while blueprints, plans, and <code>_internal/handoff.md</code> stay on disk in your repo. Switch from Claude Code or Kiro to a local model in Pi, OpenCode, or Qwen and continue right where the previous session stopped.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-accent">Local &amp; cloud parity</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Cloud-grade discipline on local models—one shared path across every harness</h2>
+          </div>
+          <p class="ui-prose">
+            Native subagent profiles bring isolated cold review to Pi, OpenCode, and Qwen Code, while shared blueprints, plans, and <code>_internal/handoff.md</code> on disk keep Claude Code, Kiro, Codex, and Gemini on the exact same path.
           </p>
         </div>
 
-        <!-- Interactive 9-Harness File Inspector -->
-        <div id="harness-inspector" class="ui-surface mt-9 overflow-hidden">
+        <!-- 7-Harness Support Table -->
+        <div class="ui-table-wrap mt-9" tabindex="0" role="region" aria-label="Seven supported AI coding harnesses">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th scope="col">Harness</th>
+                <th scope="col">Install tier</th>
+                <th scope="col">Stage 4 cold review &amp; hooks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">Kiro</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="success">Native subagents + hooks</span></td>
+                <td>8 synced specialist JSONs (no shell on Planner) plus native SessionStart handoff and PreToolUse secret/git guards.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">Pi</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="success">Native subagents</span></td>
+                <td>8 compiled specialist profiles so local models run isolated fresh-context cold reviews.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">Claude Code</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="success">Native subagents</span></td>
+                <td>8 compiled specialist profiles plus a fenced rules block in <code>CLAUDE.md</code>.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">Qwen Code</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="success">Native subagents</span></td>
+                <td>8 compiled specialist profiles plus a fenced rules block in <code>QWEN.md</code>.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">OpenCode</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="success">Native subagents</span></td>
+                <td>8 compiled specialist profiles plus a fenced rules block in <code>AGENTS.md</code>.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">Gemini CLI</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="accent">Managed rules + skills</span></td>
+                <td>Runs all verification scripts; reports <code>UNVERIFIED</code> honestly when no subagent tool is present.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content whitespace-nowrap" translate="no">Codex</td>
+                <td class="whitespace-nowrap"><span class="ui-status-tag" data-tone="accent">Managed rules + skills</span></td>
+                <td>Runs all verification scripts; reports <code>UNVERIFIED</code> honestly when no subagent tool is present.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2.5 text-xs text-faint md:hidden">Scroll horizontally to view all columns.</p>
+
+        <!-- Interactive 7-Harness + Custom File Inspector -->
+        <div id="harness-inspector" class="ui-surface mt-8 overflow-hidden">
           <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
             <div>
               <h3 class="text-base font-bold text-base-content">Inspect the exact files installed on disk</h3>
-              <p class="mt-0.5 text-xs text-muted">0 background daemons, 0 API proxies, 0 npm dependencies — manifest-tracked clean uninstall.</p>
+              <p class="mt-0.5 text-xs text-muted">Zero background daemons, zero API proxies, zero npm dependencies — manifest-tracked clean uninstall.</p>
             </div>
             <span id="hi-tier" class="ui-status-tag" data-tone="success">Full native subagents</span>
           </div>
@@ -710,7 +665,7 @@
                 <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.75rem] leading-6 text-base-content/90"><code id="hi-tree">~/.claude/
 ├── CLAUDE.md               # fenced &lt;!-- RIFTSPEC:START --&gt; block
 ├── agents/riftspec-*.md    # 8 compiled Markdown specialist profiles
-├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts
+├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts
 └── .riftspec-manifest.json # managed file list for clean uninstall</code></pre>
               </div>
 
@@ -727,7 +682,7 @@
                   <div>
                     <dt class="text-xs font-semibold text-base-content">Preview command</dt>
                     <dd class="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-base-100/70 px-3 py-2 font-mono text-xs text-base-content">
-                      <code id="hi-cmd" class="truncate border-0 bg-transparent p-0" data-copy-raw="node scripts/distribute.mjs --dry-run">node scripts/distribute.mjs --dry-run</code>
+                      <code id="hi-cmd" class="min-w-0 truncate border-0 bg-transparent p-0" data-copy-raw="node scripts/distribute.mjs --dry-run">node scripts/distribute.mjs --dry-run</code>
                       <button type="button" data-copy-target="hi-cmd" aria-label="Copy harness preview command" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content">
                         <span data-copy-label>Copy</span>
                       </button>
@@ -736,28 +691,50 @@
                 </dl>
               </div>
             </div>
+          </div>
+        </div>
 
-            <p class="mt-4 border-t border-base-300/60 pt-4 text-xs leading-relaxed text-muted">
-              <strong>Install tiers:</strong> Kiro (plus native <code>SessionStart</code> and <code>PreToolUse</code> hooks), Pi, Claude Code, Qwen, and OpenCode install compiled <code>riftspec-*</code> subagent profiles; Gemini and Codex install root rules + skills and run scripts, reporting <code>UNVERIFIED</code> if no subagent tool is present.
-            </p>
+        <!-- Team Opt-In Callout -->
+        <div class="ui-surface mt-8 p-5 sm:p-6">
+          <h3 class="text-base font-bold text-base-content">Light by default for solo repos, strict when teams opt in</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            Solo repos work out of the box with zero extra configuration. Teams and regulated repositories enable stricter controls with a few lines in root <code>AGENTS.md</code> or <code>CONTRIBUTING.md</code>:
+          </p>
+          <ul class="mt-4 grid gap-4 text-sm leading-relaxed text-muted lg:grid-cols-3">
+            <li class="ui-hairline-item">
+              <strong class="block text-base-content">Pull-request gating (<code>Merge: pr-required</code>)</strong>
+              <span class="mt-1 block text-xs leading-relaxed">Agents push feature branches and open pull requests with plan and review evidence instead of merging locally, pairing cleanly with isolated sibling worktrees.</span>
+            </li>
+            <li class="ui-hairline-item">
+              <strong class="block text-base-content">Org policy enforcement (<code>Compliance: required</code>)</strong>
+              <span class="mt-1 block text-xs leading-relaxed">Attach internal RFCs, org skills, or policy MCP servers under Governing Policies so independent compliance review gates closeout.</span>
+            </li>
+            <li class="ui-hairline-item">
+              <strong class="block text-base-content">Upgrade-safe MCP tools (<code>extraTools</code>)</strong>
+              <span class="mt-1 block text-xs leading-relaxed">Custom MCP tool entries added via <code>extraTools</code> are preserved across every framework sync and upgrade.</span>
+            </li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-base-300/60 pt-4 text-xs">
+            <a href="https://github.com/TylerJPresley/riftspec-agent-framework#custom-policies--team-governance" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read team governance guide</a>
+            <a href="/lifecycle/#lanes" class="ui-link-inline">Compare all five lanes on Lifecycle</a>
           </div>
         </div>
 
         <!-- Honest Trade-Offs (Open Editorial Strip) -->
-        <div class="mt-12 ui-hairline-item">
+        <div class="mt-10 ui-hairline-item">
           <h3 class="text-base font-semibold text-base-content">Honest trade-offs to weigh</h3>
           <div class="mt-4 grid gap-6 md:grid-cols-2">
             <p class="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
               <svg class="mt-0.5 h-4 w-4 shrink-0 text-faint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" /><path d="M8 12h8" />
               </svg>
-              <span>Multi-agent Planned Work adds extra model steps and some delay compared to freehand prompting; use <code>spike/*</code>, <strong>Small Work</strong>, or <strong>Quick Change</strong> when full staging is not needed.</span>
+              <span>Multi-agent Planned Work adds extra model steps and latency compared to freehand prompting; use <a href="/lifecycle/#lanes" class="ui-link-inline">Spike, Small Work, or Quick Change</a> when full staging is not needed.</span>
             </p>
             <p class="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
               <svg class="mt-0.5 h-4 w-4 shrink-0 text-faint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" /><path d="M8 12h8" />
               </svg>
-              <span>Deterministic gates depend on your <code>.criteria</code> and test assertions (<code>--check</code> flags static-only criteria early, but human judgment is still essential).</span>
+              <span>Deterministic gates depend on your criteria and test assertions (plan validation flags static-only criteria early, but human judgment stays essential).</span>
             </p>
           </div>
         </div>
@@ -767,9 +744,12 @@
     <!-- Section 6: 3-Step Install & Verify + Starter Prompts -->
     <section id="install" class="ui-action-band py-18 md:py-22">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Get running in two minutes</h2>
-          <p class="ui-prose mt-2">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">Quickstart</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Get running in two minutes</h2>
+          </div>
+          <p class="ui-prose">
             Requires Node.js&nbsp;20+ (Node.js&nbsp;22+ recommended for blueprint linting) and Git. Zero <code>npm install</code> step needed.
           </p>
         </div>
@@ -777,7 +757,7 @@
         <div class="mt-8 grid gap-6 lg:grid-cols-2">
           <!-- Step 1 -->
           <div class="ui-surface min-w-0 p-5 sm:p-6">
-            <div class="mb-3 flex items-center justify-between gap-2">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-base font-bold text-base-content">1. Clone &amp; preview</h3>
               <button type="button" data-copy-target="af-step1" aria-label="Copy Agent Framework clone and dry-run commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
                 <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -796,13 +776,13 @@ node scripts/distribute.mjs --dry-run"><code><span class="tok-cmd">git</span> cl
 <span class="tok-cmd">cd</span> riftspec-agent-framework
 <span class="tok-cmd">node</span> scripts/distribute.mjs <span class="tok-flag">--dry-run</span></code></pre>
             <p class="mt-3 text-xs leading-relaxed text-muted">
-              Default preview checks Claude Code, Kiro, and Pi; pass <code class="whitespace-nowrap">--targets &lt;name&gt;</code> to preview Qwen, OpenCode, Gemini, or Codex before writing.
+              Default preview checks Claude Code, Kiro, and Pi; pass <code class="whitespace-nowrap">--targets &lt;name&gt;</code> to preview Qwen Code, OpenCode, Gemini CLI, or Codex before writing.
             </p>
           </div>
 
           <!-- Step 2 -->
           <div class="ui-surface min-w-0 p-5 sm:p-6">
-            <div class="mb-3 flex items-center justify-between gap-2">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-base font-bold text-base-content">2. Deploy &amp; verify</h3>
               <button type="button" data-copy-target="af-step2" aria-label="Copy Agent Framework deploy and gate commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
                 <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -812,7 +792,7 @@ node scripts/distribute.mjs --dry-run"><code><span class="tok-cmd">git</span> cl
               </button>
             </div>
             <p class="text-sm leading-relaxed text-muted">
-              Choose harnesses from the checklist (<code>Space</code> to toggle, <code>Enter</code> to install), verify zero drift, and run the free <code>0</code>-token quality gate (<span class="tabular">259</span> unit tests + <code class="whitespace-nowrap">steering-lint</code> + <code class="whitespace-nowrap">links-check</code>).
+              Choose harnesses from the checklist (Space to toggle, Enter to install), verify zero drift, and run the free 0-token quality gate (<span class="tabular">278</span> unit tests + steering lint + link check).
             </p>
             <pre id="af-step2" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="node scripts/distribute.mjs
 node scripts/distribute.mjs --check
@@ -820,7 +800,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
 <span class="tok-cmd">node</span> scripts/distribute.mjs <span class="tok-flag">--check</span>
 <span class="tok-cmd">node</span> gate.mjs</code></pre>
             <p class="mt-3 text-xs leading-relaxed text-muted">
-              <strong>Contributors (optional E2E):</strong> Run <code class="whitespace-nowrap">node tests/e2e/setup.mjs --list</code> to stage any of <span class="tabular">8</span> on-demand E2E suites (<span class="tabular">7</span> offline, <span class="tabular">1</span> online). Staging with <code>setup.mjs</code> is <code>0</code> tokens; executing staged rubrics uses your own coding harness and model tokens.
+              <strong>Contributors (optional E2E):</strong> Run <code class="whitespace-nowrap">node tests/e2e/setup.mjs --list</code> to stage any of <span class="tabular">8</span> on-demand E2E suites (<span class="tabular">7</span> offline, <span class="tabular">1</span> online). Staging uses 0 tokens; executing staged rubrics uses your own coding harness and model tokens.
               <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/README.md" class="ui-link-inline ms-1" rel="noopener noreferrer" target="_blank">Contributor E2E guide</a>
             </p>
           </div>
@@ -830,13 +810,13 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
         <div class="ui-surface mt-6 min-w-0 p-5 sm:p-6">
           <h3 class="text-base font-bold text-base-content">3. Open a project and paste your first prompt</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            Move into any new or existing repo, launch your CLI tool (<code>claude</code>, <code>kiro</code>, <code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>gemini</code>, or <code>codex</code>), and steer it in plain English:
+            Move into any new or existing repo, launch your CLI tool (Claude Code, Kiro, Pi, OpenCode, Qwen Code, Gemini CLI, or Codex), and steer it in plain English:
           </p>
 
           <div class="mt-5 grid gap-4 lg:grid-cols-3">
             <div class="ui-prompt-box flex min-w-0 flex-col justify-between gap-3">
               <div>
-                <div class="mb-1.5 flex items-center justify-between gap-2">
+                <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <span class="font-mono text-xs font-semibold text-primary">New project</span>
                   <button type="button" data-copy-target="af-prompt-1" aria-label="Copy new project starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
@@ -846,7 +826,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
 
             <div class="ui-prompt-box ui-prompt-box--amber flex min-w-0 flex-col justify-between gap-3">
               <div>
-                <div class="mb-1.5 flex items-center justify-between gap-2">
+                <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <span class="font-mono text-xs font-semibold text-warning">Existing repo (EXTRACT to AUTHOR)</span>
                   <button type="button" data-copy-target="af-prompt-2" aria-label="Copy existing repo EXTRACT starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
@@ -856,7 +836,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
 
             <div class="ui-prompt-box flex min-w-0 flex-col justify-between gap-3">
               <div>
-                <div class="mb-1.5 flex items-center justify-between gap-2">
+                <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <span class="font-mono text-xs font-semibold text-accent">Build a feature</span>
                   <button type="button" data-copy-target="af-prompt-3" aria-label="Copy build a feature starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
@@ -892,17 +872,19 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
             <span translate="no" class="rs-brand-wordmark text-sm">RIFTSPEC</span>
           </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-            Embeds Riftspec Blueprints v0.6.0 &amp; Riftspec Webkit v0.1.0. Zero npm dependencies.
+            Embeds Riftspec Blueprints v0.6.0 &amp; Riftspec Interfaces v0.1.0. Zero npm dependencies.
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
           <div>
-            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Tools</p>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
               <li><a href="/" class="ui-link-inline">Overview</a></li>
               <li><a href="/blueprints/" class="ui-link-inline">Blueprints</a></li>
-              <li><a href="/webkit/" class="ui-link-inline">Webkit</a></li>
+              <li><a href="/interfaces/" class="ui-link-inline">Interfaces</a></li>
+              <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
+              <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
             </ul>
           </div>
@@ -911,7 +893,6 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Repositories</p>
             <ul class="mt-3 space-y-2.5 text-muted">
               <li><a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Blueprints</a></li>
-              <li><a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Webkit</a></li>
               <li><a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Agent Framework</a></li>
               <li><a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Site source</a></li>
             </ul>
@@ -920,7 +901,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Resources</p>
             <ul class="mt-3 space-y-2.5 text-muted">
-              <li><a href="/webkit/components.html" class="ui-link-inline">Component catalog</a></li>
+              <li><a href="/interfaces/components.html" class="ui-link-inline">Component catalog</a></li>
               <li><a href="/brand/BRAND.md" class="ui-link-inline">Brand guidelines</a></li>
               <li><a href="/llms.txt" class="ui-link-inline font-mono text-xs" translate="no">llms.txt</a></li>
             </ul>
@@ -937,6 +918,6 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
     </div>
   </footer>
 
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261218a" defer></script>
 </body>
 </html>

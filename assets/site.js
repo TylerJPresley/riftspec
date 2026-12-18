@@ -217,7 +217,7 @@
     });
   });
 
-  // Mobile navigation drawer (closes on link click, outside click, Escape, and resize >= 768px)
+  // Mobile navigation drawer (closes on link click, outside click, Escape, and resize >= 1024px)
   const siteHeader = document.querySelector('.site-header');
   const menuBtn = document.querySelector('[data-mobile-menu-toggle]');
   const mobileNav = document.getElementById('mobile-nav');
@@ -249,7 +249,7 @@
         menuBtn.focus();
       }
     });
-    const desktopMedia = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
+    const desktopMedia = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
     if (desktopMedia) {
       const onDesktopChange = (e) => {
         if (e.matches) closeMenu();
@@ -261,14 +261,14 @@
     window.addEventListener(
       'resize',
       () => {
-        if (window.innerWidth >= 768) closeMenu();
+        if (window.innerWidth >= 1024) closeMenu();
       },
       { passive: true }
     );
   }
 
   // Keyboard arrow navigation inside segmented & chip button groups (instant, zero animation)
-  document.querySelectorAll('.ui-segmented, [data-arrow-group]').forEach((group) => {
+  document.querySelectorAll('.ui-segmented:not([data-tablist]), [data-arrow-group]').forEach((group) => {
     const buttons = Array.from(group.querySelectorAll('button'));
     if (buttons.length < 2) return;
     group.addEventListener('keydown', (event) => {
@@ -1040,7 +1040,7 @@
       '2': {
         badge: 'Ring 2 — Metadata only at startup',
         tone: 'primary',
-        desc: 'Plain Markdown profiles and skill headers: `agents/riftspec-*.md` (or `.json` for Kiro; 8 specialist roles compiled per harness) and `skills/riftspec-*/SKILL.md` (6 skills, including Riftspec Blueprints v0.6.0). Bodies load only when triggered.',
+        desc: 'Plain Markdown profiles and skill headers: `agents/riftspec-*.md` (or `.json` for Kiro; 8 specialist roles compiled per harness) and `skills/riftspec-*/SKILL.md` (6 skills: Blueprints v0.6.0, Interfaces v0.1.0, Engineering, Lifecycle, plus `riftspec-optimization-loop` and `riftspec-teach`). Bodies load only when triggered.',
       },
       '3': {
         badge: 'Ring 3 — 0 tokens until invoked',
@@ -1120,7 +1120,7 @@
     selectRing(RINGS[initialRing] ? initialRing : '1', false, false);
   }
 
-  // Agent Framework: Interactive 9-Harness File Inspector
+  // Agent Framework: Interactive 7-Harness + Custom File Inspector
   const harnessRoot = document.getElementById('harness-inspector');
   if (harnessRoot) {
     const HARNESSES = {
@@ -1131,7 +1131,7 @@
           '~/.claude/',
           '├── CLAUDE.md               # fenced <!-- RIFTSPEC:START --> block',
           '├── agents/riftspec-*.md    # 8 compiled Markdown specialist profiles',
-          '├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json # managed file list for clean uninstall',
         ].join('\n'),
         untouched: 'Everything you wrote above the Riftspec fence in `CLAUDE.md`, your own skills, MCP settings, and project repos.',
@@ -1145,7 +1145,7 @@
           '~/.kiro/',
           '├── steering/riftspec.md              # Ring 1 steering (~3.4k tokens)',
           '├── agents/riftspec-*.json            # 8 specialist JSONs (synced tools)',
-          '├── skills/riftspec-*/                # 7 Markdown skills + .mjs scripts',
+          '├── skills/riftspec-*/                # 6 Markdown skills + .mjs scripts',
           '├── hooks/riftspec-handoff-start.json # loads _internal/handoff.md',
           '├── hooks/riftspec-guard-pretool.json # PreToolUse secret & git guard',
           '└── .riftspec-manifest.json           # managed list for clean uninstall',
@@ -1161,7 +1161,7 @@
           '~/.pi/agent/',
           '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
           '├── agents/riftspec-*.md    # 8 compiled Pi specialist profiles',
-          '├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json # managed file list for clean uninstall',
         ].join('\n'),
         untouched: 'Your existing rules above the fence in `AGENTS.md`, model configs, and local extensions.',
@@ -1175,7 +1175,7 @@
           '~/.qwen/',
           '├── QWEN.md                 # fenced <!-- RIFTSPEC:START --> block',
           '├── agents/riftspec-*.md    # 8 compiled Qwen specialist profiles',
-          '├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json # managed file list for clean uninstall',
         ].join('\n'),
         untouched: 'Your existing rules above the fence in `QWEN.md`, settings, and personal skills.',
@@ -1189,7 +1189,7 @@
           '~/.config/opencode/',
           '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
           '├── agents/riftspec-*.md    # 8 compiled OpenCode specialist profiles',
-          '├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json # managed file list for clean uninstall',
         ].join('\n'),
         untouched: 'Your existing `AGENTS.md` rules above the fence, provider configs, and custom agents.',
@@ -1202,7 +1202,7 @@
         tree: [
           '~/.gemini/',
           '├── GEMINI.md                 # fenced <!-- RIFTSPEC:START --> block',
-          '├── config/skills/riftspec-*/ # 7 Markdown skills + .mjs check scripts',
+          '├── config/skills/riftspec-*/ # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json   # managed file list for clean uninstall',
         ].join('\n'),
         untouched: 'Your existing `GEMINI.md` rules above the fence, auth, and other skills.',
@@ -1215,7 +1215,7 @@
         tree: [
           '~/.codex/',
           '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
-          '├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json # managed file list for clean uninstall',
         ].join('\n'),
         untouched: 'Your existing `AGENTS.md` rules above the fence, Codex config, and auth.',
@@ -1229,7 +1229,7 @@
           '<your-folder>/',
           '├── AGENTS.md               # fenced <!-- RIFTSPEC:START --> block',
           '├── agents/riftspec-*.md    # included when layout supports subagents',
-          '├── skills/riftspec-*/      # 7 Markdown skills + .mjs check scripts',
+          '├── skills/riftspec-*/      # 6 Markdown skills + .mjs check scripts',
           '└── .riftspec-manifest.json # managed list for clean --remove',
         ].join('\n'),
         untouched: 'Every other file in the target folder; pass `--remove <dir>` anytime to cleanly strip only managed files.',
@@ -1390,7 +1390,7 @@
     }
   });
 
-  // Webkit pages: scrollspy navigation, dropdown close, ARIA tablist, DaisyUI tabs, dialog, toast, form & table demo
+  // Interfaces pages: scrollspy navigation, dropdown close, ARIA tablist, DaisyUI tabs, dialog, toast, form & table demo
   const scrollspyLinks = Array.from(document.querySelectorAll('[data-scrollspy-nav] a[href^="#"]'));
   if (scrollspyLinks.length) {
     const spyIds = [...new Set(scrollspyLinks.map((a) => a.getAttribute('href').slice(1)))];
@@ -1398,7 +1398,7 @@
     const setActiveSpy = (id) => {
       if (!id) return;
       scrollspyLinks.forEach((a) => {
-        if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'page');
+        if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
     };
@@ -1461,17 +1461,46 @@
       });
       if (focusTab) target.focus();
     };
-    tabs.forEach((tab) => {
+    tabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          e.stopPropagation();
+          selectTab(next, true);
+        }
+      });
     });
   });
 
-  document.querySelectorAll('[data-daisy-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const parent = tab.closest('[role="tablist"]');
-      if (!parent) return;
-      parent.querySelectorAll('[data-daisy-tab]').forEach((t) => {
-        t.classList.toggle('tab-active', t === tab);
+  document.querySelectorAll('[role="tablist"]:has([data-daisy-tab])').forEach((tablist) => {
+    const tabs = Array.from(tablist.querySelectorAll('[data-daisy-tab]'));
+    const selectDaisyTab = (target, focusTab) => {
+      tabs.forEach((t) => {
+        const active = t === target;
+        t.classList.toggle('tab-active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      if (focusTab) target.focus();
+    };
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectDaisyTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          selectDaisyTab(next, true);
+        }
       });
     });
   });
@@ -1640,9 +1669,7 @@
     const screenEl = document.getElementById('bp-replay-screen');
     const progressEl = document.getElementById('bp-replay-progress');
 
-    const prefersReduced = () =>
-      root.getAttribute('data-motion') === 'paused' ||
-      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const prefersReduced = isMotionReduced;
 
     let bpStep = 0;
     let bpPlaying = !prefersReduced();
@@ -1681,7 +1708,9 @@
         const active = i === bpStep;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
       });
+      screenEl.setAttribute('aria-labelledby', `bp-tab-${bpStep}`);
       if (tagEl) tagEl.textContent = sc.label;
       if (captionEl) captionEl.textContent = sc.caption;
       if (progressEl) progressEl.style.width = `${((bpStep + 1) / BP_SCENES.length) * 100}%`;
@@ -1800,6 +1829,266 @@
       bpInView = true;
       renderBpStep(0, prefersReduced());
     }
+  }
+
+  // Interactive Day 1 / Day 14 / Day 30 Project Drift Simulator (Overview Hero)
+  const driftSim = document.querySelector('[data-drift-sim]');
+  if (driftSim) {
+    const DRIFT_STATES = {
+      chat: {
+        1: {
+          headline: 'Chat Default · Day 1',
+          badge: 'LOOKS FAST',
+          badgeTone: 'warning',
+          spec: { pct: 84, text: 'Fresh · held in chat', tone: 'primary' },
+          craft: { pct: 80, text: 'Clean · greenfield UI & code', tone: 'primary' },
+          context: { pct: 86, text: 'Open · short thread', tone: 'success' },
+          trust: { pct: 76, text: 'Fair · simple prototype', tone: 'primary' },
+          speaker: 'agent>',
+          speakerClass: 'font-semibold text-primary',
+          log: '"Scaffolded the prototype in two prompts. Everything runs locally!"',
+        },
+        14: {
+          headline: 'Chat Default · Day 14',
+          badge: 'SILENT DRIFT',
+          badgeTone: 'warning',
+          spec: { pct: 44, text: 'Degrading · buried in scrollback', tone: 'warning' },
+          craft: { pct: 48, text: 'Uneven · mobile clips, skipped errors', tone: 'warning' },
+          context: { pct: 46, text: 'Crowded · growing rules file', tone: 'warning' },
+          trust: { pct: 40, text: 'Mixed · 2 unasked refactors', tone: 'warning' },
+          speaker: 'agent>',
+          speakerClass: 'font-semibold text-warning',
+          log: '"Assumed team RBAC roles and rewrote auth middleware while fixing checkout."',
+        },
+        30: {
+          headline: 'Chat Default · Day 30',
+          badge: 'HIGH DRIFT',
+          badgeTone: 'error',
+          spec: { pct: 16, text: 'Low · PRD frozen 26d ago', tone: 'error' },
+          craft: { pct: 20, text: 'Fragile · 375px clips, GPL dep', tone: 'error' },
+          context: { pct: 22, text: 'Squeezed · 48k prompt bloat', tone: 'warning' },
+          trust: { pct: 18, text: 'Low · self-approved', tone: 'error' },
+          speaker: 'agent>',
+          speakerClass: 'font-semibold text-warning',
+          log: '"Adjusted the failing auth assertion so tests pass. Ready to merge!"',
+        },
+      },
+      riftspec: {
+        1: {
+          headline: 'With Riftspec · Day 1',
+          badge: 'LIGHT ON-RAMP',
+          badgeTone: 'success',
+          spec: { pct: 90, text: 'Clear · 1-page Vision + gaps', tone: 'success' },
+          craft: { pct: 90, text: 'Deliberate · UI & code floors set', tone: 'success' },
+          context: { pct: 92, text: 'Open · ~3.4k Ring 1', tone: 'success' },
+          trust: { pct: 88, text: 'Strong · Small / Quick / spike/*', tone: 'success' },
+          speaker: 'architect>',
+          speakerClass: 'font-semibold text-primary',
+          log: '"Found 2 Not supplied: limits in rsb-vision.md — confirm before planning?"',
+        },
+        14: {
+          headline: 'With Riftspec · Day 14',
+          badge: 'TRACEABLE CASCADE',
+          badgeTone: 'success',
+          spec: { pct: 92, text: 'Synced · --impact traced', tone: 'success' },
+          craft: { pct: 92, text: 'Solid · WCAG AA & repro-first fixes', tone: 'success' },
+          context: { pct: 86, text: 'Open · skills load on demand', tone: 'success' },
+          trust: { pct: 92, text: 'Strong · scoped TDD + gate', tone: 'success' },
+          speaker: 'planner>',
+          speakerClass: 'font-semibold text-primary',
+          log: '"vision-3.2 changed → only Folders & tests in scope. 5 other parts untouched."',
+        },
+        30: {
+          headline: 'With Riftspec · Day 30',
+          badge: 'VERIFIED PASS',
+          badgeTone: 'success',
+          spec: { pct: 95, text: 'High · living blueprint synced', tone: 'success' },
+          craft: { pct: 94, text: 'Verified · 106 AA pairs, audit clean', tone: 'success' },
+          context: { pct: 88, text: 'Open · ~3.4k Ring 1, zero bloat', tone: 'success' },
+          trust: { pct: 96, text: 'Verified · cold review PASS', tone: 'success' },
+          speaker: 'reviewer>',
+          speakerClass: 'font-semibold text-success',
+          log: '"Cold diff matches spec, 0 assertions weakened, audit clean — PASS (awaiting merge)."',
+        },
+      },
+    };
+
+    let simMode = 'chat';
+    let simDay = '1';
+    const modeBtns = Array.from(driftSim.querySelectorAll('[data-sim-mode]'));
+    const dayBtns = Array.from(driftSim.querySelectorAll('[data-sim-day]'));
+    const simBody = driftSim.querySelector('[data-sim-body]');
+    const simHeadline = driftSim.querySelector('[data-sim-headline]');
+    const simBadge = driftSim.querySelector('[data-sim-badge]');
+    const simSpeaker = driftSim.querySelector('[data-sim-speaker]');
+    const simLog = driftSim.querySelector('[data-sim-log]');
+    const simRail = driftSim.querySelector('[data-sim-rail]');
+    const simAutoBtn = driftSim.querySelector('[data-sim-auto]');
+
+    const renderDriftSim = (animate, shouldAnnounce) => {
+      const state = DRIFT_STATES[simMode] && DRIFT_STATES[simMode][simDay];
+      if (!state) return;
+      modeBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-sim-mode') === simMode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      dayBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-sim-day') === simDay;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (simHeadline) simHeadline.textContent = state.headline;
+      if (simBadge) {
+        simBadge.textContent = state.badge;
+        simBadge.setAttribute('data-tone', state.badgeTone);
+      }
+      ['spec', 'craft', 'context', 'trust'].forEach((key) => {
+        const metric = state[key];
+        const valEl = driftSim.querySelector(`[data-sim-val="${key}"]`);
+        const barEl = driftSim.querySelector(`[data-sim-bar="${key}"]`);
+        if (valEl) valEl.textContent = metric.text;
+        if (barEl) {
+          barEl.style.width = `${metric.pct}%`;
+          barEl.setAttribute('data-tone', metric.tone);
+        }
+      });
+      if (simSpeaker) {
+        simSpeaker.textContent = state.speaker;
+        simSpeaker.className = state.speakerClass;
+      }
+      if (simLog) simLog.textContent = state.log;
+      if (shouldAnnounce) announce(`${state.headline}: ${state.badge}.`);
+    };
+
+    // Auto-tour playback stepping chronologically through all 6 states:
+    // Chat Default (Day 1 -> 14 -> 30) then With Riftspec (Day 1 -> 14 -> 30) (WCAG 2.2.2 pausable)
+    const TOUR_STEPS = [
+      { mode: 'chat', day: '1', ms: 3600 },
+      { mode: 'chat', day: '14', ms: 3800 },
+      { mode: 'chat', day: '30', ms: 4600 },
+      { mode: 'riftspec', day: '1', ms: 3600 },
+      { mode: 'riftspec', day: '14', ms: 3800 },
+      { mode: 'riftspec', day: '30', ms: 4800 },
+    ];
+    let tourTimer = null;
+    let tourPlaying = !isMotionReduced();
+    let tourHoverPaused = false;
+
+    const getCurrentStepIndex = () => {
+      const idx = TOUR_STEPS.findIndex((s) => s.mode === simMode && s.day === simDay);
+      return idx >= 0 ? idx : 0;
+    };
+
+    const syncSimAutoBtn = () => {
+      if (!simAutoBtn) return;
+      simAutoBtn.setAttribute('aria-pressed', String(tourPlaying));
+      simAutoBtn.setAttribute(
+        'aria-label',
+        tourPlaying ? 'Pause automatic workflow walkthrough' : 'Play automatic workflow walkthrough'
+      );
+      simAutoBtn.textContent = tourPlaying ? 'Pause' : 'Play';
+    };
+
+    const restartSimRail = (ms) => {
+      if (!simRail) return;
+      simRail.classList.remove('is-running');
+      simRail.style.setProperty('--tour-dur', `${ms}ms`);
+      void simRail.offsetWidth;
+      if (tourPlaying && !tourHoverPaused && !isMotionReduced()) {
+        simRail.classList.add('is-running');
+      }
+    };
+
+    const stopSimTour = () => {
+      window.clearTimeout(tourTimer);
+      if (simRail) simRail.classList.remove('is-running');
+    };
+
+    const advanceSimStep = () => {
+      const nextIdx = (getCurrentStepIndex() + 1) % TOUR_STEPS.length;
+      const step = TOUR_STEPS[nextIdx];
+      simMode = step.mode;
+      simDay = step.day;
+      renderDriftSim(true, false);
+      return step;
+    };
+
+    const scheduleSimNext = (overrideMs) => {
+      stopSimTour();
+      if (!tourPlaying || tourHoverPaused || isMotionReduced()) return;
+      const currentStep = TOUR_STEPS[getCurrentStepIndex()];
+      const delayMs = overrideMs || currentStep.ms;
+      restartSimRail(delayMs);
+      tourTimer = window.setTimeout(() => {
+        const nextStep = advanceSimStep();
+        scheduleSimNext(nextStep.ms);
+      }, delayMs);
+    };
+
+    const pauseManual = () => {
+      tourPlaying = false;
+      stopSimTour();
+      syncSimAutoBtn();
+    };
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pauseManual();
+        simMode = btn.getAttribute('data-sim-mode') || 'chat';
+        renderDriftSim(true, true);
+      });
+    });
+    dayBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pauseManual();
+        simDay = btn.getAttribute('data-sim-day') || '1';
+        renderDriftSim(true, true);
+      });
+    });
+
+    if (simAutoBtn) {
+      simAutoBtn.addEventListener('click', () => {
+        tourPlaying = !tourPlaying;
+        syncSimAutoBtn();
+        if (tourPlaying && !isMotionReduced()) {
+          const nextStep = advanceSimStep();
+          scheduleSimNext(nextStep.ms);
+        } else {
+          stopSimTour();
+        }
+      });
+    }
+
+    driftSim.addEventListener('mouseenter', () => {
+      tourHoverPaused = true;
+      stopSimTour();
+    });
+    driftSim.addEventListener('mouseleave', () => {
+      tourHoverPaused = false;
+      if (tourPlaying) scheduleSimNext();
+    });
+    driftSim.addEventListener('focusin', () => {
+      tourHoverPaused = true;
+      stopSimTour();
+    });
+    driftSim.addEventListener('focusout', (ev) => {
+      if (!driftSim.contains(ev.relatedTarget)) {
+        tourHoverPaused = false;
+        if (tourPlaying) scheduleSimNext();
+      }
+    });
+
+    window.addEventListener('riftspec:motion-change', (ev) => {
+      const paused = Boolean(ev.detail && ev.detail.paused);
+      tourPlaying = !paused && !isMotionReduced();
+      syncSimAutoBtn();
+      if (tourPlaying) scheduleSimNext();
+      else stopSimTour();
+    });
+
+    syncSimAutoBtn();
+    if (tourPlaying) scheduleSimNext();
   }
 
   // Safe 404 route display

@@ -1,7 +1,7 @@
 {
   "name": "Riftspec",
   "short_name": "Riftspec",
-  "description": "Plain-Markdown living specs, zero-dependency check scripts, and layered web design skills for AI coding agents.",
+  "description": "Plain-Markdown living specs, zero-dependency check scripts, and self-contained 3-axis interface skills for AI coding agents.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0e14",

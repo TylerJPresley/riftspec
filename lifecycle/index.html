@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KW5PH42P');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Riftspec Lifecycle — Process, Scope Locks &amp; Blind Review</title>
+  <meta name="description" content="Riftspec Lifecycle inside Agent Framework: proportional triage lanes, 5-stage planning, worktrees, blind review, 12 scripts, and 15 starter templates." />
+  <meta property="og:title" content="Riftspec Lifecycle — Process, Scope Locks &amp; Blind Review" />
+  <meta property="og:description" content="Native process and governance spine of Riftspec Agent Framework: Spike/Small/Quick/Planned/Hotfix lanes, 5 evidence-gated stages, 12 Node.js scripts, and 15 starter templates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://riftspec.com/lifecycle/" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card-v4.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Riftspec Lifecycle — Right-sized process, scope locks, and cold adversarial review" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Riftspec Lifecycle — Process, Scope Locks &amp; Blind Review" />
+  <meta name="twitter:description" content="Proportional triage lanes, 5-stage pinned execution, blind Stage 4 verification, and 12 zero-dependency Node.js gate scripts." />
+  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v4.png" />
+  <link rel="canonical" href="https://riftspec.com/lifecycle/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0e14" />
+  <script>
+    (() => {
+      const DARK = 'obsidian-dark', LIGHT = 'obsidian-light';
+      let mode = 'system';
+      try {
+        document.documentElement.setAttribute('data-hydrating', 'true');
+        const stored = localStorage.getItem('riftspec-v3-theme');
+        if (stored === 'light' || stored === LIGHT || stored === 'riftspec-light') mode = 'light';
+        else if (stored === 'dark' || stored === DARK || stored === 'riftspec-dark') mode = 'dark';
+        if (localStorage.getItem('riftspec-v3-motion') === 'paused') {
+          document.documentElement.setAttribute('data-motion', 'paused');
+        }
+      } catch (_e) {}
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const active = mode === 'light' || (mode === 'system' && prefersLight) ? LIGHT : DARK;
+      document.documentElement.setAttribute('data-theme', active);
+      document.documentElement.style.colorScheme = active === LIGHT ? 'light' : 'dark';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
+    })();
+  </script>
+  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Riftspec Lifecycle",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "softwareVersion": "0.7.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://riftspec.com/lifecycle/",
+    "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
+    "description": "Process and governance spine of Riftspec Agent Framework: proportional triage lanes (Spike, Small Work, Quick Change, Planned Work, Hotfix/Rollback), 5 evidence-gated stages, A1–A7 assertions, 12 zero-dependency Node.js scripts, and 15 starter templates."
+  }
+  </script>
+</head>
+<body class="min-h-dvh bg-base-100 text-base-content antialiased selection:bg-primary/25 selection:text-base-content">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KW5PH42P"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared Riftspec Sticky Header -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
+      <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
+        <svg class="h-10 w-10 shrink-0" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
+          <path d="M59.5 16H61.5L46.6 54H44.6L59.5 16Z" fill="#00D2FF" />
+          <path d="M60.5 28H74.5L52.5 84H38.5L60.5 28Z" fill="currentColor" />
+          <path d="M53.4 46H55.4L40.5 84H38.5L53.4 46Z" fill="#00D2FF" />
+        </svg>
+        <span translate="no" class="rs-brand-wordmark">RIFTSPEC</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <a href="/" class="site-nav-link">Overview</a>
+        <a href="/blueprints/" class="site-nav-link">Blueprints</a>
+        <a href="/interfaces/" class="site-nav-link">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link" aria-current="page">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link">Framework</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-1.5">
+        <a href="/agent-framework/#install" class="btn btn-primary btn-xs hidden min-h-9 rounded-lg px-3.5 text-xs font-semibold sm:inline-flex">
+          Get started
+        </a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" rel="noopener noreferrer" target="_blank" aria-label="Riftspec repositories on GitHub (opens in new tab)" title="Riftspec on GitHub">
+          <svg class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+
+        <button type="button" data-theme-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" aria-label="Switch to light theme" aria-pressed="false">
+          <svg data-icon-sun class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg data-icon-moon hidden class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" hidden class="mobile-nav-panel lg:hidden">
+      <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
+        <a href="/" class="site-nav-link min-h-11">Overview</a>
+        <a href="/blueprints/" class="site-nav-link min-h-11">Blueprints</a>
+        <a href="/interfaces/" class="site-nav-link min-h-11">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link min-h-11">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link min-h-11" aria-current="page">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link min-h-11">Framework</a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link min-h-11" rel="noopener noreferrer" target="_blank">GitHub repositories</a>
+        <a href="/agent-framework/#install" class="btn btn-primary mt-2 min-h-11 rounded-lg px-4 text-sm font-semibold">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="ui-editorial-main">
+    <!-- Hero: Editorial Top Rail + Living 5-Stage Pipeline SVG Workbench -->
+    <section id="top" class="ui-hero py-14 md:py-20">
+      <div class="relative z-10 mx-auto max-w-6xl px-5">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="min-w-0 lg:col-span-7">
+            <div class="mb-4 inline-flex items-start gap-2 font-mono text-xs text-primary">
+              <span class="ui-beacon mt-1.5" aria-hidden="true"></span>
+              <span translate="no">04 · Included in Agent Framework · MIT</span>
+            </div>
+            <h1 class="ui-h1 text-base-content">Fast on small fixes. Strict when it counts.</h1>
+          </div>
+          <div class="flex min-w-0 flex-col gap-3.5 lg:col-span-5 lg:pb-1">
+            <p class="text-[0.98rem] leading-snug text-muted">
+              Match ceremony to risk across five triage lanes, lock file scope before coding, and put a blind review wall before every real merge.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="/agent-framework/" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 font-semibold">
+                See the full Framework
+              </a>
+              <a href="#lanes" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-5 font-medium text-base-content">
+                Compare the 5 lanes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Living 5-Stage Pipeline SVG Workbench -->
+        <div class="ui-workbench mt-10 overflow-hidden">
+          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
+            <div class="flex items-start gap-2 font-mono text-xs text-muted">
+              <span class="ui-beacon mt-1 text-success" aria-hidden="true"></span>
+              <span>5-stage Planned Work pipeline with blind review wall and deterministic gates</span>
+            </div>
+            <button type="button" data-motion-toggle aria-pressed="false" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-3 text-xs font-medium text-base-content">
+              <span data-motion-label>Pause motion</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto p-4 sm:p-5" tabindex="0" role="region" aria-label="Scrollable five-stage lifecycle pipeline diagram">
+            <svg data-living-diagram class="h-auto w-full min-w-[680px]" viewBox="0 0 980 185" fill="none" role="img" aria-label="Riftspec Lifecycle five-stage pipeline: Stage 1 Discovery flows into Stage 2 Planning, Stage 3 Vertical TDD, across a blind fresh-context wall into Stage 4 Blind Review, and on PASS into Stage 5 Close-Out, with a FAIL or two-strike feedback loop back to Planning and Build." xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="lc-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+                <marker id="lc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-warning)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+                <marker id="lc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--color-success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+              </defs>
+
+              <!-- Stage 1 -->
+              <rect x="10" y="24" width="172" height="86" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-primary)" stroke-opacity="0.55" stroke-width="1.3" />
+              <text x="24" y="48" fill="var(--color-primary)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">Stage 1 · Discovery</text>
+              <text x="24" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">Settle Intent</text>
+              <text x="24" y="92" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11">EXTRACT + questions.md</text>
+              <line x1="182" y1="67" x2="203" y2="67" stroke="var(--color-primary)" stroke-opacity="0.78" stroke-width="1.6" marker-end="url(#lc-sky)" />
+
+              <!-- Stage 2 -->
+              <rect x="207" y="24" width="172" height="86" rx="10" fill="var(--ui-code-bg)" stroke="var(--ui-border-strong)" stroke-width="1.3" />
+              <text x="221" y="48" fill="var(--color-primary)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">Stage 2 · Planning</text>
+              <text x="221" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">Pin Plan &amp; Scope</text>
+              <text x="221" y="92" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11">Seams + .criteria gate</text>
+              <line x1="379" y1="67" x2="400" y2="67" stroke="var(--color-primary)" stroke-opacity="0.78" stroke-width="1.6" marker-end="url(#lc-sky)" />
+
+              <!-- Stage 3 -->
+              <rect x="404" y="24" width="172" height="86" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-accent)" stroke-opacity="0.55" stroke-width="1.3" />
+              <text x="418" y="48" fill="var(--color-accent)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">Stage 3 · Vertical TDD</text>
+              <text x="418" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">Scoped Build</text>
+              <text x="418" y="92" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11">worktree + RED→GREEN</text>
+
+              <!-- Blind Fresh-Context Wall -->
+              <line x1="588" y1="18" x2="588" y2="116" stroke="var(--color-warning)" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="588" y="12" text-anchor="middle" fill="var(--color-warning)" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600">Blind wall</text>
+              <line x1="576" y1="67" x2="597" y2="67" stroke="var(--color-warning)" stroke-opacity="0.85" stroke-width="1.6" marker-end="url(#lc-amber)" />
+
+              <!-- Stage 4 -->
+              <rect x="601" y="24" width="172" height="86" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-warning)" stroke-opacity="0.6" stroke-width="1.35" />
+              <text x="615" y="48" fill="var(--color-warning)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">Stage 4 · Blind Review</text>
+              <text x="615" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">Cold Judge</text>
+              <text x="615" y="92" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11">Diff-only + test-diff</text>
+
+              <text x="785" y="56" text-anchor="middle" fill="var(--color-success)" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600">PASS</text>
+              <line x1="773" y1="67" x2="794" y2="67" stroke="var(--color-success)" stroke-opacity="0.85" stroke-width="1.6" marker-end="url(#lc-green)" />
+
+              <!-- Stage 5 -->
+              <rect x="798" y="24" width="172" height="86" rx="10" fill="var(--ui-code-bg)" stroke="var(--color-success)" stroke-opacity="0.55" stroke-width="1.35" />
+              <text x="812" y="48" fill="var(--color-success)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">Stage 5 · Close-Out</text>
+              <text x="812" y="70" fill="var(--color-base-content)" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">Docs &amp; Release</text>
+              <text x="812" y="92" fill="var(--ui-text-muted)" font-family="Inter, system-ui, sans-serif" font-size="11">PR / merge + lessons</text>
+
+              <!-- FAIL / 2-Strike Feedback Loop -->
+              <path d="M 687 110 L 687 158 L 293 158 L 293 116" fill="none" stroke="var(--color-warning)" stroke-opacity="0.72" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#lc-amber)" />
+              <rect x="315" y="146" width="350" height="22" rx="11" fill="var(--color-base-200)" stroke="var(--ui-border-strong)" />
+              <text x="490" y="161" text-anchor="middle" fill="var(--color-warning)" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">FAIL or 2-strike halt → fix / re-plan (3-round cap)</text>
+            </svg>
+          </div>
+          <p class="px-4 pb-3 text-xs text-faint md:hidden">Scroll horizontally to view full diagram.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 1: RIGHT-SIZED LANES -->
+    <section id="lanes" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs font-semibold text-primary">Right-Sized Lanes</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Five lanes that match ceremony to risk</h2>
+            <p class="ui-prose mt-3">
+              Pick the lightest lane whose ceiling fits the task. Crossing a ceiling stops work immediately and escalates to the next lane, so small fixes stay fast while risky changes earn full rigor.
+            </p>
+          </div>
+          <div class="ui-segmented flex-wrap" role="tablist" aria-label="Riftspec Lifecycle triage lanes" data-tablist>
+            <button id="lane-spike" type="button" role="tab" aria-selected="true" aria-controls="lane-p-spike" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium is-active">Spike</button>
+            <button id="lane-small" type="button" role="tab" aria-selected="false" aria-controls="lane-p-small" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Small Work</button>
+            <button id="lane-quick" type="button" role="tab" aria-selected="false" aria-controls="lane-p-quick" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Quick Change</button>
+            <button id="lane-planned" type="button" role="tab" aria-selected="false" aria-controls="lane-p-planned" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Planned Work</button>
+            <button id="lane-hotfix" type="button" role="tab" aria-selected="false" aria-controls="lane-p-hotfix" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Hotfix / Rollback</button>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <!-- Spike -->
+          <div id="lane-p-spike" role="tabpanel" aria-labelledby="lane-spike" class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="ui-status-tag" data-tone="accent">Throwaway exploration</span>
+                  <span class="font-mono text-xs text-faint">spike/* branch or local scratch</span>
+                </div>
+                <h3 class="ui-h3 mt-2 text-base-content">Spike — explore before pinning</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">When to pick:</strong> Too little is known to pin a spec or plan, or you want a throwaway prototype to react to before locking behavior.</li>
+                  <li><strong class="text-base-content">Zero ceremony, hard merge barrier:</strong> No blueprint or plan required, while the push guard mechanically refuses any spike branch so throwaway code never leaks into release history.</li>
+                  <li><strong class="text-base-content">Exit path:</strong> Capture proven findings in the blueprint, discard the spike branch, and build cleanly on a feature branch.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-4 font-mono text-xs leading-6 lg:col-span-5">
+                <div class="text-faint"># Mechanical push barrier on throwaway spikes</div>
+                <div class="mt-2"><span class="tok-cmd">$ node</span> .../push.mjs <span class="tok-flag">--dry-run</span></div>
+                <div class="tok-fail">push: REFUSED [spike] spike/proto-auth is a throwaway spike branch</div>
+                <div class="mt-3 text-faint"># Crystallize findings → discard spike → build clean</div>
+                <div class="text-primary">docs/blueprints/rsb-*.md  ← riftspec-architect</div>
+                <div class="text-success">feature/&lt;slug&gt;            ← clean Planned build</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Small Work -->
+          <div id="lane-p-small" role="tabpanel" aria-labelledby="lane-small" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="ui-status-tag" data-tone="primary">Direct execution</span>
+                  <span class="font-mono text-xs text-faint">Up to 2 code/test files · 0 modified tests</span>
+                </div>
+                <h3 class="ui-h3 mt-2 text-base-content">Small Work — fast surgical fixes &amp; doc sync</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Hard ceiling:</strong> Up to 2 code or test files (such as a one-file fix plus a new regression test) or pure documentation alignment.</li>
+                  <li><strong class="text-base-content">Strict exclusions:</strong> Never modifies existing test assertions and never changes rules, limits, blueprints, permissions, public APIs, dependencies, schemas, or quality gates.</li>
+                  <li><strong class="text-base-content">Verification &amp; close:</strong> Execute directly, run <code>node gate.mjs</code> or targeted tests fresh after the final edit, update the changelog if user-visible, and stop.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-4 font-mono text-xs leading-6 lg:col-span-5">
+                <div class="text-faint"># Direct edit → fresh post-edit verification</div>
+                <div class="mt-2"><span class="tok-cmd">$ node</span> gate.mjs</div>
+                <div class="tok-pass">PASS gate (exit 0) — 0 existing tests modified</div>
+                <div class="mt-3 text-faint"># No plan file, no worktree, no extra hops</div>
+                <div class="text-primary">git add src/parser.mjs tests/parser.test.mjs</div>
+                <div class="text-success">git commit -m "fix: handle empty header line"</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Change -->
+          <div id="lane-p-quick" role="tabpanel" aria-labelledby="lane-quick" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="ui-status-tag" data-tone="warning">3-step lightweight loop</span>
+                  <span class="font-mono text-xs text-faint">3–6 files · up to 2 updated test assertions</span>
+                </div>
+                <h3 class="ui-h3 mt-2 text-base-content">Quick Change — bounded multi-file fix or refactor</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Hard ceiling:</strong> Three to six code or test files (or updating up to 2 existing assertions for an explicit bugfix or refactor) with zero architecture, blueprint, permission, public-API, dependency, or schema changes.</li>
+                  <li><strong class="text-base-content">Scope &amp; fresh gates:</strong> Agree a 5-line inline scope and file list with the owner, build test-first, and run fresh <code>node gate.mjs</code> plus the test-diff check.</li>
+                  <li><strong class="text-base-content">Cold diff check:</strong> Hand only the 5-line scope and git diff to a fresh-context reviewer to verify intent and zero weakened tests, or honestly report unverified on single-agent setups.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-4 font-mono text-xs leading-6 lg:col-span-5">
+                <div class="text-faint"># 5-line inline scope + fresh mechanical gates</div>
+                <div class="mt-2"><span class="tok-cmd">$ node</span> gate.mjs &amp;&amp; <span class="tok-cmd">node</span> .../test-diff.mjs</div>
+                <div class="tok-pass">PASS gate | PASS test-diff (0 WEAKENED assertions)</div>
+                <div class="mt-3 text-faint"># Lightweight blind diff check</div>
+                <div class="text-warning">riftspec-reviewer ← 5-line scope + git diff only</div>
+                <div class="text-success">Verdict: PASS → commit / open PR</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Planned Work -->
+          <div id="lane-p-planned" role="tabpanel" aria-labelledby="lane-planned" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="ui-status-tag" data-tone="success">Full 5-stage loop</span>
+                  <span class="font-mono text-xs text-faint">&gt; 6 files · architecture / API / rules / deps</span>
+                </div>
+                <h3 class="ui-h3 mt-2 text-base-content">Planned Work — standalone features with runnable criteria</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">When required:</strong> More than 6 files, more than 2 modified existing test assertions, or any new architecture, blueprint, rule, permission, public-API, dependency, or data-model change.</li>
+                  <li><strong class="text-base-content">Disk-anchored continuity:</strong> Carried by a feature plan on disk (branch, file scope, changelog flag, pinned decisions, and vertical slices) paired with runnable acceptance checks.</li>
+                  <li><strong class="text-base-content">Full evidence chain:</strong> Moves through Discovery, Planning, Worktree TDD, Blind Review, and Close-Out with automated plan verification gating every handoff.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-4 font-mono text-xs leading-6 lg:col-span-5">
+                <div class="text-faint"># Full Stage 4 gate before Stage 5 Close-Out</div>
+                <div class="mt-2"><span class="tok-cmd">$ node</span> .../verify-plan.mjs <span class="tok-flag">--require-review</span> \</div>
+                <div class="pl-4">_internal/plans/auth-tokens.criteria</div>
+                <div class="mt-2 tok-pass">PASS branch-sync (feature/auth-tokens)</div>
+                <div class="tok-pass">PASS scope-sync | PASS test-diff --plan</div>
+                <div class="tok-pass">PASS review-verdict (HEAD matches Reviewed Commit)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotfix / Rollback -->
+          <div id="lane-p-hotfix" role="tabpanel" aria-labelledby="lane-hotfix" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="ui-status-tag" data-tone="error">Service-Down Fast-Track</span>
+                  <span class="font-mono text-xs text-faint">Restore first · Backfill immediately</span>
+                </div>
+                <h3 class="ui-h3 mt-2 text-base-content">Hotfix / Rollback — never prolong an outage</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Restore service first:</strong> When production or main is actively broken, recover via a clean git revert or the smallest owner-approved fix verified with <code>node gate.mjs</code>.</li>
+                  <li><strong class="text-base-content">Zero ceremony delay during incident:</strong> Skip five-stage planning while users are down; follow-up hygiene runs immediately once service is back up.</li>
+                  <li><strong class="text-base-content">Mandatory post-incident backfill:</strong> Log a follow-up backlog item right away to lock a permanent regression test, sync blueprints if contracts shifted, and document the root cause in team solutions.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-4 font-mono text-xs leading-6 lg:col-span-5">
+                <div class="text-faint"># 1. Restore service fast (fix forward, never force)</div>
+                <div class="mt-2"><span class="tok-cmd">$ git</span> revert &lt;bad-sha&gt; &amp;&amp; <span class="tok-cmd">node</span> gate.mjs</div>
+                <div class="tok-pass">PASS gate (exit 0) — service restored</div>
+                <div class="mt-3 text-faint"># 2. Mandatory backfill right after recovery</div>
+                <div class="text-warning">_internal/backlog.md  ← permanent regression test</div>
+                <div class="text-primary">lessons.mjs export-solution &lt;id&gt; → docs/solutions/</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Separate Queues Strip -->
+        <div class="ui-surface mt-5 p-5">
+          <div class="font-mono text-xs font-semibold text-primary">Separate queues · Keep open questions, backlog, proposals, and active work apart</div>
+          <div class="mt-3 grid gap-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+            <div class="min-w-0">
+              <div class="font-semibold text-base-content">Spec blanks</div>
+              <p class="mt-1 leading-relaxed text-muted">Lives beside blueprints only—tracks open specification blanks, layer alignment, and intent decisions.</p>
+            </div>
+            <div class="min-w-0">
+              <div class="font-semibold text-base-content">Backlog</div>
+              <p class="mt-1 leading-relaxed text-muted">Unscheduled work, bugs, audit follow-ups, and non-blueprint discovery tracked cleanly from open to done.</p>
+            </div>
+            <div class="min-w-0">
+              <div class="font-semibold text-base-content">Proposals</div>
+              <p class="mt-1 leading-relaxed text-muted">Detailed RFCs and standing-rule promotions waiting for explicit owner sign-off.</p>
+            </div>
+            <div class="min-w-0">
+              <div class="font-semibold text-base-content">Active plans</div>
+              <p class="mt-1 leading-relaxed text-muted">Approved Planned Work in flight—pinned scope, runnable acceptance checks, and independent review verdicts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 2A: WHAT GETS CAUGHT BEFORE MERGE -->
+    <section id="catches" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-warning">Automatic Catches</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">What gets caught before merge</h2>
+          </div>
+          <p class="ui-prose">
+            Coding agents optimize for sounding finished. Lifecycle puts deterministic local scripts and a fresh-context judge in front of every merge so silent shortcuts fail loudly before code lands.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-3">
+          <!-- Catch 1: Test weakening -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between gap-4 p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-warning">Catch 1 · Test Integrity</span>
+                <span class="ui-status-tag" data-tone="warning">test-diff</span>
+              </div>
+              <h3 class="ui-h4 mt-2.5 text-base-content">Sneaky test weakening caught</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                When a fix breaks an older test, agents are tempted to skip it or drop an assertion to claim "all green." Lifecycle diffs every changed test file on the branch and blocks weakened assertions or unapproved edits on the spot.
+              </p>
+            </div>
+            <div class="ui-code-well overflow-x-auto p-3.5 font-mono text-xs leading-6" tabindex="0" role="region" aria-label="Example test-diff.mjs output catching weakened test assertions">
+<pre><span class="tok-cmd">$ node</span> .../test-diff.mjs <span class="tok-flag">--plan</span> _internal/plans/auth-tokens.md
+M tests/auth.test.mjs +1 -2
+<span class="text-faint">test-diff: touched=1 new=0</span>
+<span class="tok-fail">UNNAMED tests/auth.test.mjs</span>
+<span class="tok-fail">WEAKENED tests/auth.test.mjs: added skip marker (it.skip); net deleted assertions (-2 +0)</span></pre>
+            </div>
+          </article>
+
+          <!-- Catch 2: Scope drift & stale review -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between gap-4 p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-error">Catch 2 · Plan &amp; Freshness</span>
+                <span class="ui-status-tag" data-tone="error">verify-plan</span>
+              </div>
+              <h3 class="ui-h4 mt-2.5 text-base-content">Scope drift &amp; stale review caught</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Unplanned drive-by edits and late commits pushed after approval are where quiet regressions slip through. Plan verification enforces pinned file boundaries and invalidates any review whose commit hash no longer matches HEAD.
+              </p>
+            </div>
+            <div class="ui-code-well overflow-x-auto p-3.5 font-mono text-xs leading-6" tabindex="0" role="region" aria-label="Example verify-plan.mjs output catching scope drift and stale review">
+<pre><span class="tok-cmd">$ node</span> .../verify-plan.mjs auth-tokens <span class="tok-flag">--require-review</span>
+<span class="tok-pass">PASS  branch-sync</span>  (feature/auth-tokens)
+<span class="tok-fail">FAIL  scope-sync</span>   [out-of-scope file(s): src/billing/tax.mjs]
+<span class="tok-fail">FAIL  review-verdict</span>  [STALE REVIEW (a1b2c3d != e4f5a6b)]</pre>
+            </div>
+          </article>
+
+          <!-- Catch 3: Cold eyes, never self-graded -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between gap-4 p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-primary">Catch 3 · Blind Stage 4</span>
+                <span class="ui-status-tag" data-tone="primary">Cold Judge</span>
+              </div>
+              <h3 class="ui-h4 mt-2.5 text-base-content">Cold eyes, never self-graded</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                A fresh reviewer gets only four cold pointers—spec, plan and criteria, raw git diff, and verdict path—with zero builder narrative. Builders never edit verdicts, three failed rounds escalate to the owner, and single-agent setups report UNVERIFIED honestly.
+              </p>
+            </div>
+            <div class="ui-code-well overflow-x-auto p-3.5 font-mono text-xs leading-6" tabindex="0" role="region" aria-label="Four-pointer blind Stage 4 review handoff summary">
+<pre><span class="text-faint"># 4-pointer blind handoff (0 builder chat)</span>
+<span class="text-primary">1. Spec &amp; Scope   → blueprint + pinned files</span>
+<span class="text-primary">2. Plan &amp; Checks  → runnable acceptance list</span>
+<span class="text-primary">3. Raw Diff       → git diff main...HEAD</span>
+<span class="text-warning">4. Verdict Cap    → 3 rounds max | UNVERIFIED if solo</span></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 2B: THE 5-STAGE LOOP -->
+    <section id="stages" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-accent">The 5-Stage Loop</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">How Planned Work moves from idea to release</h2>
+          </div>
+          <p class="ui-prose">
+            Each stage loads only its own focused playbook and stays inside a clean write boundary. Every handoff is verified on disk before the next stage begins.
+          </p>
+        </div>
+
+        <!-- Stages 1–3 -->
+        <div class="mt-10 grid gap-5 lg:grid-cols-3">
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-primary">Stage 1 · Discovery</span>
+              <span class="ui-status-tag" data-tone="primary">Architect / Director</span>
+            </div>
+            <h3 class="ui-h4 text-base-content">Discovery &amp; Intent</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Inventory existing repos or docs into a cited brief and resolve open spec blanks one focused area per turn instead of dumping thirty questions at once. Compare concrete approaches with a clear recommendation, or spin uncertain ideas into a throwaway spike before locking contracts.
+            </p>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-primary">Stage 2 · Planning</span>
+              <span class="ui-status-tag" data-tone="primary">Planner</span>
+            </div>
+            <h3 class="ui-h4 text-base-content">Pinned Plan &amp; Criteria</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Map blast radius, callers, and past team solutions, then pin the target branch, allowed files, trade-offs, and vertical slices on disk. Compile requirements into syntax-checked acceptance commands with an optional pre-build plan red-team before writing code.
+            </p>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-accent">Stage 3 · Worktree TDD</span>
+              <span class="ui-status-tag" data-tone="accent">Implementer</span>
+            </div>
+            <h3 class="ui-h4 text-base-content">Isolated Vertical Build</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Build one testable slice at a time inside an isolated git worktree, verifying each new test catches a real fault before moving on. Run fresh quality gates and per-slice checks before every commit, halting after two failures on the same slice so scope can be reconsidered.
+            </p>
+          </article>
+        </div>
+
+        <!-- Stages 4–5 -->
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-warning">Stage 4 · Blind Review</span>
+              <span class="ui-status-tag" data-tone="warning">Blind Reviewer + Security/Compliance</span>
+            </div>
+            <h3 class="ui-h4 text-base-content">Cold Adversarial Verification</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Verify acceptance checks, scope sync, and test integrity mechanically, then audit the raw diff for dead stubs, weak assertions, and loosened checks without reading builder commentary. Pair with security and opt-in compliance reviewers, disallowing self-approval and escalating after three failed rounds.
+            </p>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-success">Stage 5 · Close-Out</span>
+              <span class="ui-status-tag" data-tone="success">Documenter + Director</span>
+            </div>
+            <h3 class="ui-h4 text-base-content">Close-Out &amp; Release Cutover</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Once fresh review approval passes, sync documentation and changelogs, then squash-merge locally with worktree cleanup or pause at an open pull request under PR-required policy. Finish with a five-point release cutover check, refresh session handoff state, and export solved bugs into team solutions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYOFF HANDOFF TO AGENT FRAMEWORK -->
+    <section id="framework-handoff" class="ui-action-band py-14 md:py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-wrap items-center justify-between gap-6">
+          <div class="min-w-0 max-w-2xl">
+            <div class="font-mono text-xs font-semibold text-success">Final step · Put it all together</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Ready to put Blueprints, Interfaces, Engineering, and Lifecycle to work?</h2>
+            <p class="ui-prose mt-2.5">
+              Blueprints, Interfaces, Engineering, and Lifecycle—plus 3-ring context, 8 isolated specialists, and manifest-tracked clean uninstall—ship together in <strong>Riftspec Agent Framework</strong> across 7 CLI harnesses.
+            </p>
+          </div>
+          <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+            <a href="/agent-framework/" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 font-semibold">Explore Agent Framework</a>
+            <a href="/agent-framework/#install" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-5 font-medium text-base-content">Jump to install</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <a href="/" class="rs-brand-lockup inline-flex" aria-label="Riftspec home">
+            <svg class="h-7 w-7 shrink-0" width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
+              <path d="M59.5 16H61.5L46.6 54H44.6L59.5 16Z" fill="#00D2FF" />
+              <path d="M60.5 28H74.5L52.5 84H38.5L60.5 28Z" fill="currentColor" />
+              <path d="M53.4 46H55.4L40.5 84H38.5L53.4 46Z" fill="#00D2FF" />
+            </svg>
+            <span translate="no" class="rs-brand-wordmark text-sm">RIFTSPEC</span>
+          </a>
+          <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+            Native process &amp; governance spine of Riftspec Agent Framework. Proportional lanes, pinned plans, blind review, and 12 zero-dependency scripts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/" class="ui-link-inline">Overview</a></li>
+              <li><a href="/blueprints/" class="ui-link-inline">Blueprints</a></li>
+              <li><a href="/interfaces/" class="ui-link-inline">Interfaces</a></li>
+              <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
+              <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
+              <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Repositories</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Blueprints</a></li>
+              <li><a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Agent Framework</a></li>
+              <li><a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Site source</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Resources</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/interfaces/components.html" class="ui-link-inline">Component catalog</a></li>
+              <li><a href="/brand/BRAND.md" class="ui-link-inline">Brand guidelines</a></li>
+              <li><a href="/llms.txt" class="ui-link-inline font-mono text-xs" translate="no">llms.txt</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-6 text-xs text-faint">
+        <p><span translate="no">Riftspec Lifecycle v0.7.0</span> — MIT License, Node.js&nbsp;20+</p>
+        <button type="button" data-motion-toggle class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 rounded-md px-3 text-xs font-medium text-muted" aria-pressed="false">
+          <span data-motion-label>Pause motion</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js?v=20261218a" defer></script>
+</body>
+</html>

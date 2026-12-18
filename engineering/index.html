@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KW5PH42P');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Riftspec Engineering — Systems Invariants &amp; Auditing</title>
+  <meta name="description" content="Riftspec Engineering inside Agent Framework: E1–E7 systems invariants, 7 core domains, 5 archetypes, repro-first debugging, and audit.mjs checks." />
+  <meta property="og:title" content="Riftspec Engineering — Language-Agnostic AI Systems Engineering" />
+  <meta property="og:description" content="Enforce E1–E7 systems invariants, repro-first debugging, 7 core domains, 5 lazy-loaded archetypes, and zero-dependency audit.mjs verification across 7 AI coding harnesses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://riftspec.com/engineering/" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card-v4.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Riftspec Engineering — Language-Agnostic AI Systems Engineering" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Riftspec Engineering — Language-Agnostic AI Systems Engineering" />
+  <meta name="twitter:description" content="E1–E7 engineering invariants, 5-tier conflict precedence, 7 universal core domains, 5 system archetypes, and deterministic audit.mjs checks — native to Riftspec Agent Framework." />
+  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v4.png" />
+  <link rel="canonical" href="https://riftspec.com/engineering/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0e14" />
+  <script>
+    (() => {
+      const DARK = 'obsidian-dark', LIGHT = 'obsidian-light';
+      let mode = 'system';
+      try {
+        document.documentElement.setAttribute('data-hydrating', 'true');
+        const stored = localStorage.getItem('riftspec-v3-theme');
+        if (stored === 'light' || stored === LIGHT || stored === 'riftspec-light') mode = 'light';
+        else if (stored === 'dark' || stored === DARK || stored === 'riftspec-dark') mode = 'dark';
+        if (localStorage.getItem('riftspec-v3-motion') === 'paused') {
+          document.documentElement.setAttribute('data-motion', 'paused');
+        }
+      } catch (_e) {}
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const active = mode === 'light' || (mode === 'system' && prefersLight) ? LIGHT : DARK;
+      document.documentElement.setAttribute('data-theme', active);
+      document.documentElement.style.colorScheme = active === LIGHT ? 'light' : 'dark';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
+    })();
+  </script>
+  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Riftspec Engineering",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://riftspec.com/engineering/",
+    "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
+    "description": "Language-agnostic software engineering, debugging, and security discipline for AI coding agents: E1–E7 invariants, 5-tier conflict precedence, 7 universal core domains, 5 lazy-loaded system archetypes, and zero-dependency audit.mjs + self-check scripts. Included in Riftspec Agent Framework."
+  }
+  </script>
+</head>
+<body class="min-h-dvh bg-base-100 text-base-content antialiased selection:bg-primary/25 selection:text-base-content">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KW5PH42P"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared Riftspec Sticky Header -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
+      <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
+        <svg class="h-10 w-10 shrink-0" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
+          <path d="M59.5 16H61.5L46.6 54H44.6L59.5 16Z" fill="#00D2FF" />
+          <path d="M60.5 28H74.5L52.5 84H38.5L60.5 28Z" fill="currentColor" />
+          <path d="M53.4 46H55.4L40.5 84H38.5L53.4 46Z" fill="#00D2FF" />
+        </svg>
+        <span translate="no" class="rs-brand-wordmark">RIFTSPEC</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <a href="/" class="site-nav-link">Overview</a>
+        <a href="/blueprints/" class="site-nav-link">Blueprints</a>
+        <a href="/interfaces/" class="site-nav-link">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link" aria-current="page">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link">Framework</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-1.5">
+        <a href="/agent-framework/#install" class="btn btn-primary btn-xs hidden min-h-9 rounded-lg px-3.5 text-xs font-semibold sm:inline-flex">
+          Get started
+        </a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" rel="noopener noreferrer" target="_blank" aria-label="Riftspec repositories on GitHub (opens in new tab)" title="Riftspec on GitHub">
+          <svg class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+
+        <button type="button" data-theme-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" aria-label="Switch to light theme" aria-pressed="false">
+          <svg data-icon-sun class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg data-icon-moon hidden class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" hidden class="mobile-nav-panel lg:hidden">
+      <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
+        <a href="/" class="site-nav-link min-h-11">Overview</a>
+        <a href="/blueprints/" class="site-nav-link min-h-11">Blueprints</a>
+        <a href="/interfaces/" class="site-nav-link min-h-11">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link min-h-11" aria-current="page">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link min-h-11">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link min-h-11">Framework</a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link min-h-11" rel="noopener noreferrer" target="_blank">GitHub repositories</a>
+        <a href="/agent-framework/#install" class="btn btn-primary mt-2 min-h-11 rounded-lg px-4 text-sm font-semibold">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="ui-editorial-main">
+    <!-- Hero: Developer Persuasion + Live audit.mjs Catch Workbench -->
+    <section id="top" class="ui-hero py-14 md:py-20">
+      <div class="relative z-10 mx-auto max-w-6xl px-5">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="min-w-0 lg:col-span-7">
+            <div class="mb-4 inline-flex items-start gap-2 font-mono text-xs text-primary">
+              <span class="ui-beacon mt-1.5" aria-hidden="true"></span>
+              <span translate="no">03 · Included in Agent Framework · MIT</span>
+            </div>
+            <h1 class="ui-h1 text-base-content">Make agents build like a senior engineer.</h1>
+          </div>
+          <div class="flex min-w-0 flex-col gap-3.5 lg:col-span-5 lg:pb-1">
+            <p class="text-[0.98rem] leading-snug text-muted">
+              Defensive boundaries, repro-first debugging, safe concurrency, and deterministic dependency auditing across five system types.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="/agent-framework/#install" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 font-semibold">
+                Install via Agent Framework
+              </a>
+              <a href="#audit" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-5 font-medium text-base-content">
+                See what audit.mjs catches
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Proof Workbench: Realistic audit.mjs Catch -->
+        <div class="ui-workbench mt-10 overflow-hidden">
+          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
+            <div class="flex items-center gap-2 font-mono text-xs text-muted">
+              <span class="ui-beacon text-error" aria-hidden="true"></span>
+              <span class="text-base-content">node skills/riftspec-engineering/scripts/audit.mjs</span>
+            </div>
+            <span class="ui-status-tag" data-tone="error">exit 1</span>
+          </div>
+          <div class="min-w-0 overflow-x-auto p-4 font-mono text-xs leading-6 sm:px-5" tabindex="0" role="region" aria-label="Example audit.mjs output catching license, secret, unpinned dependency, and shell-eval findings">
+<pre><span class="tok-comment">audit billing-api 2026-12-17 UTC ecosystem=npm</span>
+licenses        <span class="tok-fail">findings</span> 1 _internal/scratch/audit/licenses.txt
+advisories      <span class="tok-pass">ok</span>       0 _internal/scratch/audit/advisories.txt
+install-scripts <span class="tok-pass">ok</span>       0 _internal/scratch/audit/install-scripts.txt
+unpinned        <span class="tok-warn">findings</span> 1 _internal/scratch/audit/unpinned.txt
+secrets         <span class="tok-fail">findings</span> 1 _internal/scratch/audit/secrets.txt
+code-patterns   <span class="tok-warn">findings</span> 1 _internal/scratch/audit/code-patterns.txt
+<span class="tok-key">top:</span>
+<span class="tok-fail">critical</span> licenses      pdf-render           GPL-3.0-only rejected
+<span class="tok-fail">high</span>     secrets       src/config.js:14     aws-access-key
+<span class="tok-warn">medium</span>   code-patterns scripts/deploy.sh:22 shell-eval
+<span class="tok-warn">low</span>      unpinned      stripe ^14.12.0      not pinned
+decisions 0</pre>
+          </div>
+          <div class="border-t border-base-300/60 bg-base-200/40 px-4 py-2.5 text-xs text-muted sm:px-5">
+            Runs locally in Node.js 20+ with zero external dependencies. Matched secret values never reach stdout or disk.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 1: FOUR TRAPS AGENTS HIT IN PRODUCTION -->
+    <section id="traps" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">Production discipline</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Four traps agents hit in production</h2>
+          </div>
+          <p class="ui-prose">
+            Coding models optimize for getting a demo working quickly. Under real traffic, the same four failure modes show up in every stack unless you set hard floors up front.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="ui-h4 text-base-content">Shotgun debugging</h3>
+              <span class="ui-status-tag" data-tone="accent">Debugging</span>
+            </div>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong class="text-base-content">Default habit:</strong> Guess at edits until the failing check turns green, leaving the root cause and sibling call paths broken.
+            </p>
+            <p class="border-t border-base-300/60 pt-4 text-sm leading-relaxed text-muted">
+              <strong class="text-primary">Engineering floor:</strong> Reproduce the bug deterministically first, trace root cause, sweep sibling call paths, lock a regression test, and stop after two failed attempts.
+            </p>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="ui-h4 text-base-content">Happy-path-only systems</h3>
+              <span class="ui-status-tag" data-tone="warning">Reliability</span>
+            </div>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong class="text-base-content">Default habit:</strong> Trust caller payloads, omit timeouts, let retries double-charge writes, and run destructive schema drops on live tables.
+            </p>
+            <p class="border-t border-base-300/60 pt-4 text-sm leading-relaxed text-muted">
+              <strong class="text-primary">Engineering floor:</strong> Parse at every trust boundary, enforce timeouts, jittered retries, idempotent writes, optimistic 409 conflict handling, and zero-downtime expand-and-contract migrations.
+            </p>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="ui-h4 text-base-content">Silent security &amp; data leaks</h3>
+              <span class="ui-status-tag" data-tone="error">Security</span>
+            </div>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong class="text-base-content">Default habit:</strong> Skip server-side tenant checks, interpolate shell strings, commit local credentials, or dump user PII into application logs.
+            </p>
+            <p class="border-t border-base-300/60 pt-4 text-sm leading-relaxed text-muted">
+              <strong class="text-primary">Engineering floor:</strong> Server-side tenant and IDOR checks, parameterized queries, shell-free subprocesses, secret isolation, and PII log redaction as non-negotiable floors.
+            </p>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col gap-3 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="ui-h4 text-base-content">Unchecked dependencies &amp; ops drift</h3>
+              <span class="ui-status-tag" data-tone="success">Operations</span>
+            </div>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong class="text-base-content">Default habit:</strong> Add unvetted packages with floating versions, mix liveness with readiness checks, and sever in-flight requests during deploys.
+            </p>
+            <p class="border-t border-base-300/60 pt-4 text-sm leading-relaxed text-muted">
+              <strong class="text-primary">Engineering floor:</strong> Structured JSON logs, separated liveness and readiness probes, graceful shutdown drain, and deterministic supply-chain checks via <code>audit.mjs</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 2A: FIVE SYSTEM PLAYBOOKS -->
+    <section id="archetypes" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs font-semibold text-accent">Composable playbooks</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Five system playbooks</h2>
+            <p class="ui-prose mt-3">
+              Agents load only the operational playbook matching what you are shipping—or combine two together when an AI service exposes a public HTTP API.
+            </p>
+          </div>
+          <div class="ui-segmented" role="tablist" aria-label="Riftspec Engineering system playbooks" data-tablist>
+            <button id="arch-apis" type="button" role="tab" aria-selected="true" aria-controls="arch-p-apis" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium is-active">APIs &amp; Services</button>
+            <button id="arch-workers" type="button" role="tab" aria-selected="false" aria-controls="arch-p-workers" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Workers &amp; Pipelines</button>
+            <button id="arch-libs" type="button" role="tab" aria-selected="false" aria-controls="arch-p-libs" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Libraries &amp; SDKs</button>
+            <button id="arch-cloud" type="button" role="tab" aria-selected="false" aria-controls="arch-p-cloud" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">Cloud &amp; Ops</button>
+            <button id="arch-ai" type="button" role="tab" aria-selected="false" aria-controls="arch-p-ai" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 font-medium">AI Backends</button>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <!-- Panel 1: APIs & Services -->
+          <div id="arch-p-apis" role="tabpanel" aria-labelledby="arch-apis" class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="font-mono text-xs font-semibold text-primary">HTTP/REST, RPC, GraphQL &amp; Webhooks</div>
+                <h3 class="ui-h3 mt-1.5 text-base-content">Contract-first APIs and network services</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Semantics &amp; error envelopes:</strong> Accurate HTTP status codes (never wrapping failures inside 200 OK), strict boundary schemas with max body size, RFC 9457 Problem Details envelopes with request IDs, and opaque cursor pagination with server-enforced limits.</li>
+                  <li><strong class="text-base-content">Idempotency &amp; abuse defense:</strong> Idempotency keys with payload-hash verification on non-idempotent writes, plus per-actor, per-IP, and per-key rate limits returning 429 with retry windows.</li>
+                  <li><strong class="text-base-content">Webhooks &amp; evolution:</strong> Constant-time HMAC signature checks over raw inbound bodies with replay protection, SSRF-blocked outbound webhooks, and additive versioning with clear deprecation and sunset dates.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-5 lg:col-span-5">
+                <div class="font-mono text-xs font-semibold text-success">What it guards against</div>
+                <ul class="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Failures buried inside HTTP 200 payloads</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Duplicate writes or double charges on client retries</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Unbounded list queries and offset pagination drift</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Forged or replayed inbound webhook requests</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Outbound webhook SSRF into private networks</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Workers & Pipelines -->
+          <div id="arch-p-workers" role="tabpanel" aria-labelledby="arch-workers" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="font-mono text-xs font-semibold text-primary">Queues, Schedulers &amp; ETL</div>
+                <h3 class="ui-h3 mt-1.5 text-base-content">Idempotent async workers and batch pipelines</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">At-least-once &amp; transactional outbox:</strong> Deduplication keys and conflict-safe writes on every consumer; persist outbox events in the same database transaction so broker blips never lose work.</li>
+                  <li><strong class="text-base-content">Leases, DLQs &amp; poison pills:</strong> Visibility timeouts above p99 (or heartbeat renewals), bounded jittered retries for transient faults, immediate Dead-Letter Queue routing for schema-invalid payloads, and dry-run replay tooling.</li>
+                  <li><strong class="text-base-content">Checkpoints &amp; backfills:</strong> Resumable chunked batches with durable cursor checkpoints, isolated throttled backfill pools, distributed cron fencing locks, and graceful worker drain on shutdown.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-5 lg:col-span-5">
+                <div class="font-mono text-xs font-semibold text-success">What it guards against</div>
+                <ul class="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Lost events when DB commits succeed and brokers fail</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Duplicate side effects under at-least-once delivery</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Poison-pill payloads clogging the retry queue</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Overlapping cron runs and unresumable backfills</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Aborted in-flight jobs during rolling restarts</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Libraries & SDKs -->
+          <div id="arch-p-libs" role="tabpanel" aria-labelledby="arch-libs" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="font-mono text-xs font-semibold text-primary">Packages, SDKs &amp; Shared Modules</div>
+                <h3 class="ui-h3 mt-1.5 text-base-content">Narrow-surface packages and client SDKs</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Intentional exports &amp; SemVer:</strong> Keep internals private via explicit export maps to respect Hyrum's Law; enforce strict patch, minor, and major version discipline with migration guides and typed error classes.</li>
+                  <li><strong class="text-base-content">Dependency &amp; side-effect restraint:</strong> Zero or minimal runtime dependencies audited via <code>audit.mjs</code>; importing a library never mutates globals, reads environment variables silently, spawns timers, or prints to stdout.</li>
+                  <li><strong class="text-base-content">Consumer-level verification:</strong> Declare supported runtime ranges, use portable path and subprocess APIs, and test the packed artifact the exact way downstream consumers import it.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-5 lg:col-span-5">
+                <div class="font-mono text-xs font-semibold text-success">What it guards against</div>
+                <ul class="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Internal helpers accidentally leaked as public API</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Breaking changes hidden inside minor or patch bumps</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Hidden import side effects (env reads, timers, stdout)</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Bloated or copyleft transitive runtime dependencies</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Packaging errors that only surface after publishing</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Cloud & Ops -->
+          <div id="arch-p-cloud" role="tabpanel" aria-labelledby="arch-cloud" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="font-mono text-xs font-semibold text-primary">IaC, IAM, Containers &amp; CI/CD</div>
+                <h3 class="ui-h3 mt-1.5 text-base-content">Reproducible infrastructure and reversible rollouts</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Source → Deploy &amp; least privilege:</strong> Keep all infrastructure in versioned IaC (Terraform, CDK, CloudFormation, Compose, Kubernetes), use narrowly scoped IAM roles without wildcards, isolate private subnets, and inject secrets at runtime from a vault.</li>
+                  <li><strong class="text-base-content">Pinned, immutable builds:</strong> Pin base image digests and CI action commits; run non-root containers with read-only root filesystems and CPU/memory limits; promote one immutable artifact from dev to staging to production.</li>
+                  <li><strong class="text-base-content">Plan diffs &amp; recovery drills:</strong> Gate merges on unexplained destructive infrastructure replacements, roll out via canary or blue/green, and test backup and rollback paths before cutover.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-5 lg:col-span-5">
+                <div class="font-mono text-xs font-semibold text-success">What it guards against</div>
+                <ul class="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Manual console drift outside version-controlled IaC</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Wildcard IAM permissions and baked-in image secrets</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Floating container tags and unpinned CI action refs</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Root containers running with writable filesystems</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Silent destructive replacements without rollback drills</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 5: AI Backends -->
+          <div id="arch-p-ai" role="tabpanel" aria-labelledby="arch-ai" hidden class="ui-surface p-6">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="min-w-0 lg:col-span-7">
+                <div class="font-mono text-xs font-semibold text-primary">LLM APIs, RAG &amp; Tool-Calling Agents</div>
+                <h3 class="ui-h3 mt-1.5 text-base-content">Bounded, injection-hardened AI services</h3>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li><strong class="text-base-content">Trust boundaries &amp; code-enforced authZ:</strong> Isolate untrusted user and retrieved content strictly as data; enforce tenant scoping, SSRF checks, argument schemas, and approval gates in deterministic application code—never in a prompt alone.</li>
+                  <li><strong class="text-base-content">Schema validation &amp; hard budgets:</strong> Validate every structured model response against a strict schema (never pass raw output to SQL, shell, or eval); enforce max tokens, max agent turns, per-request deadlines, and spend caps.</li>
+                  <li><strong class="text-base-content">Pinned models &amp; golden evals:</strong> Version prompt templates, tool schemas, and exact model snapshot IDs in git; gate model or prompt swaps against a frozen eval corpus and log token, latency, and cost telemetry per request.</li>
+                </ul>
+              </div>
+              <div class="ui-code-well min-w-0 p-5 lg:col-span-5">
+                <div class="font-mono text-xs font-semibold text-success">What it guards against</div>
+                <ul class="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Prompt injection hijacking privileged tool calls</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Tenant checks left inside prompts instead of code</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Unvalidated model output passed to SQL, shell, or eval</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Runaway agent loops, token bills, and hung calls</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-success" aria-hidden="true">✓</span><span>Silent regressions from unpinned model updates</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 2B: DETERMINISTIC AUDITING -->
+    <section id="audit" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-success">Deterministic auditing</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Low-token mechanical auditing, judged by cold eyes</h2>
+          </div>
+          <p class="ui-prose">
+            Instead of burning tokens eyeballing lockfiles, <code>audit.mjs</code> prints a compact summary under 30 lines so the security reviewer focuses strictly on flagged risks before adoption or release.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <!-- Left: 6 Checks in audit.mjs -->
+          <div class="ui-surface min-w-0 p-5 lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="ui-h4 text-base-content">Six built-in checks</h3>
+              <span class="ui-status-tag" data-tone="primary">Node.js 20+ · 0 deps</span>
+            </div>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="ui-status-tag mt-0.5 shrink-0" data-tone="primary">Licenses</span>
+                <div class="text-muted">Checks shipped runtime and peer dependencies against the SPDX allow-list in <code>AGENTS.md</code>. Copyleft licenses fail, dev-only packages report as info, and unknown licenses pause for owner sign-off.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="ui-status-tag mt-0.5 shrink-0" data-tone="warning">Advisories</span>
+                <div class="text-muted">Runs the ecosystem advisory check and ranks known vulnerabilities strictly from critical down to low.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="ui-status-tag mt-0.5 shrink-0" data-tone="warning">Install hooks</span>
+                <div class="text-muted">Flags third-party packages declaring pre- or post-install lifecycle scripts that execute arbitrary code during installation.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="ui-status-tag mt-0.5 shrink-0" data-tone="accent">Unpinned</span>
+                <div class="text-muted">Catches floating version ranges, unpinned git or URL specs, and missing lockfiles.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="ui-status-tag mt-0.5 shrink-0" data-tone="error">Secrets</span>
+                <div class="text-muted">Flags committed keys, tokens, and tracked secret files (.env, PEM keys, SSH keys) by file and line number only—matched secret values never reach stdout or disk.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="ui-status-tag mt-0.5 shrink-0" data-tone="accent">Code patterns</span>
+                <div class="text-muted">Scans 14 source extensions across JavaScript, TypeScript, HTML, Python, Go, Rust, Shell, Ruby, Java, and Kotlin for dynamic eval, shell interpolation, unsafe HTML injection, and disabled TLS verification.</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Ecosystem Support & Exit Codes -->
+          <div class="ui-surface flex min-w-0 flex-col justify-between p-5 lg:col-span-5">
+            <div>
+              <h3 class="ui-h4 text-base-content">Ecosystem detection &amp; exit codes</h3>
+              <p class="mt-1.5 text-xs text-muted">
+                Secret and unsafe-pattern scans run on every repository. Dependency checks run natively on npm and print native tool hints across six other ecosystems:
+              </p>
+
+              <div class="ui-table-wrap mt-4">
+                <table class="ui-table text-xs">
+                  <thead>
+                    <tr>
+                      <th scope="col">Ecosystem</th>
+                      <th scope="col">Manifest</th>
+                      <th scope="col">Native tools</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong class="text-base-content">npm</strong></td>
+                      <td class="font-mono">package.json</td>
+                      <td>npm audit + lockfile SPDX</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-base-content">Python</strong></td>
+                      <td class="font-mono">pyproject.toml / requirements.txt</td>
+                      <td>pip-audit + pip-licenses</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-base-content">Rust</strong></td>
+                      <td class="font-mono">Cargo.toml</td>
+                      <td>cargo audit + cargo-deny</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-base-content">Go</strong></td>
+                      <td class="font-mono">go.mod</td>
+                      <td>govulncheck + go-licenses</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-base-content">Java</strong></td>
+                      <td class="font-mono">pom.xml / build.gradle</td>
+                      <td>OWASP dependency-check</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-base-content">Ruby</strong></td>
+                      <td class="font-mono">Gemfile</td>
+                      <td>bundler-audit</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-base-content">PHP</strong></td>
+                      <td class="font-mono">composer.json</td>
+                      <td>composer audit</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-5 border-t border-base-300/60 pt-4">
+              <div class="text-xs font-semibold text-base-content">Exit codes</div>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <span class="ui-status-tag" data-tone="success">0 · Clean</span>
+                <span class="ui-status-tag" data-tone="error">1 · Findings / open decision</span>
+                <span class="ui-status-tag" data-tone="warning">2 · Skipped check (hint)</span>
+                <span class="ui-status-tag" data-tone="accent">3 · Script error</span>
+              </div>
+              <p class="mt-2.5 text-xs text-muted">
+                The security reviewer never signs off while any license or bundler decision remains unresolved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT HANDOFF -->
+    <section id="next" class="ui-action-band py-14 md:py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-wrap items-center justify-between gap-6">
+          <div class="min-w-0 max-w-2xl">
+            <div class="font-mono text-xs font-semibold text-primary">Next · 04 of 04 · Included in Agent Framework</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Solid code still needs scope locks and cold review.</h2>
+            <p class="ui-prose mt-2.5">
+              Engineering ships natively inside <a href="/agent-framework/" class="ui-link-inline font-medium">Riftspec Agent Framework</a>—no separate install. Continue the story to see how <strong>Riftspec Lifecycle</strong> matches ceremony to risk and puts a blind review wall before every real merge.
+            </p>
+          </div>
+          <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+            <a href="/lifecycle/" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 font-semibold">Next: Lifecycle &rarr;</a>
+            <a href="/agent-framework/#install" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-5 font-medium text-base-content">Install Agent Framework</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <a href="/" class="rs-brand-lockup inline-flex" aria-label="Riftspec home">
+            <svg class="h-7 w-7 shrink-0" width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
+              <path d="M59.5 16H61.5L46.6 54H44.6L59.5 16Z" fill="#00D2FF" />
+              <path d="M60.5 28H74.5L52.5 84H38.5L60.5 28Z" fill="currentColor" />
+              <path d="M53.4 46H55.4L40.5 84H38.5L53.4 46Z" fill="#00D2FF" />
+            </svg>
+            <span translate="no" class="rs-brand-wordmark text-sm">RIFTSPEC</span>
+          </a>
+          <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+            Language-agnostic systems engineering invariants (E1–E7), 7 core domains, 5 system archetypes, and deterministic supply-chain auditing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/" class="ui-link-inline">Overview</a></li>
+              <li><a href="/blueprints/" class="ui-link-inline">Blueprints</a></li>
+              <li><a href="/interfaces/" class="ui-link-inline">Interfaces</a></li>
+              <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
+              <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
+              <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Repositories</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Blueprints</a></li>
+              <li><a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Agent Framework</a></li>
+              <li><a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Site source</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Resources</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/interfaces/components.html" class="ui-link-inline">Component catalog</a></li>
+              <li><a href="/brand/BRAND.md" class="ui-link-inline">Brand guidelines</a></li>
+              <li><a href="/llms.txt" class="ui-link-inline font-mono text-xs" translate="no">llms.txt</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-base-300/60 pt-6 text-xs text-faint">
+        <p><span translate="no">Riftspec Engineering v0.1.0</span> — MIT License, Node.js&nbsp;20+</p>
+        <button type="button" data-motion-toggle class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 rounded-md px-3 text-xs font-medium text-muted" aria-pressed="false">
+          <span data-motion-label>Pause motion</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js?v=20261218a" defer></script>
+</body>
+</html>

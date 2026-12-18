@@ -2,26 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://riftspec.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://riftspec.com/blueprints/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://riftspec.com/agent-framework/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://riftspec.com/webkit/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://riftspec.com/interfaces/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://riftspec.com/webkit/components.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://riftspec.com/interfaces/components.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://riftspec.com/engineering/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://riftspec.com/lifecycle/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://riftspec.com/llms.txt</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

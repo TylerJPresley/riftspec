@@ -16,14 +16,14 @@
   <meta property="og:description" content="Plain-Markdown specs and zero-dependency check scripts that keep AI coding agents on plan across local and cloud tools. MIT Public Beta." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://riftspec.com/" />
-  <meta property="og:image" content="https://riftspec.com/assets/og-card-v2.png" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card-v4.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Riftspec — Lead agentic development with a living spec" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Riftspec — Agentic Software Development" />
   <meta name="twitter:description" content="Plain-Markdown specs and zero-dependency check scripts that keep AI coding agents on plan across local and cloud tools. MIT Public Beta." />
-  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v2.png" />
+  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v4.png" />
   <link rel="canonical" href="https://riftspec.com/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261217b" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,12 +58,11 @@
     "name": "Riftspec",
     "url": "https://riftspec.com/",
     "logo": "https://riftspec.com/assets/favicon.svg",
-    "image": "https://riftspec.com/assets/og-card-v2.png",
-    "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development, including Riftspec Blueprints, Riftspec Agent Framework, and optional Riftspec Webkit.",
+    "image": "https://riftspec.com/assets/og-card-v4.png",
+    "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development across Blueprints, Interfaces, Engineering, and Lifecycle—united in Riftspec Agent Framework.",
     "sameAs": [
       "https://github.com/TylerJPresley/riftspec-blueprints",
       "https://github.com/TylerJPresley/riftspec-agent-framework",
-      "https://github.com/TylerJPresley/riftspec-webkit",
       "https://github.com/TylerJPresley/riftspec"
     ]
   }
@@ -78,7 +77,7 @@
   <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
       <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
         <svg class="h-10 w-10 shrink-0" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
@@ -89,20 +88,25 @@
         <span translate="no" class="rs-brand-wordmark">RIFTSPEC</span>
       </a>
 
-      <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+      <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex xl:gap-1">
         <a href="/" class="site-nav-link" aria-current="page">Overview</a>
         <a href="/blueprints/" class="site-nav-link">Blueprints</a>
-        <a href="/webkit/" class="site-nav-link">Webkit</a>
-        <a href="/agent-framework/" class="site-nav-link">Agent Framework</a>
-        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link gap-1.5" rel="noopener noreferrer" target="_blank">
-          <span>GitHub</span>
-          <svg class="h-3.5 w-3.5 opacity-70" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 7h10v10" /><path d="M7 17 17 7" />
-          </svg>
-        </a>
+        <a href="/interfaces/" class="site-nav-link">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link">Framework</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-1.5">
+        <a href="/agent-framework/#install" class="btn btn-primary btn-xs hidden min-h-9 rounded-lg px-3.5 text-xs font-semibold sm:inline-flex">
+          Get started
+        </a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" rel="noopener noreferrer" target="_blank" aria-label="Riftspec repositories on GitHub (opens in new tab)" title="Riftspec on GitHub">
+          <svg class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+
         <button type="button" data-theme-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" aria-label="Switch to light theme" aria-pressed="false">
           <svg data-icon-sun class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
@@ -112,7 +116,7 @@
           </svg>
         </button>
 
-        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content md:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
           </svg>
@@ -120,20 +124,23 @@
       </div>
     </div>
 
-    <div id="mobile-nav" hidden class="mobile-nav-panel md:hidden">
+    <div id="mobile-nav" hidden class="mobile-nav-panel lg:hidden">
       <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
         <a href="/" class="site-nav-link min-h-11" aria-current="page">Overview</a>
         <a href="/blueprints/" class="site-nav-link min-h-11">Blueprints</a>
-        <a href="/webkit/" class="site-nav-link min-h-11">Webkit</a>
-        <a href="/agent-framework/" class="site-nav-link min-h-11">Agent Framework</a>
+        <a href="/interfaces/" class="site-nav-link min-h-11">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link min-h-11">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link min-h-11">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link min-h-11">Framework</a>
         <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link min-h-11" rel="noopener noreferrer" target="_blank">GitHub repositories</a>
+        <a href="/agent-framework/#install" class="btn btn-primary mt-2 min-h-11 rounded-lg px-4 text-sm font-semibold">Get started</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="ui-editorial-main">
-    <!-- Hero: Asymmetric Editorial Top Rail + Full-Width Cinema Workbench -->
-    <section class="ui-hero pt-10 pb-14 md:pt-14 md:pb-18">
+    <!-- Section 1: Hero + Interactive Day 1 / Day 14 / Day 30 Project Drift Simulator -->
+    <section id="top" class="ui-hero pt-10 pb-14 md:pt-14 md:pb-18">
       <div class="relative z-10 mx-auto max-w-6xl px-5">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-7">
@@ -141,113 +148,121 @@
               Keep AI coding agents on spec after Day&nbsp;1.
             </h1>
           </div>
-          <div class="flex flex-col gap-4 lg:col-span-5 lg:pb-1">
-            <p class="text-[1.02rem] leading-relaxed text-muted">
-              Plain-Markdown living specs and zero-dependency local check scripts for cloud and local CLI agents.
+          <div class="flex flex-col gap-3 lg:col-span-5 lg:pb-1">
+            <p class="text-[0.98rem] leading-snug text-muted">
+              Elevate local models to cloud-grade discipline—and keep cloud agents on the exact same spec-led path.
             </p>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <a href="#getting-started" class="btn btn-primary min-h-11 rounded-lg px-5 text-sm font-semibold">
+            <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
+              <a href="/agent-framework/#install" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
                 Get started
               </a>
-              <a href="#projects" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">
-                Explore the tools
+              <a href="#projects" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content">
+                See what's inside
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Cinema Workbench: Interactive Drift vs. Riftspec Proof -->
-        <div class="ui-workbench mt-9 overflow-hidden">
+        <!-- Interactive Day 1 -> Day 14 -> Day 30 Project Drift Simulator -->
+        <div class="ui-workbench mt-9 overflow-hidden" data-drift-sim aria-label="Interactive Day 1 to Day 30 project drift comparison">
           <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
             <div class="flex min-w-0 items-center gap-3">
               <span class="ui-beacon text-primary" aria-hidden="true"></span>
-              <span class="truncate font-mono text-xs text-muted" translate="no">feature/export-csv</span>
+              <span class="truncate font-mono text-xs text-muted">How a project ages · Day 1 to Day 30</span>
             </div>
 
-            <div class="ui-segmented flex-wrap max-w-full" role="tablist" aria-label="Compare agent behavior" data-switch-group="hero-proof" data-switch-param="view" data-switch-target="hero-proof-body">
-              <button type="button" role="tab" id="tab-hero-drift" aria-controls="panel-hero-drift" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="drift" data-announce="Showing session without Riftspec: weakened assertion and out-of-scope edit go unnoticed.">
-                Without Riftspec
-              </button>
-              <button type="button" role="tab" id="tab-hero-riftspec" aria-controls="panel-hero-riftspec" aria-selected="true" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-switch-value="riftspec" data-announce="Showing session with Riftspec: local scripts and cold review block drift before merge.">
-                With Riftspec
+            <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+              <div class="ui-segmented max-w-full" role="group" aria-label="Workflow mode" data-arrow-group>
+                <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-sim-mode="chat" aria-pressed="true">
+                  Chat Default
+                </button>
+                <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-sim-mode="riftspec" aria-pressed="false">
+                  With Riftspec
+                </button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 font-mono text-xs text-muted" data-sim-auto aria-pressed="true" aria-label="Pause automatic workflow walkthrough">
+                Pause
               </button>
             </div>
           </div>
 
-          <div id="hero-proof-body" class="ui-swap-panel">
-            <!-- Panel 1: With Riftspec (default) -->
-            <div role="tabpanel" id="panel-hero-riftspec" aria-labelledby="tab-hero-riftspec" data-switch-panel="hero-proof" data-panel-value="riftspec" class="ui-split-panes grid lg:grid-cols-12">
-              <div class="flex min-w-0 flex-col p-4 sm:p-5 lg:col-span-6">
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-medium text-base-content" translate="no">tests/export.test.mjs</span>
-                  <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-success">
-                    <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                    <span>Scope locked</span>
-                  </span>
-                </div>
-                <pre class="ui-code-well flex-1 overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-comment">// Plan seam: src/export.mjs, tests/export.test.mjs</span>
-<span class="tok-key">test</span>(<span class="tok-str">"rejects unauthorized CSV export"</span>, <span class="tok-cmd">async</span> () =&gt; {
-  <span class="tok-cmd">const</span> res = <span class="tok-cmd">await</span> exportCsv({ role: <span class="tok-str">"viewer"</span> });
-<span class="ui-diff-add">  expect(res.status).toBe(403);</span>});
-
-<span class="tok-comment">// Cold reviewer reads spec, plan &amp; raw git diff only.</span>
-<span class="tok-comment">// Builder chat history is never passed to review.</span></code></pre>
+          <div class="p-4 sm:p-5">
+            <!-- Timeline Day Selector + Current State Headline -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300/60 pb-4">
+              <div class="flex min-w-0 max-w-full flex-wrap items-center gap-1.5" role="group" aria-label="Project timeline day" data-arrow-group>
+                <button type="button" class="ui-chip-btn is-active font-mono text-xs" data-sim-day="1" aria-pressed="true">Day 1 · Start</button>
+                <button type="button" class="ui-chip-btn font-mono text-xs" data-sim-day="14" aria-pressed="false">Day 14 · Pivot</button>
+                <button type="button" class="ui-chip-btn font-mono text-xs" data-sim-day="30" aria-pressed="false">Day 30 · Scale</button>
               </div>
 
-              <div class="flex min-w-0 flex-col p-4 sm:p-5 lg:col-span-6">
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-medium text-base-content">Deterministic gate output</span>
-                  <span class="shrink-0 whitespace-nowrap font-mono text-xs text-success tabular">exit 0</span>
-                </div>
-                <pre class="ui-code-well flex-1 overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-cmd">$ node</span> verify-plan.mjs <span class="tok-flag">--require-review --require-security</span> \
-    _internal/plans/export-csv.criteria
-<span class="tok-pass">PASS</span>  S1-gate
-<span class="tok-pass">PASS</span>  S1-policy-and-audit  <span class="tok-comment">(0 findings, 6/6)</span>
-<span class="tok-pass">PASS</span>  scope-sync           <span class="tok-comment">(2 files in plan scope)</span>
-<span class="tok-pass">PASS</span>  test-diff            <span class="tok-comment">(0 assertions weakened)</span>
-<span class="tok-pass">PASS</span>  review-verdict       <span class="tok-comment">(export-csv.review.md)</span></code></pre>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <strong class="text-sm font-semibold text-base-content" data-sim-headline>Chat Default · Day 1</strong>
+                <span class="ui-status-tag" data-tone="warning" data-sim-badge>LOOKS FAST</span>
               </div>
             </div>
 
-            <!-- Panel 2: Without Riftspec -->
-            <div role="tabpanel" id="panel-hero-drift" aria-labelledby="tab-hero-drift" data-switch-panel="hero-proof" data-panel-value="drift" hidden class="ui-split-panes grid lg:grid-cols-12">
-              <div class="flex min-w-0 flex-col p-4 sm:p-5 lg:col-span-6">
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-medium text-base-content" translate="no">git diff (unconstrained thread)</span>
-                  <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-error">
-                    <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" />
-                    </svg>
-                    <span>Silent drift</span>
-                  </span>
+            <!-- Health Meters (2x2 grid on md+) -->
+            <div class="ui-swap-panel mt-5 grid gap-x-6 gap-y-4 md:grid-cols-2" data-sim-body>
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                  <span class="font-medium text-base-content">Spec truth in repo</span>
+                  <span class="font-mono text-muted" data-sim-val="spec">Fresh · held in chat</span>
                 </div>
-                <pre class="ui-code-well flex-1 overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-comment">// tests/export.test.mjs — assertion weakened</span>
-<span class="ui-diff-del">- expect(res.status).toBe(403);</span><span class="ui-diff-warn">+ expect(res.status).toBeTruthy();</span>
-<span class="tok-comment">// src/billing.ts — touched outside requested task</span>
-<span class="ui-diff-warn">+ export function assignAdminInviteRole(user) { ... }</span></code></pre>
+                <div class="ui-drift-track" aria-hidden="true">
+                  <div class="ui-drift-fill" data-sim-bar="spec" data-tone="primary" style="width: 84%"></div>
+                </div>
               </div>
 
-              <div class="flex min-w-0 flex-col p-4 sm:p-5 lg:col-span-6">
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-medium text-base-content">Same-thread self-review</span>
-                  <span class="shrink-0 whitespace-nowrap font-mono text-xs text-warning tabular">3/3 green</span>
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                  <span class="font-medium text-base-content">UI &amp; code craft</span>
+                  <span class="font-mono text-muted" data-sim-val="craft">Clean · greenfield UI &amp; code</span>
                 </div>
-                <pre class="ui-code-well flex-1 overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-cmd">$ npm test</span>
-<span class="tok-pass">PASS</span>  3/3 tests pass
+                <div class="ui-drift-track" aria-hidden="true">
+                  <div class="ui-drift-fill" data-sim-bar="craft" data-tone="primary" style="width: 80%"></div>
+                </div>
+              </div>
 
-<span class="tok-comment"># Agent grading its own homework in the same thread:</span>
-<span class="tok-str">“All tests pass and I added helper role logic in</span>
-<span class="tok-str"> src/billing.ts. Ready to merge.”</span>
-<span class="tok-fail">MISSED</span>  403 check neutered; unasked RBAC shipped</code></pre>
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                  <span class="font-medium text-base-content">Usable context window</span>
+                  <span class="font-mono text-muted" data-sim-val="context">Open · short thread</span>
+                </div>
+                <div class="ui-drift-track" aria-hidden="true">
+                  <div class="ui-drift-fill" data-sim-bar="context" data-tone="success" style="width: 86%"></div>
+                </div>
+              </div>
+
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                  <span class="font-medium text-base-content">Diff &amp; test trust</span>
+                  <span class="font-mono text-muted" data-sim-val="trust">Fair · simple prototype</span>
+                </div>
+                <div class="ui-drift-track" aria-hidden="true">
+                  <div class="ui-drift-fill" data-sim-bar="trust" data-tone="primary" style="width: 76%"></div>
+                </div>
               </div>
             </div>
+
+            <!-- Live Agent / Verifier Quote -->
+            <div class="ui-code-well mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-3 font-mono text-xs leading-6">
+              <span class="font-semibold text-primary" data-sim-speaker>agent&gt;</span>
+              <span class="min-w-0 text-base-content/90" data-sim-log>"Scaffolded the prototype in two prompts. Everything runs locally!"</span>
+            </div>
+          </div>
+
+          <div class="ui-drift-rail" aria-hidden="true">
+            <div class="ui-drift-rail-fill" data-sim-rail></div>
+          </div>
+
+          <div class="border-t border-base-300/60 bg-base-200/40 px-4 py-2.5 text-xs text-faint sm:px-5">
+            Step through <strong class="text-base-content">Day 1 → Day 14 → Day 30</strong> or switch to <strong class="text-base-content">With Riftspec</strong> to see why Day&nbsp;1 feels fast while Week&nbsp;4 breaks down.
           </div>
         </div>
 
         <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-faint" aria-label="Non-invasive design highlights">
-          <li>Not invasive — plain Markdown skills &amp; docs</li>
+          <li>Local &amp; cloud CLI agents</li>
+          <li>Plain Markdown skills &amp; docs</li>
           <li>No background daemon or API proxy</li>
           <li>Zero <code translate="no">npm install</code></li>
           <li>MIT Public Beta</li>
@@ -255,13 +270,16 @@
       </div>
     </section>
 
-    <!-- Section 2: Recognition — Four Failure Modes (Tactile Artifact Bento Grid) -->
+    <!-- Section 2: Recognition — Four Failure Modes -->
     <section id="industry" class="py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Four failure modes breaking agentic coding today</h2>
-          <p class="ui-prose mt-3">
-            Freehand prompting feels fast on Day&nbsp;1 because the cleanup bill shows up later. Give a project a few weeks, and the same four problems keep turning “done” work into hours of digging through code to figure out what broke.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">The problem</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Four failure modes breaking agentic coding today</h2>
+          </div>
+          <p class="ui-prose">
+            Freehand prompting feels fast on Day&nbsp;1 because the cleanup bill shows up later. Give a project a few weeks, and the same four problems turn “done” work into hours of debugging.
           </p>
         </div>
 
@@ -328,7 +346,7 @@
               <span class="font-mono text-xs font-bold text-primary tabular">03</span>
               <h3 class="text-[1.08rem] font-semibold text-base-content">Prompt bloat and vendor lock-in</h3>
               <p class="text-[0.94rem] leading-relaxed text-muted">
-                Teams often add thousands of rules to huge prompt files until models stop listening, or lock their workflow to a single cloud IDE while open local tools stay undisciplined.
+                Giant prompt files dilute attention and starve smaller local context windows, while proprietary IDEs lock discipline to one cloud tool and leave local models guessing.
               </p>
             </div>
           </article>
@@ -364,267 +382,16 @@
       </div>
     </section>
 
-    <!-- Section 3: Two Plain-Markdown Tools + Interactive 2-Click Lane Picker + Fit/Skip -->
-    <section id="projects" class="py-20 md:py-24">
+    <!-- Section 3: Live Blueprints Terminal Replay & Flow -->
+    <section id="demo" class="py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Two core tools, plus an optional web design companion</h2>
-          <p class="ui-prose mt-3">
-            Use <strong>Riftspec Blueprints</strong> on its own for living specs and stakeholder prose, install <strong>Riftspec Agent Framework</strong> for plans, lanes, and cold review, and add <strong>Riftspec Webkit</strong> when building web interfaces.
-          </p>
-          <p class="mt-2.5 text-sm leading-relaxed text-faint">
-            Start with standalone Blueprints or Webkit in 60 seconds — add Agent Framework later with nothing to rewrite or unwind.
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
-          <!-- Blueprints Surface -->
-          <article class="ui-surface flex min-w-0 flex-col justify-between p-6 sm:p-8">
-            <div class="min-w-0">
-              <div class="flex items-center justify-between gap-3">
-                <span class="ui-icon-chip ui-icon-chip--amber" aria-hidden="true">
-                  <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-                    <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-                    <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
-                  </svg>
-                </span>
-                <span class="font-mono text-xs text-warning tabular" translate="no">v0.6.0</span>
-              </div>
-
-              <h3 class="mt-5 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Blueprints</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                A lightweight requirements dependency graph in plain Markdown with a brownfield <code class="whitespace-nowrap">EXTRACT</code> on-ramp and three zoom layers. Use standalone or embedded inside the Agent Framework.
-              </p>
-
-              <ul class="mt-5 space-y-2.5 text-sm text-muted">
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Start from an existing repo, RFP, schema, or notes with <code class="whitespace-nowrap">EXTRACT</code> to draft a cited, lint-verified brief</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Edit any requirement and run <code class="whitespace-nowrap">--impact</code> to find every downstream path and rule</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Mark unknowns as <code class="whitespace-nowrap">Not supplied:</code> so agents ask instead of inventing</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Export a bundled technical spec or publish clean prose for Word &amp; Google Docs</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-base-300/60 pt-5 text-sm">
-              <a href="/blueprints/" class="btn btn-ghost ui-btn-outline min-h-11 h-auto max-w-full whitespace-normal py-2.5 rounded-lg px-4 text-center text-sm font-semibold text-base-content">
-                Overview &amp; 15-second demo
-              </a>
-              <a href="/blueprints/#install" class="ui-link-inline font-medium">Quickstart</a>
-              <a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">GitHub repo</a>
-            </div>
-          </article>
-
-          <!-- Agent Framework Surface -->
-          <article class="ui-surface flex min-w-0 flex-col justify-between p-6 sm:p-8">
-            <div class="min-w-0">
-              <div class="flex items-center justify-between gap-3">
-                <span class="ui-icon-chip" aria-hidden="true">
-                  <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" />
-                  </svg>
-                </span>
-                <span class="font-mono text-xs text-primary tabular" translate="no">v0.7.0</span>
-              </div>
-
-              <h3 class="mt-5 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Agent Framework</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                Turns blueprint changes into planned, test-driven, and independently verified code across local models and cloud tools. Blueprints <span translate="no">v0.6.0</span> and Webkit <span translate="no">v0.1.0</span> come embedded — no separate install needed.
-              </p>
-
-              <ul class="mt-5 space-y-2.5 text-sm text-muted">
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Keeps always-on rules compact (~3.4k tokens, capped under 5k) and loads sharded stage guides on trigger</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Separates planning, coding, and fresh-context review so models never grade their own work</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Matches ceremony to risk across <code>spike/*</code>, Small Work, Quick Change, and Planned Work</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Deploys into Kiro, Pi, Claude Code, Qwen, OpenCode, Gemini, and Codex</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-base-300/60 pt-5 text-sm">
-              <a href="/agent-framework/" class="btn btn-primary min-h-11 h-auto max-w-full whitespace-normal py-2.5 rounded-lg px-4 text-center text-sm font-semibold">
-                Overview &amp; Day-30 walkthrough
-              </a>
-              <a href="/agent-framework/#install" class="ui-link-inline font-medium">Quickstart</a>
-              <a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">GitHub repo</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Optional Companion: Riftspec Webkit -->
-        <article class="ui-surface mt-6 flex min-w-0 flex-col justify-between gap-6 p-6 sm:p-7 lg:flex-row lg:items-center">
-          <div class="min-w-0 lg:max-w-2xl">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="ui-icon-chip ui-icon-chip--accent" aria-hidden="true">
-                <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m12 3-9 4.5 9 4.5 9-4.5Z" /><path d="m3 12 9 4.5 9-4.5" /><path d="m3 16.5 9 4.5 9-4.5" />
-                </svg>
-              </span>
-              <span class="ui-status-tag" data-tone="accent">Embedded in AF · Standalone skill</span>
-              <span class="font-mono text-xs text-accent tabular" translate="no">v0.1.0</span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Webkit</h3>
-            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-              Single self-contained web design skill powering this site—separating human UX, Tailwind v4 + DaisyUI v5 foundation, swappable Obsidian dark/light branding, optional SHA-256 pinned upstream references, and a 106-pair WCAG 2.1 AA + 1.4.11 check gate. Ships embedded inside Agent Framework or installs standalone just like Blueprints.
-            </p>
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-warning">Live proof</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">See plain Markdown beat chat drift on a real repo</h2>
           </div>
-          <div class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-            <a href="/webkit/" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-semibold text-base-content">
-              Overview &amp; layers
-            </a>
-            <a href="/webkit/components.html" class="ui-link-inline font-medium">Component catalog</a>
-            <a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">GitHub repo</a>
-          </div>
-        </article>
-
-        <!-- Interactive 2-Click Lane Picker -->
-        <div id="lane-picker" class="ui-surface mt-10 overflow-hidden">
-          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
-            <div>
-              <h3 class="text-lg font-bold tracking-tight text-base-content">Which lane fits what you are working on?</h3>
-              <p class="mt-0.5 text-xs text-muted">Pick your task type and harness capability for the narrowest workflow and exact check scripts.</p>
-            </div>
-            <span id="lp-badge" class="ui-status-tag" data-tone="primary">Quick Change</span>
-          </div>
-
-          <div class="grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
-            <div class="min-w-0 space-y-5 lg:col-span-6">
-              <div>
-                <p class="mb-2.5 text-xs font-semibold text-base-content">1. What are you doing?</p>
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Task type" data-arrow-group>
-                  <button type="button" class="ui-chip-btn" data-lp-task="script" aria-pressed="false">Quick 1-off script</button>
-                  <button type="button" class="ui-chip-btn" data-lp-task="spike" aria-pressed="false">Throwaway prototype</button>
-                  <button type="button" class="ui-chip-btn" data-lp-task="small" aria-pressed="false">1–2 file fix</button>
-                  <button type="button" class="ui-chip-btn is-active" data-lp-task="quick" aria-pressed="true">3–6 file fix</button>
-                  <button type="button" class="ui-chip-btn" data-lp-task="planned" aria-pressed="false">Multi-session feature</button>
-                  <button type="button" class="ui-chip-btn" data-lp-task="doc" aria-pressed="false">Brownfield spec / RFP / Policy</button>
-                </div>
-              </div>
-
-              <div>
-                <p class="mb-2.5 text-xs font-semibold text-base-content">2. Which harness?</p>
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Harness capability" data-arrow-group>
-                  <button type="button" class="ui-chip-btn is-active" data-lp-harness="native" aria-pressed="true">Kiro / Claude Code / Pi / OpenCode / Qwen</button>
-                  <button type="button" class="ui-chip-btn" data-lp-harness="single" aria-pressed="false">Gemini / Codex</button>
-                </div>
-              </div>
-            </div>
-
-            <div id="lp-output" class="ui-swap-panel ui-code-well flex min-w-0 flex-col justify-between gap-5 p-5 lg:col-span-6">
-              <div>
-                <h4 id="lp-title" class="text-base font-semibold text-base-content">Use Quick Change (3–6 bounded files, lightweight review)</h4>
-                <p id="lp-summary" class="mt-2 text-sm leading-relaxed text-muted">
-                  For routine 3–6 file bugfixes or refactors (or &lt;= 2 modified test assertions) with zero architecture, blueprint, permission, or public API shifts: agree a 5-line inline scope, build test-first, and run a lightweight cold diff check.
-                </p>
-
-                <dl class="mt-4 space-y-3 border-t border-base-300/50 pt-4 text-xs">
-                  <div>
-                    <dt class="font-semibold text-base-content">Checks that run</dt>
-                    <dd id="lp-checks" class="mt-1 leading-relaxed text-muted"><code>node gate.mjs</code>, <code>test-diff.mjs</code> (auto merge-base + <code>WEAKENED</code> scan)</dd>
-                  </div>
-                  <div>
-                    <dt class="font-semibold text-base-content">Review behavior</dt>
-                    <dd id="lp-review" class="mt-1 leading-relaxed text-muted">One lightweight fresh-context <code>riftspec-reviewer</code> diff check — no 6-section plan or mandatory worktree.</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-base-300/50 pt-4">
-                <a id="lp-cta" href="/agent-framework/#lanes" class="btn btn-primary btn-sm min-h-11 md:min-h-10 h-auto max-w-full whitespace-normal py-2 rounded-lg px-4 text-center text-xs font-semibold">
-                  See all 4 lanes
-                </a>
-                <span class="text-xs text-faint">Most people start with Quick Change or standalone Blueprints.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- When Riftspec Fits Well / When to Skip (Open Editorial Hairline Columns) -->
-        <div id="fit" class="mt-14 grid gap-10 md:grid-cols-2">
-          <div class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">When Riftspec fits well</h3>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-success" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                <span>You switch between local/open CLI tools (Pi, OpenCode, Qwen Code) and cloud tools (Kiro, Claude Code, Codex, Gemini) and want the same workflow and repo memory in both.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-success" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                <span>You want explicit human checkpoints, traceable specs, and script-backed proof that tests and scope held up across multi-session work.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">When to skip Riftspec</h3>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-faint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" /><path d="M8 12h8" />
-                </svg>
-                <span>You need a hosted agent runtime or production LLM orchestration server; Riftspec stays in your repository as plain Markdown files and local check scripts.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-faint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" /><path d="M8 12h8" />
-                </svg>
-                <span>You prefer hands-off autopilot coding or quick disposable scripts where explicit checkpoints and independent review only slow you down.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Mental Model — Theme-Token SVG Flow + Four Guiding Ideas + Verifiable Repo Proof -->
-    <section id="thesis" class="py-20 md:py-24">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Four ideas behind every Riftspec tool</h2>
-          <p class="ui-prose mt-3">
-            When smaller teams and solo builders direct multiple AI agents, mistakes pile up silently unless intent, execution, and verification stay separate.
+          <p class="ui-prose">
+            Keep intent, execution, and verification separate—watch <code translate="no">riftspec-blueprints</code> extract a repo, halt on <code>Not supplied:</code> blanks, and trace <code>--impact</code> before code moves.
           </p>
         </div>
 
@@ -674,8 +441,8 @@
         </div>
 
         <!-- Interactive Blueprint Terminal Replay (Real todo-app CLI outputs) -->
-        <div id="bp-terminal-replay" class="ui-surface mt-10 overflow-hidden">
-          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
+        <div id="bp-terminal-replay" class="ui-surface mt-8 overflow-hidden">
+          <div class="ui-workbench-head flex min-w-0 max-w-full flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
             <div class="flex min-w-0 items-center gap-2.5">
               <svg class="h-5 w-5 shrink-0 text-base-content" width="20" height="20" viewBox="0 0 100 100" fill="none" aria-hidden="true">
                 <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
@@ -687,11 +454,11 @@
               <span class="hidden font-mono text-xs text-faint sm:inline" translate="no">· ./todo-app</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Blueprint workflow stages" data-arrow-group>
-                <button type="button" role="tab" class="ui-chip-btn is-active font-mono text-xs" data-bp-step="0" aria-selected="true">01 EXTRACT</button>
-                <button type="button" role="tab" class="ui-chip-btn font-mono text-xs" data-bp-step="1" aria-selected="false">02 TRIAGE</button>
-                <button type="button" role="tab" class="ui-chip-btn font-mono text-xs" data-bp-step="2" aria-selected="false">03 --impact</button>
+            <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+              <div class="flex min-w-0 max-w-full flex-wrap items-center gap-1.5" role="tablist" aria-label="Blueprint workflow stages" data-arrow-group>
+                <button id="bp-tab-0" type="button" role="tab" class="ui-chip-btn is-active font-mono text-xs" data-bp-step="0" aria-selected="true" aria-controls="bp-replay-screen" tabindex="0">01 EXTRACT</button>
+                <button id="bp-tab-1" type="button" role="tab" class="ui-chip-btn font-mono text-xs" data-bp-step="1" aria-selected="false" aria-controls="bp-replay-screen" tabindex="-1">02 TRIAGE</button>
+                <button id="bp-tab-2" type="button" role="tab" class="ui-chip-btn font-mono text-xs" data-bp-step="2" aria-selected="false" aria-controls="bp-replay-screen" tabindex="-1">03 --impact</button>
               </div>
               <button type="button" id="bp-replay-toggle" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 font-mono text-xs text-muted" aria-pressed="false">
                 Pause
@@ -707,7 +474,7 @@
           </div>
 
           <div class="p-5 sm:p-6">
-            <div id="bp-replay-screen" class="ui-code-well h-[348px] overflow-auto p-4 sm:p-5 font-mono text-[0.79rem] leading-6 text-base-content/90" style="height: 348px; overflow: auto;">
+            <div id="bp-replay-screen" role="tabpanel" aria-labelledby="bp-tab-0" class="ui-code-well h-[348px] overflow-auto p-4 sm:p-5 font-mono text-[0.79rem] leading-6 text-base-content/90" style="height: 348px; overflow: auto;">
               <div class="whitespace-pre font-semibold"><span class="text-primary">$ </span>node riftspec-blueprints-extract-inventory.mjs ./todo-app</div>
               <div class="mt-2.5 space-y-1">
                 <div class="whitespace-pre"><span class="font-semibold text-warning">  S1  </span>./todo-app  <span class="text-muted">9 files · 35,629 bytes · sha256: b2fbb2d4...</span></div>
@@ -723,275 +490,175 @@
             </div>
           </div>
 
-          <div class="relative flex flex-wrap items-center justify-between gap-2 border-t border-base-300/60 px-5 py-2.5 text-xs text-faint sm:px-6">
-            <span>Real output from <span translate="no">riftspec-blueprints v0.6.0</span> · zero <code>npm install</code></span>
-            <span>Click any stage above to jump</span>
+          <div class="relative flex min-w-0 max-w-full flex-wrap items-center justify-between gap-2 border-t border-base-300/60 px-5 py-2.5 text-xs text-faint sm:px-6">
+            <span>Zero npm dependencies · 278 framework unit tests · 106/106 WCAG pairs · MIT</span>
+            <span>Real <span translate="no">riftspec-blueprints v0.6.0</span> output · click any stage</span>
             <div id="bp-replay-progress" class="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-primary transition-[width] duration-300" style="width: 33.333%"></div>
           </div>
         </div>
-
-        <!-- Four Guiding Ideas (Open Hairline Grid) -->
-        <div class="mt-10 grid gap-8 md:grid-cols-2">
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Lead with a living spec</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Update intent first whenever requirements shift so downstream paths, rules, and code seams trace mechanically instead of drifting out of sync.
-            </p>
-          </div>
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Structure beats longer prompts</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Give every fact one home, keep always-on rules near <span class="tabular">3,400</span> tokens (capped under <span class="tabular">5,000</span>), and mark unknowns with <code>Not supplied:</code> so models walk through one topic at a time instead of guessing or dumping 30-question walls.
-            </p>
-          </div>
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Verify mechanically, review cold</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Reviewers see only the spec, plan, and raw diff with zero builder narrative while local scripts audit scope and tests. If a harness lacks isolated subagents, Riftspec prints <code>UNVERIFIED</code> honestly.
-            </p>
-          </div>
-          <div class="ui-hairline-item">
-            <h3 class="text-[1.02rem] font-semibold text-base-content">Continue the same work in any harness</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Blueprints, plans, and <code>_internal/handoff.md</code> live as plain Markdown files in your repo — no daemon, no proxy, no <code>npm install</code>, and clean manifest-tracked uninstall anytime.
-            </p>
-          </div>
-        </div>
-
-        <!-- Verifiable Proof in the Repos (Open Editorial Hairline Strip) -->
-        <div id="proof" class="mt-14">
-          <div class="max-w-2xl">
-            <h3 class="text-base font-semibold text-base-content">Verifiable proof in the repos</h3>
-            <p class="mt-1 text-sm leading-relaxed text-muted">
-              Inspect the real artifacts, rubrics, and test suites directly on GitHub.
-            </p>
-          </div>
-
-          <div class="mt-6 grid gap-8 md:grid-cols-3">
-            <div class="ui-hairline-item">
-              <p class="font-mono text-xs text-warning tabular">3-layer example · --impact</p>
-              <h4 class="mt-2 text-[0.98rem] font-semibold text-base-content">Worked To-Do App blueprint</h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                Complete Vision, Structure, and Detail Markdown files with inward citations you can lint or trace locally with <code>--impact</code>.
-              </p>
-              <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" class="ui-link-inline mt-3 inline-flex items-center gap-1 text-sm font-medium" rel="noopener noreferrer" target="_blank">
-                <span>Inspect example blueprint</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="ui-hairline-item">
-              <p class="font-mono text-xs text-primary tabular">260 unit tests · 8 E2E suites</p>
-              <h4 class="mt-2 text-[0.98rem] font-semibold text-base-content">Security-compliance E2E rubric</h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                Tests pass green while the local gate still blocks closeout until cold security and compliance review files verify clean.
-              </p>
-              <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/security-compliance/rubric.md" class="ui-link-inline mt-3 inline-flex items-center gap-1 text-sm font-medium" rel="noopener noreferrer" target="_blank">
-                <span>Read security-compliance rubric</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="ui-hairline-item">
-              <p class="font-mono text-xs text-accent tabular">106/106 WCAG AA + 1.4.11</p>
-              <h4 class="mt-2 text-[0.98rem] font-semibold text-base-content">riftspec.com source built with Webkit</h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                This site is authored with <code>riftspec-webkit</code>, compiled with Tailwind v4 + DaisyUI v5, and checked against all 106 contrast pairs.
-              </p>
-              <a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline mt-3 inline-flex items-center gap-1 text-sm font-medium" rel="noopener noreferrer" target="_blank">
-                <span>Browse riftspec.com source</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Section 5: Getting Started — Both Paths Side-by-Side -->
-    <section id="getting-started" class="ui-action-band py-18 md:py-22">
+    <!-- Section 4: What's Inside Riftspec -->
+    <section id="projects" class="py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-3xl">
-          <h2 class="ui-h2 text-base-content">Try it on one repo or RFP in five minutes</h2>
-          <p class="ui-prose mt-3">
-            Requires Node.js&nbsp;20+ (22+ for blueprint linting) and Git, with zero <code>npm install</code> and zero lock-in. Install <strong>Agent Framework</strong> once to get both Blueprints <span translate="no">v0.6.0</span> and Webkit <span translate="no">v0.1.0</span> embedded across 7 harnesses—or drop either standalone skill folder into your agent on its own.
-          </p>
-          <p class="mt-2.5 text-sm leading-relaxed text-faint">
-            Start with standalone Blueprints or Webkit in 60 seconds — add Agent Framework later with nothing to rewrite or unwind.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">The system</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">What's inside Riftspec</h2>
+          </div>
+          <p class="ui-prose">
+            Specs, interfaces, engineering, and delivery—each focused on one job, wired together in one framework.
           </p>
         </div>
 
-        <div class="mt-8 space-y-6">
-          <!-- Path 1: Agent Framework (embeds Blueprints + Webkit) -->
-          <div class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
+        <!-- 2x2 Grid -->
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <!-- 01: Blueprints -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-6 sm:p-7">
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-primary">Blueprints v0.6.0 + Webkit v0.1.0 included</span>
-                <button type="button" data-copy-target="home-cmd-af" aria-label="Copy Agent Framework install commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
-                  <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                  </svg>
-                  <span data-copy-label>Copy</span>
-                </button>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-base-content">Start with Agent Framework</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                Clone the repo, run the checklist to install into your CLI tools, then open any project to extract, bootstrap, plan, or design a UI.
-              </p>
-
-              <pre id="home-cmd-af" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
-cd riftspec-agent-framework
-node scripts/distribute.mjs"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-agent-framework.git</span>
-<span class="tok-cmd">cd</span> riftspec-agent-framework
-<span class="tok-cmd">node</span> scripts/distribute.mjs</code></pre>
-
-              <p class="mt-3.5 text-xs leading-relaxed text-muted">
-                Open your repo in <code>claude</code>, <code>kiro</code>, <code>pi</code>, <code>opencode</code>, <code>qwen</code>, <code>gemini</code>, or <code>codex</code> — Riftspec loads automatically. Re-run <code>distribute.mjs</code> and uncheck a tool anytime to uninstall cleanly.
-              </p>
-            </div>
-
-            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-base-300/60 pt-4 text-sm">
-              <a href="/agent-framework/#install" class="ui-link-inline font-medium">Extended setup &amp; prompts</a>
-              <a href="https://github.com/TylerJPresley/riftspec-agent-framework#readme" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Full README on GitHub</a>
-            </div>
-          </div>
-
-          <div class="grid gap-6 lg:grid-cols-2">
-          <!-- Path 2: Standalone Blueprints -->
-          <div class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-warning">Standalone skill</span>
-                <button type="button" data-copy-target="home-cmd-bp" aria-label="Copy standalone Blueprints install commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
-                  <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                  </svg>
-                  <span data-copy-label>Copy</span>
-                </button>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-base-content">Use Blueprints by itself</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                Test Riftspec on one existing repository, RFP, or policy doc before changing your coding workflow. Drop the skill folder into your agent to run <code class="whitespace-nowrap">EXTRACT</code>, trace <code class="whitespace-nowrap">--impact</code>, and publish clean prose.
-              </p>
-
-              <pre id="home-cmd-bp" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-blueprints.git
-mkdir -p ~/.claude/skills
-cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/"><code><span class="tok-cmd">git</span> clone \
-  <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
-<span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.claude/skills
-<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-blueprints/skills/riftspec-blueprints \
-  ~/.claude/skills/</code></pre>
-
-              <div class="ui-prompt-box ui-prompt-box--amber mt-3.5">
-                <div class="flex items-start justify-between gap-2">
-                  <p id="home-prompt-extract" class="min-w-0 text-xs leading-relaxed text-muted">
-                    “Use the Riftspec Blueprints skill (EXTRACT). Inventory this repo and docs/, draft a cited Intent Extraction Brief, lint it, and walk me through the Owner Triage Queue.”
-                  </p>
-                  <button type="button" data-copy-target="home-prompt-extract" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content" aria-label="Copy Blueprints EXTRACT starter prompt">
-                    <span data-copy-label>Copy</span>
-                  </button>
+              <div class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-2">
+                <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
+                  <span class="ui-icon-chip ui-icon-chip--amber" aria-hidden="true">
+                    <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                    </svg>
+                  </span>
+                  <span class="ui-status-tag" data-tone="warning">Standalone + Embedded</span>
                 </div>
+                <span class="font-mono text-xs text-warning tabular" translate="no">01 · v0.6.0</span>
               </div>
-            </div>
-
-            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-base-300/60 pt-4 text-sm">
-              <a href="/blueprints/#install" class="ui-link-inline font-medium">Standalone prompts &amp; lint</a>
-              <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Full README on GitHub</a>
-            </div>
-          </div>
-
-          <!-- Path 3: Standalone Webkit -->
-          <div class="ui-surface flex min-w-0 flex-col justify-between p-5 sm:p-6">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-accent">Standalone skill</span>
-                <button type="button" data-copy-target="home-cmd-wk" aria-label="Copy standalone Webkit install commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
-                  <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                  </svg>
-                  <span data-copy-label>Copy</span>
-                </button>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-base-content">Use Webkit by itself</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                Install the layered web design skill on its own—identical to Blueprints. Copy <code class="whitespace-nowrap">skills/riftspec-webkit/</code> into your agent's skills folder for UX, Tailwind v4 + DaisyUI v5, Obsidian skinning, and WCAG verification.
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Blueprints</h3>
+              <p class="mt-2 text-[0.94rem] leading-relaxed text-muted">
+                Stop losing product decisions in chat scrollback and stale PRDs. Keep specs in plain Markdown beside your code, force agents to ask before guessing on blanks, and trace what a change touches before editing a line.
               </p>
+            </div>
+            <div class="mt-6 flex min-w-0 max-w-full flex-wrap items-center gap-x-5 gap-y-3 border-t border-base-300/60 pt-4 text-sm">
+              <a href="/blueprints/" class="btn btn-ghost ui-btn-outline min-h-11 h-auto max-w-full whitespace-normal py-2.5 rounded-lg px-4 text-center text-sm font-semibold text-base-content">Explore Blueprints</a>
+              <a href="/blueprints/#install" class="ui-link-inline font-medium">Quickstart</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">GitHub repo</a>
+            </div>
+          </article>
 
-              <pre id="home-cmd-wk" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-webkit.git
-mkdir -p ~/.claude/skills
-cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span class="tok-cmd">git</span> clone \
-  <span class="tok-str">https://github.com/TylerJPresley/riftspec-webkit.git</span>
-<span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.claude/skills
-<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-webkit/skills/riftspec-webkit \
-  ~/.claude/skills/</code></pre>
-
-              <div class="ui-prompt-box mt-3.5">
-                <div class="flex items-start justify-between gap-2">
-                  <p id="home-prompt-wk" class="min-w-0 text-xs leading-relaxed text-muted">
-                    “Use the Riftspec Webkit skill. Pick the visitor mode first, plan the layout and async states, build with compiled Tailwind v4 + DaisyUI v5, and run multi-viewport screenshot critique before finishing.”
-                  </p>
-                  <button type="button" data-copy-target="home-prompt-wk" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content" aria-label="Copy Webkit starter prompt">
-                    <span data-copy-label>Copy</span>
-                  </button>
+          <!-- 02: Interfaces -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-6 sm:p-7">
+            <div class="min-w-0">
+              <div class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-2">
+                <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
+                  <span class="ui-icon-chip ui-icon-chip--accent" aria-hidden="true">
+                    <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12 3-9 4.5 9 4.5 9-4.5Z" /><path d="m3 12 9 4.5 9-4.5" /><path d="m3 16.5 9 4.5 9-4.5" />
+                    </svg>
+                  </span>
+                  <span class="ui-status-tag" data-tone="accent">Included in Framework</span>
                 </div>
+                <span class="font-mono text-xs text-accent tabular" translate="no">02 · v0.1.0</span>
               </div>
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Interfaces</h3>
+              <p class="mt-2 text-[0.94rem] leading-relaxed text-muted">
+                Stop shipping prompt-generated UIs that clip on mobile or fail contrast. Get one usability and accessibility bar across <strong>Web, Mobile, Desktop, and CLI</strong>—with an overrideable Web default checked mechanically and reviewed cold.
+              </p>
             </div>
+            <div class="mt-6 flex min-w-0 max-w-full flex-wrap items-center gap-x-5 gap-y-3 border-t border-base-300/60 pt-4 text-sm">
+              <a href="/interfaces/" class="btn btn-ghost ui-btn-outline min-h-11 h-auto max-w-full whitespace-normal py-2.5 rounded-lg px-4 text-center text-sm font-semibold text-base-content">Explore Interfaces</a>
+              <a href="/interfaces/components.html" class="ui-link-inline font-medium">Components</a>
+            </div>
+          </article>
 
-            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-base-300/60 pt-4 text-sm">
-              <a href="/webkit/#quickstart" class="ui-link-inline font-medium">Webkit layers &amp; verify</a>
-              <a href="/webkit/components.html" class="ui-link-inline">Component catalog</a>
-              <a href="https://github.com/TylerJPresley/riftspec-webkit#readme" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Full README on GitHub</a>
+          <!-- 03: Engineering -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-6 sm:p-7">
+            <div class="min-w-0">
+              <div class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-2">
+                <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
+                  <span class="ui-icon-chip" aria-hidden="true">
+                    <svg class="h-5 w-5 text-success" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+                    </svg>
+                  </span>
+                  <span class="ui-status-tag" data-tone="success">Included in Framework</span>
+                </div>
+                <span class="font-mono text-xs text-success tabular" translate="no">03 · v0.1.0</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Engineering</h3>
+              <p class="mt-2 text-[0.94rem] leading-relaxed text-muted">
+                Stop cleaning up symptom-only patches, weak boundaries, and surprise dependencies. Agents reproduce bugs before fixing them, protect concurrency and migrations, and run a local audit for secrets, CVEs, and license traps before shipping.
+              </p>
             </div>
-          </div>
-          </div>
+            <div class="mt-6 flex min-w-0 max-w-full flex-wrap items-center gap-x-5 gap-y-3 border-t border-base-300/60 pt-4 text-sm">
+              <a href="/engineering/" class="btn btn-ghost ui-btn-outline min-h-11 h-auto max-w-full whitespace-normal py-2.5 rounded-lg px-4 text-center text-sm font-semibold text-base-content">Explore Engineering</a>
+              <a href="/engineering/#audit" class="ui-link-inline font-medium">Security &amp; dependency audit</a>
+            </div>
+          </article>
+
+          <!-- 04: Lifecycle -->
+          <article class="ui-surface flex min-w-0 flex-col justify-between p-6 sm:p-7">
+            <div class="min-w-0">
+              <div class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-2">
+                <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
+                  <span class="ui-icon-chip" aria-hidden="true">
+                    <svg class="h-5 w-5 text-primary" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="ui-status-tag" data-tone="primary">Included in Framework</span>
+                </div>
+                <span class="font-mono text-xs text-primary tabular" translate="no">04 · v0.7.0</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Lifecycle</h3>
+              <p class="mt-2 text-[0.94rem] leading-relaxed text-muted">
+                Fast on a two-line fix, strict when a change carries real risk. Match process to blast radius, lock file scope before coding, and put a blind reviewer plus local scripts in front of every merge so agents never grade their own work.
+              </p>
+            </div>
+            <div class="mt-6 flex min-w-0 max-w-full flex-wrap items-center gap-x-5 gap-y-3 border-t border-base-300/60 pt-4 text-sm">
+              <a href="/lifecycle/" class="btn btn-ghost ui-btn-outline min-h-11 h-auto max-w-full whitespace-normal py-2.5 rounded-lg px-4 text-center text-sm font-semibold text-base-content">Explore Lifecycle</a>
+              <a href="/lifecycle/#catches" class="ui-link-inline font-medium">Pre-merge catches</a>
+            </div>
+          </article>
         </div>
+
+        <!-- Full-Width Agent Framework Composition Banner -->
+        <article class="ui-surface mt-6 flex min-w-0 flex-col justify-between gap-6 p-6 sm:p-7 lg:flex-row lg:items-center">
+          <div class="min-w-0 lg:max-w-2xl">
+            <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
+              <span class="ui-status-tag" data-tone="primary">All 4 Included · 7 CLI Harnesses</span>
+              <span class="font-mono text-xs text-primary tabular" translate="no">v0.7.0</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold tracking-tight text-base-content" translate="no">Riftspec Agent Framework</h3>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
+              Elevate local models (Pi, OpenCode, Qwen Code) to cloud-grade discipline and keep cloud tools (Claude Code, Kiro, Codex, Gemini) on the exact same path. Tiny always-on rules leave smaller context windows free for code, disk artifacts survive session resets, and local scripts plus isolated subagents verify every diff.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-3 text-sm">
+            <a href="/agent-framework/" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold text-base-content">
+              Explore Agent Framework
+            </a>
+            <a href="/agent-framework/#install" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content">
+              Install
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Section 6: Origin & Public Beta Feedback (Open Editorial Columns) -->
-    <section id="feedback" class="py-20 md:py-24">
+    <!-- Section 5: Built in Public Closing Band -->
+    <section id="built-in-public" class="ui-action-band py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="grid gap-12 lg:grid-cols-12">
-          <div class="lg:col-span-6">
-            <h2 class="ui-h2 text-base-content">Where this came from</h2>
-            <p class="ui-prose mt-4">
-              I started building Riftspec while working on smaller projects in my homelab and a handful of independent apps, bouncing between cloud coding tools and local models on my desktop. Every part of it came from getting tired of spending hours untangling code an agent swore was done.
-            </p>
+        <div class="flex min-w-0 flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="min-w-0 max-w-2xl">
+            <h2 class="ui-h2 text-base-content">Built in public</h2>
             <p class="ui-prose mt-3">
-              This is a one-person project just getting out into the open. There are no big user numbers, case studies, or third-party benchmarks yet. Everything is plain Markdown and small Node.js scripts under MIT, so you can try it on a few real tasks, keep the ideas you like, or drop it with nothing to unwind.
+              Built in the open across real homelab and app projects. Public beta, MIT licensed, zero lock-in—start with Blueprints in 60 seconds or install the full Agent Framework.
             </p>
           </div>
-
-          <div class="lg:col-span-6">
-            <div class="ui-hairline-item lg:border-t-0 lg:border-s lg:border-base-300/60 lg:pt-0 lg:ps-10">
-              <h3 class="text-lg font-bold tracking-tight text-base-content">What I would love to hear from you</h3>
-              <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Where the workflow catches real bugs, and where it just gets in your way</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>How often the cold reviewer fails work the coding agent called “done”</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>Anything clunky on your setup across local tools (<code>Pi</code>, <code>OpenCode</code>, <code>Qwen</code>) or cloud tools (<code>Claude Code</code>, <code>Kiro</code>, <code>Codex</code>, <code>Gemini</code>)</span>
-                </li>
-              </ul>
-
-              <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/issues" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Share feedback on Blueprints</a>
-                <a href="https://github.com/TylerJPresley/riftspec-agent-framework/issues" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Share feedback on Agent Framework</a>
-                <a href="https://github.com/TylerJPresley/riftspec-webkit/issues" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Share feedback on Webkit</a>
-              </div>
-            </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-3 text-sm">
+            <a href="/agent-framework/#install" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
+              Get started
+            </a>
+            <a href="https://github.com/TylerJPresley/riftspec-agent-framework/issues" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content" rel="noopener noreferrer" target="_blank">
+              GitHub issues
+            </a>
           </div>
         </div>
       </div>
@@ -1018,11 +685,13 @@ cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span clas
 
         <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
           <div>
-            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Tools</p>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
               <li><a href="/" class="ui-link-inline">Overview</a></li>
               <li><a href="/blueprints/" class="ui-link-inline">Blueprints</a></li>
-              <li><a href="/webkit/" class="ui-link-inline">Webkit</a></li>
+              <li><a href="/interfaces/" class="ui-link-inline">Interfaces</a></li>
+              <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
+              <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
             </ul>
           </div>
@@ -1031,7 +700,6 @@ cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span clas
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Repositories</p>
             <ul class="mt-3 space-y-2.5 text-muted">
               <li><a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Blueprints</a></li>
-              <li><a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Webkit</a></li>
               <li><a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Agent Framework</a></li>
               <li><a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Site source</a></li>
             </ul>
@@ -1040,7 +708,7 @@ cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span clas
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Resources</p>
             <ul class="mt-3 space-y-2.5 text-muted">
-              <li><a href="/webkit/components.html" class="ui-link-inline">Component catalog</a></li>
+              <li><a href="/interfaces/components.html" class="ui-link-inline">Component catalog</a></li>
               <li><a href="/brand/BRAND.md" class="ui-link-inline">Brand guidelines</a></li>
               <li><a href="/llms.txt" class="ui-link-inline font-mono text-xs" translate="no">llms.txt</a></li>
             </ul>
@@ -1057,6 +725,6 @@ cp -r riftspec-webkit/skills/riftspec-webkit ~/.claude/skills/"><code><span clas
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261217" defer></script>
+  <script src="/assets/site.js?v=20261218a" defer></script>
 </body>
 </html>

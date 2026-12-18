@@ -16,14 +16,14 @@
   <meta property="og:description" content="A lightweight requirements dependency graph in plain Markdown with brownfield EXTRACT briefs, mechanical --impact tracing, single-file export, and prose-first publishing." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://riftspec.com/blueprints/" />
-  <meta property="og:image" content="https://riftspec.com/assets/og-card-v2.png" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card-v4.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Riftspec — Lead agentic development with a living spec" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Riftspec Blueprints — 3-Layer Specification Standard" />
   <meta name="twitter:description" content="A lightweight requirements dependency graph in plain Markdown with brownfield EXTRACT briefs, mechanical --impact tracing, single-file export, and prose-first publishing." />
-  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v2.png" />
+  <meta name="twitter:image" content="https://riftspec.com/assets/og-card-v4.png" />
   <link rel="canonical" href="https://riftspec.com/blueprints/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261217b" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218a" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,7 +75,7 @@
   <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
       <a href="/" class="rs-brand-lockup shrink-0" aria-label="Riftspec home">
         <svg class="h-10 w-10 shrink-0" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <path d="M47.5 16H61.5L39.5 72H25.5L47.5 16Z" fill="currentColor" />
@@ -86,20 +86,25 @@
         <span translate="no" class="rs-brand-wordmark">RIFTSPEC</span>
       </a>
 
-      <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+      <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex xl:gap-1">
         <a href="/" class="site-nav-link">Overview</a>
         <a href="/blueprints/" class="site-nav-link" aria-current="page">Blueprints</a>
-        <a href="/webkit/" class="site-nav-link">Webkit</a>
-        <a href="/agent-framework/" class="site-nav-link">Agent Framework</a>
-        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link gap-1.5" rel="noopener noreferrer" target="_blank">
-          <span>GitHub</span>
-          <svg class="h-3.5 w-3.5 opacity-70" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 7h10v10" /><path d="M7 17 17 7" />
-          </svg>
-        </a>
+        <a href="/interfaces/" class="site-nav-link">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link">Framework</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-1.5">
+        <a href="/agent-framework/#install" class="btn btn-primary btn-xs hidden min-h-9 rounded-lg px-3.5 text-xs font-semibold sm:inline-flex">
+          Get started
+        </a>
+        <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" rel="noopener noreferrer" target="_blank" aria-label="Riftspec repositories on GitHub (opens in new tab)" title="Riftspec on GitHub">
+          <svg class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+
         <button type="button" data-theme-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content" aria-label="Switch to light theme" aria-pressed="false">
           <svg data-icon-sun class="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
@@ -109,7 +114,7 @@
           </svg>
         </button>
 
-        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content md:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button type="button" data-mobile-menu-toggle class="btn btn-ghost btn-sm min-h-11 min-w-11 rounded-lg px-0 text-base-content lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" />
           </svg>
@@ -117,46 +122,38 @@
       </div>
     </div>
 
-    <div id="mobile-nav" hidden class="mobile-nav-panel md:hidden">
+    <div id="mobile-nav" hidden class="mobile-nav-panel lg:hidden">
       <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
         <a href="/" class="site-nav-link min-h-11">Overview</a>
         <a href="/blueprints/" class="site-nav-link min-h-11" aria-current="page">Blueprints</a>
-        <a href="/webkit/" class="site-nav-link min-h-11">Webkit</a>
-        <a href="/agent-framework/" class="site-nav-link min-h-11">Agent Framework</a>
+        <a href="/interfaces/" class="site-nav-link min-h-11">Interfaces</a>
+        <a href="/engineering/" class="site-nav-link min-h-11">Engineering</a>
+        <a href="/lifecycle/" class="site-nav-link min-h-11">Lifecycle</a>
+        <a href="/agent-framework/" class="site-nav-link min-h-11">Framework</a>
         <a href="https://github.com/TylerJPresley?tab=repositories&amp;q=riftspec" class="site-nav-link min-h-11" rel="noopener noreferrer" target="_blank">GitHub repositories</a>
+        <a href="/agent-framework/#install" class="btn btn-primary mt-2 min-h-11 rounded-lg px-4 text-sm font-semibold">Get started</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="ui-editorial-main">
-    <!-- Read-Mode Editorial Header (Amber Identity) -->
-    <section class="ui-hero ui-hero--amber pt-10 pb-11 md:pt-12 md:pb-12">
+    <!-- Section 1: Hero -->
+    <section id="top" class="ui-hero ui-hero--amber pt-10 pb-11 md:pt-12 md:pb-12">
       <div class="relative z-10 mx-auto max-w-6xl px-5">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-warning">
-          <span class="inline-flex items-center gap-2">
-            <span class="ui-beacon" aria-hidden="true"></span>
-            <span translate="no">Riftspec Blueprints v0.6.0</span>
-          </span>
-          <span class="hidden text-faint sm:inline" aria-hidden="true">/</span>
-          <span class="text-muted">Standalone or embedded inside Agent Framework v0.7.0</span>
+        <div class="inline-flex items-start gap-2 font-mono text-xs text-warning">
+          <span class="ui-beacon mt-1.5" aria-hidden="true"></span>
+          <span translate="no">01 · Standalone or inside Agent Framework · MIT</span>
         </div>
 
         <h1 class="ui-h1-read mt-4 max-w-4xl text-base-content">A lightweight requirements dependency graph in plain Markdown.</h1>
         <p class="ui-prose mt-4 text-[1.01rem]">
-          Start from scratch or extract cited intent from an existing codebase, RFP, schema, or meeting notes with <code class="whitespace-nowrap">EXTRACT</code> before authoring a single spec line. Structure any system across Vision, Structure, and Detail, mark unknowns as <code class="whitespace-nowrap">Not supplied:</code>, trace edits mechanically with <code class="whitespace-nowrap">--impact</code>, and publish clean prose for Word or Google Docs.
+          Extract cited intent from existing repos, RFPs, schemas, or notes—or start from scratch across Vision, Structure, and Detail. Mark open unknowns with <code class="whitespace-nowrap">Not supplied:</code>, trace edits mechanically with <code class="whitespace-nowrap">--impact</code>, and publish clean prose for Word or Google Docs.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a href="#preview" class="btn btn-warning min-h-11 rounded-lg px-5 text-sm font-semibold">See 15-second demo</a>
-          <a href="#install" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">Quickstart &amp; install</a>
+          <a href="#install" class="btn btn-warning min-h-11 rounded-lg px-5 text-sm font-semibold">Install in 60 seconds</a>
+          <a href="#impact" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">Try --impact demo</a>
         </div>
-
-        <nav aria-label="Page sections" class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-0.5 md:gap-y-2 text-xs text-muted">
-          <a href="#layers" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Three layers &amp; zoom</a>
-          <a href="#impact" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Impact explorer</a>
-          <a href="#mechanics" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Extract / Export / Publish</a>
-          <a href="#examples" class="ui-link-inline ui-jump-link inline-flex items-center min-h-11 md:min-h-7 py-1">Worked examples</a>
-        </nav>
 
         <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-faint" aria-label="Design highlights">
           <li>Plain Markdown files</li>
@@ -167,189 +164,43 @@
       </div>
     </section>
 
-    <!-- Section 1: Why Plain PRDs Break Down (Open 3-Column Hairline Strip) -->
-    <section id="why-blueprints" class="py-16 md:py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Why plain PRDs and wikis break down</h2>
-          <p class="ui-prose mt-3">
-            Free-form documents mix goals with implementation details, hide unanswered questions in prose, and fall out of sync as soon as requirements shift.
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-8 lg:grid-cols-3">
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">One obvious place for every fact</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Each layer holds a distinct kind of fact. <code>Decisions</code> in every layer require a <code>Reason:</code> line, and Mermaid diagrams are lint-checked for titles and keys.
-            </p>
-          </article>
-
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">No silent guessing</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Unsettled facts are marked <code>Not supplied:</code> and parked in tagged <code>questions.md</code> rows (separating Owner-only facts and security blanks from routine Layer 3 defaults). Discovery confirms a brownfield <code>### Verified Baseline</code> first, compares 2–3 structural approaches before locking Layer 2, and paces one topic at a time instead of dumping a 30-question wall.
-            </p>
-          </article>
-
-          <article class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">Edit continuously, cascade mechanically</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Edit any Vision or Structure item as needs change and run <code>--impact</code> to list every downstream path and rule that reopens. Once approved and cited externally, append new items to the end of lists so existing IDs never shift.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: 15-Second Demo (4-Tab Obsidian Console) -->
+    <!-- Section 2: Three Zoom Layers + Live Preview -->
     <section id="preview" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">From existing artifacts to published prose</h2>
-          <p class="ui-prose mt-3">
-            Walk through the real To-Do App example from the repository: cited brownfield <code>EXTRACT</code> brief, structured 3-layer Markdown, mechanical impact trace, and lint-verified prose for Word or Google Docs.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-warning">Three zoom layers</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Why plain PRDs break down—and how three layers fix it</h2>
+          </div>
+          <p class="ui-prose">
+            Free-form docs mix goals with implementation details and rot on the first pivot. Blueprints separates intent into three zoom layers where citations point strictly inward.
           </p>
         </div>
 
-        <div id="demo-console" class="ui-workbench mt-8 overflow-hidden">
-          <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-            <div class="ui-segmented ui-segmented--amber flex-wrap" role="tablist" aria-label="Blueprint walkthrough views" data-switch-group="bp-demo" data-switch-param="demo" data-switch-target="bp-demo-body">
-              <button type="button" role="tab" id="tab-extract" aria-controls="panel-extract" aria-selected="true" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-switch-value="extract" data-announce="Showing 1. Extract brief">
-                1. Extract brief
-              </button>
-              <button type="button" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="source" data-announce="Showing 2. Blueprint source">
-                2. Blueprint source
-              </button>
-              <button type="button" role="tab" id="tab-impact" aria-controls="panel-impact" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="impact" data-announce="Showing 3. Impact trace">
-                3. Impact trace
-              </button>
-              <button type="button" role="tab" id="tab-publish" aria-controls="panel-publish" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="publish" data-announce="Showing 4. Published prose">
-                4. Published prose
-              </button>
-            </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <article class="min-w-0">
+            <h3 class="text-sm font-semibold text-base-content">One place for every fact</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              Vision holds goals and costs, Structure defines parts and seams, and Detail isolates per-part rules—with every decision carrying a clear reason.
+            </p>
+          </article>
 
-            <span class="font-mono text-xs text-faint" translate="no">To-Do App example</span>
-          </div>
+          <article class="min-w-0">
+            <h3 class="text-sm font-semibold text-base-content">No silent guessing</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              Unsettled facts stay marked <code class="whitespace-nowrap">Not supplied:</code> and queue in a tracked questions list, paced one topic at a time instead of guessing.
+            </p>
+          </article>
 
-          <div id="bp-demo-body" class="ui-swap-panel p-4 sm:p-6">
-            <!-- Tab 1: Extract Brief -->
-            <div role="tabpanel" id="panel-extract" aria-labelledby="tab-extract" data-switch-panel="bp-demo" data-panel-value="extract">
-              <p class="mb-4 text-sm leading-relaxed text-muted">
-                Starting from an existing repo, RFP, schema, or meeting notes, <code>EXTRACT</code> inventories sources with <code>sha256</code> digests, tags every candidate claim, flags contradictions and legacy accidents, and lints the brief across 17 checks before <code>AUTHOR</code> writes any blueprint file.
-              </p>
-              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.78rem] leading-6 text-base-content/90"><code><span class="tok-key"># Intent Extraction Brief: To-Do App</span>
-<span class="tok-warn">Status: Untrusted Draft — Pending Owner Triage</span>
-
-<span class="tok-key">## 2. Candidate Layer 1: Vision</span>
-- <span class="tok-pass">[observed]</span> Keepers need a trusted place to record each item in under five
-  seconds, group items their own way, and see what is due today or overdue.
-  <span class="tok-comment">Source: S2:stakeholder-alignment-2026-04-15.md:9</span>
-- <span class="tok-cmd">[hypothesis]</span> Offline read and write support appears intended from the client
-  IndexedDB queue, though alignment notes omitted offline conflict precedence.
-  <span class="tok-comment">Source: S1:src/presence/offline-queue.mjs:14</span>
-
-<span class="tok-key">## 5. Contradictions, Accidents &amp; Gaps</span>
-- <span class="tok-fail">[contradiction]</span> Legacy sharing lets any member remove others, whereas notes
-  state only the grouping creator controls membership.
-  <span class="tok-comment">Sources: S1:src/folders/sharing.mjs:52, S2:stakeholder-alignment-2026-04-15.md:39</span>
-- <span class="tok-warn">[accident]</span> Completed tasks older than 30 days are pruned by a nightly cron
-  job, contradicting the goal that done items remain findable later.
-  <span class="tok-comment">Source: S1:src/ledger/cleanup.mjs:17</span>
-- <span class="tok-flag">[gap]</span> Whether a keeper may invite a non-account user is <span class="tok-warn">Not supplied:</span> confirm?
-
-<span class="tok-key">## 6. Owner Triage Queue</span>
-| ID | Candidate Item                                 | Tag           | Owner Action             | Decision |
-|----|------------------------------------------------|---------------|--------------------------|----------|
-| T3 | Shared grouping membership authority           | contradiction | Keep / Accident / Change | Pending  |
-| T5 | Legacy 30-day nightly prune of completed tasks | accident      | Keep / Accident / Change | Pending  |</code></pre>
-              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-extract-brief.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read full Extract Brief example on GitHub</a>
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">How the EXTRACT workflow works</a>
-              </div>
-            </div>
-
-            <!-- Tab 2: Blueprint Source -->
-            <div role="tabpanel" id="panel-source" aria-labelledby="tab-source" data-switch-panel="bp-demo" data-panel-value="source" hidden>
-              <p class="mb-4 text-sm leading-relaxed text-muted">
-                Short, numbered items in <code>rsb-vision.md</code> pin intent, record each decision’s <code>Reason:</code>, and flag missing answers with <code>Not supplied:</code> so nothing gets guessed.
-              </p>
-              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-key">## Layer 1: Vision</span>
-
-<span class="tok-key">### 3. Value</span>
-<span class="tok-cmd">1.</span> Given the keeper has a commitment in mind, when they write it down
-   in a few seconds, then it is saved and shows up as something to do.
-
-<span class="tok-key">### 8. Costs</span>
-<span class="tok-cmd">1.</span> Given the app is kept running, when the maintainer spends time on it,
-   then it costs <span class="tok-warn">Not supplied:</span> <span class="tok-str">the hours each month.</span> Paid by the maintainer.
-
-<span class="tok-key">### 12. Decisions</span>
-<span class="tok-cmd">1.</span> The app serves one keeper's own commitments first, with sharing as a
-   deliberate, limited act, rather than being a team workspace. <span class="tok-flag">Reason:</span> the
-   need is a trusted personal place; a shared grouping meets the household
-   case without the weight of team roles.
-   <span class="tok-warn">Not supplied:</span> <span class="tok-str">whether the keeper may invite a person who has no account yet,</span>
-   <span class="tok-str">or only an existing keeper, to a shared grouping.</span></code></pre>
-              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read full 8-file source on GitHub</a>
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">See single-file Exported concat</a>
-              </div>
-            </div>
-
-            <!-- Tab 3: Impact Trace -->
-            <div role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" data-switch-panel="bp-demo" data-panel-value="impact" hidden>
-              <p class="mb-4 text-sm leading-relaxed text-muted">
-                Edit <code>vision-3.1</code> and run <code>--impact</code>. The linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it.
-              </p>
-              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-cmd">$ node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/
-
-<span class="tok-key">impact vision-3.1: defined in Layer 1, rsb-vision.md line 27</span>
-<span class="tok-cmd">vision-3.1</span>
-  <span class="tok-str">d1  rsb-structure.md line 50       Layer 2 &gt; Scenario paths          structure-6.1</span>
-  <span class="tok-str">d1  rsb-detail-access.md line 28   Layer 3 &gt; Access (part) &gt; Rules   detail.access-4.1</span>
-  <span class="tok-str">d1  rsb-detail-ledger.md line 30   Layer 3 &gt; Ledger (part) &gt; Rules   detail.ledger-4.1</span>
-<span class="tok-pass">INFO impact: 3 element(s) reached, deepest 1</span></code></pre>
-              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read the full Linter &amp; Impact reference</a>
-              </div>
-            </div>
-
-            <!-- Tab 4: Published Prose -->
-            <div role="tabpanel" id="panel-publish" aria-labelledby="tab-publish" data-switch-panel="bp-demo" data-panel-value="publish" hidden>
-              <p class="mb-4 text-sm leading-relaxed text-muted">
-                An excerpt from the same To-Do App blueprint (covering its <code>Ledger</code> storage and <code>Presence</code> sync parts) transformed by <code>PUBLISH</code> into lint-verified narrative Markdown with zero leaked IDs or raw <code>Given/when/then</code>.
-              </p>
-              <article class="ui-prose-sample">
-                <h3 class="text-base font-bold text-base-content">Commitment storage and history</h3>
-                <p class="mt-2.5 max-w-[66ch] text-sm leading-relaxed text-muted">
-                  Ledger is the authoritative store for every commitment, tracking its text, optional due value, assigned grouping, and lifecycle state (active, done, or removed). Rather than storing only the latest snapshot of each item, Ledger pairs its commitment store with an ordered change log recording when each edit occurred and who made it — a foundational choice that makes offline reconciliation possible when edits happen across disconnected devices.
-                </p>
-                <p class="mt-3 max-w-[66ch] text-sm leading-relaxed text-muted">
-                  Every write is committed to durable local storage before the application confirms the save to the keeper, and is handed off to Presence for synchronization only afterward. That local-first write path guarantees two core behaviors simultaneously: the keeper receives save confirmation within one second without waiting on network round trips, and saved commitments survive app closures, dead batteries, and lost connections.
-                </p>
-              </article>
-              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read the full Published Prose example</a>
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/publish.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">How the PUBLISH workflow works</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Three Zoom Layers + Interactive Layer Zoom Inspector -->
-    <section id="layers" class="py-16 md:py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Three zoom layers, top to bottom</h2>
-          <p class="ui-prose mt-3">
-            Use only the layers that fit your subject. Early ideas need Vision and Structure; software ready to build includes all three. Citations point strictly inward so Layer 3 edits never leak upward.
-          </p>
+          <article class="min-w-0">
+            <h3 class="text-sm font-semibold text-base-content">Mechanical change cascades</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              Edit Vision or Structure and run <code class="whitespace-nowrap">--impact</code> to list every downstream rule that reopens, while Layer 3 edits stay strictly local.
+            </p>
+          </article>
         </div>
 
-        <!-- Theme-Token SVG Diagram -->
+        <!-- 3-Layer Stack Diagram -->
         <div class="mt-9 overflow-x-auto pb-2">
           <svg data-living-diagram class="h-auto w-full min-w-[660px]" viewBox="0 0 1040 164" fill="none" role="img" aria-label="Three Blueprint zoom layers: Layer 3 Detail cites Layer 2 Structure, which cites Layer 1 Vision. Citations point strictly inward." xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -384,42 +235,127 @@
           </svg>
         </div>
 
-        <!-- Interactive Three-Layer Zoom Inspector -->
-        <div id="layer-zoom" class="ui-surface mt-10 overflow-hidden">
+        <!-- Live Interactive Walkthrough (EXTRACT -> AUTHOR -> IMPACT -> PUBLISH) -->
+        <div id="demo-console" class="ui-workbench mt-8 overflow-hidden">
           <div class="ui-workbench-head flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-            <div class="ui-segmented ui-segmented--amber flex-wrap" role="group" aria-label="Select blueprint layer to inspect">
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-layer-btn="vision" aria-pressed="true">L1: Vision</button>
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-layer-btn="structure" aria-pressed="false">L2: Structure</button>
-              <button type="button" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-layer-btn="detail" aria-pressed="false">L3: Detail</button>
+            <div class="ui-segmented ui-segmented--amber flex-wrap" role="tablist" aria-label="Blueprint walkthrough views" data-switch-group="bp-demo" data-switch-param="demo" data-switch-target="bp-demo-body">
+              <button type="button" role="tab" id="tab-extract" aria-controls="panel-extract" aria-selected="true" tabindex="0" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium is-active" data-switch-value="extract" data-announce="Showing 1. Extract brief">
+                1. Extract brief
+              </button>
+              <button type="button" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="source" data-announce="Showing 2. Blueprint source">
+                2. Blueprint source
+              </button>
+              <button type="button" role="tab" id="tab-impact" aria-controls="panel-impact" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="impact" data-announce="Showing 3. Impact trace">
+                3. Impact trace
+              </button>
+              <button type="button" role="tab" id="tab-publish" aria-controls="panel-publish" aria-selected="false" tabindex="-1" class="btn btn-ghost btn-xs min-h-11 h-auto md:min-h-8 px-3 text-xs font-medium" data-switch-value="publish" data-announce="Showing 4. Published prose">
+                4. Published prose
+              </button>
             </div>
-            <span id="lz-badge" class="ui-status-tag" data-tone="warning">Highest zoom</span>
+
+            <span class="font-mono text-xs text-faint" translate="no">To-Do App · EXTRACT → AUTHOR → PUBLISH</span>
           </div>
 
-          <div id="lz-body" class="ui-swap-panel grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
-            <div class="min-w-0 lg:col-span-6">
-              <h3 id="lz-headline" class="text-base font-bold text-base-content">Layer 1 — Vision (rsb-vision.md)</h3>
-              <dl class="mt-4 space-y-3 text-sm">
-                <div>
-                  <dt class="text-xs font-semibold text-base-content">Answers</dt>
-                  <dd id="lz-answers" class="mt-0.5 text-muted">Why does this exist and what counts as success?</dd>
-                </div>
-                <div>
-                  <dt class="text-xs font-semibold text-base-content">Citations</dt>
-                  <dd id="lz-cites" class="mt-0.5 text-muted">None (root of truth; cited inward by Structure &amp; Detail)</dd>
-                </div>
-                <div>
-                  <dt class="text-xs font-semibold text-base-content">On edit</dt>
-                  <dd id="lz-cascade" class="mt-0.5 text-muted">Changes here cascade mechanically via <code class="whitespace-nowrap">--impact</code> to Layers 2 &amp; 3</dd>
-                </div>
-              </dl>
+          <div id="bp-demo-body" class="ui-swap-panel p-4 sm:p-6">
+            <!-- Tab 1: Extract Brief -->
+            <div role="tabpanel" id="panel-extract" aria-labelledby="tab-extract" data-switch-panel="bp-demo" data-panel-value="extract">
+              <p class="mb-4 text-sm leading-relaxed text-muted">
+                Starting from an existing repo, RFP, schema, or meeting notes, EXTRACT inventories sources with sha256 digests, tags every candidate claim, flags contradictions and legacy accidents, and lints the brief across 17 checks before authoring a single spec file.
+              </p>
+              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.78rem] leading-6 text-base-content/90"><code><span class="tok-key"># Intent Extraction Brief: To-Do App</span>
+<span class="tok-warn">Status: Untrusted Draft — Pending Owner Triage</span>
+
+<span class="tok-key">## 2. Candidate Layer 1: Vision</span>
+- <span class="tok-pass">[observed]</span> Keepers need a trusted place to record each item in under five
+  seconds, group items their own way, and see what is due today or overdue.
+  <span class="tok-comment">Source: S2:stakeholder-alignment-2026-04-15.md:9</span>
+- <span class="tok-cmd">[hypothesis]</span> Offline read and write support appears intended from the client
+  IndexedDB queue, though alignment notes omitted offline conflict precedence.
+  <span class="tok-comment">Source: S1:src/presence/offline-queue.mjs:14</span>
+
+<span class="tok-key">## 5. Contradictions, Accidents &amp; Gaps</span>
+- <span class="tok-fail">[contradiction]</span> Legacy sharing lets any member remove others, whereas notes
+  state only the grouping creator controls membership.
+  <span class="tok-comment">Sources: S1:src/folders/sharing.mjs:52, S2:stakeholder-alignment-2026-04-15.md:39</span>
+- <span class="tok-warn">[accident]</span> Completed tasks older than 30 days are pruned by a nightly cron
+  job, contradicting the goal that done items remain findable later.
+  <span class="tok-comment">Source: S1:src/ledger/cleanup.mjs:17</span>
+- <span class="tok-flag">[gap]</span> Whether a keeper may invite a non-account user is <span class="tok-warn">Not supplied:</span> confirm?
+
+<span class="tok-key">## 6. Owner Triage Queue</span>
+| ID | Candidate Item                                 | Tag           | Owner Action             | Decision |
+|----|------------------------------------------------|---------------|--------------------------|----------|
+| T3 | Shared grouping membership authority           | contradiction | Keep / Accident / Change | Pending  |
+| T5 | Legacy 30-day nightly prune of completed tasks | accident      | Keep / Accident / Change | Pending  |</code></pre>
+              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-extract-brief.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read full Extract Brief example on GitHub</a>
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">How EXTRACT works</a>
+              </div>
             </div>
 
-            <div class="flex min-w-0 flex-col justify-center lg:col-span-6">
-              <div class="ui-code-well p-4 font-mono text-[0.8rem] leading-6">
-                <div class="mb-2 text-xs text-faint">To-Do App excerpt</div>
-                <div>
-                  <span id="lz-speaker" class="tok-key" translate="no">vision-3.1</span><span class="tok-comment"> &gt; </span><span id="lz-snippet" class="text-base-content/90">Given the keeper has a commitment in mind, when they write it down in a few seconds, then it is saved and shows up as something to do.</span>
-                </div>
+            <!-- Tab 2: Blueprint Source -->
+            <div role="tabpanel" id="panel-source" aria-labelledby="tab-source" data-switch-panel="bp-demo" data-panel-value="source" hidden>
+              <p class="mb-4 text-sm leading-relaxed text-muted">
+                Short, numbered items in Vision pin intent, record each decision’s reason, and flag missing answers with <code class="whitespace-nowrap">Not supplied:</code>. When you need one bundled file for a prompt or reviewer, run the single-file export command to condense and merge every layer with IDs intact.
+              </p>
+              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-key">## Layer 1: Vision</span>
+
+<span class="tok-key">### 3. Value</span>
+<span class="tok-cmd">1.</span> Given the keeper has a commitment in mind, when they write it down
+   in a few seconds, then it is saved and shows up as something to do.
+
+<span class="tok-key">### 8. Costs</span>
+<span class="tok-cmd">1.</span> Given the app is kept running, when the maintainer spends time on it,
+   then it costs <span class="tok-warn">Not supplied:</span> <span class="tok-str">the hours each month.</span> Paid by the maintainer.
+
+<span class="tok-key">### 12. Decisions</span>
+<span class="tok-cmd">1.</span> The app serves one keeper's own commitments first, with sharing as a
+   deliberate, limited act, rather than being a team workspace. <span class="tok-flag">Reason:</span> the
+   need is a trusted personal place; a shared grouping meets the household
+   case without the weight of team roles.
+   <span class="tok-warn">Not supplied:</span> <span class="tok-str">whether the keeper may invite a person who has no account yet,</span>
+   <span class="tok-str">or only an existing keeper, to a shared grouping.</span></code></pre>
+              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read full 8-file source on GitHub</a>
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">See single-file Exported concat</a>
+              </div>
+            </div>
+
+            <!-- Tab 3: Impact Trace -->
+            <div role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" data-switch-panel="bp-demo" data-panel-value="impact" hidden>
+              <p class="mb-4 text-sm leading-relaxed text-muted">
+                Edit a Vision scenario and run <code class="whitespace-nowrap">--impact</code>. The linter mechanically lists every downstream path in Layer 2 and rule in Layer 3 that depends on it—and links smoothly to wire schemas, migrations, or runbooks from Layer 3.
+              </p>
+              <pre class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90"><code><span class="tok-cmd">$ node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/
+
+<span class="tok-key">impact vision-3.1: defined in Layer 1, rsb-vision.md line 27</span>
+<span class="tok-cmd">vision-3.1</span>
+  <span class="tok-str">d1  rsb-structure.md line 50       Layer 2 &gt; Scenario paths          structure-6.1</span>
+  <span class="tok-str">d1  rsb-detail-access.md line 28   Layer 3 &gt; Access (part) &gt; Rules   detail.access-4.1</span>
+  <span class="tok-str">d1  rsb-detail-ledger.md line 30   Layer 3 &gt; Ledger (part) &gt; Rules   detail.ledger-4.1</span>
+<span class="tok-pass">INFO impact: 3 element(s) reached, deepest 1</span></code></pre>
+              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read the full Linter &amp; Impact reference</a>
+              </div>
+            </div>
+
+            <!-- Tab 4: Published Prose -->
+            <div role="tabpanel" id="panel-publish" aria-labelledby="tab-publish" data-switch-panel="bp-demo" data-panel-value="publish" hidden>
+              <p class="mb-4 text-sm leading-relaxed text-muted">
+                The same To-Do App blueprint rewritten by PUBLISH into lint-verified narrative Markdown for Word or Google Docs—using your team’s outline with zero leaked IDs or raw Given/when/then syntax.
+              </p>
+              <article class="ui-prose-sample">
+                <h3 class="text-base font-bold text-base-content">Commitment storage and history</h3>
+                <p class="mt-2.5 max-w-[66ch] text-sm leading-relaxed text-muted">
+                  Ledger is the authoritative store for every commitment, tracking its text, optional due value, assigned grouping, and lifecycle state (active, done, or removed). Rather than storing only the latest snapshot of each item, Ledger pairs its commitment store with an ordered change log recording when each edit occurred and who made it — a foundational choice that makes offline reconciliation possible when edits happen across disconnected devices.
+                </p>
+                <p class="mt-3 max-w-[66ch] text-sm leading-relaxed text-muted">
+                  Every write is committed to durable local storage before the application confirms the save to the keeper, and is handed off to Presence for synchronization only afterward. That local-first write path guarantees two core behaviors simultaneously: the keeper receives save confirmation within one second without waiting on network round trips, and saved commitments survive app closures, dead batteries, and lost connections.
+                </p>
+              </article>
+              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read the full Published Prose example</a>
+                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/publish.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">How PUBLISH works</a>
               </div>
             </div>
           </div>
@@ -427,12 +363,15 @@
       </div>
     </section>
 
-    <!-- Section 4: Interactive --impact Cascade Explorer -->
+    <!-- Section 3: Interactive --impact Cascade Explorer -->
     <section id="impact" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">See which files a requirement change actually touches</h2>
-          <p class="ui-prose mt-3">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">Change traceability</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">See which files a requirement change actually touches</h2>
+          </div>
+          <p class="ui-prose">
             Pick a real change in our 6-part To-Do App blueprint. The linter traces every downstream file that cites it—and proves everything else stays untouched.
           </p>
         </div>
@@ -550,222 +489,96 @@
       </div>
     </section>
 
-    <!-- Section 5: Extract, Export, Publish Workflows + Built For / Pairs With -->
-    <section id="mechanics" class="py-16 md:py-20">
+    <!-- Section 4: Three Complete Examples -->
+    <section id="examples" class="py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Three workflows around one living source</h2>
-          <p class="ui-prose mt-3">
-            Bring existing repos, RFPs, schemas, and notes into a blueprint with Extract, or generate the exact output your reader needs with Export or Publish.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-accent">Working examples</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Three complete examples you can read today</h2>
+          </div>
+          <p class="ui-prose">
+            Inspect the full end-to-end To-Do App artifacts directly on GitHub—from extracted intent brief to multi-file blueprint stack to stakeholder-ready prose.
           </p>
         </div>
 
-        <div class="mt-10 space-y-10">
-          <!-- Extract -->
-          <article class="ui-hairline-item grid gap-5 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <h3 class="font-mono text-sm font-semibold text-warning" translate="no">EXTRACT</h3>
-              <p class="mt-1 text-base font-semibold text-base-content">Existing repos, RFPs &amp; schemas</p>
-              <p class="mt-2 text-xs text-muted">
-                Blocks code-only Vision claims as <code>[observed]</code> and checks complete Owner Triage Queue coverage.
-                <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" class="ui-link-inline ms-1" rel="noopener noreferrer" target="_blank">EXTRACT guide</a>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <article class="ui-surface flex min-w-0 flex-col justify-between gap-4 p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-base-content">To-Do App stack</h3>
+                <span class="ui-status-tag" data-tone="warning">Layers 1–3</span>
+              </div>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Full 8-file software spec covering Vision, Structure, and six isolated Layer 3 parts, plus a single-file condensed export.
               </p>
             </div>
-            <div class="min-w-0 lg:col-span-8">
-              <p class="text-sm leading-relaxed text-muted">
-                Builds a deterministic source inventory with <code>sha256</code> digests and secret/symlink guards, loads only the matching lazy source playbooks (<code>docs</code>, <code>codebase</code>, <code>infra</code>, <code>conversations</code>), and lints the cited brief across 17 mechanical checks before Owner triage.
-              </p>
-              <div class="ui-code-well mt-3.5 p-3.5">
-                <div class="mb-2 flex items-center justify-between gap-2">
-                  <span class="font-mono text-[0.72rem] text-faint">Inventory &amp; lint brief</span>
-                  <button type="button" data-copy-target="wf-extract-cmd" aria-label="Copy EXTRACT inventory and lint commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 text-[0.72rem] text-base-content">
-                    <span data-copy-label>Copy</span>
-                  </button>
-                </div>
-                <pre id="wf-extract-cmd" class="overflow-x-auto font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="node skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-inventory.mjs path/to/repo/ notes.md -o source-inventory.md
-node skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-lint.mjs docs/intent-brief.md"><code><span class="tok-cmd">node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-inventory.mjs \
-  path/to/repo/ notes.md <span class="tok-flag">-o</span> source-inventory.md
-<span class="tok-cmd">node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-lint.mjs \
-  docs/intent-brief.md</code></pre>
-              </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-base-300/60 pt-3 text-xs">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">8-file source</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Single-file export</a>
             </div>
           </article>
 
-          <!-- Export -->
-          <article class="ui-hairline-item grid gap-5 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <h3 class="font-mono text-sm font-semibold text-primary" translate="no">EXPORT</h3>
-              <p class="mt-1 text-base font-semibold text-base-content">One bundled blueprint</p>
-              <p class="mt-2 text-xs text-muted">
-                Also includes <code>condense</code>, citation-safe <code>insert</code> / <code>delete</code>, and <code class="whitespace-nowrap">riftspec-blueprints-lint.mjs --strict</code>.
+          <article class="ui-surface flex min-w-0 flex-col justify-between gap-4 p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-base-content">Intent extraction brief</h3>
+                <span class="ui-status-tag" data-tone="primary">EXTRACT</span>
+              </div>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Brownfield brief reverse-engineered from an existing repo and notes, tagging contradictions, legacy accidents, and Owner triage items.
               </p>
             </div>
-            <div class="min-w-0 lg:col-span-8">
-              <p class="text-sm leading-relaxed text-muted">
-                Deterministically condenses empty topics, merges files in part order, adds a table of contents, and keeps every numbered ID unchanged so you can share the technical spec or drop it into a single prompt.
-              </p>
-              <div class="ui-code-well mt-3.5 p-3.5">
-                <div class="mb-2 flex items-center justify-between gap-2">
-                  <span class="font-mono text-[0.72rem] text-faint">Export single-file stack</span>
-                  <button type="button" data-copy-target="wf-export-cmd" aria-label="Copy EXPORT single-file command" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 text-[0.72rem] text-base-content">
-                    <span data-copy-label>Copy</span>
-                  </button>
-                </div>
-                <pre id="wf-export-cmd" class="overflow-x-auto font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="node skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs export docs/blueprints/ --out blueprint-exported.md"><code><span class="tok-cmd">node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints.mjs \
-  <span class="tok-key">export</span> docs/blueprints/ <span class="tok-flag">--out</span> blueprint-exported.md</code></pre>
-              </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-base-300/60 pt-3 text-xs">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-extract-brief.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read intent brief</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">EXTRACT guide</a>
             </div>
           </article>
 
-          <!-- Publish -->
-          <article class="ui-hairline-item grid gap-5 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <h3 class="font-mono text-sm font-semibold text-accent" translate="no">PUBLISH</h3>
-              <p class="mt-1 text-base font-semibold text-base-content">Prose for Word &amp; Google Docs</p>
-              <p class="mt-2 text-xs text-muted">
-                Works with your company’s outline or template as is — no rigid house document format required.
+          <article class="ui-surface flex min-w-0 flex-col justify-between gap-4 p-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-base-content">Published prose</h3>
+                <span class="ui-status-tag" data-tone="accent">PUBLISH</span>
+              </div>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                The same blueprint rewritten into clean narrative Markdown ready for Word or Google Docs—zero leaked IDs or raw spec syntax.
               </p>
             </div>
-            <div class="min-w-0 lg:col-span-8">
-              <p class="text-sm leading-relaxed text-muted">
-                Extracts every limit, cost, risk, and open blank first, rewrites the spec and optional reference notes into cohesive narrative prose, and lints the output so zero blueprint IDs or raw <code>Given/when/then</code> leak out.
-              </p>
-              <div class="ui-code-well mt-3.5 p-3.5">
-                <div class="mb-2 flex items-center justify-between gap-2">
-                  <span class="font-mono text-[0.72rem] text-faint">Inventory &amp; lint published prose</span>
-                  <button type="button" data-copy-target="wf-publish-cmd" aria-label="Copy PUBLISH inventory and lint commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 text-[0.72rem] text-base-content">
-                    <span data-copy-label>Copy</span>
-                  </button>
-                </div>
-                <pre id="wf-publish-cmd" class="overflow-x-auto font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-inventory.mjs docs/blueprints/ --ref docs/notes.md
-node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs docs/technical-writeup.md"><code><span class="tok-cmd">node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-inventory.mjs \
-  docs/blueprints/ <span class="tok-flag">--ref</span> docs/notes.md
-<span class="tok-cmd">node</span> skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs \
-  docs/technical-writeup.md</code></pre>
-              </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-base-300/60 pt-3 text-xs">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read published prose</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/publish.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">PUBLISH guide</a>
             </div>
           </article>
         </div>
 
-        <!-- Built For vs. Pairs With -->
-        <div class="mt-14 grid gap-10 md:grid-cols-2">
-          <div class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">What Blueprints is built for</h3>
-            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                <span>Reverse-engineering existing repos, RFPs, schemas, and meeting notes into cited Intent Extraction Briefs before authoring.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                <span>Intent, value scenarios, component boundaries, hard limits, costs, risks, and decisions with their reasons.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                <span>Living change cascades via <code>--impact &lt;id&gt;</code>, single-file <code>export</code>, and Word/Google Docs prose via <code>PUBLISH</code>.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="ui-hairline-item">
-            <h3 class="text-base font-semibold text-base-content">What Blueprints pairs with (not replaces)</h3>
-            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-                <span>OpenAPI / GraphQL wire schemas and protobuf definitions: link to them from Layer 3.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-                <span>Database migration scripts, IaC templates, and inline API reference docs.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-                <span>Day-2 operational runbooks and incident playbooks.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <p class="mt-4 text-xs text-muted">
+          Also in the repo:
+          <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Community garden</a> (single-file Layers 1–2) &middot;
+          <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Library booking</a> (open-means vendor spec).
+        </p>
       </div>
     </section>
 
-    <!-- Section 6: Three Worked Examples -->
-    <section id="examples" class="py-16 md:py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <h2 class="ui-h2 text-base-content">Three complete examples you can read today</h2>
-        </div>
-
-        <div class="ui-table-wrap mt-7" tabindex="0" role="region" aria-label="Worked Blueprints examples">
-          <table class="ui-table">
-            <thead>
-              <tr>
-                <th scope="col">Example</th>
-                <th scope="col">Format</th>
-                <th scope="col">What it shows</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="font-medium text-base-content">
-                  <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Community garden</a>
-                </td>
-                <td>Single file (Layers 1–2)</td>
-                <td>An early idea with Vision and Structure only — before anyone commits to construction details.</td>
-              </tr>
-              <tr>
-                <td class="font-medium text-base-content">
-                  <a href="https://github.com/TylerJPresley/riftspec-blueprints/tree/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app" class="ui-link-inline" rel="noopener noreferrer" target="_blank">To-do app</a>
-                </td>
-                <td>Separate files (Layers 1–3)</td>
-                <td>
-                  Full 3-layer software stack with side-by-side
-                  <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-extract-brief.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">extracted intent brief</a>,
-                  <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-exported.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">exported concat</a>, and
-                  <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/example-published.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">published prose</a> outputs.
-                </td>
-              </tr>
-              <tr>
-                <td class="font-medium text-base-content">
-                  <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Library booking</a>
-                </td>
-                <td>Single file (open-means)</td>
-                <td>Defines the need, parts, and hard limits while leaving implementation marked <code>Not supplied:</code> for implementers or vendors to answer.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="mt-2.5 text-xs text-faint md:hidden">Scroll horizontally to view all columns.</p>
-      </div>
-    </section>
-
-    <!-- Section 7: 3-Step Install & Starter Prompts -->
+    <!-- Section 5: Standalone 60-Second Install + Next Handoff -->
     <section id="install" class="ui-action-band py-18 md:py-22">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-3xl">
-          <h2 class="ui-h2 text-base-content">Try Riftspec Blueprints in three steps</h2>
-          <p class="ui-prose mt-2">
-            Requires Node.js&nbsp;22+ for the lint and CLI scripts; plain Markdown blueprints require nothing. Already installing <a href="/agent-framework/#install" class="ui-link-inline">Riftspec Agent Framework</a>? Blueprints is included — no separate install needed.
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-warning">Quickstart</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Install Riftspec Blueprints in 60 seconds</h2>
+          </div>
+          <p class="ui-prose">
+            Requires Node.js&nbsp;22+ for the lint scripts; plain Markdown blueprints require nothing. Already installing <a href="/agent-framework/#install" class="ui-link-inline">Riftspec Agent Framework</a>? Blueprints is already included.
           </p>
         </div>
 
         <div class="mt-8 grid gap-6 lg:grid-cols-12">
-          <!-- Step 1 -->
-          <div class="ui-surface min-w-0 p-5 sm:p-6 lg:col-span-6">
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-base-content">1. Install as an agent skill</h3>
-              <button type="button" data-copy-target="bp-install" aria-label="Copy standalone Blueprints install commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
+          <!-- Column 1: Clone, Copy & Lint -->
+          <div class="ui-surface min-w-0 p-5 sm:p-6 lg:col-span-7">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-base-content">1. Copy the skill &amp; run the linter</h3>
+              <button type="button" data-copy-target="bp-install" aria-label="Copy Blueprints install and lint commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
                 <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                 </svg>
@@ -773,75 +586,58 @@ node skills/riftspec-blueprints/scripts/riftspec-blueprints-publish-lint.mjs doc
               </button>
             </div>
             <p class="text-sm leading-relaxed text-muted">
-              Clone the repo and copy <code>skills/riftspec-blueprints/</code> into any agent’s skills folder (such as <code>~/.claude/skills/</code> or <code>.agents/skills/</code>), or use the embedded copy inside <a href="/agent-framework/" class="ui-link-inline">Riftspec Agent Framework</a> (where <code>BUILD</code> hands off cleanly to Stage 2–5 planning and verification).
+              Clone the repo, drop <code>skills/riftspec-blueprints/</code> into your agent’s skills folder, then lint or trace <code class="whitespace-nowrap">--impact</code> locally.
             </p>
             <pre id="bp-install" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-blueprints.git
 mkdir -p ~/.claude/skills
-cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/"><code><span class="tok-cmd">git</span> clone \
-  <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
+cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/
+
+node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
 <span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.claude/skills
-<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-blueprints/skills/riftspec-blueprints \
-  ~/.claude/skills/</code></pre>
+<span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-blueprints/skills/riftspec-blueprints ~/.claude/skills/
+
+<span class="tok-comment"># Verify structure and trace downstream impact</span>
+<span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
+<span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/</code></pre>
           </div>
 
-          <!-- Step 2: All 3 Starter Prompts -->
-          <div class="ui-surface min-w-0 p-5 sm:p-6 lg:col-span-6">
-            <h3 class="text-base font-bold text-base-content">2. Paste a starter prompt</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-muted">
-              Open any existing repo or RFP to run <code class="whitespace-nowrap">EXTRACT</code>, start a fresh spec one topic at a time, or publish clean prose:
-            </p>
-            <div class="mt-4 space-y-3">
-              <div class="ui-prompt-box ui-prompt-box--amber min-w-0">
-                <div class="mb-1 flex items-center justify-between gap-2">
+          <!-- Column 2: Starter Prompt + Guides -->
+          <div class="ui-surface flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-6 lg:col-span-5">
+            <div>
+              <h3 class="text-base font-bold text-base-content">2. Start from any repo or RFP</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Paste this starter prompt to inventory an existing codebase and triage candidate requirements before authoring:
+              </p>
+
+              <div class="ui-prompt-box ui-prompt-box--amber mt-4 min-w-0">
+                <div class="mb-1.5 flex items-center justify-between gap-2">
                   <span class="font-mono text-[0.72rem] font-semibold text-warning">Brownfield EXTRACT</span>
-                  <button type="button" data-copy-target="bp-prompt-1" aria-label="Copy brownfield EXTRACT starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
+                  <button type="button" data-copy-target="bp-prompt-1" aria-label="Copy brownfield EXTRACT starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
                 <p id="bp-prompt-1" class="text-xs leading-relaxed text-muted">Use the Riftspec Blueprints skill (EXTRACT). Inventory this repo and docs/, draft a cited Intent Extraction Brief in docs/intent-brief.md, lint it, and walk me through the Owner Triage Queue before authoring the blueprint.</p>
               </div>
+            </div>
 
-              <div class="ui-prompt-box min-w-0">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                  <span class="font-mono text-[0.72rem] font-semibold text-primary">Greenfield vision</span>
-                  <button type="button" data-copy-target="bp-prompt-2" aria-label="Copy greenfield vision starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
-                </div>
-                <p id="bp-prompt-2" class="text-xs leading-relaxed text-muted">Use the Riftspec Blueprints skill. I am building a [subject]. Walk me through Vision one topic at a time, park open blanks in questions.md, and confirm before moving to the next layer.</p>
-              </div>
-
-              <div class="ui-prompt-box min-w-0">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                  <span class="font-mono text-[0.72rem] font-semibold text-accent">Publish prose</span>
-                  <button type="button" data-copy-target="bp-prompt-3" aria-label="Copy publish prose starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
-                </div>
-                <p id="bp-prompt-3" class="text-xs leading-relaxed text-muted">Use the Riftspec Blueprints skill (PUBLISH) to turn docs/blueprints/ into a clean, prose-first technical document ready to paste into Word or Google Docs.</p>
-              </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 border-t border-base-300/60 pt-4 text-sm">
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">GitHub README</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">EXTRACT guide</a>
+              <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Linter &amp; --impact docs</a>
             </div>
           </div>
         </div>
 
-        <!-- Step 3: Lint & Trace Commands -->
-        <div class="ui-surface mt-6 min-w-0 p-5 sm:p-6">
-          <div class="mb-2 flex items-center justify-between gap-3">
-            <h3 class="text-base font-bold text-base-content">3. Lint and trace changes</h3>
-            <button type="button" data-copy-target="bp-lint" aria-label="Copy Blueprints lint and impact commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
-              <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-              <span data-copy-label>Copy commands</span>
-            </button>
+        <!-- Next Handoff -->
+        <div class="ui-surface mt-6 flex flex-wrap items-center justify-between gap-4 p-5 sm:px-6">
+          <div class="min-w-0">
+            <div class="font-mono text-xs font-semibold text-accent">Next · 02 of 04</div>
+            <p class="mt-1 text-sm text-muted">
+              <strong class="text-base-content">Riftspec Interfaces:</strong> Specs settle what you are building—next, see how Interfaces turns them into deliberate, accessible UI across Web, Mobile, Desktop, and CLI.
+            </p>
           </div>
-          <p class="mb-4 max-w-3xl text-sm text-muted">
-            Verify an Intent Extraction Brief (17 checks), lint blueprint structure, list open <code class="whitespace-nowrap">Not supplied:</code> blanks, or trace downstream impact when a requirement changes:
-          </p>
-          <pre id="bp-lint" class="ui-code-well overflow-x-auto p-4 font-mono text-[0.79rem] leading-6 text-base-content/90" data-copy-raw="node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-lint.mjs docs/intent-brief.md
-node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/"><code><span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-extract-lint.mjs docs/intent-brief.md
-<span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-<span class="tok-cmd">node</span> ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/</code></pre>
-
-          <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-base-300/60 pt-4 text-sm">
-            <a href="https://github.com/TylerJPresley/riftspec-blueprints#readme" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Read the full Blueprints README on GitHub</a>
-            <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/extract.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">EXTRACT workflow guide</a>
-            <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/docs/lint.md" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Linter &amp; --impact reference</a>
+          <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+            <a href="/interfaces/" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-9 rounded-lg px-4 text-sm font-semibold text-base-content">Next: Interfaces &rarr;</a>
+            <a href="/agent-framework/" class="ui-link-inline text-xs font-medium text-muted">Or tie all 4 together in Framework</a>
           </div>
         </div>
       </div>
@@ -868,11 +664,13 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
 
         <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
           <div>
-            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Tools</p>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
               <li><a href="/" class="ui-link-inline">Overview</a></li>
               <li><a href="/blueprints/" class="ui-link-inline">Blueprints</a></li>
-              <li><a href="/webkit/" class="ui-link-inline">Webkit</a></li>
+              <li><a href="/interfaces/" class="ui-link-inline">Interfaces</a></li>
+              <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
+              <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
             </ul>
           </div>
@@ -881,7 +679,6 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Repositories</p>
             <ul class="mt-3 space-y-2.5 text-muted">
               <li><a href="https://github.com/TylerJPresley/riftspec-blueprints" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Blueprints</a></li>
-              <li><a href="https://github.com/TylerJPresley/riftspec-webkit" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Webkit</a></li>
               <li><a href="https://github.com/TylerJPresley/riftspec-agent-framework" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Agent Framework</a></li>
               <li><a href="https://github.com/TylerJPresley/riftspec" class="ui-link-inline" rel="noopener noreferrer" target="_blank">Site source</a></li>
             </ul>
@@ -890,7 +687,7 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Resources</p>
             <ul class="mt-3 space-y-2.5 text-muted">
-              <li><a href="/webkit/components.html" class="ui-link-inline">Component catalog</a></li>
+              <li><a href="/interfaces/components.html" class="ui-link-inline">Component catalog</a></li>
               <li><a href="/brand/BRAND.md" class="ui-link-inline">Brand guidelines</a></li>
               <li><a href="/llms.txt" class="ui-link-inline font-mono text-xs" translate="no">llms.txt</a></li>
             </ul>
@@ -907,6 +704,6 @@ node ~/.claude/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
     </div>
   </footer>
 
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261218a" defer></script>
 </body>
 </html>
