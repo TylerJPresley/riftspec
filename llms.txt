@@ -2,7 +2,7 @@
 
 > Riftspec (Public Beta, MIT License, $0) is a spec-led governance and verification framework for CLI AI coding agents, created by Tyler J. Presley. It combines plain-Markdown 3-layer specs (Blueprints), modular engineering/interface/lifecycle skills, and zero-dependency Node.js verification scripts across seven local and cloud harnesses—with no background daemon, no API proxy, no `npm install`, and manifest-tracked clean uninstall.
 
-Last updated: 2026-12-19 (Agent Framework v0.8.0 · Blueprints v0.6.0)
+Last updated: 2026-12-19 (Agent Framework v0.8.1 · Blueprints v0.6.0)
 
 ## What Riftspec Is
 
@@ -19,7 +19,7 @@ Last updated: 2026-12-19 (Agent Framework v0.8.0 · Blueprints v0.6.0)
 - Requirements: Node.js 22+ for lint/CLI scripts (plain Markdown specs require nothing).
 - What it does: 3-layer requirements dependency graph in plain Markdown (`Vision`, `Structure`, `Detail`) with inward-only citations, `Not supplied:` halts so agents ask instead of guessing, brownfield `EXTRACT` workflow (`extract-inventory.mjs`, `extract-lint.mjs` with 17 mechanical checks, 4 source playbooks for `docs`/`codebase`/`infra`/`conversations`, Owner Triage Queue), guided-tour discovery pacing (`questions.md`), continuous `--impact` cascading, single-file `export`, citation-safe `insert`/`delete` CLI, and prose-first `PUBLISH` workflow for Word/Google Docs.
 
-### 2. Riftspec Agent Framework (`v0.8.0`)
+### 2. Riftspec Agent Framework (`v0.8.1`)
 - URL: https://riftspec.com/agent-framework/
 - Repo: https://github.com/TylerJPresley/riftspec-agent-framework
 - Requirements: Node.js 20+ (22+ recommended for embedded blueprint linting) and Git. Zero `npm` runtime dependencies.
@@ -32,17 +32,17 @@ Last updated: 2026-12-19 (Agent Framework v0.8.0 · Blueprints v0.6.0)
   - **Bundled Native Skills:** Embedded Blueprints (`v0.6.0`), Interfaces, Engineering, Lifecycle, plus standalone `riftspec-optimization-loop` and `riftspec-teach`.
   - **Verification & Governance:** `gate.mjs` (`284` framework unit tests + `steering-lint` + `links-check` at 0 tokens), `verify-plan.mjs`, `test-diff.mjs` (polyglot assertion-weakening scan), `audit.mjs`, `worktree.mjs`, `push.mjs`, `hook-helper.mjs guard`, `lessons.mjs export-solution`, opt-in `Merge: pr-required` and `Compliance: required`, upgrade-safe MCP `extraTools`, and `9` public contributor E2E suites (`8` offline, `1` online via `node tests/e2e/setup.mjs --list`).
 
-### 3. Riftspec Interfaces (`v0.8.0`, included in Agent Framework)
+### 3. Riftspec Interfaces (`v0.8.1`, included in Agent Framework)
 - URL: https://riftspec.com/interfaces/
 - Component Catalog: https://riftspec.com/interfaces/components.html
 - Source: https://github.com/TylerJPresley/riftspec-agent-framework/tree/main/skills/riftspec-interfaces
 - What it does: Self-contained 3-axis interface skill (16 MIT Markdown files, 13/13 unit tests in `tests/interfaces.test.mjs`) covering Web, Mobile, Desktop, and CLI/TUI: Axis 1 universal human-interface core (`I1–I7`, 7 domains, dual Pass A cold technical + Pass B first-time-visitor review), Axis 2 platform adapters (`web`, `mobile`, `desktop`, `cli`), and Axis 3 overrideable Web default (Tailwind CSS v4 + DaisyUI v5 + Obsidian dark/light verified across `106/106` WCAG 2.1 AA + 1.4.11 contrast pairs via `riftspec-interfaces-verify.mjs`).
 
-### 4. Riftspec Engineering (`v0.8.0`, included in Agent Framework)
+### 4. Riftspec Engineering (`v0.8.1`, included in Agent Framework)
 - URL: https://riftspec.com/engineering/
 - What it does: Language-agnostic systems craft (`E1–E7` invariants, 5-tier conflict precedence, 7 universal core domains covering architecture/boundaries, correctness/concurrency, expand-contract migrations, 9-point security + `audit.mjs`, 11-step repro-first debugging, resilience/backpressure, and observability/delivery, plus 5 lazy-loaded system archetypes: APIs, Workers/Pipelines, Libraries/SDKs, Cloud/Ops, and AI Backends).
 
-### 5. Riftspec Lifecycle (`v0.8.0`, included in Agent Framework)
+### 5. Riftspec Lifecycle (`v0.8.1`, included in Agent Framework)
 - URL: https://riftspec.com/lifecycle/
 - What it does: Process and governance spine (`A1–A7` assertions, 5 proportional triage lanes, 5-stage Planned Work pipeline + Release Cutover Checklist, isolated worktrees, Scope Lock, vertical TDD, 12 deterministic verification scripts, 14 starter templates, and fresh-context adversarial review).
 

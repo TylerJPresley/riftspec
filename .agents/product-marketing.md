@@ -3,7 +3,7 @@
 Last updated: 2026-12-19
 
 ## Product & Category
-- **Product:** Riftspec Agent Framework (`v0.8.0`, MIT) + standalone Riftspec Blueprints (`v0.6.0`, MIT).
+- **Product:** Riftspec Agent Framework (`v0.8.1`, MIT) + standalone Riftspec Blueprints (`v0.6.0`, MIT).
 - **Category:** Spec-led governance and verification framework for CLI AI coding agents (plain Markdown skills + zero-dependency Node.js verification scripts; no daemon, no API proxy, no IDE lock-in).
 - **Primary conversion goal (`riftspec.com`):** Earn trust quickly so developers visit `https://github.com/TylerJPresley/riftspec-agent-framework` (star/inspect/clone) or copy and run the 2-minute install (`git clone` + `node scripts/distribute.mjs`).
 - **Secondary conversion goal:** Standalone Blueprints adoption (`https://github.com/TylerJPresley/riftspec-blueprints`) and inspecting the live zero-hand-coded demos (`/demos/conway/`, `/demos/quickbay/`).
@@ -25,7 +25,7 @@ Last updated: 2026-12-19
 - **vs. Agent runtime SDKs / daemons / MCP proxies:** Require running services or wrapping API calls; Riftspec uses zero runtime daemons, zero API proxies, and zero `npm` runtime dependencies.
 
 ## Verified Proof Points (Source of Truth)
-- **Framework version:** `v0.8.0` · **Embedded Blueprints:** `v0.6.0` · **License:** MIT (0 USD).
+- **Framework version:** `v0.8.1` · **Embedded Blueprints:** `v0.6.0` · **License:** MIT (0 USD).
 - **Supported harnesses (7):** Kiro, Pi, Claude Code, Qwen Code, OpenCode, Gemini, Codex.
 - **5 Triage Lanes:** Spike, Small Work, Quick Change, Planned Work, Hotfix / Rollback.
 - **Live zero-hand-coded demos:** Explore Conway (`/demos/conway/`, Persuade mode, 32 verified spots, 6 blueprints + published spec) and QuickBay Auto Service (`/demos/quickbay/`, Operate mode, 3-bay oil-change admin, 6 blueprints + published spec).
