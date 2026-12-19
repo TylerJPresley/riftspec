@@ -923,11 +923,11 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 0.36rem;
-  padding: 0.18rem 0.55rem;
+  padding: 0.24rem 0.58rem;
   border-radius: 9999px;
   font-size: 0.74rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1;
   white-space: nowrap;
   border: 1px solid var(--ui-border-strong);
   background: var(--qb-well-elevated);
@@ -985,26 +985,29 @@ button:disabled {
 }
 
 .plate-pill {
-  display: inline-block;
-  padding: 0.08rem 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.42rem;
   border-radius: 0.3rem;
   background: var(--qb-well-bg);
   border: 1px solid var(--ui-border-strong);
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
   font-weight: 600;
+  line-height: 1;
   color: var(--color-base-content);
 }
 
 .bay-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.16rem 0.5rem;
+  padding: 0.22rem 0.52rem;
   border-radius: 0.35rem;
   background: var(--qb-well-elevated);
   border: 1px solid var(--ui-border-strong);
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1;
   color: var(--color-base-content);
   white-space: nowrap;
 }

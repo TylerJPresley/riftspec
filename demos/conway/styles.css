@@ -321,7 +321,7 @@ button {
   align-items: center;
   gap: 0.5rem;
   align-self: flex-start;
-  padding: 0.35rem 0.85rem;
+  padding: 0.44rem 0.85rem;
   border-radius: 999px;
   border: 1px solid rgba(245, 158, 11, 0.45);
   background: rgba(10, 14, 20, 0.72);
@@ -330,8 +330,14 @@ button {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.hero-eyebrow > span:not(.hero-eyebrow-dot) {
+  position: relative;
+  top: 0.04em;
 }
 
 .hero-eyebrow-dot {

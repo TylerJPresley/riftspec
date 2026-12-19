@@ -4,6 +4,8 @@
  * via document.createElement + textContent only (zero innerHTML).
  */
 
+import { wireDemoTelemetry } from "./telemetry.mjs";
+
 export const BLUEPRINT_DOCS = Object.freeze([
   Object.freeze({
     id: "vision",
@@ -451,6 +453,7 @@ function initViewer() {
     }
   });
 
+  wireDemoTelemetry();
   const initialHash = window.location.hash.replace(/^#/, "").toLowerCase();
   const initialId = BLUEPRINT_DOCS.some((d) => d.id === initialHash) ? initialHash : "vision";
   selectDoc(initialId);

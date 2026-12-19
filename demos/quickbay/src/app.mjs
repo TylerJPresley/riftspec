@@ -17,6 +17,7 @@ import {
   parseIsoDate,
   formatMinutes,
 } from "./catalog.mjs";
+import { wireDemoTelemetry } from "./telemetry.mjs";
 import {
   ALLOWED_TRANSITIONS,
   getAllowedTransitions,
@@ -1842,8 +1843,12 @@ function initApp() {
 
 if (typeof document !== "undefined") {
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initApp, { once: true });
+    document.addEventListener("DOMContentLoaded", () => {
+      wireDemoTelemetry();
+      initApp();
+    }, { once: true });
   } else {
+    wireDemoTelemetry();
     initApp();
   }
 }

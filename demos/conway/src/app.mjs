@@ -8,6 +8,7 @@ import {
   loadCatalog,
 } from "./catalog.mjs";
 import { getPickerOptions, pickRandomVenue } from "./planner.mjs";
+import { wireDemoTelemetry } from "./telemetry.mjs";
 import {
   MAX_IMPORT_BYTES,
   MAX_NOTE_LENGTH,
@@ -1599,6 +1600,7 @@ export async function initApp() {
     renderSavedSection();
   }
 
+  wireDemoTelemetry();
   wireEvents();
   await boot();
 }

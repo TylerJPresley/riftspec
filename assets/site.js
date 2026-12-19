@@ -37,6 +37,19 @@
     }, 20);
   }
 
+  function trackFunnelEvent(eventName, params) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(
+      Object.assign(
+        {
+          event: eventName,
+          page_path: window.location.pathname || '/',
+        },
+        params
+      )
+    );
+  }
+
   function readStoredThemeMode() {
     try {
       const stored = window.localStorage.getItem(THEME_KEY);
@@ -1281,6 +1294,13 @@
       if (labelEl) labelEl.textContent = ok ? 'Copied' : 'Copy failed';
       announce(ok ? 'Copied to clipboard.' : 'Unable to copy to clipboard.');
 
+      if (ok) {
+        const isInstallCmd = targetId === 'af-step1' || targetId === 'bp-install';
+        trackFunnelEvent(isInstallCmd ? 'install_copy' : 'snippet_copy', {
+          copy_target: targetId || 'unknown',
+        });
+      }
+
       if (resetTimer) window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
         if (labelEl) labelEl.textContent = originalText;
@@ -2045,6 +2065,55 @@
     syncSimAutoBtn();
     if (tourPlaying) scheduleSimNext();
   }
+
+  // GTM / GA4 funnel tracking for GitHub, Get Started, and live demos (left-click + middle-click)
+  const handleFunnelLink = (ev) => {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
+    const target = ev.target instanceof Element ? ev.target : null;
+    if (!target) return;
+
+    const link = target.closest('a[href]');
+    if (!link) return;
+
+    const href = link.getAttribute('href') || '';
+    const ctaType = link.getAttribute('data-cta') || '';
+    const ctaLocation = link.getAttribute('data-cta-location') || 'body';
+    const linkText = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+    if (ctaType === 'github_issues' || (href.includes('github.com') && href.includes('/issues'))) {
+      const repoMatch = href.match(/github\.com\/[^/]+\/([^/?#]+)/);
+      trackFunnelEvent('cta_github_issues', {
+        cta_location: ctaLocation,
+        repo: repoMatch ? repoMatch[1] : 'unknown',
+        link_text: linkText || 'Issues',
+        link_url: href,
+      });
+    } else if (href.includes('github.com')) {
+      const repoMatch = href.match(/github\.com\/[^/]+\/([^/?#]+)/);
+      trackFunnelEvent('cta_github', {
+        cta_location: ctaLocation,
+        repo: repoMatch ? repoMatch[1] : 'profile',
+        link_text: linkText || 'GitHub',
+        link_url: href,
+      });
+    } else if (ctaType === 'get_started' || href.includes('#install')) {
+      trackFunnelEvent('cta_get_started', {
+        cta_location: ctaLocation,
+        link_text: linkText || 'Install',
+        link_url: href,
+      });
+    } else if (href.startsWith('/demos/')) {
+      const demoMatch = href.match(/^\/demos\/([^/]+)/);
+      trackFunnelEvent('demo_open', {
+        demo_name: demoMatch ? demoMatch[1] : 'demo',
+        cta_location: ctaLocation,
+        link_url: href,
+      });
+    }
+  };
+
+  document.addEventListener('click', handleFunnelLink);
+  document.addEventListener('auxclick', handleFunnelLink);
 
   // Safe 404 route display
   const missingPathEl = document.getElementById('missing-route-path');

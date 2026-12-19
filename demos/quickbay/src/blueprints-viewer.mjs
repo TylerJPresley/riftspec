@@ -7,6 +7,7 @@
 import { getLocalIsoDate } from "./catalog.mjs";
 import { el } from "./dom.mjs";
 import { loadState, setThemePreference } from "./storage.mjs";
+import { wireDemoTelemetry } from "./telemetry.mjs";
 
 export const BLUEPRINT_DOCS = Object.freeze([
   Object.freeze({
@@ -543,6 +544,7 @@ function initViewer() {
     }
   });
 
+  wireDemoTelemetry();
   const initialHash = window.location.hash.replace(/^#/, "").toLowerCase();
   const initialId = BLUEPRINT_DOCS.some((d) => d.id === initialHash) ? initialHash : "vision";
   selectDoc(initialId);
