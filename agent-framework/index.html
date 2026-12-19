@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261218c" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218r" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,33 +137,37 @@
   </header>
 
   <main id="main" class="ui-editorial-main">
-    <!-- Section 1: Hero -->
-    <section id="top" class="ui-hero pt-10 pb-11 md:pt-12 md:pb-12">
+    <!-- Section 1: Bold Architectural Hero -->
+    <section id="top" class="ui-hero-stage py-14 md:py-20" data-theme="obsidian-dark">
+      <div class="ui-hero-backdrop" aria-hidden="true">
+        <img src="/assets/heroes/hero-framework.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+        <div class="ui-hero-scrim"></div>
+      </div>
+
       <div class="relative z-10 mx-auto max-w-6xl px-5">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-primary">
-          <span class="inline-flex items-center gap-2">
+        <div class="max-w-2xl">
+          <div class="ui-hero-pill">
             <span class="ui-beacon" aria-hidden="true"></span>
-            <span translate="no">Riftspec Agent Framework v0.8.0</span>
-          </span>
-          <span class="hidden text-faint sm:inline" aria-hidden="true">/</span>
-          <span class="text-muted">Embeds Riftspec Blueprints v0.6.0 · Native Interfaces, Engineering &amp; Lifecycle</span>
+            <span translate="no">Riftspec Agent Framework v0.8.0 · MIT</span>
+          </div>
+
+          <h1 class="ui-hero-display mt-5">
+            Cloud-grade discipline for every AI coding tool.
+          </h1>
+          <p class="ui-hero-lead mt-4 max-w-xl text-[1.03rem] leading-relaxed">
+            Elevate local models and keep cloud agents on the exact same spec-led path. One removable install unites Blueprints (<span translate="no">v0.6.0</span>), Interfaces, Engineering, and Lifecycle across seven CLI harnesses.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#install" class="btn btn-primary min-h-11 rounded-lg px-5 text-sm font-semibold">Install in two minutes</a>
+            <a href="#walkthrough" class="btn btn-ghost ui-hero-btn-glass min-h-11 rounded-lg px-4 text-sm font-medium">Watch Day-30 walkthrough</a>
+          </div>
         </div>
 
-        <h1 class="ui-h1-read mt-4 max-w-4xl text-base-content">Tie specs, interfaces, engineering, and delivery together across every AI coding tool.</h1>
-        <p class="ui-prose mt-4 text-[1.03rem]">
-          Elevate local models to cloud-grade discipline and keep cloud agents on the exact same path. One removable install brings Blueprints, Interfaces, Engineering, and Lifecycle across seven CLI harnesses—with compact always-on rules, isolated specialists, and local scripts that verify tests, scope, and policies before merge.
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a href="#install" class="btn btn-primary min-h-11 rounded-lg px-5 text-sm font-semibold">Install in two minutes</a>
-          <a href="#walkthrough" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">Watch Day-30 walkthrough</a>
-        </div>
-
-        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-faint" aria-label="Non-invasive design highlights">
-          <li>Not invasive — plain Markdown skills &amp; docs</li>
-          <li>No daemon or API proxy</li>
-          <li>Clean manifest uninstall</li>
-          <li>MIT Public Beta</li>
+        <ul class="ui-hero-strip mt-9" aria-label="Non-invasive design highlights">
+          <li><strong class="font-mono text-[#38bdf8]">~3.4k tokens</strong> · Always-on Ring 1</li>
+          <li><strong class="font-mono text-[#38bdf8]">7 CLI harnesses</strong> · Native subagent profiles</li>
+          <li><strong class="font-mono text-[#38bdf8]">No daemon or proxy</strong> · Clean manifest uninstall</li>
         </ul>
       </div>
     </section>

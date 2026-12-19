@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian-light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Explore Conway — Verified 4.0★+ Guide to Conway, Arkansas</title>
+  <meta name="description" content="Explore 32 verified open spots rated 4.0 stars and above in Conway, Arkansas—with operating hours, phone numbers, websites, directions, a random category picker, and browser-local favorites." />
+  <meta name="theme-color" content="#ffffff" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230a0e14' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpolygon points='15.8 8.2 13.9 13.9 8.2 15.8 10.1 10.1 15.8 8.2'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main" class="brand-lockup" aria-label="Explore Conway home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Explore Conway</span>
+          <span class="brand-sub">Conway, Arkansas</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Explore Conway sections">
+        <a class="nav-link" href="#picker">Random Picker</a>
+        <a class="nav-link" href="#directory">Directory</a>
+        <a class="nav-link" href="#saved">Saved &amp; Data</a>
+        <a class="nav-link" href="./blueprints.html">Blueprints</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://riftspec.com/" class="host-back-link" rel="noopener noreferrer">
+          riftspec.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-section hero-stage" data-theme="obsidian-dark" aria-labelledby="hero-heading">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="./assets/images/hero-conway.webp"
+          alt=""
+          width="1600"
+          height="900"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-stage-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Conway, Arkansas · 4.0★+ Local Guide</span>
+          </div>
+          <h1 id="hero-heading" class="hero-display">
+            Conway, <span class="hero-display-accent">done right.</span>
+          </h1>
+          <p class="hero-lead">
+            32 verified local restaurants, coffee shops, parks, ranges, and weekend spots—with real daily hours, direct menus, contact info, and a one-click random picker.
+          </p>
+          <div class="hero-actions">
+            <a href="#picker" class="btn hero-btn-primary">Spin for a Random Spot</a>
+            <a href="#directory" class="btn hero-btn-glass">Browse All 32 Spots</a>
+          </div>
+        </div>
+
+        <div class="hero-stats-strip" aria-label="Guide highlights">
+          <div class="hero-stat">
+            <span class="hero-stat-value">32</span>
+            <span class="hero-stat-label">Verified open spots</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">4.0★+</span>
+            <span class="hero-stat-label">Strict rating floor</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">17</span>
+            <span class="hero-stat-label">Direct menu links</span>
+          </div>
+          <div id="hero-meta" class="hero-meta">
+            <span class="hero-meta-item">Verified 2026-12-18</span>
+            <span aria-hidden="true">·</span>
+            <span class="hero-meta-item">32 open venues (4.0★+ floor)</span>
+            <span aria-hidden="true">·</span>
+            <span class="hero-meta-item">Saved locally in your browser</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="global-banner-region" class="container banner-region" hidden></div>
+
+    <!-- Section 1: Random Category Picker -->
+    <section id="picker" class="app-section" aria-labelledby="picker-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="section-kicker section-kicker--amber">Pick for me</span>
+            <h2 id="picker-heading" class="ui-h2">Random Category Picker</h2>
+            <p class="section-desc">
+              Looking for food or something to do right now? Pick a broad group or narrow down to a specific Conway category, then spin for a verified 4.0★+ recommendation.
+            </p>
+          </div>
+        </div>
+
+        <div class="ui-workbench picker-workbench">
+          <div class="picker-selector-stack">
+            <div class="picker-tier">
+              <span class="picker-tier-label" id="picker-groups-label">Quick groups</span>
+              <div id="picker-group-chips" class="chip-group" role="group" aria-labelledby="picker-groups-label"></div>
+            </div>
+
+            <div class="picker-tier">
+              <span class="picker-tier-label" id="picker-categories-label">Specific categories</span>
+              <div id="picker-category-chips" class="chip-group chip-group--compact" role="group" aria-labelledby="picker-categories-label"></div>
+            </div>
+
+            <p id="picker-selection-desc" class="picker-summary"></p>
+          </div>
+
+          <div class="picker-toolbar">
+            <div class="picker-toolbar-actions">
+              <button type="button" id="picker-spin-btn" class="btn btn-primary">
+                Pick a Random Spot
+              </button>
+            </div>
+
+            <div class="picker-toolbar-filters">
+              <label for="picker-price-select" class="sr-only">Picker price filter</label>
+              <select id="picker-price-select" class="select-input" aria-label="Picker price tier">
+                <option value="all">Any price</option>
+                <option value="Free">Free</option>
+                <option value="$">$ (Budget)</option>
+                <option value="$$">$$ (Moderate)</option>
+                <option value="$$$">$$$ (Upscale)</option>
+              </select>
+
+              <label class="toggle-pill" for="picker-skip-visited">
+                <input type="checkbox" id="picker-skip-visited" />
+                <span>Skip places I've been</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="picker-spotlight" class="spotlight-region" aria-live="polite">
+            <p class="spotlight-empty">Loading a verified Conway recommendation…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Browse 4.0★+ Directory -->
+    <section id="directory" class="app-section" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="section-kicker section-kicker--primary">32 verified open venues</span>
+            <h2 id="directory-heading" class="ui-h2">Browse 4.0★+ Directory</h2>
+            <p class="section-desc">
+              Search and filter every open Conway business by group, category, price, or minimum star rating. Call, get directions, mark favorites, track visited places, and keep private notes locally.
+            </p>
+          </div>
+        </div>
+
+        <div class="ui-surface directory-controls">
+          <div id="directory-category-chips" class="chip-group" role="group" aria-label="Filter directory by group or category"></div>
+
+          <div class="filter-grid">
+            <div>
+              <label class="field-label" for="dir-search">Search</label>
+              <input
+                type="search"
+                id="dir-search"
+                class="text-input"
+                placeholder="Name, area, address, hours, or phone…"
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <label class="field-label" for="dir-price">Price</label>
+              <select id="dir-price" class="select-input">
+                <option value="all">All prices</option>
+                <option value="Free">Free</option>
+                <option value="$">$</option>
+                <option value="$$">$$</option>
+                <option value="$$$">$$$</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="dir-rating">Minimum rating</label>
+              <select id="dir-rating" class="select-input">
+                <option value="4.0">4.0★ and up</option>
+                <option value="4.5">4.5★ and up</option>
+                <option value="4.8">4.8★ and up</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-toggles-row">
+            <div class="filter-toggles-group">
+              <label class="toggle-pill" for="dir-family-only">
+                <input type="checkbox" id="dir-family-only" />
+                <span>Family-friendly only</span>
+              </label>
+
+              <label class="toggle-pill" for="dir-hide-visited">
+                <input type="checkbox" id="dir-hide-visited" />
+                <span>Hide visited</span>
+              </label>
+            </div>
+
+            <button type="button" id="clear-filters-btn" class="btn btn-ghost btn-sm">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="directory-status-bar">
+          <p id="directory-count" class="directory-count" aria-live="polite">Loading verified Conway venues…</p>
+          <p class="ui-caption">Sorted by highest rating, then A–Z</p>
+        </div>
+
+        <div id="directory-grid" class="venue-grid"></div>
+
+        <div id="directory-empty" class="ui-surface empty-state" hidden>
+          <h3 class="ui-h3">No verified venues match those filters</h3>
+          <p class="section-desc">Try broadening your search, rating floor, category, or visited filter.</p>
+          <button type="button" id="empty-clear-filters-btn" class="btn btn-primary">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: My Saved Spots & Data -->
+    <section id="saved" class="app-section" aria-labelledby="saved-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="section-kicker section-kicker--teal">Browser-local storage</span>
+            <h2 id="saved-heading" class="ui-h2">My Saved Spots &amp; Data</h2>
+            <p class="section-desc">
+              Review your saved favorites, visited spots, and personal notes—or export and import a portable JSON backup. Everything stays strictly in your browser.
+            </p>
+          </div>
+        </div>
+
+        <div class="saved-layout">
+          <div class="ui-surface saved-panel">
+            <div class="saved-panel-header">
+              <h3 class="ui-h3">Saved Favorites</h3>
+              <span id="favorites-count-badge" class="badge badge-category">0 saved</span>
+            </div>
+            <ul id="favorites-list" class="saved-list"></ul>
+          </div>
+
+          <div class="ui-surface saved-panel">
+            <div class="saved-panel-header">
+              <h3 class="ui-h3">Visited &amp; Activity</h3>
+            </div>
+            <p id="saved-stats-line" class="saved-stats-line">0 Favorites · 0 Visited · 0 Notes</p>
+            <ul id="visited-list" class="saved-list"></ul>
+          </div>
+        </div>
+
+        <div class="ui-surface data-panel">
+          <div>
+            <h3 class="ui-h3">Local Storage &amp; Backup</h3>
+            <p id="storage-health-note" class="ui-caption">
+              Stored locally in your browser under <code>explore-conway:v1</code> with zero servers or tracking.
+            </p>
+          </div>
+
+          <div id="backup-feedback" class="notice-banner" role="status" hidden></div>
+
+          <div class="data-actions-row">
+            <button type="button" id="export-backup-btn" class="btn btn-secondary">
+              Export JSON Backup
+            </button>
+            <button type="button" id="open-import-dialog-btn" class="btn btn-secondary">
+              Import JSON Backup
+            </button>
+            <button type="button" id="open-reset-dialog-btn" class="btn btn-danger-outline">
+              Reset My Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-disclaimer">
+        <p id="footer-verified" class="ui-h4">Explore Conway (Conway, AR) · Last verified 2026-12-18</p>
+        <p id="footer-disclaimer" class="ui-caption">
+          Hours, phone numbers, and ratings verified 2026-12-18 — confirm directly before visiting.
+        </p>
+      </div>
+
+      <div class="footer-links" aria-label="Riftspec showcase links">
+        <a href="https://riftspec.com/" rel="noopener noreferrer">Built with Riftspec</a>
+        <a href="./blueprints.html">3-Layer Blueprints</a>
+        <a href="./docs/blueprints/rsb-vision.md">Raw Vision .md</a>
+        <a href="./README.md">Demo README</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmed Reset Native Dialog -->
+  <dialog id="reset-dialog" class="app-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-desc">
+    <div class="dialog-body">
+      <h2 id="reset-dialog-title" class="ui-h3">Reset all saved Conway data?</h2>
+      <p id="reset-dialog-desc" class="section-desc">
+        This clears your favorites, visited checkmarks, personal venue notes, and theme preference stored in this browser under <code>explore-conway:v1</code>. You can export a JSON backup first if you want a copy.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" id="reset-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="reset-confirm-btn" class="btn btn-danger">Reset My Data</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- JSON Backup Import Native Dialog -->
+  <dialog id="import-dialog" class="app-dialog" aria-labelledby="import-dialog-title" aria-describedby="import-dialog-desc">
+    <form id="import-dialog-form" class="dialog-body" method="dialog">
+      <h2 id="import-dialog-title" class="ui-h3">Import JSON Backup</h2>
+      <p id="import-dialog-desc" class="section-desc">
+        Choose a previously exported Explore Conway backup file (max 64 KB) or paste its JSON below. Unknown venue IDs are safely pruned and invalid files never overwrite your current data.
+      </p>
+
+      <div class="file-input-wrap">
+        <label class="field-label" for="import-file-input">Select backup file (.json)</label>
+        <input type="file" id="import-file-input" class="file-input" accept="application/json,.json" />
+      </div>
+
+      <div>
+        <label class="field-label" for="import-json-textarea">Or paste backup JSON</label>
+        <textarea
+          id="import-json-textarea"
+          class="textarea-input"
+          rows="5"
+          placeholder='{"version": 1, "favorites": [], "visited": [], "notes": {}}'
+        ></textarea>
+      </div>
+
+      <div id="import-dialog-error" class="notice-banner notice-banner--error" role="alert" hidden></div>
+
+      <div class="dialog-actions">
+        <button type="button" id="import-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="import-confirm-btn" class="btn btn-primary">Import Backup</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

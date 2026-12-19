@@ -1,0 +1,820 @@
+{
+  "meta": {
+    "city": "Conway, AR",
+    "lastVerified": "2026-12-18",
+    "ratingFloor": 4,
+    "venueCount": 32,
+    "disclaimer": "Hours, seasonal schedules, contact info, and star ratings can change—confirm directly with venues before heading out."
+  },
+  "categories": [
+    {
+      "id": "coffee-bakeries",
+      "label": "Coffee, Roasters & Bakeries"
+    },
+    {
+      "id": "dining",
+      "label": "Local Dining & Restaurants"
+    },
+    {
+      "id": "breweries-nightlife",
+      "label": "Craft Breweries, Pubs & Live Music"
+    },
+    {
+      "id": "outdoors-trails",
+      "label": "Parks, Lakes & Trails"
+    },
+    {
+      "id": "arts-culture",
+      "label": "Arts, Museums & Performance"
+    },
+    {
+      "id": "shopping",
+      "label": "Downtown Shopping & Boutiques"
+    },
+    {
+      "id": "active-recreation",
+      "label": "Active Recreation, Ranges & Family Fun"
+    }
+  ],
+  "pickerGroups": [
+    {
+      "id": "food",
+      "label": "Food & Drink",
+      "description": "Local restaurants, specialty coffee roasters, bakeries, craft breweries, and pubs.",
+      "categories": [
+        "dining",
+        "coffee-bakeries",
+        "breweries-nightlife"
+      ]
+    },
+    {
+      "id": "things-to-do",
+      "label": "Stuff to Do",
+      "description": "Parks, lakes, greenway trails, museums, downtown shops, ranges, and active fun.",
+      "categories": [
+        "outdoors-trails",
+        "arts-culture",
+        "shopping",
+        "active-recreation"
+      ]
+    },
+    {
+      "id": "family",
+      "label": "Family Fun",
+      "description": "Family-friendly restaurants, parks, trails, museums, sweet treats, and all-ages spots.",
+      "categories": []
+    },
+    {
+      "id": "any",
+      "label": "Surprise Me (All)",
+      "description": "Any verified 4.0+ open business or destination across Conway.",
+      "categories": [
+        "coffee-bakeries",
+        "dining",
+        "breweries-nightlife",
+        "outdoors-trails",
+        "arts-culture",
+        "shopping",
+        "active-recreation"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "id": "round-mountain-coffee",
+      "name": "Round Mountain Coffee",
+      "category": "coffee-bakeries",
+      "rating": 4.8,
+      "ratingSource": "Google via joe.coffee (440+ reviews)",
+      "price": "$",
+      "area": "West Conway / Prince St",
+      "address": "2850 Prince St, Ste 3, Conway, AR 72034",
+      "phone": "(501) 327-2227",
+      "hours": "Mon–Fri 6:30am–8pm, Sat–Sun 8am–6pm",
+      "website": "https://roundmountaincoffee.com/",
+      "menuUrl": "https://www.roundmountaincoffee.com/s/order",
+      "summary": "Small-batch local coffee roaster pouring fresh daily espresso, seasonal lattes, and pour-overs in a bright community cafe.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-coffee-bakeries.webp",
+        "alt": "Editorial illustration of artisan coffee, roasted beans, and fresh bakery pastries in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "blue-sail-coffee",
+      "name": "Blue Sail Coffee",
+      "category": "coffee-bakeries",
+      "rating": 4.7,
+      "ratingSource": "Google via joe.coffee",
+      "price": "$",
+      "area": "Downtown Conway",
+      "address": "1028 Front St, Conway, AR 72032",
+      "phone": "(501) 536-7899",
+      "hours": "Mon–Fri 7am–6pm, Sat–Sun 8am–6pm",
+      "website": "https://www.bluesail.coffee/",
+      "menuUrl": "https://order.toasttab.com/online/blue-sail-coffee-1028-front-street",
+      "summary": "Downtown Conway specialty coffee roaster known for ethically sourced single-origin beans, handcrafted espresso drinks, and walkable Front Street seating.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-coffee-bakeries.webp",
+        "alt": "Editorial illustration of artisan coffee, roasted beans, and fresh bakery pastries in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "docs-coffee-creamery",
+      "name": "Doc's Coffee + Creamery",
+      "category": "coffee-bakeries",
+      "rating": 4.9,
+      "ratingSource": "Google via joe.coffee (430+ reviews)",
+      "price": "$",
+      "area": "North Conway / Pickles Gap",
+      "address": "315 US-65, Conway, AR 72032",
+      "phone": "(501) 932-0884",
+      "hours": "Mon–Fri 7am–5pm, Sat 8am–5pm · Closed Sun",
+      "website": "https://www.docscoffeeandcreamery.com/",
+      "menuUrl": "https://order.toasttab.com/online/docscoffee+creamery",
+      "summary": "Highway 65 coffee house and creamery at Pickles Gap Village pairing specialty espresso drinks with hand-scooped ice cream.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-coffee-bakeries.webp",
+        "alt": "Editorial illustration of artisan coffee, roasted beans, and fresh bakery pastries in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "kassis-cookies",
+      "name": "Kassi's Cookies",
+      "category": "coffee-bakeries",
+      "rating": 4.6,
+      "ratingSource": "Google via joe.coffee & Restaurant Guru (4.6–4.8 across Conway locations)",
+      "price": "$",
+      "area": "Downtown Conway / Oak St",
+      "address": "1115 Oak St, Conway, AR 72032",
+      "phone": "(501) 697-4483",
+      "hours": "Mon–Thu 10am–6pm, Fri–Sat 10am–8pm · Closed Sun",
+      "website": "https://www.kassiscookies.com/",
+      "menuUrl": "https://shop.kassiscookies.com/",
+      "summary": "Beloved Oak Street gourmet bakery serving thick scratch-baked cookies, seasonal pastries, and iced coffee.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-coffee-bakeries.webp",
+        "alt": "Editorial illustration of artisan coffee, roasted beans, and fresh bakery pastries in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "las-delicias",
+      "name": "Las Delicias",
+      "category": "coffee-bakeries",
+      "rating": 4.5,
+      "ratingSource": "Restaurant Guru & DoorDash (4.4–4.7 across Conway locations)",
+      "price": "$",
+      "area": "Downtown Conway / Harkrider St",
+      "address": "714 Harkrider St, Conway, AR 72032",
+      "phone": "(501) 585-7578",
+      "hours": "Sun–Thu 10am–9pm, Fri–Sat 10am–10pm",
+      "website": "https://lasdelicias.biz/",
+      "menuUrl": "https://lasdelicias.biz/menu/conway",
+      "summary": "Family-friendly paleteria and treat shop crafting fresh-fruit paletas, ice cream, mangonadas, churros, and street-style elote.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-coffee-bakeries.webp",
+        "alt": "Editorial illustration of artisan coffee, roasted beans, and fresh bakery pastries in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "mikes-place",
+      "name": "Mike's Place",
+      "category": "dining",
+      "rating": 4.7,
+      "ratingSource": "Google via Birdeye (2,600+ reviews)",
+      "price": "$$$",
+      "area": "Downtown Conway",
+      "address": "808 Front St, Conway, AR 72032",
+      "phone": "(501) 269-6453",
+      "hours": "Mon–Thu 11am–9pm, Fri–Sat 11am–10pm, Sun 11am–8:30pm",
+      "website": "https://www.mikesplaceconway.com/",
+      "menuUrl": "https://mikesplaceconway.com/menu",
+      "summary": "Conway's premier fine-dining destination serving hand-cut steaks, Gulf seafood, and cocktails in a brick-and-wrought-iron New Orleans setting.",
+      "familyFriendly": false,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "pasta-grill",
+      "name": "Pasta Grill",
+      "category": "dining",
+      "rating": 4.7,
+      "ratingSource": "Google via Toast",
+      "price": "$$",
+      "area": "Downtown Conway",
+      "address": "915 Front St, Conway, AR 72032",
+      "phone": "(501) 205-8751",
+      "hours": "Mon–Sat 11am–2pm & 5pm–9pm · Closed Sun",
+      "website": "https://www.pastagrillrestaurant.com/",
+      "menuUrl": "https://www.pastagrillrestaurant.com/dinner",
+      "summary": "Intimate downtown Italian-American restaurant known for scratch-made pasta dishes, house sauces, steaks, and seafood (closed Sundays).",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "stobys-restaurant",
+      "name": "Stoby's Restaurant",
+      "category": "dining",
+      "rating": 4.7,
+      "ratingSource": "Google via CitySpotz & Uber Eats (4.6–4.8 across thousands of reviews)",
+      "price": "$$",
+      "area": "UCA Area",
+      "address": "805 Donaghey Ave, Conway, AR 72034",
+      "phone": "(501) 327-5447",
+      "hours": "Mon–Sat 6am–9pm · Closed Sun",
+      "website": "https://stobys.com/",
+      "menuUrl": "https://stobys.com/menu-conway",
+      "summary": "Legendary Conway institution since 1980 famous for its signature cheese dip, hearty diner breakfasts, sandwiches, and specialty burgers.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/venue-stobys-restaurant.webp",
+        "alt": "Signature Stoby's cheese dip and tortilla chips served in a green-checkered basket at Stoby's Restaurant in Conway, Arkansas",
+        "kind": "photo",
+        "credit": "Brandonrush · CC BY-SA 4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Stoby%27s,_Conway,_AR.jpg"
+      }
+    },
+    {
+      "id": "whole-hog-cafe",
+      "name": "Whole Hog Cafe",
+      "category": "dining",
+      "rating": 4.4,
+      "ratingSource": "Uber Eats & Wheree",
+      "price": "$$",
+      "area": "Oak Street",
+      "address": "150 E Oak St, Ste A, Conway, AR 72032",
+      "phone": "(501) 513-0600",
+      "hours": "Mon–Thu 11am–8pm, Fri–Sat 11am–9pm, Sun 11am–2pm",
+      "website": "https://wholehogconway.com/",
+      "menuUrl": "https://wholehogconway.com/menu/",
+      "summary": "Award-winning Arkansas barbecue joint serving competition-style pulled pork, smoked brisket, ribs, and classic Southern sides.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "cross-creek-sandwich-shop",
+      "name": "Cross Creek Sandwich Shop",
+      "category": "dining",
+      "rating": 4.9,
+      "ratingSource": "Uber Eats / local delivery reviews",
+      "price": "$",
+      "area": "Downtown Conway / Oak St",
+      "address": "1003 Oak St, Conway, AR 72032",
+      "phone": "(501) 764-1811",
+      "hours": "Mon–Fri 11am–2pm, Sat 8am–10:30am & 11am–2pm · Closed Sun",
+      "website": "https://www.crosscreeksandwichshop.com/",
+      "menuUrl": "https://www.crosscreeksandwichshop.com/#Menu",
+      "summary": "Downtown Oak Street lunch favorite connected to Jenifer's Antiques serving loaded paninis, deli sandwiches, homemade soups, and chicken salad.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "streetside-creperie",
+      "name": "Streetside Creperie",
+      "category": "dining",
+      "rating": 4.5,
+      "ratingSource": "Google via joe.coffee (hundreds of reviews)",
+      "price": "$",
+      "area": "Downtown Conway / West Oak",
+      "address": "1321 W Oak St, Conway, AR 72034",
+      "phone": "(501) 358-6075",
+      "hours": "Daily 8am–2pm",
+      "website": "https://streetside-creperie.com/",
+      "menuUrl": "https://streetside-creperie.com/conway-streetside-creperie-food-menu",
+      "summary": "Charming European-style cafe serving sweet and savory crepes alongside specialty coffee for breakfast and lunch.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "hollys-country-cooking",
+      "name": "Holly's Country Cooking",
+      "category": "dining",
+      "rating": 4.7,
+      "ratingSource": "Restaurantji & Restaurant Guru (4.7–4.8 across hundreds of reviews)",
+      "price": "$",
+      "area": "Downtown Conway / Harkrider St",
+      "address": "116 S Harkrider St, Conway, AR 72032",
+      "phone": "(501) 328-9738",
+      "hours": "Mon–Fri 11am–2pm · Closed Sat–Sun",
+      "website": "https://www.hollyscountrycookin.com/",
+      "menuUrl": "https://www.hollyscountrycookin.com/menu/",
+      "summary": "Classic Conway meat-and-three diner serving weekday Southern plate lunches, bone-in fried chicken, yeast rolls, and homemade pies.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "marketplace-grill",
+      "name": "MarketPlace Grill",
+      "category": "dining",
+      "rating": 4.6,
+      "ratingSource": "Google via CitySpotz (thousands of reviews)",
+      "price": "$$",
+      "area": "North Conway / Skyline Dr",
+      "address": "600 Skyline Dr, Conway, AR 72032",
+      "phone": "(501) 336-0011",
+      "hours": "Sun–Thu 11am–8:30pm, Fri–Sat 11am–9pm",
+      "website": "https://marketplacegrill.com/",
+      "menuUrl": "https://marketplacegrill.com/menu.html",
+      "summary": "Arkansas-born casual American grill known for wood-grilled entrees, pastas, chocolate mess desserts, and family-friendly service.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-dining.webp",
+        "alt": "Editorial illustration of local Southern dining and downtown Conway restaurant fare",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "the-rogue-roundabout",
+      "name": "The Rogue Roundabout",
+      "category": "breweries-nightlife",
+      "rating": 4.6,
+      "ratingSource": "Google via Birdeye (~719 reviews)",
+      "price": "$$",
+      "area": "Downtown Conway",
+      "address": "804 Chestnut St, Conway, AR 72032",
+      "phone": "(501) 358-6500",
+      "hours": "Tue–Thu 11am–9pm, Fri 11am–10pm, Sat 9am–10pm, Sun 9am–3pm · Closed Mon",
+      "website": "https://www.therogueroundabout.com/",
+      "menuUrl": "https://www.therogueroundabout.com/menus-updated",
+      "summary": "Faulkner County's first microbrewery-restaurant pairing house-brewed craft beer and seasonal cocktails with a scratch kitchen and weekend brunch (closed Mondays).",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-breweries-nightlife.webp",
+        "alt": "Editorial illustration of craft brewery taps, pub glasses, and downtown live music in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "brick-and-forge-taproom",
+      "name": "Brick & Forge Taproom",
+      "category": "breweries-nightlife",
+      "rating": 4.4,
+      "ratingSource": "Google via FoodDiscoveryApp (2,200+ reviews)",
+      "price": "$$",
+      "area": "Downtown Conway",
+      "address": "1010 Main St, Ste C, Conway, AR 72032",
+      "phone": "(501) 329-6262",
+      "hours": "Mon–Thu 11am–11pm, Fri–Sat 11am–12am, Sun 11am–10pm",
+      "website": "https://brickandforgetaproom.com/",
+      "menuUrl": "https://brickandforgetaproom.com/menu/conway-ar",
+      "summary": "Lively downtown taproom featuring rotating craft beers on draft, specialty stone-baked pizzas, tavern fare, and popular Sunday brunch.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-breweries-nightlife.webp",
+        "alt": "Editorial illustration of craft brewery taps, pub glasses, and downtown live music in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "omalleys-irish-grill",
+      "name": "O'Malley's Irish Grill",
+      "category": "breweries-nightlife",
+      "rating": 4.7,
+      "ratingSource": "Restaurantji & CitySpotz (hundreds of reviews)",
+      "price": "$$",
+      "area": "Downtown Conway / Harkrider St",
+      "address": "803 Harkrider St, Ste 11–12, Conway, AR 72032",
+      "phone": "(501) 504-6949",
+      "hours": "Mon–Thu 11am–9pm, Fri 11am–10pm, Sat 8am–10pm · Closed Sun",
+      "website": "https://www.omalleysgrill.com/",
+      "menuUrl": "https://www.omalleysgrill.com/menu",
+      "summary": "Locally owned Irish pub and grill serving fish and chips, bangers and mash, Guinness steak tips, and pub pours in a cozy setting.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-breweries-nightlife.webp",
+        "alt": "Editorial illustration of craft brewery taps, pub glasses, and downtown live music in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "kings-live-music",
+      "name": "Kings Live Music",
+      "category": "breweries-nightlife",
+      "rating": 4.6,
+      "ratingSource": "Google via LiveMusicVenuesNearMe",
+      "price": "$$",
+      "area": "Downtown Conway",
+      "address": "1020 Front St, Conway, AR 72032",
+      "phone": "(501) 205-8512",
+      "hours": "Wed–Sat 4pm–2am · Closed Sun–Tue",
+      "website": "https://www.kingslivemusic.com/",
+      "menuUrl": "https://www.kingslivemusic.com/food",
+      "summary": "Downtown Front Street live-music hall and pub hosting regional bands, acoustic acts, and weekend nightlife (Wed–Sat evenings).",
+      "familyFriendly": false,
+      "image": {
+        "src": "./assets/images/cat-breweries-nightlife.webp",
+        "alt": "Editorial illustration of craft brewery taps, pub glasses, and downtown live music in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "cadron-settlement-park",
+      "name": "Cadron Settlement Park",
+      "category": "outdoors-trails",
+      "rating": 4.5,
+      "ratingSource": "Google via Wanderlog (hundreds of reviews)",
+      "price": "Free",
+      "area": "West Conway / Arkansas River",
+      "address": "6200 Hwy 319, Conway, AR 72034",
+      "phone": "(501) 450-6186",
+      "hours": "Daily during daylight hours",
+      "website": "https://conwayarkansas.gov/parks/cadron-settlement-park/",
+      "menuUrl": "",
+      "summary": "Historic riverside park overlooking the Arkansas River with wooded hiking and mountain-bike trails, Trail of Tears heritage, and a reconstructed frontier blockhouse.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/venue-cadron-settlement-park.webp",
+        "alt": "Reconstructed wooden frontier blockhouse surrounded by trees at Cadron Settlement Park in Conway, Arkansas",
+        "kind": "photo",
+        "credit": "Valis55 · CC BY-SA 3.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cadron_Settlement,_2_of_2.jpg"
+      }
+    },
+    {
+      "id": "beaverfork-lake-park",
+      "name": "Beaverfork Lake Park & Disc Golf Course",
+      "category": "outdoors-trails",
+      "rating": 4.5,
+      "ratingSource": "UDisc (4.5 for 18-hole disc golf) & Google (4.3–4.5)",
+      "price": "Free",
+      "area": "North Conway / Lake Beaverfork",
+      "address": "20 Kinley Dr, Conway, AR 72032",
+      "phone": "(501) 450-6186",
+      "hours": "Daily 6am–10pm",
+      "website": "https://conwayarkansas.gov/parks/beaverfork-lake-park/",
+      "menuUrl": "",
+      "summary": "25-acre lakeside recreation park featuring a public 18-hole disc golf course, boat ramps, sand volleyball, playgrounds, and picnic pavilions.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/venue-beaverfork-lake-park.webp",
+        "alt": "Wooden fishing pier overlooking Lake Beaverfork and the tree-lined shoreline at Beaverfork Lake Park in Conway, Arkansas",
+        "kind": "photo",
+        "credit": "U458625 · CC BY-SA 4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Beaverfork_dock_20160530_150357.jpg"
+      }
+    },
+    {
+      "id": "laurel-park",
+      "name": "Laurel Park",
+      "category": "outdoors-trails",
+      "rating": 4.7,
+      "ratingSource": "Google (4.6–4.8 consensus)",
+      "price": "Free",
+      "area": "Central Conway",
+      "address": "2310 Robinson Ave, Conway, AR 72034",
+      "phone": "(501) 450-6186",
+      "hours": "Daily 6am–10pm · Splash pad seasonal 9am–8pm",
+      "website": "https://conwayarkansas.gov/parks/laurel-park/",
+      "menuUrl": "",
+      "summary": "Shaded central Conway city park featuring a large family playground, seasonal splash pad, paved walking track, and tennis courts.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-outdoors-trails.webp",
+        "alt": "Editorial illustration of Arkansas parks, tree-lined lakes, and greenway trails in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "tucker-creek-trail",
+      "name": "Tucker Creek Trail",
+      "category": "outdoors-trails",
+      "rating": 4.7,
+      "ratingSource": "TrailLink & Komoot (4.7–4.8 consensus)",
+      "price": "Free",
+      "area": "West Conway / UCA Area",
+      "address": "700 Salem Rd, Conway, AR 72034",
+      "phone": "(501) 450-6186",
+      "hours": "Daily sunrise–sunset",
+      "website": "https://conwayarkansas.gov/parks/trails/",
+      "menuUrl": "",
+      "summary": "Paved, well-lit multi-use greenway trail for walking, running, and cycling connecting West Conway neighborhoods and the UCA area.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/venue-tucker-creek-trail.webp",
+        "alt": "Paved, lamp-lit Tucker Creek Trail curving through green parkland and mature trees in Conway, Arkansas",
+        "kind": "photo",
+        "credit": "U458625 · CC BY-SA 4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Tucker_creek_bike_Trail_20160530_124633.jpg"
+      }
+    },
+    {
+      "id": "windgate-museum-of-art",
+      "name": "Windgate Museum of Art",
+      "category": "arts-culture",
+      "rating": 4.7,
+      "ratingSource": "Google via Wanderboat (4.7–4.8 consensus)",
+      "price": "Free",
+      "area": "Hendrix College Area",
+      "address": "1600 Washington Ave, Conway, AR 72032",
+      "phone": "(501) 328-2386",
+      "hours": "Tue–Sat 12pm–5pm · Closed Sun–Mon",
+      "website": "https://www.windgatemuseum.org/",
+      "menuUrl": "",
+      "summary": "Free-admission contemporary teaching art museum on the Hendrix College campus showcasing rotating national exhibitions, sculpture, and photography.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-arts-culture.webp",
+        "alt": "Editorial illustration of Conway art galleries, local museums, and performance stages",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "reynolds-performance-hall",
+      "name": "Reynolds Performance Hall",
+      "category": "arts-culture",
+      "rating": 4.8,
+      "ratingSource": "RateYourSeats & ticketing reviews",
+      "price": "$$",
+      "area": "UCA Area",
+      "address": "223 Beatrice Powell Dr, Conway, AR 72035",
+      "phone": "(501) 450-3265",
+      "hours": "Box office Mon–Fri 10am–4pm & 1 hr before events · Showtimes vary",
+      "website": "https://uca.edu/publicappearances/",
+      "menuUrl": "",
+      "summary": "Premier 1,200-seat performing arts hall at the University of Central Arkansas hosting touring Broadway productions, concerts, and family shows.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/venue-reynolds-performance-hall.webp",
+        "alt": "Donald W. Reynolds Performance Hall brick facade and arched entrance at the University of Central Arkansas in Conway",
+        "kind": "photo",
+        "credit": "U458625 · CC BY-SA 4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Uca_reynolds_aetn_20160530_131140_PN.jpg"
+      }
+    },
+    {
+      "id": "faulkner-county-museum",
+      "name": "Faulkner County Museum",
+      "category": "arts-culture",
+      "rating": 4.7,
+      "ratingSource": "Google & Wheree (4.6–4.8 consensus)",
+      "price": "Free",
+      "area": "Downtown Conway",
+      "address": "801 Locust Ave, Conway, AR 72034",
+      "phone": "(501) 329-5918",
+      "hours": "Mon–Thu 9am–4pm · Closed Fri–Sun",
+      "website": "https://www.faulknercountyar.gov/",
+      "menuUrl": "",
+      "summary": "Free-admission heritage museum housed in the historic 1896 county jail featuring pioneer artifacts, an 1850s dogtrot cabin, local sports memorabilia, and an upstairs model railroad.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/venue-faulkner-county-museum.webp",
+        "alt": "Historic 1896 red-brick county jail building housing the Faulkner County Museum in downtown Conway, Arkansas",
+        "kind": "photo",
+        "credit": "Kendra321 · CC BY-SA 4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Faulkner_County_Jail_3.jpg"
+      }
+    },
+    {
+      "id": "jenifers-antiques",
+      "name": "Jenifer's Antiques",
+      "category": "shopping",
+      "rating": 4.7,
+      "ratingSource": "Google via Closo",
+      "price": "$$",
+      "area": "Downtown Conway / Oak St",
+      "address": "1003 Oak St, Conway, AR 72032",
+      "phone": "(501) 764-1311",
+      "hours": "Mon–Sat 10am–5:30pm, Sun 1pm–5pm",
+      "website": "",
+      "menuUrl": "",
+      "summary": "10,000-square-foot multi-dealer downtown antique and vintage mall brimming with furniture, decor, and collectibles, connected directly to Cross Creek Sandwich Shop.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-shopping.webp",
+        "alt": "Editorial illustration of downtown Conway Oak Street boutiques, antiques, and gift shops",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "the-kitchen-store-and-more",
+      "name": "The Kitchen Store & More",
+      "category": "shopping",
+      "rating": 4.7,
+      "ratingSource": "Google via Checkle (135+ reviews)",
+      "price": "$$",
+      "area": "Downtown Conway",
+      "address": "704 Locust St, Conway, AR 72034",
+      "phone": "(501) 327-2182",
+      "hours": "Mon–Sat 9:30am–6pm · Closed Sun",
+      "website": "https://www.conwaykitchen.com/",
+      "menuUrl": "",
+      "summary": "Historic downtown culinary and gift boutique offering specialty cookware, kitchen gadgets, home decor, gourmet foods, and women's accessories.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-shopping.webp",
+        "alt": "Editorial illustration of downtown Conway Oak Street boutiques, antiques, and gift shops",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "leflers-fashion",
+      "name": "Lefler's Fashion",
+      "category": "shopping",
+      "rating": 4.7,
+      "ratingSource": "ShowMeLocal",
+      "price": "$$",
+      "area": "Downtown Conway / Oak St",
+      "address": "1114 Oak St, Conway, AR 72032",
+      "phone": "(501) 329-3424",
+      "hours": "Mon–Sat 11am–5pm · Closed Sun",
+      "website": "https://www.leflersfashion.com/",
+      "menuUrl": "",
+      "summary": "Independent downtown Oak Street women's apparel and accessories boutique open Monday through Saturday.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-shopping.webp",
+        "alt": "Editorial illustration of downtown Conway Oak Street boutiques, antiques, and gift shops",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "shoothouse-usa",
+      "name": "Shoothouse USA",
+      "category": "active-recreation",
+      "rating": 4.8,
+      "ratingSource": "Google via HelloLocal (140+ reviews; BBB A+)",
+      "price": "$$",
+      "area": "East Conway / Hwy 64",
+      "address": "332 U.S. Hwy 64 E, Conway, AR 72032",
+      "phone": "(501) 327-7872",
+      "hours": "Tue–Fri 11am–6pm, Sat 11am–5pm · Closed Sun–Mon",
+      "website": "https://www.shoothouseusa.com/",
+      "menuUrl": "",
+      "summary": "Climate-controlled 5-lane indoor pistol range and firearms training center inside Conway city limits offering walk-in range time and instruction (Tue–Sat).",
+      "familyFriendly": false,
+      "image": {
+        "src": "./assets/images/cat-active-recreation.webp",
+        "alt": "Editorial illustration of active recreation, climbing walls, ranges, and family fun in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "fiocchi-shooting-sports-complex",
+      "name": "Fiocchi Shooting Sports Complex (AGFC Mayflower Range)",
+      "category": "active-recreation",
+      "rating": 4.5,
+      "ratingSource": "Google Maps & AGFC outdoor community consensus (4.5+ average; public state facility)",
+      "price": "$",
+      "area": "Lake Conway / Mayflower (~12 mi SE of Downtown Conway)",
+      "address": "574 Clinton Rd, Conway, AR 72032",
+      "phone": "(501) 229-8194",
+      "hours": "Wed–Sun 8:30am–4:30pm · Closed Mon–Tue",
+      "website": "https://www.agfc.com/things-to-do/shooting-archery-ranges/",
+      "menuUrl": "",
+      "summary": "Public Arkansas Game & Fish Commission outdoor complex near Mayflower (~12 mi SE of downtown Conway) featuring 200-yard rifle lanes, 50-yard pistol lanes, trap/skeet fields, and archery ranges (Wed–Sun; bring own gear/ammo).",
+      "familyFriendly": false,
+      "image": {
+        "src": "./assets/images/cat-active-recreation.webp",
+        "alt": "Editorial illustration of active recreation, climbing walls, ranges, and family fun in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "action-jacks",
+      "name": "Action Jack's Family Fun & Entertainment",
+      "category": "active-recreation",
+      "rating": 4.7,
+      "ratingSource": "Google via GoPlayHQ (900+ reviews)",
+      "price": "$$",
+      "area": "East Conway",
+      "address": "655 Equity Ave, Conway, AR 72032",
+      "phone": "(501) 205-9440",
+      "hours": "Tue–Thu 3pm–9pm, Fri 1pm–10pm, Sat 11am–10pm, Sun 12pm–8pm · Closed Mon",
+      "website": "https://actionjacksarkansas.com/",
+      "menuUrl": "",
+      "summary": "Indoor entertainment center featuring an arcade, laser tag, indoor Gel Blaster arena, escape rooms, axe throwing, and an on-site kitchen and bar.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-active-recreation.webp",
+        "alt": "Editorial illustration of active recreation, climbing walls, ranges, and family fun in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "climb-conway",
+      "name": "Climb Conway",
+      "category": "active-recreation",
+      "rating": 5,
+      "ratingSource": "BestClimbingWalls / user reviews",
+      "price": "$$",
+      "area": "East Conway",
+      "address": "1157 Pats Ln, Conway, AR 72032",
+      "phone": "(501) 514-4183",
+      "hours": "Mon–Fri 1pm–10pm, Sat 10am–8pm, Sun 10am–7pm",
+      "website": "https://climbconway.com/",
+      "menuUrl": "",
+      "summary": "Family-run indoor bouldering gym with 4,000 sq ft of Walltopia climbing walls, a kids' climbing castle, and beginner-friendly routes.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-active-recreation.webp",
+        "alt": "Editorial illustration of active recreation, climbing walls, ranges, and family fun in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    },
+    {
+      "id": "good-day-pottery",
+      "name": "Good Day Pottery & Art Studio",
+      "category": "active-recreation",
+      "rating": 4.9,
+      "ratingSource": "Google via GoPlayHQ & GlassArtisanHub (110+ reviews)",
+      "price": "$$",
+      "area": "West Conway / Dave Ward Dr",
+      "address": "3820 Dave Ward Dr, Ste 1000, Conway, AR 72034",
+      "phone": "(501) 205-4299",
+      "hours": "Tue–Thu 11am–8pm, Fri–Sat 11am–9pm, Sun 12pm–6pm · Closed Mon",
+      "website": "https://www.gooddaypottery.net/",
+      "menuUrl": "",
+      "summary": "Walk-in paint-your-own pottery and craft workshop studio welcoming groups, families, and creative afternoons Tuesday through Sunday.",
+      "familyFriendly": true,
+      "image": {
+        "src": "./assets/images/cat-active-recreation.webp",
+        "alt": "Editorial illustration of active recreation, climbing walls, ranges, and family fun in Conway",
+        "kind": "illustration",
+        "credit": "",
+        "creditUrl": ""
+      }
+    }
+  ]
+}

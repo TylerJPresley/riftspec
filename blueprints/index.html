@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261218c" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218r" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,28 +137,37 @@
   </header>
 
   <main id="main" class="ui-editorial-main">
-    <!-- Section 1: Hero -->
-    <section id="top" class="ui-hero ui-hero--amber pt-10 pb-11 md:pt-12 md:pb-12">
+    <!-- Section 1: Bold Architectural Hero -->
+    <section id="top" class="ui-hero-stage py-14 md:py-20" data-theme="obsidian-dark">
+      <div class="ui-hero-backdrop" aria-hidden="true">
+        <img src="/assets/heroes/hero-blueprints.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+        <div class="ui-hero-scrim"></div>
+      </div>
+
       <div class="relative z-10 mx-auto max-w-6xl px-5">
-        <div class="inline-flex items-start gap-2 font-mono text-xs text-warning">
-          <span class="ui-beacon mt-1.5" aria-hidden="true"></span>
-          <span translate="no">01 · v0.6.0 · Standalone or inside Agent Framework · MIT</span>
+        <div class="max-w-2xl">
+          <div class="ui-hero-pill ui-hero-pill--amber">
+            <span class="ui-beacon" aria-hidden="true"></span>
+            <span translate="no">01 · Riftspec Blueprints v0.6.0 · MIT</span>
+          </div>
+
+          <h1 class="ui-hero-display mt-5">
+            Living specs in plain Markdown.
+          </h1>
+          <p class="ui-hero-lead mt-4 max-w-xl text-[1.03rem] leading-relaxed">
+            Separate goals, architecture, and per-part rules into three zoom layers. Mark unknowns with <code class="whitespace-nowrap">Not supplied:</code> so agents ask instead of guessing, and trace every edit mechanically with <code class="whitespace-nowrap">--impact</code>.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#install" class="btn btn-warning min-h-11 rounded-lg px-5 text-sm font-semibold">Install in 60 seconds</a>
+            <a href="#impact" class="btn btn-ghost ui-hero-btn-glass min-h-11 rounded-lg px-4 text-sm font-medium">Try --impact demo</a>
+          </div>
         </div>
 
-        <h1 class="ui-h1-read mt-4 max-w-4xl text-base-content">A lightweight requirements dependency graph in plain Markdown.</h1>
-        <p class="ui-prose mt-4 text-[1.01rem]">
-          Extract cited intent from existing repos, RFPs, schemas, or notes—or start from scratch across Vision, Structure, and Detail. Mark open unknowns with <code class="whitespace-nowrap">Not supplied:</code>, trace edits mechanically with <code class="whitespace-nowrap">--impact</code>, and publish clean prose for Word or Google Docs.
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a href="#install" class="btn btn-warning min-h-11 rounded-lg px-5 text-sm font-semibold">Install in 60 seconds</a>
-          <a href="#impact" class="btn btn-ghost ui-btn-outline min-h-11 rounded-lg px-4 text-sm font-medium text-base-content">Try --impact demo</a>
-        </div>
-
-        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-faint" aria-label="Design highlights">
-          <li>Plain Markdown files</li>
-          <li>No lock-in</li>
-          <li>Works with any agent or by hand</li>
+        <ul class="ui-hero-strip mt-9" aria-label="Design highlights">
+          <li><strong class="font-mono text-[#fbbf24]">3 layers</strong> · Vision, Structure &amp; Detail</li>
+          <li><strong class="font-mono text-[#fbbf24]">Standalone or embedded</strong> · Zero lock-in</li>
+          <li><strong class="font-mono text-[#fbbf24]">EXTRACT → PUBLISH</strong> · Brownfield ready</li>
         </ul>
       </div>
     </section>

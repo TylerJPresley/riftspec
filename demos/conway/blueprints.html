@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian-light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Explore Conway — 3-Layer Riftspec Blueprints</title>
+  <meta name="description" content="Inspect all 6 plain-Markdown Riftspec Blueprint files (Vision, Structure, and 4 Detail specs) that built the zero-hand-coded Explore Conway demo." />
+  <meta name="theme-color" content="#ffffff" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230a0e14' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpolygon points='15.8 8.2 13.9 13.9 8.2 15.8 10.1 10.1 15.8 8.2'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./src/blueprints-viewer.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to blueprint content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand-lockup" aria-label="Back to Explore Conway live demo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Explore Conway</span>
+          <span class="brand-sub">3-Layer Living Blueprint</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Blueprint navigation">
+        <a class="nav-link" href="./">← Live Demo</a>
+        <a class="nav-link" href="#vision">Vision</a>
+        <a class="nav-link" href="#structure">Structure</a>
+        <a class="nav-link" href="#ui">Detail (4)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://riftspec.com/" class="host-back-link" rel="noopener noreferrer">
+          riftspec.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-section hero-stage bp-hero-stage" data-theme="obsidian-dark" aria-labelledby="bp-hero-heading">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="./assets/images/hero-conway.webp"
+          alt=""
+          width="1600"
+          height="900"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-stage-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Riftspec Blueprints · Version 0.2.0 · 0 lint warnings</span>
+          </div>
+          <h1 id="bp-hero-heading" class="hero-display">
+            The specs that <span class="hero-display-accent">built the app.</span>
+          </h1>
+          <p class="hero-lead">
+            Browse all six plain-Markdown blueprint files—Vision, Structure, and four Detail specs—loaded directly from disk, with clickable inward citations and raw Markdown view.
+          </p>
+          <div class="hero-actions">
+            <a href="./" class="btn hero-btn-primary">Open Live Conway Demo</a>
+            <a
+              href="https://github.com/riftspec/riftspec/tree/main/demos/conway/docs/blueprints"
+              class="btn hero-btn-glass"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Folder on GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-strip" aria-label="Blueprint architecture summary">
+          <span><strong>Layer 1 · Vision</strong> · Goals, floors &amp; decisions</span>
+          <span><strong>Layer 2 · Structure</strong> · 4 parts &amp; seams</span>
+          <span><strong>Layer 3 · Detail</strong> · Catalog, Planner, Storage, UI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section" aria-labelledby="bp-explorer-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="section-kicker section-kicker--amber">Live source files</span>
+            <h2 id="bp-explorer-heading" class="ui-h2">3-Layer Blueprint Explorer</h2>
+            <p class="section-desc">
+              Every file below is fetched live from <code>./docs/blueprints/</code>. Notice how citations point strictly inward (Detail → Structure → Vision) and how every product decision records its reason.
+            </p>
+          </div>
+        </div>
+
+        <div class="ui-workbench bp-shell">
+          <div class="bp-toolbar">
+            <div id="bp-tabs" class="bp-tabs" role="tablist" aria-label="Explore Conway blueprint layers"></div>
+
+            <div class="bp-toolbar-right">
+              <div class="bp-mode-group" role="group" aria-label="Document view mode">
+                <button type="button" id="bp-mode-rendered" class="bp-mode-btn" aria-pressed="true">Rendered</button>
+                <button type="button" id="bp-mode-raw" class="bp-mode-btn" aria-pressed="false">Raw .md</button>
+              </div>
+              <a
+                id="bp-raw-link"
+                href="./docs/blueprints/rsb-vision.md"
+                class="venue-action-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open raw file ↗
+              </a>
+            </div>
+          </div>
+
+          <div id="bp-panel" class="bp-workspace" role="tabpanel">
+            <aside class="bp-sidebar" aria-label="Sections in this blueprint">
+              <div class="bp-sidebar-label">On this blueprint</div>
+              <nav id="bp-toc" class="bp-toc"></nav>
+            </aside>
+
+            <article class="bp-reader">
+              <header class="bp-doc-header">
+                <span id="bp-file-layer" class="bp-doc-layer bp-doc-layer--amber">Layer 1 · Vision · rsb-vision.md</span>
+                <h3 id="bp-file-title" class="ui-h2">Vision</h3>
+                <p id="bp-file-summary" class="bp-doc-summary">Product purpose, users, scenarios, quality floors, constraints, and owner decisions.</p>
+                <div id="bp-meta-bar" class="bp-meta-bar"></div>
+              </header>
+
+              <div id="bp-content" class="bp-md-body"></div>
+
+              <pre id="bp-raw" class="bp-raw-pre" hidden><code id="bp-raw-code"></code></pre>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-disclaimer">
+        <p class="ui-h4">Explore Conway · Built Zero-Hand-Coded with Riftspec</p>
+        <p class="ui-caption">
+          All six blueprint files pass <code>riftspec-blueprints-lint.mjs --strict</code> with 0 warnings and govern the live app at <code>/demos/conway/</code>.
+        </p>
+      </div>
+
+      <div class="footer-links" aria-label="Riftspec links">
+        <a href="./">Open Live Demo</a>
+        <a href="https://riftspec.com/blueprints/" rel="noopener noreferrer">About Riftspec Blueprints</a>
+        <a href="https://riftspec.com/" rel="noopener noreferrer">riftspec.com</a>
+        <a href="./README.md">Demo README</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

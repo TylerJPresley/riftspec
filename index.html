@@ -50,7 +50,7 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261218c" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261218s" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -139,24 +139,29 @@
   </header>
 
   <main id="main" class="ui-editorial-main">
-    <!-- Section 1: Hero + Interactive Day 1 / Day 14 / Day 30 Project Drift Simulator -->
-    <section id="top" class="ui-hero pt-10 pb-14 md:pt-14 md:pb-18">
+    <!-- Section 1: Bold Architectural Hero + Interactive Day 1 / Day 14 / Day 30 Project Drift Simulator -->
+    <section id="top" class="ui-hero-stage ui-hero-stage--split ui-hero-stage--overview pt-14 pb-14 md:pt-20 md:pb-18" data-theme="obsidian-dark">
+      <div class="ui-hero-backdrop" aria-hidden="true">
+        <img src="/assets/heroes/hero-overview.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+        <div class="ui-hero-scrim"></div>
+      </div>
+
       <div class="relative z-10 mx-auto max-w-6xl px-5">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-7">
-            <h1 class="ui-h1 text-base-content">
+            <h1 class="ui-hero-display">
               Keep AI coding agents on spec after Day&nbsp;1.
             </h1>
           </div>
           <div class="flex flex-col gap-3 lg:col-span-5 lg:pb-1">
-            <p class="text-[0.98rem] leading-snug text-muted">
+            <p class="ui-hero-lead text-[0.98rem] leading-snug">
               Elevate local models to cloud-grade discipline—and keep cloud agents on the exact same spec-led path.
             </p>
             <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">
               <a href="/agent-framework/#install" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
                 Get started
               </a>
-              <a href="#projects" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content">
+              <a href="#projects" class="btn btn-ghost ui-hero-btn-glass min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium">
                 See what's inside
               </a>
             </div>
@@ -640,6 +645,93 @@
             </a>
           </div>
         </article>
+
+        <!-- Live Showcase Demos: Built Zero-Hand-Coded with Riftspec (Persuade + Operate modes side by side) -->
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <article class="ui-surface flex min-w-0 flex-col overflow-hidden">
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-base-300/60 bg-[#0a0e14]">
+              <img
+                src="/demos/conway/assets/images/hero-conway.webp"
+                alt="Golden-hour editorial illustration of Conway, Arkansas powering the live Explore Conway demo built with Riftspec"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-between gap-5 p-6">
+              <div class="min-w-0">
+                <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+                  <span class="ui-status-tag" data-tone="warning">Live Demo · Destination Site</span>
+                  <span class="font-mono text-xs text-muted">Zero hand-coding · Static</span>
+                </div>
+                <h3 class="mt-3.5 text-xl font-bold tracking-tight text-base-content">Explore Conway — local 4.0★+ visitor guide</h3>
+                <p class="mt-2 text-[0.94rem] leading-relaxed text-muted">
+                  32 verified open Conway, AR spots, aligned daily hours, 17 direct menus, a random category picker, and browser-local favorites—all driven from 6 plain-Markdown blueprints.
+                </p>
+              </div>
+              <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3 text-sm">
+                <a href="/demos/conway/" class="btn btn-warning min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
+                  Try Explore Conway
+                </a>
+                <a href="/demos/conway/blueprints.html" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content">
+                  Read blueprints
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ui-surface flex min-w-0 flex-col overflow-hidden">
+            <div class="relative flex aspect-[16/9] flex-col justify-between overflow-hidden border-b border-base-300/60 bg-[#0a0e14] p-5 text-[#edf2f8]" aria-hidden="true">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[#8799b3]">
+                <span class="font-semibold text-[#edf2f8]">QuickBay Auto Service · Shop Floor</span>
+                <span class="rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/15 px-2.5 py-0.5 text-[#38bdf8]">2/3 Bays Active</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="rounded-lg border border-[#38bdf8]/35 bg-[#111824] p-3">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#8799b3]"><span>Bay 1</span><span class="text-[#38bdf8]">IN BAY</span></div>
+                  <div class="mt-1.5 truncate text-xs font-semibold text-[#edf2f8]">2022 RAV4</div>
+                  <div class="mt-0.5 truncate text-[11px] text-[#94a3b8]">Full Synthetic · 30m</div>
+                </div>
+                <div class="rounded-lg border border-[#f59e0b]/40 bg-[#111824] p-3">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#8799b3]"><span>Bay 2</span><span class="text-[#f59e0b]">READY</span></div>
+                  <div class="mt-1.5 truncate text-xs font-semibold text-[#edf2f8]">2019 F-150</div>
+                  <div class="mt-0.5 truncate text-[11px] text-[#94a3b8]">Diesel Oil · 45m</div>
+                </div>
+                <div class="rounded-lg border border-[#34d399]/35 bg-[#111824] p-3">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#8799b3]"><span>Bay 3</span><span class="text-[#34d399]">OPEN</span></div>
+                  <div class="mt-1.5 truncate text-xs font-semibold text-[#edf2f8]">Next: 10:15</div>
+                  <div class="mt-0.5 truncate text-[11px] text-[#94a3b8]">Checked-in queue</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between rounded-md border border-[#1e293b] bg-[#080c12] px-3 py-1.5 font-mono text-[11px] text-[#94a3b8]">
+                <span>14 appointments today · 0 conflicts</span>
+                <span class="text-[#34d399]">localStorage · Dark + Light</span>
+              </div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-between gap-5 p-6">
+              <div class="min-w-0">
+                <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+                  <span class="ui-status-tag" data-tone="primary">Live Demo · Admin Workstation</span>
+                  <span class="font-mono text-xs text-muted">Operate mode · Dark + Light</span>
+                </div>
+                <h3 class="mt-3.5 text-xl font-bold tracking-tight text-base-content">QuickBay Auto Service — oil change shop admin</h3>
+                <p class="mt-2 text-[0.94rem] leading-relaxed text-muted">
+                  3-bay live shop board, conflict-checked appointment booking with next-open-slot recovery, 7-stage status workflow, customer &amp; vehicle history, and browser-local JSON backups.
+                </p>
+              </div>
+              <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3 text-sm">
+                <a href="/demos/quickbay/" class="btn btn-primary min-h-11 md:min-h-10 rounded-lg px-5 text-sm font-semibold">
+                  Open QuickBay Admin
+                </a>
+                <a href="/demos/quickbay/blueprints.html" class="btn btn-ghost ui-btn-outline min-h-11 md:min-h-10 rounded-lg px-4 text-sm font-medium text-base-content">
+                  Read blueprints
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
