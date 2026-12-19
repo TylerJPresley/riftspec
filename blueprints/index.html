@@ -50,19 +50,59 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261219r3" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261219r4" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Riftspec Blueprints",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.6.0",
-    "license": "https://opensource.org/licenses/MIT",
-    "url": "https://riftspec.com/blueprints/",
-    "codeRepository": "https://github.com/TylerJPresley/riftspec-blueprints",
-    "description": "A lightweight requirements dependency graph in plain Markdown with a brownfield EXTRACT workflow, three zoom layers (Vision, Structure, Detail), mechanical --impact tracing, single-file export, and prose-first publishing."
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "@id": "https://riftspec.com/blueprints/#software",
+        "name": "Riftspec Blueprints",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "softwareVersion": "0.6.0",
+        "programmingLanguage": ["Markdown", "JavaScript"],
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://riftspec.com/blueprints/",
+        "codeRepository": "https://github.com/TylerJPresley/riftspec-blueprints",
+        "image": "https://riftspec.com/assets/og-card-v4.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Tyler J. Presley",
+          "url": "https://github.com/TylerJPresley"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://riftspec.com/#org",
+          "name": "Riftspec",
+          "url": "https://riftspec.com/"
+        },
+        "description": "A lightweight requirements dependency graph in plain Markdown with a brownfield EXTRACT workflow, three zoom layers (Vision, Structure, Detail), mechanical --impact tracing, single-file export, and prose-first publishing."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Riftspec",
+            "item": "https://riftspec.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blueprints",
+            "item": "https://riftspec.com/blueprints/"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -141,7 +181,7 @@
     <!-- Section 1: Bold Architectural Hero -->
     <section id="top" class="ui-hero-stage pt-10 pb-11 md:pt-12 md:pb-12" data-theme="obsidian-dark">
       <div class="ui-hero-backdrop" aria-hidden="true">
-        <img src="/assets/heroes/hero-blueprints.webp?v=20261219r3" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
+        <img src="/assets/heroes/hero-blueprints.webp?v=20261219r4" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
         <div class="ui-hero-scrim"></div>
       </div>
 
@@ -548,6 +588,9 @@
         </div>
 
         <p class="mt-4 text-xs text-muted">
+          Interactive live blueprint explorers on this site:
+          <a href="/demos/conway/blueprints.html" class="ui-link-inline font-medium">Explore Conway (6 blueprints + published spec)</a> &middot;
+          <a href="/demos/quickbay/blueprints.html" class="ui-link-inline font-medium">QuickBay Admin (6 blueprints + published spec)</a>.
           Also in the repo:
           <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Community garden</a> (single-file Layers 1–2) &middot;
           <a href="https://github.com/TylerJPresley/riftspec-blueprints/blob/main/skills/riftspec-blueprints/references/riftspec-blueprints-example-library-booking.md" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Library booking</a> (open-means vendor spec).
@@ -581,22 +624,22 @@
               </button>
             </div>
             <p class="text-sm leading-relaxed text-muted">
-              Clone the repo, drop <code>skills/riftspec-blueprints/</code> into <code>~/.agents/skills/</code> (read natively by Kiro, Codex, Gemini CLI, OpenCode, Pi, and Qwen Code—or copy into <code>~/.claude/skills/</code> for Claude Code), then lint or trace <code class="whitespace-nowrap">--impact</code> locally.
+              Clone the repo, drop <code>skills/riftspec-blueprints/</code> into <code>~/.agents/skills/</code> (read natively by Kiro, Codex, Gemini CLI, OpenCode, Pi, and Qwen Code—or copy into <code>~/.claude/skills/</code> for Claude Code), then smoke-test lint and <code class="whitespace-nowrap">--impact</code> against the bundled To-Do App example.
             </p>
             <pre id="bp-install" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-blueprints.git
 mkdir -p ~/.agents/skills
 cp -r riftspec-blueprints/skills/riftspec-blueprints ~/.agents/skills/
 # Claude Code: also copy or symlink into ~/.claude/skills/
 
-node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 docs/blueprints/"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
+node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs riftspec-blueprints/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app
+node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs --impact vision-3.1 riftspec-blueprints/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-blueprints.git</span>
 <span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> ~/.agents/skills
 <span class="tok-cmd">cp</span> <span class="tok-flag">-r</span> riftspec-blueprints/skills/riftspec-blueprints ~/.agents/skills/
 <span class="tok-comment"># Claude Code: also copy or symlink into ~/.claude/skills/</span>
 
-<span class="tok-comment"># Verify structure and trace downstream impact</span>
-<span class="tok-cmd">node</span> ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs docs/blueprints/
-<span class="tok-cmd">node</span> ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> docs/blueprints/</code></pre>
+<span class="tok-comment"># Smoke-test lint and downstream --impact tracing on the cloned example</span>
+<span class="tok-cmd">node</span> ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs riftspec-blueprints/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app
+<span class="tok-cmd">node</span> ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs <span class="tok-flag">--impact</span> <span class="tok-key">vision-3.1</span> riftspec-blueprints/skills/riftspec-blueprints/references/riftspec-blueprints-example-todo-app</code></pre>
           </div>
 
           <!-- Column 2: Starter Prompt + Guides -->
@@ -659,7 +702,7 @@ node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
           </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
+        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 md:col-span-7">
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
@@ -669,6 +712,14 @@ node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
               <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
               <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Live Demos</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/demos/conway/" class="ui-link-inline">Explore Conway</a></li>
+              <li><a href="/demos/quickbay/" class="ui-link-inline">QuickBay Admin</a></li>
             </ul>
           </div>
 
@@ -701,6 +752,6 @@ node ~/.agents/skills/riftspec-blueprints/scripts/riftspec-blueprints-lint.mjs -
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261219r3" defer></script>
+  <script src="/assets/site.js?v=20261219r4" defer></script>
 </body>
 </html>

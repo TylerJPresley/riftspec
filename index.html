@@ -50,20 +50,39 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261219r3" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261219r4" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Riftspec",
-    "url": "https://riftspec.com/",
-    "logo": "https://riftspec.com/assets/favicon.svg",
-    "image": "https://riftspec.com/assets/og-card-v4.png",
-    "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development across Blueprints, Interfaces, Engineering, and Lifecycle—united in Riftspec Agent Framework.",
-    "sameAs": [
-      "https://github.com/TylerJPresley/riftspec-blueprints",
-      "https://github.com/TylerJPresley/riftspec-agent-framework",
-      "https://github.com/TylerJPresley/riftspec"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://riftspec.com/#org",
+        "name": "Riftspec",
+        "url": "https://riftspec.com/",
+        "logo": "https://riftspec.com/assets/apple-touch-icon.png",
+        "image": "https://riftspec.com/assets/og-card-v4.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Tyler J. Presley",
+          "url": "https://github.com/TylerJPresley"
+        },
+        "description": "Plain-Markdown living specs and zero-dependency check scripts for spec-led agentic software development across Blueprints, Interfaces, Engineering, and Lifecycle—united in Riftspec Agent Framework.",
+        "sameAs": [
+          "https://github.com/TylerJPresley/riftspec-blueprints",
+          "https://github.com/TylerJPresley/riftspec-agent-framework",
+          "https://github.com/TylerJPresley/riftspec"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://riftspec.com/#website",
+        "name": "Riftspec",
+        "url": "https://riftspec.com/",
+        "publisher": {
+          "@id": "https://riftspec.com/#org"
+        }
+      }
     ]
   }
   </script>
@@ -143,7 +162,7 @@
     <!-- Section 1: Bold Architectural Hero + Interactive Day 1 / Day 14 / Day 30 Project Drift Simulator -->
     <section id="top" class="ui-hero-stage ui-hero-stage--split ui-hero-stage--overview pt-10 pb-12 md:pt-12 md:pb-14" data-theme="obsidian-dark">
       <div class="ui-hero-backdrop" aria-hidden="true">
-        <img src="/assets/heroes/hero-overview.webp?v=20261219r3" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
+        <img src="/assets/heroes/hero-overview.webp?v=20261219r4" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
         <div class="ui-hero-scrim"></div>
       </div>
 
@@ -737,7 +756,7 @@
           </div>
 
           <div class="relative flex min-w-0 max-w-full flex-wrap items-center justify-between gap-2 border-t border-base-300/60 px-5 py-2.5 text-xs text-faint sm:px-6">
-            <span>278 framework unit tests · 106/106 WCAG pairs · MIT</span>
+            <span>284 framework unit tests · 106/106 WCAG pairs · MIT</span>
             <span>Real <span translate="no">riftspec-blueprints v0.6.0</span> output · click any stage</span>
             <div id="bp-replay-progress" class="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-primary transition-[width] duration-300" style="width: 33.333%"></div>
           </div>
@@ -750,10 +769,16 @@
       <div class="mx-auto max-w-6xl px-5">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div class="min-w-0 lg:col-span-7">
-            <div class="font-mono text-xs font-semibold text-primary">Built in public</div>
+            <div class="font-mono text-xs font-semibold text-primary">Built in public · Updated for v0.8.0 (Dec 2026)</div>
             <h2 class="ui-h2 mt-1.5 text-base-content">Why I built this and where it stands</h2>
 
             <div class="mt-6 space-y-5">
+              <div>
+                <h3 class="text-sm font-semibold text-base-content">What is Riftspec?</h3>
+                <p class="ui-prose mt-1.5 text-[0.95rem]">
+                  Riftspec is a free, MIT-licensed spec-led governance and verification framework for CLI AI coding agents, built by <a href="https://github.com/TylerJPresley" class="ui-link-inline font-medium" rel="noopener noreferrer" target="_blank">Tyler J. Presley</a>. It pairs plain-Markdown 3-layer specs (Blueprints) with Interfaces, Engineering, and Lifecycle skills plus zero-dependency Node.js check scripts across seven local and cloud harnesses—with no daemon, proxy, or IDE lock-in.
+                </p>
+              </div>
               <div>
                 <h3 class="text-sm font-semibold text-base-content">Where this came from</h3>
                 <p class="ui-prose mt-1.5 text-[0.95rem]">
@@ -827,7 +852,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
+        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 md:col-span-7">
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
@@ -837,6 +862,14 @@
               <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
               <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Live Demos</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/demos/conway/" class="ui-link-inline">Explore Conway</a></li>
+              <li><a href="/demos/quickbay/" class="ui-link-inline">QuickBay Admin</a></li>
             </ul>
           </div>
 
@@ -869,6 +902,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261219r3" defer></script>
+  <script src="/assets/site.js?v=20261219r4" defer></script>
 </body>
 </html>

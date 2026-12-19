@@ -56,6 +56,57 @@
   </script>
   <link rel="stylesheet" href="./theme.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://riftspec.com/demos/quickbay/#app",
+        "name": "QuickBay Auto Service",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "url": "https://riftspec.com/demos/quickbay/",
+        "image": "https://riftspec.com/assets/og-card-v4.png",
+        "description": "Zero-hand-coded Operate-mode 3-bay oil change and express maintenance scheduling workstation built from six Riftspec Blueprint files with conflict detection, bay occupancy board, and browser-local backup.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "@id": "https://riftspec.com/#org",
+          "name": "Riftspec",
+          "url": "https://riftspec.com/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://riftspec.com/#website",
+          "name": "Riftspec",
+          "url": "https://riftspec.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Riftspec",
+            "item": "https://riftspec.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "QuickBay Auto Service",
+            "item": "https://riftspec.com/demos/quickbay/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>

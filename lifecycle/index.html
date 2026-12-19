@@ -11,9 +11,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Riftspec Lifecycle — Process, Scope Locks &amp; Blind Review</title>
-  <meta name="description" content="Riftspec Lifecycle inside Agent Framework: proportional triage lanes, 5-stage planning, worktrees, blind review, 12 scripts, and 15 starter templates." />
+  <meta name="description" content="Riftspec Lifecycle inside Agent Framework: 5 triage lanes, 5-stage planning, worktrees, blind review, 12 scripts, and 14 starter templates." />
   <meta property="og:title" content="Riftspec Lifecycle — Process, Scope Locks &amp; Blind Review" />
-  <meta property="og:description" content="Native process and governance spine of Riftspec Agent Framework: Spike/Small/Quick/Planned/Hotfix lanes, 5 evidence-gated stages, 12 Node.js scripts, and 15 starter templates." />
+  <meta property="og:description" content="Native process and governance spine of Riftspec Agent Framework: 5 triage lanes (Spike, Small Work, Quick Change, Planned Work, Hotfix / Rollback), 5 evidence-gated stages, 12 Node.js scripts, and 14 starter templates." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://riftspec.com/lifecycle/" />
   <meta property="og:image" content="https://riftspec.com/assets/og-card-v4.png" />
@@ -50,18 +50,65 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261219r3" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261219r4" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Riftspec Lifecycle",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Cross-platform",
-    "license": "https://opensource.org/licenses/MIT",
-    "url": "https://riftspec.com/lifecycle/",
-    "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
-    "description": "Process and governance spine of Riftspec Agent Framework: proportional triage lanes (Spike, Small Work, Quick Change, Planned Work, Hotfix/Rollback), 5 evidence-gated stages, A1–A7 assertions, 12 zero-dependency Node.js scripts, and 15 starter templates."
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "@id": "https://riftspec.com/lifecycle/#software",
+        "name": "Riftspec Lifecycle",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "softwareVersion": "0.8.0",
+        "programmingLanguage": ["Markdown", "JavaScript"],
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://riftspec.com/lifecycle/",
+        "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
+        "image": "https://riftspec.com/assets/og-card-v4.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Tyler J. Presley",
+          "url": "https://github.com/TylerJPresley"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://riftspec.com/#org",
+          "name": "Riftspec",
+          "url": "https://riftspec.com/"
+        },
+        "isPartOf": {
+          "@type": "SoftwareApplication",
+          "@id": "https://riftspec.com/agent-framework/#software",
+          "name": "Riftspec Agent Framework",
+          "url": "https://riftspec.com/agent-framework/"
+        },
+        "description": "Process and governance spine of Riftspec Agent Framework: 5 triage lanes (Spike, Small Work, Quick Change, Planned Work, Hotfix / Rollback), 5 evidence-gated stages, A1–A7 assertions, 12 zero-dependency Node.js scripts, and 14 starter templates."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Riftspec",
+            "item": "https://riftspec.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Lifecycle",
+            "item": "https://riftspec.com/lifecycle/"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -141,7 +188,7 @@
     <!-- Hero: Bold Architectural Stage + Living 5-Stage Pipeline SVG Workbench -->
     <section id="top" class="ui-hero-stage ui-hero-stage--split pt-10 pb-12 md:pt-12 md:pb-14" data-theme="obsidian-dark">
       <div class="ui-hero-backdrop" aria-hidden="true">
-        <img src="/assets/heroes/hero-lifecycle.webp?v=20261219r3" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
+        <img src="/assets/heroes/hero-lifecycle.webp?v=20261219r4" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
         <div class="ui-hero-scrim"></div>
       </div>
 
@@ -609,7 +656,7 @@ M tests/auth.test.mjs +1 -2
           </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
+        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 md:col-span-7">
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
@@ -619,6 +666,14 @@ M tests/auth.test.mjs +1 -2
               <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
               <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Live Demos</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/demos/conway/" class="ui-link-inline">Explore Conway</a></li>
+              <li><a href="/demos/quickbay/" class="ui-link-inline">QuickBay Admin</a></li>
             </ul>
           </div>
 
@@ -651,6 +706,6 @@ M tests/auth.test.mjs +1 -2
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261219r3" defer></script>
+  <script src="/assets/site.js?v=20261219r4" defer></script>
 </body>
 </html>

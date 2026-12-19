@@ -50,19 +50,59 @@
       if (meta) meta.setAttribute('content', active === LIGHT ? '#f8fafc' : '#0a0e14');
     })();
   </script>
-  <link href="/assets/styles.css?v=20261219r3" rel="stylesheet" />
+  <link href="/assets/styles.css?v=20261219r4" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Riftspec Agent Framework",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Cross-platform",
-    "softwareVersion": "0.8.0",
-    "license": "https://opensource.org/licenses/MIT",
-    "url": "https://riftspec.com/agent-framework/",
-    "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
-    "description": "Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 8 specialist roles, Spike/Small/Quick/Planned lanes, and deterministic Node.js verification scripts."
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "@id": "https://riftspec.com/agent-framework/#software",
+        "name": "Riftspec Agent Framework",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "softwareVersion": "0.8.0",
+        "programmingLanguage": ["Markdown", "JavaScript"],
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://riftspec.com/agent-framework/",
+        "codeRepository": "https://github.com/TylerJPresley/riftspec-agent-framework",
+        "image": "https://riftspec.com/assets/og-card-v4.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Tyler J. Presley",
+          "url": "https://github.com/TylerJPresley"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://riftspec.com/#org",
+          "name": "Riftspec",
+          "url": "https://riftspec.com/"
+        },
+        "description": "Harness-agnostic AI coding framework with 3-ring progressive context, embedded Riftspec Blueprints, 8 specialist roles, 5 triage lanes (Spike, Small Work, Quick Change, Planned Work, Hotfix / Rollback), and deterministic Node.js verification scripts."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Riftspec",
+            "item": "https://riftspec.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Agent Framework",
+            "item": "https://riftspec.com/agent-framework/"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -141,7 +181,7 @@
     <!-- Section 1: Bold Architectural Hero -->
     <section id="top" class="ui-hero-stage pt-10 pb-11 md:pt-12 md:pb-12" data-theme="obsidian-dark">
       <div class="ui-hero-backdrop" aria-hidden="true">
-        <img src="/assets/heroes/hero-framework.webp?v=20261219r3" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
+        <img src="/assets/heroes/hero-framework.webp?v=20261219r4" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
         <div class="ui-hero-scrim"></div>
       </div>
 
@@ -589,7 +629,7 @@
         <div class="ui-section-head">
           <div>
             <div class="font-mono text-xs font-semibold text-accent">Local &amp; cloud parity</div>
-            <h2 class="ui-h2 mt-1.5 text-base-content">Cloud-grade discipline on local models—one shared path across every harness</h2>
+            <h2 class="ui-h2 mt-1.5 text-base-content">Supported AI coding harnesses — local and cloud parity</h2>
           </div>
           <p class="ui-prose">
             Native subagent profiles bring isolated cold review to Pi, OpenCode, and Qwen Code, while shared blueprints, plans, and <code>_internal/handoff.md</code> on disk keep Claude Code, Kiro, Codex, and Gemini on the exact same path.
@@ -751,7 +791,74 @@
       </div>
     </section>
 
-    <!-- Section 6: 3-Step Install & Verify + Starter Prompts -->
+    <!-- Section 6: How Riftspec Compares -->
+    <section id="compare" class="py-14 md:py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="ui-section-head">
+          <div>
+            <div class="font-mono text-xs font-semibold text-primary">How it compares</div>
+            <h2 class="ui-h2 mt-1.5 text-base-content">How Riftspec compares to common AI coding workflows</h2>
+          </div>
+          <p class="ui-prose">
+            Riftspec is a plain-file governance and verification layer, not an editor or hosted runtime. Here is how it differs from the four alternatives teams usually weigh.
+          </p>
+        </div>
+
+        <div class="ui-table-wrap mt-9" tabindex="0" role="region" aria-label="Comparison of Riftspec Agent Framework against common AI coding approaches">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th scope="col">Approach</th>
+                <th scope="col">Context footprint</th>
+                <th scope="col">Spec &amp; drift handling</th>
+                <th scope="col">Verification &amp; review</th>
+                <th scope="col">Portability &amp; runtime</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-base-content sm:whitespace-nowrap">Riftspec Agent Framework</td>
+                <td>3-ring progressive loading (~3.4k tokens always-on Ring 1; roles &amp; domain guides load on demand).</td>
+                <td>3-layer living Blueprints with inward-only citations, <code>Not supplied:</code> halts, and mechanical <code>--impact</code> traces.</td>
+                <td>Zero-dep Node scripts (<code>gate.mjs</code>, <code>verify-plan.mjs</code>, <code>test-diff.mjs</code>, <code>audit.mjs</code>) + blind fresh-context reviewer.</td>
+                <td>7 CLI harnesses (local &amp; cloud); plain Markdown + <code>.mjs</code>; $0 MIT, no daemon or npm deps.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content sm:whitespace-nowrap">Plain <code>AGENTS.md</code> / <code>CLAUDE.md</code></td>
+                <td>Single flat prompt file loaded every turn; grows steadily and crowds smaller local context windows.</td>
+                <td>No structured spec graph or impact tracing; intent stays scattered across chat threads.</td>
+                <td>Relies on the same builder thread self-grading its own diff and tests.</td>
+                <td>Manual copy-paste across tools; zero runtime overhead.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content sm:whitespace-nowrap">IDE-locked rules (Cursor / Windsurf)</td>
+                <td>Editor-managed rule globs attached to specific paths or modes inside one IDE.</td>
+                <td>Focuses on coding style rules rather than cross-layer requirements or change-impact graphs.</td>
+                <td>Tied to editor UI workflows; no standalone CLI diff/test-weakening scripts.</td>
+                <td>Locked to one proprietary IDE; does not port to terminal or open local harnesses.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content sm:whitespace-nowrap">Linear PRDs / Spec-Kit / BMAD</td>
+                <td>Front-loads long multi-file PRD and persona templates per task.</td>
+                <td>Static linear documents that drift after mid-build pivots without mechanical <code>--impact</code> links.</td>
+                <td>Prompt-driven checklists; typically lacks assertion-weakening diff scans and 5 proportional triage lanes.</td>
+                <td>Markdown templates; heavier ceremony even for bounded 3–6 file fixes.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-base-content sm:whitespace-nowrap">Agent runtime SDKs / MCP proxies</td>
+                <td>Managed programmatically via orchestration code, routers, or middleware servers.</td>
+                <td>Built for production LLM pipelines and tool routing, not repo-level human-owned specs.</td>
+                <td>Custom eval harnesses or proxy hooks written and maintained per service.</td>
+                <td>Requires running daemons, SDK dependencies, or wrapping model API traffic.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2.5 text-xs text-faint md:hidden">Scroll horizontally to view all columns.</p>
+      </div>
+    </section>
+
+    <!-- Section 7: 2-Step Install + Starter Prompts -->
     <section id="install" class="ui-action-band py-14 md:py-16">
       <div class="mx-auto max-w-6xl px-5">
         <div class="ui-section-head">
@@ -764,70 +871,60 @@
           </p>
         </div>
 
-        <div class="mt-8 grid gap-6 lg:grid-cols-2">
-          <!-- Step 1 -->
-          <div class="ui-surface min-w-0 p-5 sm:p-6">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-base-content">1. Clone &amp; preview</h3>
-              <button type="button" data-copy-target="af-step1" aria-label="Copy Agent Framework clone and dry-run commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
-                <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <span data-copy-label>Copy</span>
-              </button>
-            </div>
-            <p class="text-sm leading-relaxed text-muted">
-              Preview every file that will be written across your installed harnesses before making any changes on disk.
-            </p>
-            <pre id="af-step1" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
-cd riftspec-agent-framework
-node scripts/distribute.mjs --dry-run"><code><span class="tok-cmd">git</span> clone \
-  <span class="tok-str">https://github.com/TylerJPresley/riftspec-agent-framework.git</span>
-<span class="tok-cmd">cd</span> riftspec-agent-framework
-<span class="tok-cmd">node</span> scripts/distribute.mjs <span class="tok-flag">--dry-run</span></code></pre>
-            <p class="mt-3 text-xs leading-relaxed text-muted">
-              Default preview checks Claude Code, Kiro, and Pi; pass <code class="whitespace-nowrap">--targets &lt;name&gt;</code> to preview Qwen Code, OpenCode, Gemini CLI, or Codex before writing.
-            </p>
+        <!-- Step 1: 2-Command Quickstart -->
+        <div class="ui-surface mt-8 min-w-0 p-5 sm:p-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-base-content">1. Clone &amp; install in two commands</h3>
+            <button type="button" data-copy-target="af-step1" aria-label="Copy Agent Framework 2-command install" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
+              <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span data-copy-label>Copy</span>
+            </button>
           </div>
+          <p class="text-sm leading-relaxed text-muted">
+            Auto-detects all 7 installed harnesses (Claude Code, Kiro, Pi, OpenCode, Qwen Code, Gemini CLI, Codex). Toggle with Space, press Enter to install, and keep your existing config intact.
+          </p>
+          <pre id="af-step1" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="git clone https://github.com/TylerJPresley/riftspec-agent-framework.git
+cd riftspec-agent-framework && node scripts/distribute.mjs"><code><span class="tok-cmd">git</span> clone <span class="tok-str">https://github.com/TylerJPresley/riftspec-agent-framework.git</span>
+<span class="tok-cmd">cd</span> riftspec-agent-framework &amp;&amp; <span class="tok-cmd">node</span> scripts/distribute.mjs</code></pre>
+          <p class="mt-3 text-xs leading-relaxed text-muted">
+            Want to preview changes before writing? Pass <code class="whitespace-nowrap">--dry-run</code> (or <code class="whitespace-nowrap">--help</code> to inspect flags). <strong>Uninstall anytime:</strong> re-run <code>node scripts/distribute.mjs</code> and uncheck your tool—only manifest-tracked files are removed.
+          </p>
 
-          <!-- Step 2 -->
-          <div class="ui-surface min-w-0 p-5 sm:p-6">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-base-content">2. Deploy &amp; verify</h3>
-              <button type="button" data-copy-target="af-step2" aria-label="Copy Agent Framework deploy and gate commands" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-9 shrink-0 gap-1.5 rounded-md px-3 text-xs font-medium text-base-content">
-                <svg class="h-3.5 w-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <span data-copy-label>Copy</span>
-              </button>
+          <details class="mt-4 rounded-lg border border-base-300/60 bg-base-100/50 px-4 py-3 text-xs text-muted">
+            <summary class="cursor-pointer font-semibold text-base-content select-none">Optional contributor checks (drift check, 284 unit tests &amp; 9 E2E suites)</summary>
+            <div class="mt-3 space-y-3">
+              <p class="leading-relaxed">
+                New users can skip straight to Step 2. Contributors can verify deployed files, run the free 0-token quality gate (<span class="tabular">284</span> unit tests + steering lint + link check), or stage any of <span class="tabular">9</span> on-demand E2E suites (<span class="tabular">8</span> offline, <span class="tabular">1</span> online):
+              </p>
+              <div class="relative">
+                <pre id="af-contrib-checks" class="ui-code-well overflow-x-auto p-3.5 font-mono text-[0.74rem] leading-6 text-base-content/90" data-copy-raw="node scripts/distribute.mjs --check
+node gate.mjs
+node tests/e2e/setup.mjs --list"><code><span class="tok-cmd">node</span> scripts/distribute.mjs <span class="tok-flag">--check</span>
+<span class="tok-cmd">node</span> gate.mjs
+<span class="tok-cmd">node</span> tests/e2e/setup.mjs <span class="tok-flag">--list</span></code></pre>
+              </div>
+              <p class="leading-relaxed">
+                Staging E2E fixtures uses 0 tokens; executing staged rubrics uses your own coding harness and model tokens.
+                <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/README.md" class="ui-link-inline ms-1 font-medium" rel="noopener noreferrer" target="_blank">Contributor E2E guide</a>
+              </p>
             </div>
-            <p class="text-sm leading-relaxed text-muted">
-              Choose harnesses from the checklist (Space to toggle, Enter to install), verify zero drift, and run the free 0-token quality gate (<span class="tabular">278</span> unit tests + steering lint + link check).
-            </p>
-            <pre id="af-step2" class="ui-code-well mt-4 overflow-x-auto p-4 font-mono text-[0.76rem] leading-6 text-base-content/90" data-copy-raw="node scripts/distribute.mjs
-node scripts/distribute.mjs --check
-node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
-<span class="tok-cmd">node</span> scripts/distribute.mjs <span class="tok-flag">--check</span>
-<span class="tok-cmd">node</span> gate.mjs</code></pre>
-            <p class="mt-3 text-xs leading-relaxed text-muted">
-              <strong>Contributors (optional E2E):</strong> Run <code class="whitespace-nowrap">node tests/e2e/setup.mjs --list</code> to stage any of <span class="tabular">8</span> on-demand E2E suites (<span class="tabular">7</span> offline, <span class="tabular">1</span> online). Staging uses 0 tokens; executing staged rubrics uses your own coding harness and model tokens.
-              <a href="https://github.com/TylerJPresley/riftspec-agent-framework/blob/main/tests/e2e/README.md" class="ui-link-inline ms-1" rel="noopener noreferrer" target="_blank">Contributor E2E guide</a>
-            </p>
-          </div>
+          </details>
         </div>
 
-        <!-- Step 3: Three Starter Prompts -->
+        <!-- Step 2: Three Single-Purpose Starter Prompts -->
         <div class="ui-surface mt-6 min-w-0 p-5 sm:p-6">
-          <h3 class="text-base font-bold text-base-content">3. Open a project and paste your first prompt</h3>
+          <h3 class="text-base font-bold text-base-content">2. Open a project and paste your first prompt</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-muted">
-            Move into any new or existing repo, launch your CLI tool (Claude Code, Kiro, Pi, OpenCode, Qwen Code, Gemini CLI, or Codex), and steer it in plain English:
+            Move into any repo, launch your CLI tool, and pick one focused goal for your first session:
           </p>
 
           <div class="mt-5 grid gap-4 lg:grid-cols-3">
             <div class="ui-prompt-box flex min-w-0 flex-col justify-between gap-3">
               <div>
                 <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-primary">New project</span>
+                  <span class="font-mono text-xs font-semibold text-primary">1. Start a new project</span>
                   <button type="button" data-copy-target="af-prompt-1" aria-label="Copy new project starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
                 <p id="af-prompt-1" class="text-xs leading-relaxed text-muted">Start a Riftspec Blueprint in docs/blueprints/ for [idea]. Walk me through Vision one topic at a time and park open questions in questions.md.</p>
@@ -837,26 +934,26 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
             <div class="ui-prompt-box ui-prompt-box--amber flex min-w-0 flex-col justify-between gap-3">
               <div>
                 <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-warning">Existing repo (EXTRACT to AUTHOR)</span>
+                  <span class="font-mono text-xs font-semibold text-warning">2. Extract existing repo</span>
                   <button type="button" data-copy-target="af-prompt-2" aria-label="Copy existing repo EXTRACT starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
-                <p id="af-prompt-2" class="text-xs leading-relaxed text-muted">Bootstrap Riftspec in this repo (AGENTS.md, CONTRIBUTING.md, gate.mjs), run EXTRACT on src/ and docs/ to draft a cited Intent Extraction Brief, and walk me through the Owner Triage Queue before authoring the blueprint.</p>
+                <p id="af-prompt-2" class="text-xs leading-relaxed text-muted">Run Riftspec EXTRACT on this repo to draft a cited Intent Extraction Brief in docs/intent-brief.md, lint it, and ask me the first triage question.</p>
               </div>
             </div>
 
             <div class="ui-prompt-box flex min-w-0 flex-col justify-between gap-3">
               <div>
                 <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-accent">Build a feature</span>
+                  <span class="font-mono text-xs font-semibold text-accent">3. Plan &amp; build a feature</span>
                   <button type="button" data-copy-target="af-prompt-3" aria-label="Copy build a feature starter prompt" class="btn btn-ghost btn-xs ui-btn-outline min-h-11 md:min-h-8 shrink-0 rounded-md px-2.5 text-[0.72rem] text-base-content"><span data-copy-label>Copy</span></button>
                 </div>
-                <p id="af-prompt-3" class="text-xs leading-relaxed text-muted">Plan and build [feature]. Pin the plan and criteria first, wait for my sign-off, then build test-first and run cold review.</p>
+                <p id="af-prompt-3" class="text-xs leading-relaxed text-muted">Plan and build [feature]. Pin the plan and acceptance criteria first, wait for my sign-off, then build test-first and run cold review.</p>
               </div>
             </div>
           </div>
 
           <p class="mt-4 text-xs leading-relaxed text-muted">
-            <strong>Uninstall anytime:</strong> Re-run <code>node scripts/distribute.mjs</code> and uncheck your tool — only Riftspec’s manifest-tracked files are removed.
+            <strong>What confirms it worked:</strong> The agent loads the matching Riftspec skill, inspects the repo or spec, and stops at one focused question (or a pinned plan awaiting sign-off) instead of dumping a 30-question wall of text or editing files unasked.
           </p>
 
           <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-base-300/60 pt-4 text-sm">
@@ -892,7 +989,7 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
           </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
+        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 md:col-span-7">
           <div>
             <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Explore</p>
             <ul class="mt-3 space-y-2.5 text-muted">
@@ -902,6 +999,14 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
               <li><a href="/engineering/" class="ui-link-inline">Engineering</a></li>
               <li><a href="/lifecycle/" class="ui-link-inline">Lifecycle</a></li>
               <li><a href="/agent-framework/" class="ui-link-inline">Agent Framework</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-base-content uppercase">Live Demos</p>
+            <ul class="mt-3 space-y-2.5 text-muted">
+              <li><a href="/demos/conway/" class="ui-link-inline">Explore Conway</a></li>
+              <li><a href="/demos/quickbay/" class="ui-link-inline">QuickBay Admin</a></li>
             </ul>
           </div>
 
@@ -934,6 +1039,6 @@ node gate.mjs"><code><span class="tok-cmd">node</span> scripts/distribute.mjs
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261219r3" defer></script>
+  <script src="/assets/site.js?v=20261219r4" defer></script>
 </body>
 </html>

@@ -448,8 +448,8 @@
         checks: '`push.mjs` refuses remote pushes from `spike/*`',
         reviewNative: 'None while prototyping; crystallize proven findings into a blueprint before rebuilding on `feature/<slug>`.',
         reviewSingle: 'None while prototyping; crystallize proven findings into a blueprint before rebuilding on `feature/<slug>`.',
-        ctaText: 'See right-sized lanes',
-        ctaHref: '/agent-framework/#lanes',
+        ctaText: 'See all 5 lanes',
+        ctaHref: '/lifecycle/#lanes',
       },
       small: {
         badge: 'Small Work',
@@ -470,8 +470,8 @@
         checks: '`node gate.mjs`, `test-diff.mjs` (auto merge-base + `WEAKENED` scan)',
         reviewNative: 'One lightweight fresh-context `riftspec-reviewer` diff check — no 6-section plan or mandatory worktree.',
         reviewSingle: 'Codex and Gemini run all scripts and report `UNVERIFIED` if no subagent tool is present.',
-        ctaText: 'See all 4 lanes',
-        ctaHref: '/agent-framework/#lanes',
+        ctaText: 'See all 5 lanes',
+        ctaHref: '/lifecycle/#lanes',
       },
       planned: {
         badge: 'Planned Work',
