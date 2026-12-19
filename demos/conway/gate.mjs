@@ -352,7 +352,7 @@ function isValidPhone(value) {
   }
 }
 
-// 6. Strict Riftspec Blueprint lint
+// 6. Strict Riftspec Blueprint lint + Publish lint
 {
   const lintScript = locateSkillScript("riftspec-blueprints", "riftspec-blueprints-lint.mjs");
   const bpDir = path.join(DEMO_ROOT, "docs", "blueprints");
@@ -360,6 +360,16 @@ function isValidPhone(value) {
     fail("Blueprint strict lint", "could not locate riftspec-blueprints-lint.mjs (set RIFTSPEC_SKILLS_DIR)");
   } else if (runNode([lintScript, "--strict", bpDir], "Blueprint strict lint")) {
     pass("Blueprint strict lint", "docs/blueprints passed --strict");
+  }
+
+  const pubLintScript = locateSkillScript("riftspec-blueprints", "riftspec-blueprints-publish-lint.mjs");
+  const pubPath = path.join(DEMO_ROOT, "docs", "published.md");
+  if (!pubLintScript) {
+    fail("Published blueprint lint", "could not locate riftspec-blueprints-publish-lint.mjs (set RIFTSPEC_SKILLS_DIR)");
+  } else if (!fs.existsSync(pubPath)) {
+    fail("Published blueprint lint", "missing docs/published.md");
+  } else if (runNode([pubLintScript, pubPath], "Published blueprint lint")) {
+    pass("Published blueprint lint", "docs/published.md passed riftspec-blueprints-publish-lint");
   }
 }
 
@@ -379,4 +389,4 @@ if (failures > 0) {
   process.exit(1);
 }
 
-console.log("\nExplore Conway gate PASSED (7/7 checks).");
+console.log("\nExplore Conway gate PASSED (8/8 checks).");

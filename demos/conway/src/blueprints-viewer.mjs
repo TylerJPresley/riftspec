@@ -67,6 +67,17 @@ export const BLUEPRINT_DOCS = Object.freeze([
     summary: "Daylight Obsidian Light layout, scoped dark hero, XSS-safe DOM rendering, and accessibility limits.",
     tone: "teal",
   }),
+  Object.freeze({
+    id: "published",
+    layer: 0,
+    badge: "PUB",
+    layerLabel: "Published · Prose Spec",
+    title: "Published Spec",
+    filename: "published.md",
+    path: "./docs/published.md",
+    summary: "Prose-first publication Markdown generated via Riftspec Blueprints PUBLISH—ready for Word or Google Docs.",
+    tone: "emerald",
+  }),
 ]);
 
 const CITATION_RE = /\b(?:vision|structure|detail\.[a-z]+)-\d+(?:\.\d+)*\b/;
@@ -170,12 +181,36 @@ export function parseBlueprintMarkdown(markdown) {
       continue;
     }
 
-    // Paragraph (join contiguous non-blank, non-heading, non-list lines)
+    // Markdown pipe table (header | separator | rows)
+    if (
+      trimmed.startsWith("|") &&
+      i + 1 < lines.length &&
+      /^\|[\s:-]+(?:\|[\s:-]+)+\|?$/.test(lines[i + 1].trim())
+    ) {
+      const splitRow = (line) =>
+        line
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
+      const headers = splitRow(trimmed);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(splitRow(lines[i]));
+        i++;
+      }
+      blocks.push({ type: "table", headers, rows });
+      continue;
+    }
+
+    // Paragraph (join contiguous non-blank, non-heading, non-list, non-table lines)
     const paraLines = [trimmed];
     i++;
     while (i < lines.length) {
       const next = lines[i].trim();
-      if (!next || /^#{1,4}\s+/.test(next) || /^\d+\.\s+/.test(next) || /^[-*]\s+/.test(next)) {
+      if (!next || /^#{1,4}\s+/.test(next) || /^\d+\.\s+/.test(next) || /^[-*]\s+/.test(next) || next.startsWith("|")) {
         break;
       }
       paraLines.push(next);
@@ -291,7 +326,7 @@ function initViewer() {
           "aria-controls": "bp-panel",
         },
         [
-          el("span", { className: "bp-tab-layer", textContent: `L${doc.layer}` }),
+          el("span", { className: "bp-tab-layer", textContent: doc.badge || `L${doc.layer}` }),
           el("span", { className: "bp-tab-title", textContent: doc.title }),
         ]
       );
@@ -339,7 +374,8 @@ function initViewer() {
 
     if (tocEl) {
       tocEl.replaceChildren();
-      const navHeadings = parsed.headings.filter((h) => h.level >= 3);
+      const minTocLevel = doc.id === "published" ? 2 : 3;
+      const navHeadings = parsed.headings.filter((h) => h.level >= minTocLevel);
       for (const h of navHeadings) {
         const link = el("a", {
           className: `bp-toc-link bp-toc-link--l${h.level}`,
@@ -379,6 +415,28 @@ function initViewer() {
         const p = el("p", { className: "bp-md-p" });
         appendInline(p, block.text);
         contentEl.appendChild(p);
+      } else if (block.type === "table") {
+        const theadRow = el("tr");
+        for (const h of block.headers) {
+          const th = el("th", { scope: "col" });
+          appendInline(th, h);
+          theadRow.appendChild(th);
+        }
+        const tbody = el("tbody");
+        for (const row of block.rows) {
+          const tr = el("tr");
+          for (const cell of row) {
+            const td = el("td");
+            appendInline(td, cell);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+        contentEl.appendChild(
+          el("div", { className: "bp-table-wrap" }, [
+            el("table", { className: "bp-table" }, [el("thead", {}, [theadRow]), tbody]),
+          ])
+        );
       } else if (block.type === "ol") {
         const ol = el("ol", { className: "bp-md-ol" });
         for (const item of block.items) {

@@ -312,9 +312,9 @@ test("3-Layer Blueprint Explorer page and parser resolve all 6 live QuickBay Mar
   assert.match(viewerHtml, /href="\.\/"/i, "blueprints.html must link back to ./");
   assert.match(viewerHtml, /id="bp-panel"[^>]*aria-labelledby="tab-vision"/i, "#bp-panel must declare initial aria-labelledby");
   assert.match(viewerJs, /panelEl\.setAttribute\("aria-labelledby",\s*`tab-\$\{doc\.id\}`\)/, "blueprints-viewer.mjs must update #bp-panel aria-labelledby");
-  assert.equal(viewerMod.BLUEPRINT_DOCS.length, 6);
+  assert.equal(viewerMod.BLUEPRINT_DOCS.length, 7);
 
-  const expectedIds = ["vision", "structure", "catalog", "scheduler", "storage", "ui"];
+  const expectedIds = ["vision", "structure", "catalog", "scheduler", "storage", "ui", "published"];
   assert.deepEqual(
     viewerMod.BLUEPRINT_DOCS.map((d) => d.id),
     expectedIds

@@ -493,7 +493,7 @@ test("3-Layer Blueprint Explorer page and parser resolve all 6 live Markdown blu
   assert.match(viewerHtml, /<html\b[^>]*data-theme="obsidian-light"/i);
   assert.match(viewerHtml, /data-theme="obsidian-dark"/i);
   assert.match(viewerHtml, /src="\.\/src\/blueprints-viewer\.mjs"/i);
-  assert.equal(viewerMod.BLUEPRINT_DOCS.length, 6);
+  assert.equal(viewerMod.BLUEPRINT_DOCS.length, 7);
 
   for (const doc of viewerMod.BLUEPRINT_DOCS) {
     const absPath = path.resolve(DEMO_ROOT, doc.path);
