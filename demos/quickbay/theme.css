@@ -1,42 +1,44 @@
 /*
- * QuickBay Auto Service — Self-Contained Obsidian Brand Skin (Dark & Light)
- * Derived from Riftspec Interfaces verified Obsidian theme (106/106 WCAG 2.1 AA + 1.4.11 pairs).
- * Activate via <html data-theme="obsidian-dark"> or <html data-theme="obsidian-light">.
+ * QuickBay Auto Service — Light-Only Cool Grey & Moss Brand Skin
+ * Verified 53/53 light-mode WCAG 2.1 AA + 1.4.11 contrast pairs via
+ * riftspec-interfaces-verify.mjs --theme-css theme.css --mode light.
+ * Single-mode light palette: zero dark mode toggle, zero Obsidian tokens.
  */
 
-:root:not([data-theme]),
-[data-theme="obsidian-dark"] {
-  color-scheme: dark;
+:root,
+[data-theme="moss-light"] {
+  color-scheme: light;
 
-  /* Stepped cool slate-navy elevation + split-complementary technical accents */
-  --color-base-100: #0a0e14;
-  --color-base-200: #111824;
-  --color-base-300: #1e293b;
-  --color-base-content: #edf2f8;
+  /* Cool light-grey canvas + crisp white cards + charcoal ink */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f4f5;
+  --color-base-300: #e1e5e8;
+  --color-base-content: #1c2226;
 
-  --color-primary: #38bdf8;
-  --color-primary-content: #06131f;
+  /* Slate-teal primary, warm ochre secondary, earthy moss accent */
+  --color-primary: #2c5b66;
+  --color-primary-content: #ffffff;
 
-  --color-secondary: #f59e0b;
-  --color-secondary-content: #1c1002;
+  --color-secondary: #7a5624;
+  --color-secondary-content: #ffffff;
 
-  --color-accent: #2dd4bf;
-  --color-accent-content: #042220;
+  --color-accent: #33634a;
+  --color-accent-content: #ffffff;
 
-  --color-neutral: #080c12;
-  --color-neutral-content: #e6edf5;
+  --color-neutral: #242b30;
+  --color-neutral-content: #f2f4f5;
 
-  --color-info: #38bdf8;
-  --color-info-content: #06131f;
+  --color-info: #2a5d73;
+  --color-info-content: #ffffff;
 
-  --color-success: #34d399;
-  --color-success-content: #052017;
+  --color-success: #256343;
+  --color-success-content: #ffffff;
 
-  --color-warning: #f59e0b;
-  --color-warning-content: #1c1002;
+  --color-warning: #855210;
+  --color-warning-content: #ffffff;
 
-  --color-error: #f87171;
-  --color-error-content: #240707;
+  --color-error: #a33128;
+  --color-error-content: #ffffff;
 
   /* Crisp flat-modern geometry */
   --radius-selector: 0.5rem;
@@ -48,194 +50,40 @@
   --depth: 0;
   --noise: 0;
 
-  /* Obsidian surface & contrast-verified tokens */
-  --ui-hero-bg: #0b121e;
-  --ui-hero-glow: rgba(56, 189, 248, 0.16);
-  --ui-hero-glow-amber: rgba(245, 158, 11, 0.15);
-  --ui-hero-shadow: rgba(4, 7, 12, 0.48);
-  --ui-action-bg: #0d1420;
-  --ui-code-bg: #080c12;
-  --ui-specular: rgba(255, 255, 255, 0.075);
-  --ui-ring: rgba(226, 232, 240, 0.09);
-  --ui-ring-strong: rgba(226, 232, 240, 0.16);
-  --ui-border-strong: #2b3a50;
-  --ui-control-border: #56667c;
-  --ui-divider: rgba(148, 163, 184, 0.14);
-  --ui-text-muted: #94a3b8;
-  --ui-text-faint: #8799b3;
-  --ui-surface-shadow: none;
-  --ui-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+  /* Surface & contrast-verified UI tokens */
+  --ui-hero-bg: #e7ecef;
+  --ui-hero-glow: rgba(44, 91, 102, 0.12);
+  --ui-hero-glow-amber: rgba(133, 82, 16, 0.1);
+  --ui-hero-shadow: rgba(28, 34, 38, 0.08);
+  --ui-action-bg: #eaf1ee;
+  --ui-code-bg: #edf0f2;
+  --ui-specular: rgba(255, 255, 255, 0.88);
+  --ui-ring: rgba(28, 34, 38, 0.12);
+  --ui-ring-strong: rgba(28, 34, 38, 0.2);
+  --ui-border-strong: #aeb7bd;
+  --ui-control-border: #69747c;
+  --ui-divider: rgba(28, 34, 38, 0.11);
+  --ui-text-muted: #48535b;
+  --ui-text-faint: #566169;
+  --ui-surface-shadow: 0 1px 3px rgba(28, 34, 38, 0.06);
+  --ui-shadow: 0 16px 38px rgba(28, 34, 38, 0.12);
 
-  /* Workstation surface helpers (dark mode) */
-  --qb-canvas: #0a0e14;
-  --qb-sidebar-bg: #0d131d;
-  --qb-topbar-bg: rgba(13, 19, 29, 0.94);
-  --qb-card-bg: #111824;
-  --qb-well-bg: #080c12;
-  --qb-well-elevated: #162032;
-  --qb-table-head-bg: #0d1420;
-  --qb-row-hover: rgba(56, 189, 248, 0.06);
-  --qb-input-bg: #0b111b;
-  --qb-active-bay-bg: rgba(56, 189, 248, 0.09);
-  --qb-ready-bay-bg: rgba(52, 211, 153, 0.09);
-  --qb-warn-bg: rgba(245, 158, 11, 0.12);
-  --qb-err-bg: rgba(248, 113, 113, 0.12);
-  --qb-info-bg: rgba(56, 189, 248, 0.12);
-  --qb-success-bg: rgba(52, 211, 153, 0.12);
-}
-
-[data-theme="obsidian-light"] {
-  color-scheme: light;
-
-  --color-base-100: #ffffff;
-  --color-base-200: #f1f5f9;
-  --color-base-300: #dce4ef;
-  --color-base-content: #0f172a;
-
-  --color-primary: #075985;
-  --color-primary-content: #ffffff;
-
-  --color-secondary: #8a3a0b;
-  --color-secondary-content: #ffffff;
-
-  --color-accent: #0d6b63;
-  --color-accent-content: #ffffff;
-
-  --color-neutral: #0f172a;
-  --color-neutral-content: #f8fafc;
-
-  --color-info: #075985;
-  --color-info-content: #ffffff;
-
-  --color-success: #065f46;
-  --color-success-content: #ffffff;
-
-  --color-warning: #8a3a0b;
-  --color-warning-content: #ffffff;
-
-  --color-error: #b91c1c;
-  --color-error-content: #ffffff;
-
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 0.75rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-
-  --ui-hero-bg: #dfe7f2;
-  --ui-hero-glow: rgba(7, 89, 133, 0.14);
-  --ui-hero-glow-amber: rgba(138, 58, 11, 0.12);
-  --ui-hero-shadow: rgba(15, 23, 42, 0.08);
-  --ui-action-bg: #e5f1fc;
-  --ui-code-bg: #e6edf5;
-  --ui-specular: rgba(255, 255, 255, 0.85);
-  --ui-ring: rgba(15, 23, 42, 0.14);
-  --ui-ring-strong: rgba(15, 23, 42, 0.22);
-  --ui-border-strong: #a3b3c6;
-  --ui-control-border: #697b93;
-  --ui-divider: rgba(15, 23, 42, 0.12);
-  --ui-text-muted: #3d4d63;
-  --ui-text-faint: #46556b;
-  --ui-surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --ui-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
-
-  /* Workstation surface helpers (crisp light-mode separation) */
-  --qb-canvas: #f1f5f9;
+  /* Workstation light surface helpers (Cool Grey & Moss) */
+  --qb-canvas: #f2f4f5;
   --qb-sidebar-bg: #ffffff;
   --qb-topbar-bg: rgba(255, 255, 255, 0.96);
   --qb-card-bg: #ffffff;
-  --qb-well-bg: #e6edf5;
-  --qb-well-elevated: #f1f5f9;
-  --qb-table-head-bg: #e8eff7;
-  --qb-row-hover: #f0f6fc;
+  --qb-well-bg: #e9edef;
+  --qb-well-elevated: #f2f4f5;
+  --qb-table-head-bg: #eaeeef;
+  --qb-row-hover: #eff4f4;
   --qb-input-bg: #ffffff;
-  --qb-active-bay-bg: #e5f1fc;
-  --qb-ready-bay-bg: #e6f6ef;
-  --qb-warn-bg: #fef3e2;
-  --qb-err-bg: #fdecec;
-  --qb-info-bg: #e5f1fc;
-  --qb-success-bg: #e6f6ef;
-}
-
-/* Complete no-JS OS preference fallback when <html data-theme> is omitted */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-
-    --color-base-100: #ffffff;
-    --color-base-200: #f1f5f9;
-    --color-base-300: #dce4ef;
-    --color-base-content: #0f172a;
-
-    --color-primary: #075985;
-    --color-primary-content: #ffffff;
-
-    --color-secondary: #8a3a0b;
-    --color-secondary-content: #ffffff;
-
-    --color-accent: #0d6b63;
-    --color-accent-content: #ffffff;
-
-    --color-neutral: #0f172a;
-    --color-neutral-content: #f8fafc;
-
-    --color-info: #075985;
-    --color-info-content: #ffffff;
-
-    --color-success: #065f46;
-    --color-success-content: #ffffff;
-
-    --color-warning: #8a3a0b;
-    --color-warning-content: #ffffff;
-
-    --color-error: #b91c1c;
-    --color-error-content: #ffffff;
-
-    --radius-selector: 0.5rem;
-    --radius-field: 0.5rem;
-    --radius-box: 0.75rem;
-    --size-selector: 0.25rem;
-    --size-field: 0.25rem;
-    --border: 1px;
-    --depth: 0;
-    --noise: 0;
-
-    --ui-hero-bg: #dfe7f2;
-    --ui-hero-glow: rgba(7, 89, 133, 0.14);
-    --ui-hero-glow-amber: rgba(138, 58, 11, 0.12);
-    --ui-hero-shadow: rgba(15, 23, 42, 0.08);
-    --ui-action-bg: #e5f1fc;
-    --ui-code-bg: #e6edf5;
-    --ui-specular: rgba(255, 255, 255, 0.85);
-    --ui-ring: rgba(15, 23, 42, 0.14);
-    --ui-ring-strong: rgba(15, 23, 42, 0.22);
-    --ui-border-strong: #a3b3c6;
-    --ui-control-border: #697b93;
-    --ui-divider: rgba(15, 23, 42, 0.12);
-    --ui-text-muted: #3d4d63;
-    --ui-text-faint: #46556b;
-    --ui-surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    --ui-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
-
-    --qb-canvas: #f1f5f9;
-    --qb-sidebar-bg: #ffffff;
-    --qb-topbar-bg: rgba(255, 255, 255, 0.96);
-    --qb-card-bg: #ffffff;
-    --qb-well-bg: #e6edf5;
-    --qb-well-elevated: #f1f5f9;
-    --qb-table-head-bg: #e8eff7;
-    --qb-row-hover: #f0f6fc;
-    --qb-input-bg: #ffffff;
-    --qb-active-bay-bg: #e5f1fc;
-    --qb-ready-bay-bg: #e6f6ef;
-    --qb-warn-bg: #fef3e2;
-    --qb-err-bg: #fdecec;
-    --qb-info-bg: #e5f1fc;
-    --qb-success-bg: #e6f6ef;
-  }
+  --qb-active-bay-bg: #e7f0f2;
+  --qb-ready-bay-bg: #e7f2ec;
+  --qb-warn-bg: #f8f0e3;
+  --qb-err-bg: #faeae8;
+  --qb-info-bg: #e7f0f2;
+  --qb-success-bg: #e7f2ec;
 }
 
 @layer base {

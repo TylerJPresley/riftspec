@@ -1,0 +1,350 @@
+/*
+ * QuickBay Auto Service — Self-Contained Obsidian Brand Skin (Dark & Light)
+ * Derived from Riftspec Interfaces verified Obsidian theme (106/106 WCAG 2.1 AA + 1.4.11 pairs).
+ * Activate via <html data-theme="obsidian-dark"> or <html data-theme="obsidian-light">.
+ */
+
+:root:not([data-theme]),
+[data-theme="obsidian-dark"] {
+  color-scheme: dark;
+
+  /* Stepped cool slate-navy elevation + split-complementary technical accents */
+  --color-base-100: #0a0e14;
+  --color-base-200: #111824;
+  --color-base-300: #1e293b;
+  --color-base-content: #edf2f8;
+
+  --color-primary: #38bdf8;
+  --color-primary-content: #06131f;
+
+  --color-secondary: #f59e0b;
+  --color-secondary-content: #1c1002;
+
+  --color-accent: #2dd4bf;
+  --color-accent-content: #042220;
+
+  --color-neutral: #080c12;
+  --color-neutral-content: #e6edf5;
+
+  --color-info: #38bdf8;
+  --color-info-content: #06131f;
+
+  --color-success: #34d399;
+  --color-success-content: #052017;
+
+  --color-warning: #f59e0b;
+  --color-warning-content: #1c1002;
+
+  --color-error: #f87171;
+  --color-error-content: #240707;
+
+  /* Crisp flat-modern geometry */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  /* Obsidian surface & contrast-verified tokens */
+  --ui-hero-bg: #0b121e;
+  --ui-hero-glow: rgba(56, 189, 248, 0.16);
+  --ui-hero-glow-amber: rgba(245, 158, 11, 0.15);
+  --ui-hero-shadow: rgba(4, 7, 12, 0.48);
+  --ui-action-bg: #0d1420;
+  --ui-code-bg: #080c12;
+  --ui-specular: rgba(255, 255, 255, 0.075);
+  --ui-ring: rgba(226, 232, 240, 0.09);
+  --ui-ring-strong: rgba(226, 232, 240, 0.16);
+  --ui-border-strong: #2b3a50;
+  --ui-control-border: #56667c;
+  --ui-divider: rgba(148, 163, 184, 0.14);
+  --ui-text-muted: #94a3b8;
+  --ui-text-faint: #8799b3;
+  --ui-surface-shadow: none;
+  --ui-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+
+  /* Workstation surface helpers (dark mode) */
+  --qb-canvas: #0a0e14;
+  --qb-sidebar-bg: #0d131d;
+  --qb-topbar-bg: rgba(13, 19, 29, 0.94);
+  --qb-card-bg: #111824;
+  --qb-well-bg: #080c12;
+  --qb-well-elevated: #162032;
+  --qb-table-head-bg: #0d1420;
+  --qb-row-hover: rgba(56, 189, 248, 0.06);
+  --qb-input-bg: #0b111b;
+  --qb-active-bay-bg: rgba(56, 189, 248, 0.09);
+  --qb-ready-bay-bg: rgba(52, 211, 153, 0.09);
+  --qb-warn-bg: rgba(245, 158, 11, 0.12);
+  --qb-err-bg: rgba(248, 113, 113, 0.12);
+  --qb-info-bg: rgba(56, 189, 248, 0.12);
+  --qb-success-bg: rgba(52, 211, 153, 0.12);
+}
+
+[data-theme="obsidian-light"] {
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f1f5f9;
+  --color-base-300: #dce4ef;
+  --color-base-content: #0f172a;
+
+  --color-primary: #075985;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #8a3a0b;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #0d6b63;
+  --color-accent-content: #ffffff;
+
+  --color-neutral: #0f172a;
+  --color-neutral-content: #f8fafc;
+
+  --color-info: #075985;
+  --color-info-content: #ffffff;
+
+  --color-success: #065f46;
+  --color-success-content: #ffffff;
+
+  --color-warning: #8a3a0b;
+  --color-warning-content: #ffffff;
+
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --ui-hero-bg: #dfe7f2;
+  --ui-hero-glow: rgba(7, 89, 133, 0.14);
+  --ui-hero-glow-amber: rgba(138, 58, 11, 0.12);
+  --ui-hero-shadow: rgba(15, 23, 42, 0.08);
+  --ui-action-bg: #e5f1fc;
+  --ui-code-bg: #e6edf5;
+  --ui-specular: rgba(255, 255, 255, 0.85);
+  --ui-ring: rgba(15, 23, 42, 0.14);
+  --ui-ring-strong: rgba(15, 23, 42, 0.22);
+  --ui-border-strong: #a3b3c6;
+  --ui-control-border: #697b93;
+  --ui-divider: rgba(15, 23, 42, 0.12);
+  --ui-text-muted: #3d4d63;
+  --ui-text-faint: #46556b;
+  --ui-surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --ui-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+
+  /* Workstation surface helpers (crisp light-mode separation) */
+  --qb-canvas: #f1f5f9;
+  --qb-sidebar-bg: #ffffff;
+  --qb-topbar-bg: rgba(255, 255, 255, 0.96);
+  --qb-card-bg: #ffffff;
+  --qb-well-bg: #e6edf5;
+  --qb-well-elevated: #f1f5f9;
+  --qb-table-head-bg: #e8eff7;
+  --qb-row-hover: #f0f6fc;
+  --qb-input-bg: #ffffff;
+  --qb-active-bay-bg: #e5f1fc;
+  --qb-ready-bay-bg: #e6f6ef;
+  --qb-warn-bg: #fef3e2;
+  --qb-err-bg: #fdecec;
+  --qb-info-bg: #e5f1fc;
+  --qb-success-bg: #e6f6ef;
+}
+
+/* Complete no-JS OS preference fallback when <html data-theme> is omitted */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #f1f5f9;
+    --color-base-300: #dce4ef;
+    --color-base-content: #0f172a;
+
+    --color-primary: #075985;
+    --color-primary-content: #ffffff;
+
+    --color-secondary: #8a3a0b;
+    --color-secondary-content: #ffffff;
+
+    --color-accent: #0d6b63;
+    --color-accent-content: #ffffff;
+
+    --color-neutral: #0f172a;
+    --color-neutral-content: #f8fafc;
+
+    --color-info: #075985;
+    --color-info-content: #ffffff;
+
+    --color-success: #065f46;
+    --color-success-content: #ffffff;
+
+    --color-warning: #8a3a0b;
+    --color-warning-content: #ffffff;
+
+    --color-error: #b91c1c;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 0.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+
+    --ui-hero-bg: #dfe7f2;
+    --ui-hero-glow: rgba(7, 89, 133, 0.14);
+    --ui-hero-glow-amber: rgba(138, 58, 11, 0.12);
+    --ui-hero-shadow: rgba(15, 23, 42, 0.08);
+    --ui-action-bg: #e5f1fc;
+    --ui-code-bg: #e6edf5;
+    --ui-specular: rgba(255, 255, 255, 0.85);
+    --ui-ring: rgba(15, 23, 42, 0.14);
+    --ui-ring-strong: rgba(15, 23, 42, 0.22);
+    --ui-border-strong: #a3b3c6;
+    --ui-control-border: #697b93;
+    --ui-divider: rgba(15, 23, 42, 0.12);
+    --ui-text-muted: #3d4d63;
+    --ui-text-faint: #46556b;
+    --ui-surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --ui-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+
+    --qb-canvas: #f1f5f9;
+    --qb-sidebar-bg: #ffffff;
+    --qb-topbar-bg: rgba(255, 255, 255, 0.96);
+    --qb-card-bg: #ffffff;
+    --qb-well-bg: #e6edf5;
+    --qb-well-elevated: #f1f5f9;
+    --qb-table-head-bg: #e8eff7;
+    --qb-row-hover: #f0f6fc;
+    --qb-input-bg: #ffffff;
+    --qb-active-bay-bg: #e5f1fc;
+    --qb-ready-bay-bg: #e6f6ef;
+    --qb-warn-bg: #fef3e2;
+    --qb-err-bg: #fdecec;
+    --qb-info-bg: #e5f1fc;
+    --qb-success-bg: #e6f6ef;
+  }
+}
+
+@layer base {
+  html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+@layer components {
+  .ui-h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .ui-h2 {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .ui-h3 {
+    font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .ui-h4 {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .ui-prose {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ui-text-muted);
+    max-width: 65ch;
+  }
+
+  .ui-caption {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ui-text-faint);
+  }
+
+  .ui-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--ui-divider);
+  }
+
+  .ui-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-primary);
+  }
+
+  .ui-section-kicker::before {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 9999px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .ui-workbench {
+    position: relative;
+    background: var(--qb-card-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-box);
+    box-shadow:
+      inset 0 1px 0 var(--ui-specular),
+      0 0 0 1px var(--ui-ring-strong),
+      var(--ui-surface-shadow, 0 0 #0000);
+  }
+
+  .ui-surface {
+    background: var(--qb-card-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-box);
+    box-shadow:
+      inset 0 1px 0 var(--ui-specular),
+      0 0 0 1px var(--ui-ring),
+      var(--ui-surface-shadow, 0 0 #0000);
+  }
+
+  .tok-cmd { color: var(--color-primary); font-weight: 600; }
+  .tok-flag { color: var(--color-accent); }
+  .tok-str { color: var(--color-success); }
+  .tok-key { color: var(--color-warning); font-weight: 600; }
+  .tok-comment { color: var(--ui-text-faint); }
+  .tok-pass { color: var(--color-success); font-weight: 700; }
+  .tok-fail { color: var(--color-error); font-weight: 700; }
+  .tok-warn { color: var(--color-warning); font-weight: 700; }
+}

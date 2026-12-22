@@ -1,0 +1,60 @@
+/*
+ * QuickBay Auto Service: Light-Only Cool Grey & Moss theme.
+ * Single mode (color-scheme: light). No dark mode, no toggle, no stored theme preference.
+ * All 28 DaisyUI v5 tokens plus --ui-* tokens live on :root so first paint needs zero JavaScript.
+ */
+:root {
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f4f5;
+  --color-base-300: #d3d9dc;
+  --color-base-content: #1c2226;
+
+  --color-primary: #33634a;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #2c5b66;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #7a4d0b;
+  --color-accent-content: #ffffff;
+
+  --color-neutral: #1c2226;
+  --color-neutral-content: #f2f4f5;
+
+  --color-info: #285a73;
+  --color-info-content: #ffffff;
+
+  --color-success: #24603d;
+  --color-success-content: #ffffff;
+
+  --color-warning: #81500a;
+  --color-warning-content: #ffffff;
+
+  --color-error: #a52a22;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --ui-hero-bg: #e6ebed;
+  --ui-action-bg: #e8efeb;
+  --ui-code-bg: #e9edef;
+  --ui-ring: rgba(28, 34, 38, 0.14);
+  --ui-ring-strong: rgba(28, 34, 38, 0.24);
+  --ui-border-strong: #a9b3b8;
+  --ui-control-border: #66737a;
+  --ui-divider: rgba(28, 34, 38, 0.12);
+  --ui-text-muted: #46535a;
+  --ui-text-faint: #4f5c63;
+  --ui-focus: #1c2226;
+  --ui-surface-shadow: 0 1px 2px rgba(28, 34, 38, 0.08);
+  --ui-shadow: 0 12px 32px rgba(28, 34, 38, 0.18);
+}

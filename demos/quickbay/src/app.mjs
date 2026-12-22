@@ -2,7 +2,7 @@
  * QuickBay Auto Service — Operate-Mode Admin Workstation Controller (Seam S4)
  * Strictly XSS-safe DOM construction (zero innerHTML), live 3-bay board,
  * conflict-aware booking dialog, queue filtering, customer history drawer,
- * local backup export/import, and Obsidian Dark/Light theme toggle.
+ * local backup export/import, and Light-Only Cool Grey & Moss theme.
  */
 
 import {
@@ -36,7 +36,6 @@ import {
   MAX_IMPORT_BYTES,
   loadState,
   saveAppointments,
-  setThemePreference,
   exportStateJson,
   importStateJson,
   resetState,
@@ -45,8 +44,7 @@ import { el, sanitizeTelHref, isSafePhoneHref } from "./dom.mjs";
 
 export { sanitizeTelHref, isSafePhoneHref };
 
-export const DARK_THEME = "obsidian-dark";
-export const LIGHT_THEME = "obsidian-light";
+export const THEME_NAME = "moss-light";
 
 export const STATUS_META = Object.freeze({
   scheduled: Object.freeze({
@@ -95,19 +93,6 @@ const STATUS_TABS = Object.freeze([
   { id: "completed", label: "Completed" },
   { id: "closed-other", label: "No-Show / Cancelled" },
 ]);
-
-/**
- * Resolves a stored theme preference into a verified Obsidian data-theme token.
- */
-export function resolveObsidianTheme(preference) {
-  if (typeof preference === "string") {
-    const norm = preference.trim().toLowerCase();
-    if (norm === "light" || norm === "obsidian-light") {
-      return LIGHT_THEME;
-    }
-  }
-  return DARK_THEME;
-}
 
 /**
  * Resolves the next tab index for roving-tabindex keyboard navigation (ArrowRight, ArrowLeft, Home, End).
@@ -247,11 +232,6 @@ function initApp() {
   const dateNextBtn = document.getElementById("date-next-btn");
   const scopeButtons = Array.from(document.querySelectorAll("[data-date-scope]"));
 
-  const themeToggleBtn = document.getElementById("theme-toggle-btn");
-  const themeIconSun = document.getElementById("theme-icon-sun");
-  const themeIconMoon = document.getElementById("theme-icon-moon");
-  const themeToggleLabel = document.getElementById("theme-toggle-label");
-
   const sidebarEl = document.getElementById("app-sidebar");
   const sidebarBackdropEl = document.getElementById("sidebar-backdrop");
   const mobileNavToggleBtn = document.getElementById("mobile-nav-toggle");
@@ -363,25 +343,6 @@ function initApp() {
 
   function hideGlobalNotice() {
     if (globalNoticeEl) globalNoticeEl.hidden = true;
-  }
-
-  function applyTheme(mode) {
-    const normalized = mode === "light" ? "light" : "dark";
-    const obsidianTheme = resolveObsidianTheme(normalized);
-    document.documentElement.dataset.theme = obsidianTheme;
-    document.documentElement.style.colorScheme = normalized;
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", normalized === "light" ? "#ffffff" : "#0a0e14");
-    }
-    const isLight = normalized === "light";
-    if (themeIconSun) themeIconSun.toggleAttribute("hidden", isLight);
-    if (themeIconMoon) themeIconMoon.toggleAttribute("hidden", !isLight);
-    if (themeToggleLabel) themeToggleLabel.textContent = isLight ? "Dark" : "Light";
-    if (themeToggleBtn) {
-      themeToggleBtn.setAttribute("aria-pressed", String(isLight));
-      themeToggleBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-    }
   }
 
   function findElementByFocusKey(focusKey) {
@@ -1490,7 +1451,6 @@ function initApp() {
 
   populateStaticSelects();
   renderPackages();
-  applyTheme(appState.theme);
   renderAll();
 
   if (loaded.health === "recovered" || loaded.health === "memory-only") {
@@ -1502,17 +1462,6 @@ function initApp() {
   }
 
   globalNoticeDismissBtn.addEventListener("click", hideGlobalNotice);
-
-  // Theme toggle
-  themeToggleBtn.addEventListener("click", () => {
-    const nextTheme = appState.theme === "light" ? "dark" : "light";
-    const saved = setThemePreference(appState, nextTheme);
-    appState = saved.state;
-    storageHealth = saved.health;
-    applyTheme(appState.theme);
-    renderStorageInfo();
-    announce(`Switched to Obsidian ${nextTheme === "light" ? "Light" : "Dark"} mode.`);
-  });
 
   // Mobile nav drawer
   mobileNavToggleBtn.addEventListener("click", () => setMobileNavOpen(true));
@@ -1779,7 +1728,6 @@ function initApp() {
     appState = result.state;
     storageHealth = result.health || storageHealth;
     bayErrorById = Object.create(null);
-    applyTheme(appState.theme);
     closeImportDialog();
     renderAll();
     showGlobalNotice(
@@ -1805,7 +1753,6 @@ function initApp() {
       dateScope = "today";
       bayErrorById = Object.create(null);
       clearAllFilters();
-      applyTheme(appState.theme);
       closeResetDialog();
       renderAll();
       showGlobalNotice(

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian-dark">
+<html lang="en" data-theme="moss-light">
 <head>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -25,35 +25,12 @@
   <meta name="twitter:title" content="QuickBay Auto Service — 3-Bay Oil Change &amp; Maintenance Admin" />
   <meta name="twitter:description" content="Operate-mode 3-bay oil change and express maintenance scheduling workstation built zero-hand-coded with Riftspec Blueprints." />
   <meta name="twitter:image" content="https://riftspec.com/assets/og-card.png?v=20261219" />
-  <meta name="theme-color" content="#0a0e14" />
+  <meta name="theme-color" content="#f2f4f5" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230a0e14' stroke='none'/%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%232c5b66' stroke='none'/%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E"
   />
-  <script>
-    (function () {
-      var mode = "dark";
-      try {
-        var raw = window.localStorage.getItem("quickbay-admin:v1");
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
-            mode = parsed.theme;
-          }
-        } else {
-          var host = window.localStorage.getItem("riftspec-v3-theme");
-          if (host === "light" || host === "obsidian-light") mode = "light";
-          else if (host === "dark" || host === "obsidian-dark") mode = "dark";
-        }
-      } catch (_e) {}
-      var themeName = mode === "light" ? "obsidian-light" : "obsidian-dark";
-      document.documentElement.dataset.theme = themeName;
-      document.documentElement.style.colorScheme = mode;
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", mode === "light" ? "#ffffff" : "#0a0e14");
-    })();
-  </script>
   <link rel="stylesheet" href="./theme.css" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
@@ -190,6 +167,9 @@
         <a href="./blueprints.html" data-cta-location="demo_sidebar" class="sidebar-link">
           <span class="sidebar-link-main">3-Layer Blueprints</span>
         </a>
+        <a href="./bakeoff.html" data-cta-location="demo_sidebar" class="sidebar-link">
+          <span class="sidebar-link-main">4-Harness Bake-Off</span>
+        </a>
         <a href="https://riftspec.com/" data-cta-location="demo_sidebar" class="sidebar-link" rel="noopener noreferrer">
           <span class="sidebar-link-main">riftspec.com</span>
         </a>
@@ -235,31 +215,6 @@
 
             <button type="button" id="new-appointment-btn" class="btn btn--primary">
               + New Appointment
-            </button>
-
-            <button
-              type="button"
-              id="theme-toggle-btn"
-              class="icon-btn"
-              data-theme-toggle="true"
-              aria-label="Switch to light mode"
-              aria-pressed="false"
-            >
-              <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-              <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-              <span id="theme-toggle-label">Light</span>
             </button>
           </div>
         </div>
@@ -411,7 +366,7 @@
                 <span id="storage-count-label" class="tabular-nums">0 appointments stored</span>
               </div>
               <p class="ui-caption">
-                Export the complete shop schedule and theme preference to a JSON file, or restore a previous backup (64 KB cap, validated atomically before applying).
+                Export the complete shop schedule to a JSON file, or restore a previous backup (64 KB cap, validated atomically before applying).
               </p>
               <div class="data-actions">
                 <button type="button" id="export-json-btn" class="btn btn--subtle">Export JSON Backup</button>
@@ -437,6 +392,7 @@
           <span>QuickBay Auto Service · Built zero-hand-coded from 6 Riftspec Blueprints · MIT License</span>
           <div class="footer-links">
             <a href="./blueprints.html">3-Layer Blueprints</a>
+            <a href="./bakeoff.html">4-Harness Bake-Off</a>
             <a href="./README.md">README</a>
             <a href="https://riftspec.com/" rel="noopener noreferrer">riftspec.com</a>
           </div>
@@ -600,7 +556,7 @@
 
       <div class="field-group">
         <label for="import-json-textarea" class="field-label">Or paste backup JSON</label>
-        <textarea id="import-json-textarea" class="import-textarea" placeholder='{"version":1,"theme":"dark","appointments":[...]}'></textarea>
+        <textarea id="import-json-textarea" class="import-textarea" placeholder='{"version":1,"appointments":[...]}'></textarea>
       </div>
     </div>
 
@@ -618,7 +574,7 @@
 
     <div class="dialog-body">
       <p class="ui-prose">
-        This replaces all local appointments in <code>quickbay-admin:v1</code> with QuickBay's fresh 3-bay sample schedule anchored to today's date. Your current Dark/Light theme preference is preserved.
+        This replaces all local appointments in <code>quickbay-admin:v1</code> with QuickBay's fresh 3-bay sample schedule anchored to today's date.
       </p>
     </div>
 

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2f4f5" />
+    <meta
+      name="description"
+      content="QuickBay Auto Service: a zero-backend, three-bay oil change appointment workstation with conflict-checked booking, a live floor board, and browser-local schedule persistence."
+    />
+    <title>QuickBay Auto Service — Appointment Workstation</title>
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.mjs"></script>
+  </head>
+  <body class="app-shell">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <aside class="sidebar" id="sidebar" aria-label="QuickBay workstation navigation">
+      <div class="sidebar__brand">
+        <p class="sidebar__name">QuickBay Auto Service</p>
+        <p class="sidebar__tagline">3-Bay Oil Change &amp; Express Maintenance Admin</p>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Workstation views">
+        <p class="sidebar__section-label" id="nav-views-label">Operations</p>
+        <button
+          type="button"
+          class="nav-link is-active"
+          id="nav-floor"
+          data-view="floor"
+          aria-current="page"
+          aria-controls="view-floor"
+        >
+          Live Floor &amp; Queue
+        </button>
+        <button type="button" class="nav-link" id="nav-catalog" data-view="catalog" aria-controls="view-catalog">
+          Bays &amp; Packages
+        </button>
+        <button type="button" class="nav-link" id="nav-data" data-view="data" aria-controls="view-data">
+          Data &amp; Backup
+        </button>
+
+        <p class="sidebar__section-label">Reference</p>
+        <a class="nav-link" href="./blueprints.html">Blueprints Viewer</a>
+        <a class="nav-link" href="https://riftspec.com/">Back to riftspec.com</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <p class="sidebar__tagline">MIT licensed. Schedule data stays in this browser.</p>
+        <p class="sidebar__tagline">Press <kbd>N</kbd> for a new booking, <kbd>/</kbd> to search.</p>
+      </div>
+    </aside>
+
+    <button type="button" class="sidebar__scrim" id="nav-scrim" hidden aria-label="Close navigation"></button>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button
+          type="button"
+          class="btn btn--ghost topbar__menu"
+          id="nav-toggle"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+        <h1 class="topbar__title" id="topbar-title">Live Floor &amp; Queue</h1>
+        <span class="topbar__spacer"></span>
+        <button type="button" class="btn btn--primary" id="btn-new-booking">New Booking</button>
+      </header>
+
+      <main id="main" class="main">
+        <div id="storage-notice" class="notice notice--warning" hidden>
+          <p class="notice__body" id="storage-notice-text"></p>
+        </div>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="view" id="view-floor" aria-labelledby="nav-floor">
+          <div class="kpi-strip" id="kpi-strip"></div>
+
+          <section class="card" aria-labelledby="bay-board-heading">
+            <div class="card__header">
+              <h2 id="bay-board-heading">3-Bay Live Board</h2>
+              <p class="card__hint" id="bay-board-date"></p>
+            </div>
+            <div class="bay-board" id="bay-board"></div>
+          </section>
+
+          <section class="card" aria-labelledby="queue-heading">
+            <div class="card__header">
+              <h2 id="queue-heading">Schedule Queue</h2>
+              <p class="counter" id="queue-counter"></p>
+            </div>
+
+            <div class="date-bar">
+              <div class="field">
+                <label class="field__label" for="queue-date">Work date</label>
+                <input class="input" type="date" id="queue-date" name="queue-date" />
+              </div>
+              <div class="date-bar__controls">
+                <button type="button" class="btn" id="date-prev">Previous Day</button>
+                <button type="button" class="btn" id="date-today">Today</button>
+                <button type="button" class="btn" id="date-next">Next Day</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="field">
+                <label class="field__label" for="filter-search">Search customer, phone, vehicle, or plate</label>
+                <input
+                  class="input"
+                  type="search"
+                  id="filter-search"
+                  name="filter-search"
+                  autocomplete="off"
+                  placeholder="Maya Lin, 5TRQ938, Accord"
+                />
+              </div>
+              <div class="field">
+                <label class="field__label" for="filter-bay">Service bay</label>
+                <select class="select" id="filter-bay" name="filter-bay"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="filter-status">Status</label>
+                <select class="select" id="filter-status" name="filter-status"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="filter-service">Service package</label>
+                <select class="select" id="filter-service" name="filter-service"></select>
+              </div>
+            </div>
+
+            <div id="queue-empty" class="empty-state" hidden>
+              <p>No appointments match the current date and filters.</p>
+              <button type="button" class="btn" id="btn-clear-filters">Clear Filters</button>
+            </div>
+
+            <div class="table-scroll" id="queue-table-wrap">
+              <table class="queue-table">
+                <caption>Appointments for the selected work date, in chronological order.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Bay</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Vehicle</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="queue-cards" id="queue-cards"></div>
+          </section>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="view" id="view-catalog" aria-labelledby="nav-catalog" hidden>
+          <section class="card" aria-labelledby="bays-heading">
+            <div class="card__header">
+              <h2 id="bays-heading">Service Bays &amp; Technicians</h2>
+              <p class="card__hint">Shop hours 8:00 AM to 5:30 PM, 15-minute start increments.</p>
+            </div>
+            <div class="ref-list" id="bay-list"></div>
+          </section>
+
+          <section class="card" aria-labelledby="packages-heading">
+            <div class="card__header">
+              <h2 id="packages-heading">Service Packages</h2>
+              <p class="card__hint">Fixed durations and prices drive slot length and revenue projections.</p>
+            </div>
+            <div class="ref-list" id="service-list"></div>
+          </section>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="view" id="view-data" aria-labelledby="nav-data" hidden>
+          <section class="card" aria-labelledby="backup-heading">
+            <div class="card__header">
+              <h2 id="backup-heading">Backup &amp; Restore</h2>
+              <p class="card__hint">Exports and imports stay inside this browser.</p>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn--secondary" id="btn-export">Export Backup</button>
+              <button type="button" class="btn" id="btn-import-pick">Import Backup</button>
+              <input type="file" id="import-file" accept="application/json,.json" class="visually-hidden" tabindex="-1" />
+            </div>
+            <div id="data-notice" class="notice notice--info" hidden>
+              <p class="notice__body" id="data-notice-text"></p>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="reset-heading">
+            <div class="card__header">
+              <h2 id="reset-heading">Reset Schedule</h2>
+              <p class="card__hint">Restores a fresh sample shop day anchored to today's local date.</p>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn--danger" id="btn-reset">Reset to Sample Shop Day</button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="storage-heading">
+            <div class="card__header">
+              <h2 id="storage-heading">Storage Health</h2>
+            </div>
+            <p class="card__hint" id="storage-health-text"></p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="main">
+        <p class="card__hint">
+          QuickBay Auto Service is an MIT-licensed, zero-backend static demonstration.
+          <a href="./blueprints.html">Read the governing blueprints</a> or visit
+          <a href="https://riftspec.com/">riftspec.com</a>.
+        </p>
+      </footer>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- New / Edit Appointment                                             -->
+    <!-- ================================================================== -->
+    <dialog id="booking-dialog" aria-labelledby="booking-dialog-title">
+      <form class="dialog__form" id="booking-form" method="dialog" novalidate>
+        <div class="dialog__head">
+          <h2 id="booking-dialog-title">New Appointment</h2>
+          <button type="button" class="btn btn--ghost" id="booking-close" aria-label="Close booking dialog">Close</button>
+        </div>
+
+        <div class="dialog__body">
+          <div id="booking-conflict" class="notice notice--error" hidden>
+            <p class="notice__body" id="booking-conflict-text"></p>
+            <button type="button" class="btn" id="btn-use-next-slot">Use Next Open Slot</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="booking-date">Work date</label>
+              <input class="input" type="date" id="booking-date" name="date" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-bay">Service bay</label>
+              <select class="select" id="booking-bay" name="bayId" required></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-service">Service package</label>
+              <select class="select" id="booking-service" name="serviceId" required></select>
+              <p class="field__hint" id="booking-service-hint"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-start">Start time</label>
+              <select class="select" id="booking-start" name="startMin" required></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-status">Status</label>
+              <select class="select" id="booking-status" name="status"></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="booking-customer">Customer name</label>
+              <input class="input" type="text" id="booking-customer" name="customerName" maxlength="80" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-phone">Phone</label>
+              <input class="input" type="tel" id="booking-phone" name="customerPhone" maxlength="20" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-year">Vehicle year</label>
+              <input class="input" type="number" id="booking-year" name="vehicleYear" min="1950" max="2035" step="1" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-make">Vehicle make</label>
+              <input class="input" type="text" id="booking-make" name="vehicleMake" maxlength="40" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-model">Vehicle model</label>
+              <input class="input" type="text" id="booking-model" name="vehicleModel" maxlength="40" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="booking-plate">License plate</label>
+              <input class="input" type="text" id="booking-plate" name="licensePlate" maxlength="16" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="booking-notes">Advisor notes</label>
+            <textarea class="textarea" id="booking-notes" name="notes" maxlength="280"></textarea>
+            <p class="field__hint" id="booking-notes-count">0 of 280 characters</p>
+          </div>
+
+          <p class="dialog__error" id="booking-error" role="alert" hidden></p>
+        </div>
+
+        <div class="dialog__actions">
+          <button type="button" class="btn" id="booking-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="booking-save">Save Appointment</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ================================================================== -->
+    <!-- Confirmed Reset                                                    -->
+    <!-- ================================================================== -->
+    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+      <form class="dialog__form" id="reset-form" method="dialog">
+        <div class="dialog__head">
+          <h2 id="reset-dialog-title">Reset to Sample Shop Day</h2>
+        </div>
+        <div class="dialog__body">
+          <p class="dialog__error">
+            This replaces every appointment currently stored in this browser with a fresh sample shop day
+            anchored to today's local date. This cannot be undone.
+          </p>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" class="btn" id="reset-cancel">Cancel</button>
+          <button type="button" class="btn btn--danger" id="reset-confirm">Reset Schedule</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ================================================================== -->
+    <!-- Customer &amp; Vehicle History slide-over                          -->
+    <!-- ================================================================== -->
+    <dialog id="history-drawer" class="drawer" aria-labelledby="history-title">
+      <div class="dialog__form">
+        <div class="dialog__head">
+          <h2 id="history-title">Customer &amp; Vehicle History</h2>
+          <button type="button" class="btn btn--ghost" id="history-close" aria-label="Close history drawer">Close</button>
+        </div>
+        <div class="dialog__body" id="history-body"></div>
+        <div class="dialog__actions">
+          <button type="button" class="btn btn--primary" id="history-return-visit">Book Return Visit</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

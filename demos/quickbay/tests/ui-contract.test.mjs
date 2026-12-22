@@ -10,6 +10,7 @@ const SRC_DIR = path.join(DEMO_ROOT, "src");
 const INDEX_PATH = path.join(DEMO_ROOT, "index.html");
 const BLUEPRINTS_HTML_PATH = path.join(DEMO_ROOT, "blueprints.html");
 const THEME_PATH = path.join(DEMO_ROOT, "theme.css");
+const BAKEOFF_THEME_PATH = path.join(DEMO_ROOT, "bakeoff-theme.css");
 const STYLES_PATH = path.join(DEMO_ROOT, "styles.css");
 
 function readUtf8(filePath) {
@@ -47,17 +48,17 @@ test("index.html includes semantic landmarks, sidebar nav, skip link, live annou
   assert.match(html, /<dialog\b[^>]*id="import-dialog"/i, 'Missing <dialog id="import-dialog">');
   assert.match(html, /<dialog\b[^>]*id="reset-dialog"/i, 'Missing <dialog id="reset-dialog">');
 
-  // Core workstation sections & theme toggle
+  // Core workstation sections & Light-Only theme contract (zero dark/light toggle)
   assert.match(html, /<section\b[^>]*id="overview"/i, 'Missing <section id="overview">');
   assert.match(html, /<section\b[^>]*id="bays"/i, 'Missing <section id="bays">');
   assert.match(html, /<section\b[^>]*id="queue"/i, 'Missing <section id="queue">');
   assert.match(html, /<section\b[^>]*id="data"/i, 'Missing <section id="data">');
-  assert.match(html, /data-theme-toggle="true"/i, "Missing dark/light theme toggle button");
+  assert.doesNotMatch(html, /data-theme-toggle=/i, "Light-Only QuickBay must not render a dark/light theme toggle");
   assert.match(html, /href="\.\/blueprints\.html"/i, "Missing ./blueprints.html link");
   assert.match(html, /href="https:\/\/riftspec\.com\/"/i, "Missing https://riftspec.com/ link");
 });
 
-test("index.html and blueprints.html use relative ./ paths, inline SVG favicon, zero CDN, and anti-FOUC bootstrap", () => {
+test("index.html and blueprints.html use relative ./ paths, inline SVG favicon, zero CDN, and Light-Only Cool Grey & Moss theme", () => {
   for (const [label, filePath] of [
     ["index.html", INDEX_PATH],
     ["blueprints.html", BLUEPRINTS_HTML_PATH],
@@ -67,7 +68,10 @@ test("index.html and blueprints.html use relative ./ paths, inline SVG favicon, 
     assert.ok(headMatch, `${label} missing <head>`);
     const head = headMatch[1];
 
-    assert.match(html, /<html\b[^>]*data-theme="obsidian-dark"/i, `${label} should default to obsidian-dark`);
+    assert.match(html, /<html\b[^>]*data-theme="moss-light"/i, `${label} must use data-theme="moss-light"`);
+    assert.doesNotMatch(html, /obsidian-(?:dark|light)/i, `${label} must not reference Obsidian tokens`);
+    assert.doesNotMatch(html, /riftspec-v3-theme/i, `${label} must not read or write riftspec-v3-theme`);
+    assert.doesNotMatch(html, /data-theme-toggle=/i, `${label} must not include a theme toggle`);
     assert.match(head, /<link\b[^>]*href="\.\/theme\.css"/i, `${label} missing relative ./theme.css`);
     assert.match(head, /<link\b[^>]*href="\.\/styles\.css"/i, `${label} missing relative ./styles.css`);
     assert.match(
@@ -75,9 +79,7 @@ test("index.html and blueprints.html use relative ./ paths, inline SVG favicon, 
       /<link\b[^>]*rel="icon"[^>]*type="image\/svg\+xml"[^>]*href="data:image\/svg\+xml,/i,
       `${label} missing inline SVG data-URI favicon`
     );
-    assert.match(head, /quickbay-admin:v1/, `${label} anti-FOUC script must read quickbay-admin:v1`);
-    assert.match(head, /riftspec-v3-theme/, `${label} anti-FOUC script must fall back read-only to riftspec-v3-theme`);
-    assert.match(head, /<meta\b[^>]*name="theme-color"/i, `${label} missing theme-color meta tag`);
+    assert.match(head, /<meta\b[^>]*name="theme-color"[^>]*content="#f2f4f5"/i, `${label} missing light #f2f4f5 theme-color meta tag`);
 
     assert.doesNotMatch(html, /(?:href|src)=["']\/assets\//i, `${label} uses root-anchored /assets/ path`);
     assert.doesNotMatch(
@@ -115,16 +117,22 @@ test("all src/*.mjs modules contain zero XSS HTML injection sinks or dynamic cod
   }
 });
 
-test("theme.css and styles.css enforce focus-visible, reduced-motion, forced-colors, [hidden], sticky header, and 44px mobile touch targets", () => {
+test("theme.css (Light-Only Cool Grey & Moss), bakeoff-theme.css (Obsidian), and styles.css enforce accessibility & reflow guards", () => {
   const themeCss = readUtf8(THEME_PATH);
+  const bakeoffThemeCss = readUtf8(BAKEOFF_THEME_PATH);
   const stylesCss = readUtf8(STYLES_PATH);
 
-  assert.match(themeCss, /\[data-theme="obsidian-dark"\]/, "theme.css missing obsidian-dark");
-  assert.match(themeCss, /\[data-theme="obsidian-light"\]/, "theme.css missing obsidian-light");
+  assert.match(themeCss, /:root,\s*\[data-theme="moss-light"\]/, "theme.css missing :root, [data-theme=\"moss-light\"]");
+  assert.match(themeCss, /color-scheme:\s*light;/, "theme.css missing color-scheme: light");
+  assert.doesNotMatch(themeCss, /obsidian-(?:dark|light)/i, "theme.css must not contain Obsidian theme blocks");
+  assert.doesNotMatch(themeCss, /color-scheme:\s*dark/i, "theme.css must be Light-Only");
+
+  assert.match(bakeoffThemeCss, /\[data-theme="obsidian-dark"\]/, "bakeoff-theme.css missing obsidian-dark");
+  assert.match(bakeoffThemeCss, /\[data-theme="obsidian-light"\]/, "bakeoff-theme.css missing obsidian-light");
   assert.match(
-    themeCss,
+    bakeoffThemeCss,
     /@media\s*\(prefers-color-scheme:\s*light\)/,
-    "theme.css missing no-JS prefers-color-scheme: light fallback"
+    "bakeoff-theme.css missing no-JS prefers-color-scheme: light fallback"
   );
 
   assert.match(stylesCss, /\[hidden\]\s*\{[^}]*display:\s*none\s*!important/i, "styles.css missing [hidden] safeguard");
@@ -168,15 +176,20 @@ test("theme.css and styles.css enforce focus-visible, reduced-motion, forced-col
   );
 });
 
-test("src/app.mjs enforces SVG toggleAttribute, FileReader size cap pre-check, and reduced-motion scroll guard", () => {
+test("src/app.mjs, src/blueprints-viewer.mjs, and src/storage.mjs enforce Light-Only isolation, FileReader size cap pre-check, and reduced-motion scroll guard", () => {
   const appJs = readUtf8(path.join(SRC_DIR, "app.mjs"));
   const viewerJs = readUtf8(path.join(SRC_DIR, "blueprints-viewer.mjs"));
+  const storageJs = readUtf8(path.join(SRC_DIR, "storage.mjs"));
 
-  // SVG icons must use toggleAttribute("hidden", ...), never .hidden =
-  assert.match(appJs, /themeIconSun\.toggleAttribute\("hidden"/, "app.mjs must toggle sun icon with toggleAttribute");
-  assert.match(appJs, /themeIconMoon\.toggleAttribute\("hidden"/, "app.mjs must toggle moon icon with toggleAttribute");
-  assert.doesNotMatch(appJs, /(?:themeIconSun|themeIconMoon)\.hidden\s*=/, "app.mjs must not assign .hidden on SVG");
-  assert.doesNotMatch(viewerJs, /(?:themeIconSun|themeIconMoon)\.hidden\s*=/, "blueprints-viewer.mjs must not assign .hidden on SVG");
+  // Light-Only Cool Grey & Moss isolation: no Obsidian tokens, no riftspec-v3-theme access
+  for (const [label, src] of [
+    ["app.mjs", appJs],
+    ["blueprints-viewer.mjs", viewerJs],
+    ["storage.mjs", storageJs],
+  ]) {
+    assert.doesNotMatch(src, /obsidian-(?:dark|light)/i, `${label} must not reference Obsidian theme tokens`);
+    assert.doesNotMatch(src, /riftspec-v3-theme/i, `${label} must not reference riftspec-v3-theme`);
+  }
 
   // File size cap check before FileReader.readAsText
   assert.match(
@@ -196,7 +209,7 @@ test("src/app.mjs enforces SVG toggleAttribute, FileReader size cap pre-check, a
 test("src/app.mjs imports cleanly in Node without DOM and exports pure workstation helpers", async () => {
   const appMod = await import("../src/app.mjs");
 
-  assert.equal(typeof appMod.resolveObsidianTheme, "function");
+  assert.equal(appMod.THEME_NAME, "moss-light");
   assert.equal(typeof appMod.sanitizeTelHref, "function");
   assert.equal(typeof appMod.isSafePhoneHref, "function");
   assert.equal(typeof appMod.buildBackupFilename, "function");
@@ -204,12 +217,6 @@ test("src/app.mjs imports cleanly in Node without DOM and exports pure workstati
   assert.equal(typeof appMod.formatTimeRange, "function");
   assert.equal(typeof appMod.formatDisplayDate, "function");
   assert.equal(typeof appMod.filterQueueForView, "function");
-
-  // Theme resolution (dark default, light toggle)
-  assert.equal(appMod.resolveObsidianTheme("dark"), "obsidian-dark");
-  assert.equal(appMod.resolveObsidianTheme("light"), "obsidian-light");
-  assert.equal(appMod.resolveObsidianTheme("obsidian-light"), "obsidian-light");
-  assert.equal(appMod.resolveObsidianTheme(undefined), "obsidian-dark");
 
   // Phone sanitization & safety check
   assert.equal(appMod.sanitizeTelHref("(555) 234-8812"), "tel:+15552348812");

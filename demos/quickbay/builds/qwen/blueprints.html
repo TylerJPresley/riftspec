@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2f4f5" />
+    <meta
+      name="description"
+      content="The three-layer Riftspec Blueprint stack that governs QuickBay Auto Service, rendered in the browser."
+    />
+    <title>QuickBay Auto Service — Blueprint Viewer</title>
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/blueprints-viewer.mjs"></script>
+  </head>
+  <!-- The viewer module self-boots against #bp-tabs, #bp-doc, and #bp-status. -->
+  <body>
+    <a class="skip-link" href="#bp-doc">Skip to blueprint content</a>
+
+    <div class="bp-shell">
+      <header class="bp-header">
+        <div>
+          <h1>QuickBay Auto Service — Blueprint Viewer</h1>
+          <p class="card__hint">
+            The approved three-layer Riftspec Blueprint stack that governs this workstation.
+          </p>
+        </div>
+        <nav class="bp-header__links" aria-label="Blueprint page navigation">
+          <a class="btn" href="./index.html">Back to Workstation</a>
+          <a class="btn" href="https://riftspec.com/">riftspec.com</a>
+        </nav>
+      </header>
+
+      <div class="bp-tabs" id="bp-tabs" aria-label="Blueprint layers"></div>
+
+      <div id="bp-status" class="bp-status" hidden></div>
+
+      <article class="bp-doc" id="bp-doc" role="tabpanel" aria-live="polite">
+        <p class="card__hint">Loading blueprint…</p>
+      </article>
+
+      <footer>
+        <p class="card__hint">
+          QuickBay Auto Service is an MIT-licensed, zero-backend static demonstration. Every blueprint
+          document is fetched over a relative path, so the viewer behaves identically under
+          <code>/demos/quickbay/</code> and at the root of any standalone static server.
+        </p>
+      </footer>
+    </div>
+
+  </body>
+</html>

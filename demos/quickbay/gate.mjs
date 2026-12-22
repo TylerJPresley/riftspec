@@ -7,7 +7,8 @@
  *   3. Sample shop schedule invariants (Catalog + Scheduler)
  *   4. Static XSS, CDN, relative subpath, and personal-path hygiene scan
  *   5. Strict Riftspec Blueprint lint (riftspec-blueprints-lint.mjs --strict)
- *   6. Obsidian WCAG 2.1 AA + 1.4.11 theme verification (106/106 pairs)
+ *   6. Cool Grey & Moss Light WCAG 2.1 AA + 1.4.11 theme verification (53/53 pairs)
+ *   7. Obsidian Bake-Off host theme verification (106/106 dual-mode pairs)
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -170,7 +171,9 @@ function listFilesByExt(dir, ext) {
   const webFiles = [
     path.join(DEMO_ROOT, "index.html"),
     path.join(DEMO_ROOT, "blueprints.html"),
+    path.join(DEMO_ROOT, "bakeoff.html"),
     path.join(DEMO_ROOT, "theme.css"),
+    path.join(DEMO_ROOT, "bakeoff-theme.css"),
     path.join(DEMO_ROOT, "styles.css"),
     ...srcFiles,
   ];
@@ -195,6 +198,8 @@ function listFilesByExt(dir, ext) {
     ...webFiles,
     path.join(DEMO_ROOT, "gate.mjs"),
     path.join(DEMO_ROOT, "README.md"),
+    path.join(DEMO_ROOT, "bakeoff", "scorecard.json"),
+    ...listFilesByExt(path.join(DEMO_ROOT, "bakeoff"), ".md"),
     ...listFilesByExt(path.join(DEMO_ROOT, "tests"), ".mjs"),
   ];
   const personalPathRe = /\/(?:home|Users)\/[a-zA-Z0-9._-]+\/|file:\/\/\//;
@@ -234,14 +239,20 @@ function listFilesByExt(dir, ext) {
   }
 }
 
-// 6. Obsidian theme WCAG 2.1 AA + 1.4.11 check
+// 6. Theme WCAG 2.1 AA + 1.4.11 checks (QuickBay Light-Only 53/53 + Bake-Off Obsidian Dual 106/106)
 {
   const verifyScript = locateSkillScript("riftspec-interfaces", "riftspec-interfaces-verify.mjs");
   const themePath = path.join(DEMO_ROOT, "theme.css");
+  const bakeoffThemePath = path.join(DEMO_ROOT, "bakeoff-theme.css");
   if (!verifyScript) {
-    fail("Obsidian WCAG theme verification", "could not locate riftspec-interfaces-verify.mjs (set RIFTSPEC_SKILLS_DIR)");
-  } else if (runNode([verifyScript, "--theme-css", themePath], "Obsidian WCAG theme verification")) {
-    pass("Obsidian WCAG theme verification", "theme.css passed 106/106 WCAG 2.1 AA + 1.4.11 pairs");
+    fail("WCAG theme verification", "could not locate riftspec-interfaces-verify.mjs (set RIFTSPEC_SKILLS_DIR)");
+  } else {
+    if (runNode([verifyScript, "--theme-css", themePath, "--mode", "light"], "Cool Grey & Moss Light WCAG verification")) {
+      pass("Cool Grey & Moss Light WCAG verification", "theme.css passed 53/53 light-mode WCAG 2.1 AA + 1.4.11 pairs");
+    }
+    if (runNode([verifyScript, "--theme-css", bakeoffThemePath], "Obsidian Bake-Off WCAG verification")) {
+      pass("Obsidian Bake-Off WCAG verification", "bakeoff-theme.css passed 106/106 dual-mode WCAG 2.1 AA + 1.4.11 pairs");
+    }
   }
 }
 
@@ -250,4 +261,4 @@ if (failures > 0) {
   process.exit(1);
 }
 
-console.log("\nQuickBay Auto Service gate PASSED (7/7 checks).");
+console.log("\nQuickBay Auto Service gate PASSED (8/8 checks).");

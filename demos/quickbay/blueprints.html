@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian-dark">
+<html lang="en" data-theme="moss-light">
 <head>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -25,35 +25,12 @@
   <meta name="twitter:title" content="QuickBay Auto Service — 3-Layer Riftspec Blueprints" />
   <meta name="twitter:description" content="Inspect all 6 plain-Markdown Riftspec Blueprint files (Vision, Structure, and 4 Detail specs) that built the zero-hand-coded QuickBay Auto Service admin demo." />
   <meta name="twitter:image" content="https://riftspec.com/assets/og-card.png?v=20261219" />
-  <meta name="theme-color" content="#0a0e14" />
+  <meta name="theme-color" content="#f2f4f5" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230a0e14' stroke='none'/%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%232c5b66' stroke='none'/%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E"
   />
-  <script>
-    (function () {
-      var mode = "dark";
-      try {
-        var raw = window.localStorage.getItem("quickbay-admin:v1");
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
-            mode = parsed.theme;
-          }
-        } else {
-          var host = window.localStorage.getItem("riftspec-v3-theme");
-          if (host === "light" || host === "obsidian-light") mode = "light";
-          else if (host === "dark" || host === "obsidian-dark") mode = "dark";
-        }
-      } catch (_e) {}
-      var themeName = mode === "light" ? "obsidian-light" : "obsidian-dark";
-      document.documentElement.dataset.theme = themeName;
-      document.documentElement.style.colorScheme = mode;
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", mode === "light" ? "#ffffff" : "#0a0e14");
-    })();
-  </script>
   <link rel="stylesheet" href="./theme.css" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
@@ -67,7 +44,7 @@
         "name": "QuickBay Auto Service — 3-Layer Riftspec Blueprints",
         "url": "https://riftspec.com/demos/quickbay/blueprints.html",
         "image": "https://riftspec.com/assets/og-card.png?v=20261219",
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-22",
         "description": "All six plain-Markdown Riftspec Blueprint files (Vision, Structure, and four Detail specs) plus the published prose specification that built the zero-hand-coded QuickBay Auto Service admin demo.",
         "author": {
           "@type": "Person",
@@ -142,6 +119,7 @@
 
       <nav class="bp-header-nav" aria-label="Blueprint navigation">
         <a class="bp-nav-link" href="./">← Back to QuickBay Admin</a>
+        <a class="bp-nav-link" href="./bakeoff.html">4-Harness Bake-Off</a>
         <a class="bp-nav-link" href="#vision">Vision</a>
         <a class="bp-nav-link" href="#structure">Structure</a>
         <a class="bp-nav-link" href="#catalog">Detail (4)</a>
@@ -149,31 +127,6 @@
       </nav>
 
       <div class="topbar-actions">
-        <button
-          type="button"
-          id="bp-theme-toggle"
-          class="icon-btn"
-          data-theme-toggle="true"
-          aria-label="Switch to light mode"
-          aria-pressed="false"
-        >
-          <svg id="bp-theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-          <svg id="bp-theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <span id="bp-theme-label">Light</span>
-        </button>
-
         <a
           href="https://github.com/TylerJPresley/riftspec/tree/main/demos/quickbay/docs/blueprints"
           data-cta="github"
@@ -245,7 +198,7 @@
               <strong>QuickBay Auto Service</strong> is a zero-hand-coded, Operate-mode 3-bay oil change and express maintenance scheduling workstation governed by six plain-Markdown Riftspec Blueprint files (Layer 1 Vision, Layer 2 Structure, and four Layer 3 Detail specs covering Catalog, Scheduler, Storage, and UI) plus a prose-first published specification.
             </p>
             <p class="bp-md-p">
-              All six blueprints pass <code>riftspec-blueprints-lint.mjs --strict</code> with zero warnings and enforce 3-bay occupancy tracking, 15-minute slot conflict detection, prototype-safe JSON backups, zero-<code>innerHTML</code> rendering, and 106/106 WCAG 2.1 AA + 1.4.11 contrast pairs. Open any raw Markdown file directly from the source index below.
+              All six blueprints pass <code>riftspec-blueprints-lint.mjs --strict</code> with zero warnings and enforce 3-bay occupancy tracking, 15-minute slot conflict detection, prototype-safe JSON backups, zero-<code>innerHTML</code> rendering, and 53/53 light-mode WCAG 2.1 AA + 1.4.11 contrast pairs. Open any raw Markdown file directly from the source index below.
             </p>
           </div>
 
@@ -271,6 +224,7 @@
       <span>QuickBay Auto Service · All 6 blueprints pass <code>riftspec-blueprints-lint.mjs --strict</code></span>
       <div class="footer-links">
         <a href="./">← Back to QuickBay Admin</a>
+        <a href="./bakeoff.html">4-Harness Bake-Off</a>
         <a href="https://github.com/TylerJPresley/riftspec-agent-framework" data-cta="github" data-cta-location="demo_blueprints_footer" target="_blank" rel="noopener noreferrer">View Framework on GitHub</a>
         <a href="https://riftspec.com/agent-framework/#install" data-cta="get_started" data-cta-location="demo_blueprints_footer" rel="noopener noreferrer">Install in 2 min</a>
         <a href="https://riftspec.com/" data-cta-location="demo_blueprints_footer" rel="noopener noreferrer">riftspec.com</a>

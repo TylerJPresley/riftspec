@@ -1,8 +1,9 @@
 /**
  * QuickBay Auto Service — Storage (Seam S3)
  * Browser-local versioned persistence under "quickbay-admin:v1",
- * read-only "riftspec-v3-theme" fallback, prototype-pollution-safe JSON backup
- * codec capped at 64 KB UTF-8, private-mode/quota resilience, and confirmed reset.
+ * prototype-pollution-safe JSON backup codec capped at 64 KB UTF-8,
+ * private-mode/quota resilience, and confirmed reset.
+ * Strictly isolated: stores only { version: 1, appointments } and never touches host theme storage.
  */
 
 import {
@@ -17,11 +18,9 @@ import {
 } from "./scheduler.mjs";
 
 export const STORAGE_KEY = "quickbay-admin:v1";
-export const HOST_THEME_KEY = "riftspec-v3-theme";
 export const SCHEMA_VERSION = 1;
 export const MAX_IMPORT_BYTES = 65536;
 export const MAX_APPOINTMENTS = 250;
-export const ALLOWED_THEMES = Object.freeze(["dark", "light"]);
 
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const CONTROL_CHARS_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;
@@ -63,14 +62,6 @@ function assertNoForbiddenKeys(value) {
   }
 }
 
-function normalizeThemeValue(raw) {
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.trim().toLowerCase();
-  if (trimmed === "dark" || trimmed === "obsidian-dark") return "dark";
-  if (trimmed === "light" || trimmed === "obsidian-light") return "light";
-  return null;
-}
-
 function resolveStorage(opts) {
   if (opts && Object.hasOwn(opts, "storage")) {
     return opts.storage ?? null;
@@ -97,16 +88,6 @@ function resolveTodayAndOpts(firstArg, secondArg) {
     todayDate: firstArg === undefined ? getLocalIsoDate(new Date()) : firstArg,
     opts: secondArg && typeof secondArg === "object" ? secondArg : {},
   };
-}
-
-function readHostTheme(storage) {
-  if (!storage || typeof storage.getItem !== "function") return null;
-  try {
-    const raw = storage.getItem(HOST_THEME_KEY);
-    return normalizeThemeValue(raw);
-  } catch {
-    return null;
-  }
 }
 
 function parseJsonSafely(rawJson, { enforceByteCap = true } = {}) {
@@ -259,19 +240,6 @@ function validateAndSanitizeStateObject(parsed, todayDate) {
     };
   }
 
-  const warnings = [];
-  let theme = "dark";
-  if (parsed.theme === undefined) {
-    warnings.push('Backup omitted "theme"; defaulted to "dark".');
-  } else if (parsed.theme === "dark" || parsed.theme === "light") {
-    theme = parsed.theme;
-  } else {
-    return {
-      ok: false,
-      error: `Invalid theme "${String(parsed.theme)}". Expected "dark" or "light".`,
-    };
-  }
-
   if (!Array.isArray(parsed.appointments)) {
     return { ok: false, error: 'Backup "appointments" must be an array.' };
   }
@@ -308,10 +276,9 @@ function validateAndSanitizeStateObject(parsed, todayDate) {
     ok: true,
     state: {
       version: SCHEMA_VERSION,
-      theme,
       appointments: sanitized,
     },
-    warnings,
+    warnings: [],
   };
 }
 
@@ -319,11 +286,9 @@ function validateAndSanitizeStateObject(parsed, todayDate) {
  * Builds a fresh v1 initial state anchored to todayDate.
  */
 export function createInitialState(firstArg, secondArg) {
-  const { todayDate, opts } = resolveTodayAndOpts(firstArg, secondArg);
-  const theme = opts.theme === "light" ? "light" : "dark";
+  const { todayDate } = resolveTodayAndOpts(firstArg, secondArg);
   return {
     version: SCHEMA_VERSION,
-    theme,
     appointments: createSampleAppointments(todayDate),
   };
 }
@@ -333,10 +298,22 @@ export function createInitialState(firstArg, secondArg) {
  */
 export function saveState(state, opts = {}) {
   const storage = resolveStorage(opts);
+  const appointments = Array.isArray(state?.appointments) ? state.appointments : [];
+  if (appointments.length > MAX_APPOINTMENTS) {
+    return {
+      ok: false,
+      health: "available",
+      state: {
+        version: SCHEMA_VERSION,
+        appointments: appointments.slice(0, MAX_APPOINTMENTS),
+      },
+      notice: `Cannot store more than ${MAX_APPOINTMENTS} appointments.`,
+    };
+  }
+
   const payload = {
     version: SCHEMA_VERSION,
-    theme: state?.theme === "light" ? "light" : "dark",
-    appointments: Array.isArray(state?.appointments) ? state.appointments : [],
+    appointments,
   };
 
   if (!storage || typeof storage.setItem !== "function") {
@@ -375,7 +352,7 @@ export function loadState(firstArg, secondArg) {
   const storage = resolveStorage(opts);
 
   if (!storage || typeof storage.getItem !== "function") {
-    const state = createInitialState(todayDate, { theme: "dark" });
+    const state = createInitialState(todayDate);
     return {
       state,
       health: "memory-only",
@@ -387,7 +364,7 @@ export function loadState(firstArg, secondArg) {
   try {
     raw = storage.getItem(STORAGE_KEY);
   } catch {
-    const state = createInitialState(todayDate, { theme: "dark" });
+    const state = createInitialState(todayDate);
     return {
       state,
       health: "memory-only",
@@ -396,8 +373,7 @@ export function loadState(firstArg, secondArg) {
   }
 
   if (raw === null || raw === undefined) {
-    const initialTheme = readHostTheme(storage) ?? "dark";
-    const state = createInitialState(todayDate, { theme: initialTheme });
+    const state = createInitialState(todayDate);
     const saved = saveState(state, { storage });
     return {
       state,
@@ -419,8 +395,7 @@ export function loadState(firstArg, secondArg) {
   }
 
   // Corrupted or incompatible stored data — recover cleanly with a fresh sample shop day
-  const fallbackTheme = readHostTheme(storage) ?? "dark";
-  const recoveredState = createInitialState(todayDate, { theme: fallbackTheme });
+  const recoveredState = createInitialState(todayDate);
   const saved = saveState(recoveredState, { storage });
   return {
     state: recoveredState,
@@ -432,27 +407,11 @@ export function loadState(firstArg, secondArg) {
 }
 
 /**
- * Updates theme preference ("dark" | "light") inside quickbay-admin:v1 without touching riftspec-v3-theme.
- */
-export function setThemePreference(state, theme, opts = {}) {
-  if (theme !== "dark" && theme !== "light") {
-    throw new RangeError(`Theme must be "dark" or "light", received "${String(theme)}".`);
-  }
-  const nextState = {
-    version: SCHEMA_VERSION,
-    theme,
-    appointments: Array.isArray(state?.appointments) ? [...state.appointments] : [],
-  };
-  return saveState(nextState, opts);
-}
-
-/**
- * Persists an updated appointment list while preserving theme preference.
+ * Persists an updated appointment list under quickbay-admin:v1.
  */
 export function saveAppointments(state, appointments, opts = {}) {
   const nextState = {
     version: SCHEMA_VERSION,
-    theme: state?.theme === "light" ? "light" : "dark",
     appointments: Array.isArray(appointments) ? [...appointments] : [],
   };
   return saveState(nextState, opts);
@@ -464,7 +423,6 @@ export function saveAppointments(state, appointments, opts = {}) {
 export function exportStateJson(state) {
   const payload = {
     version: SCHEMA_VERSION,
-    theme: state?.theme === "light" ? "light" : "dark",
     appointments: Array.isArray(state?.appointments) ? state.appointments : [],
   };
   return JSON.stringify(payload, null, 2);
@@ -499,8 +457,8 @@ export function importStateJson(rawJson, opts = {}) {
 
 /**
  * Resets schedule to a freshly generated Catalog sample day anchored to todayDate ONLY when confirmed === true.
- * Supports both resetState(todayDate, { confirmed, currentState, currentTheme, storage })
- * and resetState({ confirmed, currentState, currentTheme, storage, todayDate }).
+ * Supports both resetState(todayDate, { confirmed, currentState, storage })
+ * and resetState({ confirmed, currentState, storage, todayDate }).
  */
 export function resetState(firstArg, secondArg) {
   const { todayDate, opts } = resolveTodayAndOpts(firstArg, secondArg);
@@ -515,13 +473,7 @@ export function resetState(firstArg, secondArg) {
   }
 
   const storage = resolveStorage(opts);
-  const preservedTheme =
-    normalizeThemeValue(opts.currentTheme) ??
-    normalizeThemeValue(currentState?.theme) ??
-    readHostTheme(storage) ??
-    "dark";
-
-  const nextState = createInitialState(todayDate, { theme: preservedTheme });
+  const nextState = createInitialState(todayDate);
   const saved = saveState(nextState, { storage });
   return {
     reset: true,

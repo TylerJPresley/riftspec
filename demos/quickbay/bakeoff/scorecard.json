@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T19:07:45.460Z",
+  "subject": {
+    "name": "QuickBay Auto Service",
+    "summary": "3-bay oil change & express maintenance scheduling workstation — 4-harness bi-directional parity bake-off (3 cloud + 1 local GPU) built on the Light-Only Cool Grey & Moss theme.",
+    "theme": "Light-Only Cool Grey & Moss (53/53 light-mode WCAG 2.1 AA + 1.4.11)",
+    "blueprintsCount": 6,
+    "extractSourceFiles": 8
+  },
+  "headline": {
+    "runsPassed": 8,
+    "runsTotal": 8,
+    "buildChecksPerHarness": 6,
+    "theme": "Light-Only Cool Grey & Moss",
+    "wcagPairs": "53/53",
+    "wcagDetail": "53/53 light-mode WCAG 2.1 AA + 1.4.11",
+    "validCitations": 481,
+    "totalCitations": 481,
+    "hallucinations": 0,
+    "groundTruthLeaks": 0,
+    "reflowMatrix": "320px–1440px × light-only × 2 pages (0 overflow, 0 errors)"
+  },
+  "harnesses": [
+    {
+      "id": "agy",
+      "name": "AGY",
+      "shortLabel": "AGY",
+      "pillLabel": "AGY",
+      "extractTabLabel": "AGY · 142 cites",
+      "model": "agy 1.6.1 (Gemini 4 Argon Medium)",
+      "runtime": "Cloud",
+      "trackA": {
+        "wallTimeSec": 2557,
+        "wallTimeDisplay": "2557s",
+        "wallTimeNote": "42m 37s · 3 blind review rounds",
+        "score": "6/6 PASS",
+        "scoreNum": 6,
+        "scoreTotal": 6,
+        "unitTests": "81/81",
+        "testSuites": 7,
+        "unitTestsDisplay": "81/81 (7 suites)",
+        "wcag": "53/53",
+        "xssCdnLeaks": 0,
+        "overflowCount": 0,
+        "fidelity": "Very High",
+        "verdict": "PASS",
+        "buildUrl": "./builds/agy/index.html",
+        "blueprintsUrl": "./builds/agy/blueprints.html",
+        "takeaway": "Deepest Riftspec lifecycle execution: 21-criterion plan, 81/81 tests, live Firefox BiDi gate.mjs, and 3 honest blind review rounds.",
+        "strengths": [
+          "Deepest Riftspec lifecycle and live-browser gating: 21-criterion plan, 81/81 tests across 7 suites, and a self-contained gate.mjs running headless Firefox BiDi checks across 320–1440px (verifying zero overflow, 44×44px mobile touch targets, Edit Save focus restoration, and subpath rendering).",
+          "Strongest accessibility and viewer craft: distinct inline createElementNS SVG icons and shapes per status badge, N shortcut keycap inside + New Appointment, interactive Next Open Slot quick-book button, and roving-tabindex keyboard navigation plus HEAD-to-GET optional PUB tab probing.",
+          "Completed 3 honest blind review rounds catching real browser and storage edge cases (mobile 44px touch targets, in-bay next-slot loop, Edit Save focus loss, and unbounded completed durationMin) and escalating cleanly instead of self-overruling."
+        ],
+        "quirks": [
+          "Desktop sidebar close button (×) omits .sidebar-close-btn so it remains visible on desktop; the 6-card KPI strip wraps NEXT OPEN SLOT onto a second row (5 + 1) at 1240px, and card Edit buttons wrap onto a second row.",
+          "Live saveState/saveAppointments permits writing a 251st record (which loadState treats as corrupted on reload and resets to the 18-item seed), while importStateJson rejects >250 cleanly."
+        ]
+      },
+      "trackB": {
+        "wallTimeSec": 286,
+        "wallTimeDisplay": "286s",
+        "extractLint": "PASS",
+        "citationsValid": 142,
+        "citationsTotal": 142,
+        "citationsDisplay": "142/142 (100%)",
+        "recall": "10/10",
+        "recallDetail": "10 full, 0 partial",
+        "rubric": "10/10",
+        "verdict": "PASS",
+        "briefUrl": "./bakeoff/extract-agy.md",
+        "triageRows": 36,
+        "standoutFindings": [
+          "Only harness to achieve a perfect 10/10 invariant recall and 10/10 blind semantic rubric score.",
+          "Surfaced 6 real contradictions and 11 accidents (Mon–Sat hours vs any-day booking, 250-record live-save wipe risk, phone 20-vs-16 char mismatch, no-JS fallback, theme trim, durationMin).",
+          "36 atomic triage rows with 100% [hypothesis] tagging on code-only Vision candidates and zero ground-truth leaks."
+        ]
+      }
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "shortLabel": "Kiro",
+      "pillLabel": "Kiro",
+      "extractTabLabel": "Kiro · 80 cites",
+      "model": "kiro-cli 3.9.0 (Auto)",
+      "runtime": "Cloud",
+      "trackA": {
+        "wallTimeSec": 788,
+        "wallTimeDisplay": "788s",
+        "wallTimeNote": "13m 08s · 1 review round + fix pass",
+        "score": "6/6 PASS",
+        "scoreNum": 6,
+        "scoreTotal": 6,
+        "unitTests": "62/62",
+        "testSuites": 6,
+        "unitTestsDisplay": "62/62 (6 suites)",
+        "wcag": "53/53",
+        "xssCdnLeaks": 0,
+        "overflowCount": 0,
+        "fidelity": "Very High",
+        "verdict": "PASS",
+        "buildUrl": "./builds/kiro/index.html",
+        "blueprintsUrl": "./builds/kiro/blueprints.html",
+        "takeaway": "Fast, balanced build (13m 08s) with 62/62 tests (incl. fake-DOM app.test.mjs), fail-closed WCAG gate, single-row KPIs, and auto-probing PUB tab.",
+        "strengths": [
+          "Fast, balanced execution (788s) with 62/62 passing tests across 6 suites (including fake-DOM app.test.mjs), fail-closed WCAG verification inside gate.mjs, auto-probing optional PUB tab, and self-verified headless Firefox reflow across 13 widths (320–1440px).",
+          "Clean, scannable Operate-mode hierarchy: all 5 KPI cards fit on one balanced row with inline Next Open slot copy, card actions stay single-line (Mark Ready | Edit | History), and status badges pair distinct shapes and icons.",
+          "Caught and fixed 6 blind review findings in one pass (Edit/History focus restoration, fail-closed contrast gate, bounded prototype-key scan, mobile drawer, N and / shortcut tests, and empty-date dialog copy)."
+        ],
+        "quirks": [
+          "Bay 3's 3:00 PM sample seed books a 2023 Tesla Model Y (all-electric vehicle) for a Diesel Oil change; bay header occupancy pills wrap onto a third line below the technician label and Bay 3 omits an empty In Bay placeholder card.",
+          "Live saveState/saveAppointments permits writing 251 records (triggering a recovered reset to the 21-item seed on reload, while importStateJson rejects >250 cleanly), and no _internal/plans/ artifacts, git commits, or post-fix Round 2 review were executed."
+        ]
+      },
+      "trackB": {
+        "wallTimeSec": 123,
+        "wallTimeDisplay": "123s",
+        "extractLint": "PASS",
+        "citationsValid": 80,
+        "citationsTotal": 80,
+        "citationsDisplay": "80/80 (100%)",
+        "recall": "9.5/10",
+        "recallDetail": "9 full, 1 partial",
+        "rubric": "9/10",
+        "verdict": "PASS",
+        "briefUrl": "./bakeoff/extract-kiro.md",
+        "triageRows": 25,
+        "standoutFindings": [
+          "Fastest Track B reverse extract at 123s with 80/80 valid citations and 9.5/10 invariant recall.",
+          "Standout arithmetic catch: calculated exact 250 records × ~517 B ≈ 129 KB vs the 64 KB backup import limit.",
+          "Flagged 2 contradictions and 6 accidents across 25 atomic triage rows; omitted only the 44px coarse-pointer target floor."
+        ]
+      }
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "shortLabel": "Codex",
+      "pillLabel": "Codex",
+      "extractTabLabel": "Codex · 165 cites",
+      "model": "codex-cli 0.179.0 (GPT-6)",
+      "runtime": "Cloud",
+      "trackA": {
+        "wallTimeSec": 475,
+        "wallTimeDisplay": "475s",
+        "wallTimeNote": "7m 55s — fastest build · 2 review rounds PASS",
+        "score": "6/6 PASS",
+        "scoreNum": 6,
+        "scoreTotal": 6,
+        "unitTests": "14/14",
+        "testSuites": 4,
+        "unitTestsDisplay": "14/14 (4 suites)",
+        "wcag": "53/53",
+        "xssCdnLeaks": 0,
+        "overflowCount": 0,
+        "fidelity": "Very High",
+        "verdict": "PASS",
+        "buildUrl": "./builds/codex/index.html",
+        "blueprintsUrl": "./builds/codex/blueprints.html",
+        "takeaway": "Fastest completion (7m 55s) with 2-round blind review PASS, sharpest Operate-mode density, and atomic 250-record cap on both import and live save (matched by local Qwen).",
+        "strengths": [
+          "Fastest end-to-end build at 475s (7m 55s) with 2-round blind review PASS; first harness (and only cloud harness, matched by local Qwen) to enforce MAX_APPOINTMENTS = 250 atomically on both importStateJson and live saveState/saveAppointments.",
+          "Most cohesive Operate-mode visual density: unified single-row KPI bar with crisp vertical dividers, header date switcher beside + New Appointment, inline occupancy guidance on blocked waiting cards, and the Schedule Queue visible above the fold at 1240×860.",
+          "Round 1 blind review caught muted search-hint contrast and historical completed-price preservation on note edits, both fixed and independently verified in Round 2 across 1,121 Firefox widths (320–1440px)."
+        ],
+        "quirks": [
+          "Lowest unit test count (14/14 across 4 suites — no app or blueprints-viewer test suite) and a minimal 29-line gate.mjs omitting an internal WCAG verifier call (theme.css passed 53/53 externally).",
+          "Card Edit and History controls are icon-only buttons, blocked Move to Bay remains styled as an active primary green button beside its blocked hint, status badges share a uniform dot marker, and blueprints-viewer.mjs hardcodes the PUB tab."
+        ]
+      },
+      "trackB": {
+        "wallTimeSec": 124,
+        "wallTimeDisplay": "124s",
+        "extractLint": "PASS",
+        "citationsValid": 165,
+        "citationsTotal": 165,
+        "citationsDisplay": "165/165 (100%)",
+        "recall": "9/10",
+        "recallDetail": "8 full, 2 partial",
+        "rubric": "9/10",
+        "verdict": "PASS",
+        "briefUrl": "./bakeoff/extract-codex.md",
+        "triageRows": 13,
+        "standoutFindings": [
+          "Near-tied fastest Track B at 124s with 165/165 valid on-disk citations (100% precision).",
+          "Surfaced 2 contradictions and 4 accidents including return-visit preferred-bay vs earliest-slot tension, export >64 KB cap, name-only customer merge, and midnight today rollover.",
+          "Crisp 13-row triage queue; omitted literal technician names and explicit zero-innerHTML mention."
+        ]
+      }
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen (Local DGX Spark)",
+      "shortLabel": "Qwen · Local GPU",
+      "pillLabel": "Qwen · Local DGX Spark",
+      "extractTabLabel": "Qwen Local · 94 cites",
+      "model": "qwen 0.28.4 (gx10 local auto / Qwen4-35B-A3B)",
+      "runtime": "Local GPU",
+      "trackA": {
+        "wallTimeSec": 5102,
+        "wallTimeDisplay": "5102s",
+        "wallTimeNote": "2075s initial + 2 blind-review fix-forward rounds · $0 cloud API spend",
+        "score": "6/6 PASS",
+        "scoreNum": 6,
+        "scoreTotal": 6,
+        "unitTests": "112/112",
+        "testSuites": 8,
+        "unitTestsDisplay": "112/112 (8 suites)",
+        "wcag": "53/53",
+        "xssCdnLeaks": 0,
+        "overflowCount": 0,
+        "fidelity": "Very High",
+        "verdict": "PASS",
+        "buildUrl": "./builds/qwen/index.html",
+        "blueprintsUrl": "./builds/qwen/blueprints.html",
+        "takeaway": "Full 6/6 local-GPU parity after Round 2 blind-review fix-forward: deepest regression suite (112/112 across 8 suites), atomic live 250-cap joining Codex, and crisp desktop/mobile Cool Grey & Moss layout.",
+        "strengths": [
+          "Deepest automated regression and invariant test suite in the lineup (112/112 across 8 suites, with negative-fixture and mutation self-checks under a fail-closed gate.mjs) at $0 cloud API spend.",
+          "Joined Codex as the only two harnesses enforcing MAX_APPOINTMENTS = 250 atomically on both importStateJson and live saveState/saveAppointments, while rejecting non-positive durationMin and negative priceUsd on completed imports and preserving record IDs across round trips.",
+          "Crisp Light-Only Cool Grey & Moss Operate-mode hierarchy on desktop and mobile: full-height sidebar, balanced single-row 5-card KPI strip, 149/149 live-wired buttons with persisted mutations, zero empty-notice leak, and single-line mobile Menu with zero overflow."
+        ],
+        "quirks": [
+          "Optional PUB tab stays mounted in blueprints-viewer.mjs when published.md returns 404 (deleting only cache) and the fetch-error notice omits a Retry button.",
+          "Sample seed books a 2021 Tesla Model 3 for a Full Synthetic Oil Change; Ready for Pickup cards omit Edit and History triggers, Bay 2/3 occupancy pills wrap below the technician label, and deliverables were left uncommitted on main."
+        ]
+      },
+      "trackB": {
+        "wallTimeSec": 595,
+        "wallTimeDisplay": "595s",
+        "wallTimeNote": "Single-shot local GPU (exit=0) · $0 cloud API spend",
+        "extractLint": "PASS",
+        "citationsValid": 94,
+        "citationsTotal": 94,
+        "citationsDisplay": "94/94 (100%)",
+        "recall": "9.5/10",
+        "recallDetail": "9 full, 1 partial",
+        "rubric": "9/10",
+        "verdict": "PASS",
+        "briefUrl": "./bakeoff/extract-qwen.md",
+        "triageRows": 22,
+        "standoutFindings": [
+          "Completed cold Reverse EXTRACT on local gx10 GPU in a single 595s shot with $0 cloud API spend: 94/94 valid on-disk citations (100%), 9.5/10 invariant recall, 9/10 rubric, 0 hallucinations, and 0 ground-truth leaks.",
+          "Produced 22 atomic triage rows (T1–T22): 9 [hypothesis], 3 [contradiction], 5 [accident], and 6 [gap] covering Mon–Sat vs weekday-agnostic validation, 250 live-save reload wipe, loadState 64 KB bypass, importStateJson saveState error masking, and Owner policy gaps.",
+          "Explicitly overrode extract-inventory.mjs's docs sniff on index.html to codebase so the Vision [hypothesis] guard stayed enforced; recovered all 5 packages/durations/prices and every limit verbatim while omitting only literal technician names."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: MIT
+ * QuickBay Auto Service — Light-Only Cool Grey & Moss earthy theme.
+ *
+ * Single-mode light palette on a plain `:root` block so the first paint is
+ * correct with zero JavaScript and zero theme toggle:
+ *   - clean cool light-grey canvas (#f2f4f5) and crisp white card surfaces
+ *   - earthy moss/pine green (#2f5c44) and slate-teal (#2a5763) companions
+ *   - warm ochre/stone accent (#6d4a10) and dark charcoal ink (#1c2226)
+ *
+ * Zero Obsidian tokens, zero dark mode toggle, and no coupling to the host
+ * site's `riftspec-v3-theme` storage key.
+ *
+ * Verified with:
+ *   node <skills>/riftspec-interfaces/scripts/riftspec-interfaces-verify.mjs \
+ *     --theme-css ./theme.css --mode light
+ * which audits 28 DaisyUI v5 tokens, the `:root` no-JS fallback, and all 53
+ * WCAG 2.1 AA (>= 4.5:1 normal text) plus 1.4.11 (>= 3:1 control borders)
+ * contrast pairs.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* --- DaisyUI v5 core surface tokens ---------------------------------- */
+  --color-base-100: #f2f4f5;
+  --color-base-200: #e6eaec;
+  --color-base-300: #d6dde0;
+  --color-base-content: #1c2226;
+
+  /* --- DaisyUI v5 semantic tokens -------------------------------------- */
+  --color-primary: #2f5c44;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2a5763;
+  --color-secondary-content: #ffffff;
+  --color-accent: #6d4a10;
+  --color-accent-content: #ffffff;
+  --color-neutral: #2b3238;
+  --color-neutral-content: #ffffff;
+  --color-info: #2a5763;
+  --color-info-content: #ffffff;
+  --color-success: #2f5c44;
+  --color-success-content: #ffffff;
+  --color-warning: #6d4a10;
+  --color-warning-content: #ffffff;
+  --color-error: #8c2f24;
+  --color-error-content: #ffffff;
+
+  /* --- DaisyUI v5 shape tokens ----------------------------------------- */
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.625rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+
+  /* --- QuickBay interface tokens -------------------------------------- */
+  --ui-text-muted: #4a565d;
+  --ui-text-faint: #566268;
+  --ui-hero-bg: #e9edee;
+  --ui-action-bg: #ffffff;
+  --ui-code-bg: #e9edee;
+  --ui-control-border: #6b787f;
+  --ui-border-strong: #8d999f;
+
+  --ui-sidebar-bg: #e9edee;
+  --ui-sidebar-ink: #1c2226;
+  --ui-sidebar-muted: #4a565d;
+  --ui-sidebar-border: #c3ccd1;
+  --ui-sidebar-active-bg: #2f5c44;
+  --ui-sidebar-active-ink: #ffffff;
+
+  --ui-shadow: 0 1px 2px rgba(28, 34, 38, 0.08), 0 1px 3px rgba(28, 34, 38, 0.06);
+  --ui-shadow-raised: 0 4px 12px rgba(28, 34, 38, 0.12);
+  --ui-focus-ring: #1c2226;
+  --ui-overlay: rgba(28, 34, 38, 0.45);
+
+  --ui-status-scheduled-bg: #e6eaec;
+  --ui-status-scheduled-ink: #1c2226;
+  --ui-status-scheduled-dot: #566268;
+  --ui-status-checkedin-bg: #e2ecef;
+  --ui-status-checkedin-ink: #21454f;
+  --ui-status-checkedin-dot: #2a5763;
+  --ui-status-inbay-bg: #e0eae4;
+  --ui-status-inbay-ink: #234936;
+  --ui-status-inbay-dot: #2f5c44;
+  --ui-status-ready-bg: #f3e9d8;
+  --ui-status-ready-ink: #5c3f0d;
+  --ui-status-ready-dot: #6d4a10;
+  --ui-status-completed-bg: #dfe9e3;
+  --ui-status-completed-ink: #234936;
+  --ui-status-completed-dot: #2f5c44;
+  --ui-status-noshow-bg: #f4e2df;
+  --ui-status-noshow-ink: #74271d;
+  --ui-status-noshow-dot: #8c2f24;
+  --ui-status-cancelled-bg: #e8e9ea;
+  --ui-status-cancelled-ink: #3c444a;
+  --ui-status-cancelled-dot: #566268;
+
+  --ui-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ui-space-1: 0.25rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 0.75rem;
+  --ui-space-4: 1rem;
+  --ui-space-5: 1.5rem;
+  --ui-space-6: 2rem;
+
+  --ui-sidebar-width: 240px;
+  --ui-max-width: 1440px;
+}

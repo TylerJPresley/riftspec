@@ -1,0 +1,69 @@
+/* QuickBay Auto Service — Light-Only Cool Grey & Moss Theme
+ * Single-mode light palette verified across 53 WCAG 2.1 AA + 1.4.11 contrast pairs.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Base surfaces and primary ink */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f4f5;
+  --color-base-300: #dce2e4;
+  --color-base-content: #1c2226;
+
+  /* Earthy moss primary, slate-teal secondary, warm ochre accent, deep slate neutral */
+  --color-primary: #33634a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2c5b66;
+  --color-secondary-content: #ffffff;
+  --color-accent: #7a521b;
+  --color-accent-content: #ffffff;
+  --color-neutral: #263036;
+  --color-neutral-content: #f6f8f9;
+
+  /* Semantic feedback colors */
+  --color-info: #285b6e;
+  --color-info-content: #ffffff;
+  --color-success: #2a6345;
+  --color-success-content: #ffffff;
+  --color-warning: #804d12;
+  --color-warning-content: #ffffff;
+  --color-error: #9e2a2b;
+  --color-error-content: #ffffff;
+
+  /* Structural geometry tokens */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  /* UI surface, border, and readable secondary text tokens */
+  --ui-hero-bg: #e4eae7;
+  --ui-action-bg: #e7eeea;
+  --ui-code-bg: #e8ecee;
+  --ui-border-strong: #9aa5aa;
+  --ui-control-border: #606d72;
+  --ui-text-muted: #455056;
+  --ui-text-faint: #4c575c;
+
+  /* Auxiliary layout, soft tint, elevation, and system typography tokens */
+  --ui-divider: #d3dbde;
+  --ui-surface-hover: #f7f9fa;
+  --ui-primary-soft: #e6efe9;
+  --ui-secondary-soft: #e4eef0;
+  --ui-accent-soft: #f5ede1;
+  --ui-info-soft: #e3edf1;
+  --ui-success-soft: #e4f0e9;
+  --ui-warning-soft: #f6ecde;
+  --ui-error-soft: #f8e7e7;
+  --ui-neutral-soft: #e9edef;
+  --ui-shadow-sm: 0 1px 2px rgba(28, 34, 38, 0.06);
+  --ui-shadow-md: 0 8px 24px rgba(28, 34, 38, 0.12);
+  --ui-backdrop: rgba(28, 34, 38, 0.42);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

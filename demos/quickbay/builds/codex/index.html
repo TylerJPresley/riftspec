@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f5">
+  <title>Live Floor &amp; Queue | QuickBay Auto Service</title>
+  <meta name="description" content="Manage today's oil changes at QuickBay Auto Service. Book appointments, assign bays, track the queue and review customer service history.">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body class="workstation">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <aside class="sidebar"></aside>
+  <header class="mobile-bar"><button id="menu" aria-label="Open navigation" data-icon="menu"></button>QuickBay Auto Service</header>
+  <dialog id="mobile-nav" aria-label="Navigation">
+    <button data-close>Close</button>
+  </dialog>
+  <main id="main" tabindex="-1">
+    <noscript>Enable JavaScript to open your schedule.</noscript>
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <header class="page-head">
+      <h1>Live Floor &amp; Queue</h1>
+      <div class="date-tools">
+        <button id="prev" aria-label="Previous day" data-icon="prev"></button>
+        <input type="date" id="date" aria-label="Shop date" min="0001-01-01" max="9999-12-31">
+        <button id="next" aria-label="Next day" data-icon="next"></button>
+        <button id="today">Today</button>
+      </div>
+      <button class="primary" id="new" data-icon="plus" aria-keyshortcuts="N">New Appointment</button>
+    </header>
+    <p id="health" class="notice" hidden></p>
+    <p id="feedback" class="notice" hidden></p>
+    <section id="floor" aria-label="Shop operations">
+      <div id="kpis"></div>
+      <div class="section-head"><h2>Live Bay Board</h2><span id="opening" class="badge"></span></div>
+      <div id="board"></div>
+      <section class="panel queue-panel">
+        <div class="section-head"><h2>Schedule Queue</h2><span id="count"></span></div>
+        <div class="filters">
+          <input type="search" id="search" placeholder="Search customer, vehicle, plate…" aria-label="Queue search" aria-keyshortcuts="/">
+          <select id="bay" aria-label="Filter by bay"></select>
+          <select id="status" aria-label="Filter by status"></select>
+          <select id="package" aria-label="Filter by service package"></select>
+          <button id="clear">Clear Filters</button>
+        </div>
+        <div id="queue"></div>
+      </section>
+    </section>
+    <section id="catalog" hidden></section>
+    <section id="data" class="panel" hidden>
+      <h2>Schedule backup</h2>
+      <p>Records stay in this browser. Keep downloaded backups private. Importing a valid QuickBay JSON file replaces all appointments.</p>
+      <button id="export" class="primary">Export Backup</button>
+      <label>Import Backup (64 KB maximum)<input type="file" id="import" accept=".json,application/json"></label>
+      <h2>Sample shop day</h2>
+      <p>Replace all saved appointments with the sample schedule for today.</p>
+      <button id="reset" class="danger">Reset to Sample Shop Day</button>
+    </section>
+    <footer><a href="./blueprints.html">Blueprints Viewer</a> <a href="https://riftspec.com/">Back to riftspec.com</a></footer>
+  </main>
+  <dialog id="confirm" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset to Sample Shop Day?</h2>
+    <p>This permanently replaces all appointments. Export a backup first to keep a copy.</p>
+    <div class="actions"><button autofocus data-close>Cancel</button><button class="danger" id="reset-save">Reset Schedule</button></div>
+  </dialog>
+  <dialog id="history" aria-labelledby="history-title"></dialog>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <h2 id="booking-title"></h2>
+    <form>
+      <div class="form-grid">
+        <label>Date<input name="date" type="date" min="0001-01-01" max="9999-12-31" required autofocus></label>
+        <label>Bay<select name="bayId"></select></label>
+        <label>Service package<select name="serviceId"></select></label>
+        <label>Start time<select name="startMin"></select></label>
+        <label>Status<select name="status"></select></label>
+        <p id="cost"></p>
+      </div>
+      <div class="notice" id="conflict" role="alert" hidden></div>
+      <div class="form-grid">
+        <label>Customer name<input name="customerName" maxlength="80" required></label>
+        <label>Phone<input name="customerPhone" type="tel" minlength="7" maxlength="20" required></label>
+        <label>Vehicle year<input name="vehicleYear" type="number" min="1950" max="2035" required></label>
+        <label>Make<input name="vehicleMake" maxlength="40" required></label>
+        <label>Model<input name="vehicleModel" maxlength="40" required></label>
+        <label>License plate (optional)<input name="licensePlate" maxlength="16"></label>
+      </div>
+      <label>Notes (optional) <span id="length"></span><textarea name="notes" rows="2" maxlength="280"></textarea></label>
+      <p role="alert" id="error"></p>
+      <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" id="save">Save Appointment</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

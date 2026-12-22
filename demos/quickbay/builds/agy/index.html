@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f5">
+  <title>QuickBay Auto Service — 3-Bay Oil Change Workstation</title>
+  <meta name="description" content="Operate-mode 3-bay oil change and express maintenance workstation with live bay board, conflict-aware scheduling, customer history, and local JSON backup.">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div id="app-root" class="app-shell">
+    <header id="mobile-header" class="mobile-header">
+      <div class="mobile-header-left">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="btn btn-ghost btn-icon"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >Menu</button>
+        <span class="mobile-brand-title">QuickBay Auto Service</span>
+      </div>
+      <button type="button" id="mobile-new-booking-btn" class="btn btn-primary btn-sm">New Booking</button>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" aria-label="Workstation navigation">
+      <div class="sidebar-top">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">QB</div>
+          <div class="brand-text">
+            <span class="brand-name">QuickBay Auto Service</span>
+            <span class="brand-sub">3-Bay Express Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-group" aria-label="Workstation sections">
+        <span class="sidebar-group-label">Workstation</span>
+        <ul class="nav-list">
+          <li><button type="button" class="nav-link is-active" data-section="floor" aria-current="page">Live Floor &amp; Queue</button></li>
+          <li><button type="button" class="nav-link" data-section="catalog">Bays &amp; Packages</button></li>
+          <li><button type="button" class="nav-link" data-section="data">Data &amp; Backup</button></li>
+        </ul>
+      </nav>
+
+      <nav class="sidebar-group" aria-label="Project links">
+        <span class="sidebar-group-label">Documentation</span>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./blueprints.html">Blueprints Viewer</a></li>
+          <li><a class="nav-link" href="https://riftspec.com/" target="_blank" rel="noopener noreferrer">Back to riftspec.com</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-hours">
+          <strong>Shop Hours</strong>
+          <span>08:00 – 17:30 · 15-min slots</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <main id="main" tabindex="-1">
+        <noscript>
+          <div class="notice-banner notice-warning" role="status">
+            <div class="notice-banner-content">
+              <span>JavaScript is required to run the interactive QuickBay 3-bay scheduler.</span>
+            </div>
+          </div>
+        </noscript>
+      </main>
+
+      <footer id="app-footer" class="queue-meta-bar app-footer">
+        <span>QuickBay Auto Service · MIT License</span>
+        <div class="workspace-actions">
+          <a href="./blueprints.html">Blueprints Viewer</a>
+          <a href="https://riftspec.com/" target="_blank" rel="noopener noreferrer">riftspec.com</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="appointment-dialog" class="modal-dialog" aria-labelledby="appointment-dialog-title"></dialog>
+  <dialog id="history-dialog" class="drawer-dialog" aria-labelledby="history-dialog-title"></dialog>
+  <dialog id="reset-dialog" class="modal-dialog modal-dialog-sm" aria-labelledby="reset-dialog-title"></dialog>
+  <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

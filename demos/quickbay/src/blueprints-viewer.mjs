@@ -4,9 +4,7 @@
  * via document.createElement + textContent only (zero innerHTML).
  */
 
-import { getLocalIsoDate } from "./catalog.mjs";
 import { el } from "./dom.mjs";
-import { loadState, setThemePreference } from "./storage.mjs";
 import { wireDemoTelemetry } from "./telemetry.mjs";
 
 export const BLUEPRINT_DOCS = Object.freeze([
@@ -67,7 +65,7 @@ export const BLUEPRINT_DOCS = Object.freeze([
     title: "Detail · UI",
     filename: "rsb-detail-ui.md",
     path: "./docs/blueprints/rsb-detail-ui.md",
-    summary: "Operate-mode 3-bay admin shell, Obsidian Dark/Light parity, zero-innerHTML XSS safety, and accessibility.",
+    summary: "Operate-mode 3-bay admin shell, Light-Only Cool Grey & Moss theme, zero-innerHTML XSS safety, and accessibility.",
     tone: "teal",
   }),
   Object.freeze({
@@ -295,45 +293,7 @@ function initViewer() {
   const modeRawBtn = document.getElementById("bp-mode-raw");
   const announcer = document.getElementById("live-announcer");
 
-  const themeToggleBtn = document.getElementById("bp-theme-toggle");
-  const themeIconSun = document.getElementById("bp-theme-icon-sun");
-  const themeIconMoon = document.getElementById("bp-theme-icon-moon");
-  const themeLabel = document.getElementById("bp-theme-label");
-
   if (!tabsEl || !contentEl) return;
-
-  const todayDate = getLocalIsoDate(new Date());
-  let appState = loadState(todayDate).state;
-
-  function applyTheme(mode) {
-    const normalized = mode === "light" ? "light" : "dark";
-    const isLight = normalized === "light";
-    document.documentElement.dataset.theme = isLight ? "obsidian-light" : "obsidian-dark";
-    document.documentElement.style.colorScheme = normalized;
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", isLight ? "#ffffff" : "#0a0e14");
-    }
-    if (themeIconSun) themeIconSun.toggleAttribute("hidden", isLight);
-    if (themeIconMoon) themeIconMoon.toggleAttribute("hidden", !isLight);
-    if (themeLabel) themeLabel.textContent = isLight ? "Dark" : "Light";
-    if (themeToggleBtn) {
-      themeToggleBtn.setAttribute("aria-pressed", String(isLight));
-      themeToggleBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-    }
-  }
-
-  applyTheme(appState.theme);
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      const nextTheme = appState.theme === "light" ? "dark" : "light";
-      const saved = setThemePreference(appState, nextTheme);
-      appState = saved.state;
-      applyTheme(appState.theme);
-      announce(`Switched to Obsidian ${nextTheme === "light" ? "Light" : "Dark"} mode.`);
-    });
-  }
 
   const cache = new Map();
   let activeId = "vision";

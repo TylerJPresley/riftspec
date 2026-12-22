@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian-dark">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KW5PH42P');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QuickBay Auto Service — 4-Harness Riftspec Bake-Off</title>
+  <meta name="description" content="Compare 4 untouched AI harness builds (AGY, Kiro, Codex, local Qwen) and 4 blind Reverse Extract briefs from the same 6 Riftspec Blueprints (53/53 WCAG AA)." />
+  <link rel="canonical" href="https://riftspec.com/demos/quickbay/bakeoff.html" />
+  <meta property="og:title" content="QuickBay Auto Service — 4-Harness Riftspec Bake-Off" />
+  <meta property="og:description" content="Compare 4 untouched AI harness builds (AGY, Kiro, Codex, local Qwen) and 4 blind Reverse Extract briefs from the same 6 Riftspec Blueprints (53/53 WCAG AA)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://riftspec.com/demos/quickbay/bakeoff.html" />
+  <meta property="og:image" content="https://riftspec.com/assets/og-card.png?v=20261219" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QuickBay Auto Service 4-Harness Riftspec Bake-Off" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuickBay Auto Service — 4-Harness Riftspec Bake-Off" />
+  <meta name="twitter:description" content="Compare 4 untouched AI harness builds (AGY, Kiro, Codex, local Qwen) and 4 blind Reverse Extract briefs from the same 6 Riftspec Blueprints (53/53 WCAG AA)." />
+  <meta name="twitter:image" content="https://riftspec.com/assets/og-card.png?v=20261219" />
+  <meta name="theme-color" content="#0a0e14" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230a0e14' stroke='none'/%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E"
+  />
+  <script>
+    (function () {
+      var mode = "dark";
+      try {
+        var resolved = false;
+        var bakeoffTheme = window.localStorage.getItem("quickbay-bakeoff-theme:v1");
+        if (bakeoffTheme === "light" || bakeoffTheme === "obsidian-light") {
+          mode = "light";
+          resolved = true;
+        } else if (bakeoffTheme === "dark" || bakeoffTheme === "obsidian-dark") {
+          mode = "dark";
+          resolved = true;
+        }
+        if (!resolved) {
+          var raw = window.localStorage.getItem("quickbay-admin:v1");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
+              mode = parsed.theme;
+              resolved = true;
+            }
+          }
+        }
+        if (!resolved) {
+          var host = window.localStorage.getItem("riftspec-v3-theme");
+          if (host === "light" || host === "obsidian-light") mode = "light";
+          else if (host === "dark" || host === "obsidian-dark") mode = "dark";
+        }
+      } catch (_e) {}
+      var themeName = mode === "light" ? "obsidian-light" : "obsidian-dark";
+      document.documentElement.dataset.theme = themeName;
+      document.documentElement.style.colorScheme = mode;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", mode === "light" ? "#ffffff" : "#0a0e14");
+    })();
+  </script>
+  <link rel="stylesheet" href="./bakeoff-theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://riftspec.com/demos/quickbay/bakeoff.html#article",
+        "headline": "QuickBay Auto Service — 4-Harness Riftspec Bake-Off",
+        "name": "QuickBay Auto Service — 4-Harness Riftspec Bake-Off",
+        "url": "https://riftspec.com/demos/quickbay/bakeoff.html",
+        "image": "https://riftspec.com/assets/og-card.png?v=20261219",
+        "dateModified": "2026-12-22",
+        "description": "Bi-directional 4-harness parity bake-off showing AGY, Kiro, Codex, and local-GPU Qwen converging on one Light Cool Grey & Moss outcome (4/4 6/6 PASS, 53/53 light WCAG AA, 112/112 unit tests on local Qwen, 481/481 reverse-extract citations) from six plain-Markdown Riftspec Blueprints.",
+        "author": {
+          "@type": "Person",
+          "name": "Tyler J. Presley",
+          "url": "https://github.com/TylerJPresley"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://riftspec.com/#org",
+          "name": "Riftspec",
+          "url": "https://riftspec.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://riftspec.com/assets/apple-touch-icon.png"
+          }
+        },
+        "about": {
+          "@type": "WebApplication",
+          "@id": "https://riftspec.com/demos/quickbay/#app",
+          "name": "QuickBay Auto Service",
+          "url": "https://riftspec.com/demos/quickbay/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Riftspec",
+            "item": "https://riftspec.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "QuickBay Auto Service",
+            "item": "https://riftspec.com/demos/quickbay/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "4-Harness Bake-Off",
+            "item": "https://riftspec.com/demos/quickbay/bakeoff.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="module" src="./src/bakeoff-viewer.mjs"></script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KW5PH42P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a href="#main" class="skip-link">Skip to bake-off showcase</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="bp-page-header">
+    <div class="bp-container bo-full-width bp-header-inner">
+      <a href="./" class="brand-lockup" aria-label="Back to QuickBay Admin workstation">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">QuickBay Auto Service</span>
+          <span class="brand-sub">4-Harness Parity Bake-Off</span>
+        </span>
+      </a>
+
+      <nav class="bp-header-nav" aria-label="Showcase navigation">
+        <a class="bp-nav-link" href="./">← QuickBay Admin</a>
+        <a class="bp-nav-link" href="./blueprints.html">3-Layer Blueprints</a>
+        <a class="bp-nav-link bo-nav-current" href="./bakeoff.html" aria-current="page">4-Harness Bake-Off</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="bo-theme-toggle"
+          class="icon-btn"
+          data-theme-toggle="true"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+        >
+          <svg id="bo-theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg id="bo-theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="bo-theme-label">Light</span>
+        </button>
+
+        <a
+          href="https://github.com/TylerJPresley/riftspec-agent-framework"
+          data-cta="github"
+          data-cta-location="demo_bakeoff_header"
+          class="btn btn--sm btn--ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+        <a href="https://riftspec.com/" data-cta-location="demo_bakeoff_header" class="btn btn--sm btn--subtle" rel="noopener noreferrer">
+          riftspec.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="bo-main">
+    <div class="bp-container bo-full-width bo-section-stack">
+      <section class="ui-surface bp-intro-band" aria-labelledby="bo-heading">
+        <div class="bp-intro-copy">
+          <span class="ui-section-kicker">4-harness parity bake-off · 3 cloud CLIs + 1 local GPU</span>
+          <h1 id="bo-heading" class="ui-h1">Four AI harnesses built the same app from six Markdown files.</h1>
+          <p class="ui-prose">
+            Switch CLI harnesses, drop from high effort to low, or hand a repo to a local model, and an unguided agent often rewrites your established architecture. In this cold test, AGY, Kiro, Codex, and local Qwen read the same 6 Markdown blueprints and converged on one Light Cool Grey &amp; Moss shop app with zero hand-edits.
+          </p>
+        </div>
+        <div class="bo-hero-stats" aria-label="Headline parity summary">
+          <div class="bo-stat-chip">
+            <span class="bo-stat-val tabular-nums">4/4</span>
+            <span class="bo-stat-key">6/6 Build PASS</span>
+          </div>
+          <div class="bo-stat-chip">
+            <span class="bo-stat-val tabular-nums">53/53</span>
+            <span class="bo-stat-key">Light WCAG AA</span>
+          </div>
+          <div class="bo-stat-chip">
+            <span class="bo-stat-val tabular-nums">481/481</span>
+            <span class="bo-stat-key">Extract Cites</span>
+          </div>
+        </div>
+      </section>
+
+      <ol class="bo-story-steps" aria-label="How the 4-harness experiment ran">
+        <li class="ui-surface bo-story-step">
+          <span class="bo-story-title">1. Why this test exists</span>
+          <p class="bo-story-body">Unguided coding agents invent their own architecture whenever you switch harnesses, lower effort, or start a new session. Plain repo files holding 3-layer specs, limits, and check scripts keep every model moving in the same direction.</p>
+        </li>
+        <li class="ui-surface bo-story-step">
+          <span class="bo-story-title">2. Cloud baseline, local workhorse</span>
+          <p class="bo-story-body">Establish the design baseline in the cloud where browser tooling and speed (<code>475s</code> on Codex) help most. Then let a local model, even on a headless text-only machine, run implementation, test hardening (<code>112/112</code> tests on local Qwen), and day-2 maintenance.</p>
+        </li>
+        <li class="ui-surface bo-story-step">
+          <span class="bo-story-title">3. Same spec, consistent outcome</span>
+          <p class="bo-story-body">All 4 harnesses passed <code>6/6</code> gates and <code>53/53</code> Light Cool Grey &amp; Moss WCAG AA checks with zero hand-edits. Stripping docs from an 8-file repo also produced <code>481/481</code> verified <code>file:line</code> citations on blind Reverse Extract.</p>
+        </li>
+      </ol>
+
+      <div class="bo-top-tabs-bar">
+        <div id="bo-top-tabs" class="bo-top-tabs" role="tablist" aria-label="Bake-off views">
+          <button
+            type="button"
+            id="bo-tab-builds"
+            class="bo-top-tab"
+            role="tab"
+            tabindex="0"
+            aria-selected="true"
+            aria-controls="bo-panel-builds"
+            data-top-tab="builds"
+          >
+            Live Builds (4 Harnesses)
+          </button>
+          <button
+            type="button"
+            id="bo-tab-scorecard"
+            class="bo-top-tab"
+            role="tab"
+            tabindex="-1"
+            aria-selected="false"
+            aria-controls="bo-panel-scorecard"
+            data-top-tab="scorecard"
+          >
+            Scorecard &amp; Reverse Extract
+          </button>
+        </div>
+        <span class="bo-top-tabs-hint">Untouched generated artifacts · 0 hand-edits</span>
+      </div>
+
+      <div id="bo-load-error" class="conflict-box" role="alert" hidden></div>
+    </div>
+
+    <!-- Tab Panel 1: Live Builds (4 Harnesses) -->
+    <section
+      id="bo-panel-builds"
+      class="bo-panel"
+      role="tabpanel"
+      aria-labelledby="bo-tab-builds"
+    >
+      <div class="bo-shell">
+        <div class="bo-build-toolbar-band">
+          <div class="bp-container bo-full-width bo-build-toolbar">
+          <div id="bo-harness-pills" class="bo-harness-pills" role="tablist" aria-label="Select harness build">
+            <button type="button" class="bo-harness-pill" role="tab" id="bo-pill-agy" tabindex="0" aria-selected="true" aria-controls="bo-build-stage" data-harness="agy">
+              <span>AGY</span>
+              <span class="bo-pill-tag">Cloud</span>
+            </button>
+            <button type="button" class="bo-harness-pill" role="tab" id="bo-pill-kiro" tabindex="-1" aria-selected="false" aria-controls="bo-build-stage" data-harness="kiro">
+              <span>Kiro</span>
+              <span class="bo-pill-tag">Cloud</span>
+            </button>
+            <button type="button" class="bo-harness-pill" role="tab" id="bo-pill-codex" tabindex="-1" aria-selected="false" aria-controls="bo-build-stage" data-harness="codex">
+              <span>Codex</span>
+              <span class="bo-pill-tag">Cloud</span>
+            </button>
+            <button type="button" class="bo-harness-pill" role="tab" id="bo-pill-qwen" tabindex="-1" aria-selected="false" aria-controls="bo-build-stage" data-harness="qwen">
+              <span>Qwen · Local DGX Spark</span>
+              <span class="bo-pill-tag bo-pill-tag--local">Local GPU</span>
+            </button>
+          </div>
+
+          <div class="bo-build-controls">
+            <div class="bo-viewport-controls" role="group" aria-label="Preview viewport width">
+              <button type="button" class="bo-vp-btn" data-viewport="desktop" aria-pressed="true">Desktop 1240px</button>
+              <button type="button" class="bo-vp-btn" data-viewport="tablet" aria-pressed="false">Tablet 768px</button>
+              <button type="button" class="bo-vp-btn" data-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+            </div>
+
+            <div class="bo-build-links">
+              <a
+                id="bo-open-full-link"
+                href="./builds/agy/index.html"
+                class="btn btn--xs btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open full tab ↗
+              </a>
+              <a
+                id="bo-read-bp-link"
+                href="./builds/agy/blueprints.html"
+                class="btn btn--xs btn--ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read blueprints ↗
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div id="bo-build-stage" class="bo-frame-stage" role="tabpanel" aria-labelledby="bo-pill-agy">
+          <div id="bo-frame-shell" class="bo-frame-shell bo-frame-shell--desktop">
+            <div class="bo-frame-chrome" aria-hidden="true">
+              <span class="bo-frame-dots">
+                <span class="bo-frame-dot"></span>
+                <span class="bo-frame-dot"></span>
+                <span class="bo-frame-dot"></span>
+              </span>
+              <code id="bo-frame-url" class="bo-frame-url">./builds/agy/index.html</code>
+              <span class="bo-frame-badge">Untouched build</span>
+            </div>
+            <iframe
+              id="bo-preview-frame"
+              class="bo-preview-frame"
+              title="Live QuickBay build — AGY"
+              src="about:blank"
+              loading="eager"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="bp-container bo-full-width bo-audit-wrap">
+          <div id="bo-audit-strip" class="ui-surface bo-audit-strip" aria-live="polite">
+          <div class="bo-audit-metrics">
+            <div class="bo-metric">
+              <span class="bo-metric-label">Harness &amp; Model</span>
+              <strong id="bo-audit-model" class="bo-metric-value">AGY · agy 1.6.1 (Gemini 4 Argon Medium)</strong>
+            </div>
+            <div class="bo-metric">
+              <span class="bo-metric-label">Mechanical Score</span>
+              <strong id="bo-audit-score" class="bo-metric-value bo-metric-value--pass tabular-nums">6/6 PASS</strong>
+            </div>
+            <div class="bo-metric">
+              <span class="bo-metric-label">Unit Tests</span>
+              <strong id="bo-audit-tests" class="bo-metric-value tabular-nums">81/81 (7 suites)</strong>
+            </div>
+            <div class="bo-metric">
+              <span class="bo-metric-label">Light WCAG Contrast</span>
+              <strong id="bo-audit-wcag" class="bo-metric-value tabular-nums">53/53 Light AA</strong>
+            </div>
+            <div class="bo-metric">
+              <span class="bo-metric-label">Wall Time</span>
+              <strong id="bo-audit-time" class="bo-metric-value tabular-nums">2557s</strong>
+            </div>
+            <div class="bo-metric">
+              <span class="bo-metric-label">Blueprint Fidelity</span>
+              <strong id="bo-audit-fidelity" class="bo-metric-value">Very High</strong>
+            </div>
+          </div>
+
+          <div class="bo-audit-grid">
+            <div class="bo-audit-col">
+              <h2 class="bo-audit-heading">Blind Reviewer Strengths</h2>
+              <ul id="bo-audit-strengths" class="bo-audit-list">
+                <li>Deepest Riftspec lifecycle and live-browser gating: 21-criterion plan, 81/81 tests across 7 suites, and a self-contained gate.mjs running headless Firefox BiDi checks across 320–1440px.</li>
+                <li>Strongest accessibility and viewer craft: distinct inline createElementNS SVG icons per status badge, N shortcut keycap, interactive Next Open Slot quick-book button, and roving-tabindex keyboard tabs.</li>
+                <li>Completed 3 honest blind review rounds catching real browser and storage edge cases and escalating cleanly instead of self-overruling.</li>
+              </ul>
+            </div>
+            <div class="bo-audit-col">
+              <h2 class="bo-audit-heading">Honest Quirks &amp; Notes</h2>
+              <ul id="bo-audit-quirks" class="bo-audit-list">
+                <li>Desktop sidebar close button (×) omits .sidebar-close-btn so it remains visible on desktop; the 6-card KPI strip wraps NEXT OPEN SLOT onto a second row at 1240px, and card Edit buttons wrap onto a second row.</li>
+                <li>Live saveState/saveAppointments permits writing a 251st record (resetting to the 18-item seed on reload), while importStateJson rejects &gt;250 cleanly.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Panel 2: Scorecard & Reverse Extract -->
+    <section
+      id="bo-panel-scorecard"
+      class="bo-panel"
+      role="tabpanel"
+      aria-labelledby="bo-tab-scorecard"
+      hidden
+    >
+      <div class="bp-container bo-full-width bo-scorecard-stack">
+        <section class="ui-surface bo-card" aria-labelledby="bo-track-a-heading">
+          <div class="bo-card-head">
+            <div>
+              <span class="ui-section-kicker">Track A · Cold Forward Build</span>
+              <h2 id="bo-track-a-heading" class="ui-h2">Forward Build Parity Scorecard</h2>
+              <p class="ui-caption">All 4 harnesses built QuickBay cold from 6 Cool Grey &amp; Moss Riftspec Blueprints with 53/53 light-mode WCAG 2.1 AA + 1.4.11, 0 XSS/CDN leaks, and 0 overflow across 320–1440px × 2 pages.</p>
+            </div>
+            <a href="./bakeoff/scorecard.json" class="btn btn--xs btn--ghost" target="_blank" rel="noopener noreferrer">
+              Raw scorecard.json ↗
+            </a>
+          </div>
+
+          <div class="bo-table-wrap">
+            <table class="bo-table" aria-label="Track A Forward Build comparison across 4 harnesses">
+              <thead>
+                <tr>
+                  <th scope="col">Harness</th>
+                  <th scope="col">Model &amp; Runtime</th>
+                  <th scope="col">Wall Time</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Unit Tests</th>
+                  <th scope="col">Fidelity</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Live Build</th>
+                </tr>
+              </thead>
+              <tbody id="bo-track-a-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ui-surface bo-card" aria-labelledby="bo-track-b-heading">
+          <div class="bo-card-head">
+            <div>
+              <span class="ui-section-kicker">Track B · Blind Reverse Extract</span>
+              <h2 id="bo-track-b-heading" class="ui-h2">Reverse <code>EXTRACT</code> Scorecard</h2>
+              <p class="ui-caption">All 4 harnesses extracted candidate blueprint intent cold from a sanitized 8-file codebase — 481/481 valid on-disk citations, 0 hallucinations, 0 ground-truth leaks.</p>
+            </div>
+          </div>
+
+          <div class="bo-table-wrap">
+            <table class="bo-table" aria-label="Track B Reverse Extract comparison across 4 harnesses">
+              <thead>
+                <tr>
+                  <th scope="col">Harness</th>
+                  <th scope="col">Wall Time</th>
+                  <th scope="col">Lint</th>
+                  <th scope="col">On-Disk Citations</th>
+                  <th scope="col">10-Invariant Recall</th>
+                  <th scope="col">Rubric</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Brief</th>
+                </tr>
+              </thead>
+              <tbody id="bo-track-b-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ui-workbench bo-shell" aria-labelledby="bo-extract-heading">
+          <div class="bp-toolbar">
+            <div id="bo-extract-tabs" class="bp-tabs" role="tablist" aria-label="Reverse extracted briefs by harness">
+              <button type="button" class="bp-tab" role="tab" id="bo-extract-tab-agy" tabindex="0" aria-selected="true" aria-controls="bo-extract-panel" data-extract="agy">
+                AGY · 142 cites
+              </button>
+              <button type="button" class="bp-tab" role="tab" id="bo-extract-tab-kiro" tabindex="-1" aria-selected="false" aria-controls="bo-extract-panel" data-extract="kiro">
+                Kiro · 80 cites
+              </button>
+              <button type="button" class="bp-tab" role="tab" id="bo-extract-tab-codex" tabindex="-1" aria-selected="false" aria-controls="bo-extract-panel" data-extract="codex">
+                Codex · 165 cites
+              </button>
+              <button type="button" class="bp-tab" role="tab" id="bo-extract-tab-qwen" tabindex="-1" aria-selected="false" aria-controls="bo-extract-panel" data-extract="qwen">
+                Qwen Local · 94 cites
+              </button>
+            </div>
+
+            <div class="bp-toolbar-right">
+              <div class="bp-mode-group" role="group" aria-label="Extract brief view mode">
+                <button type="button" id="bo-extract-mode-rendered" class="bp-mode-btn" aria-pressed="true">Rendered</button>
+                <button type="button" id="bo-extract-mode-raw" class="bp-mode-btn" aria-pressed="false">Raw .md</button>
+              </div>
+              <a
+                id="bo-extract-raw-link"
+                href="./bakeoff/extract-agy.md"
+                class="btn btn--xs btn--ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open raw .md ↗
+              </a>
+            </div>
+          </div>
+
+          <div id="bo-extract-panel" class="bo-extract-reader" role="tabpanel" aria-labelledby="bo-extract-tab-agy">
+            <header class="bp-doc-header">
+              <span id="bo-extract-kicker" class="bp-doc-layer bp-doc-layer--emerald">Reverse EXTRACT · extract-agy.md · 142/142 citations</span>
+              <h2 id="bo-extract-heading" class="ui-h2">AGY — Extracted Intent Brief</h2>
+              <ul id="bo-extract-highlights" class="bo-audit-list"></ul>
+            </header>
+
+            <div id="bo-extract-content" class="bp-md-body bo-md-body">
+              <p class="bp-md-p">Select any harness tab above to inspect its unmodified blind <code>extracted-brief.md</code> rendered safely via DOM nodes.</p>
+            </div>
+
+            <pre id="bo-extract-raw" class="bp-raw-pre" hidden><code id="bo-extract-raw-code"></code></pre>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="bp-container bo-full-width">
+      <section class="ui-surface bo-noscript-card" aria-label="Direct links without JavaScript">
+        <h2 class="ui-h3">Direct Bake-Off Artifacts (No-JavaScript Index)</h2>
+        <p class="ui-caption">JavaScript is disabled. Open any untouched harness build or raw Reverse Extract brief directly:</p>
+        <div class="bo-noscript-grid">
+          <div>
+            <h3 class="ui-h4">Track A — Untouched Live Builds</h3>
+            <ul class="bo-audit-list">
+              <li><a href="./builds/agy/index.html">AGY — Live Build (6/6 PASS · 81/81 tests)</a> · <a href="./builds/agy/blueprints.html">Blueprints</a></li>
+              <li><a href="./builds/kiro/index.html">Kiro — Live Build (6/6 PASS · 62/62 tests)</a> · <a href="./builds/kiro/blueprints.html">Blueprints</a></li>
+              <li><a href="./builds/codex/index.html">Codex — Live Build (6/6 PASS · 14/14 tests)</a> · <a href="./builds/codex/blueprints.html">Blueprints</a></li>
+              <li><a href="./builds/qwen/index.html">Qwen (Local DGX Spark) — Live Build (6/6 PASS · 112/112 tests)</a> · <a href="./builds/qwen/blueprints.html">Blueprints</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="ui-h4">Track B — Reverse Extract Briefs &amp; Data</h3>
+            <ul class="bo-audit-list">
+              <li><a href="./bakeoff/extract-agy.md">extract-agy.md (142/142 citations · 10/10 rubric)</a></li>
+              <li><a href="./bakeoff/extract-kiro.md">extract-kiro.md (80/80 citations · 9/10 rubric)</a></li>
+              <li><a href="./bakeoff/extract-codex.md">extract-codex.md (165/165 citations · 9/10 rubric)</a></li>
+              <li><a href="./bakeoff/extract-qwen.md">extract-qwen.md (94/94 citations · 9/10 rubric)</a></li>
+              <li><a href="./bakeoff/scorecard.json">scorecard.json (Complete 8-for-8 metrics)</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>QuickBay Auto Service · 4-Harness Riftspec Parity Bake-Off (8/8 PASS · 481/481 citations)</span>
+      <div class="footer-links">
+        <a href="./">← QuickBay Admin</a>
+        <a href="./blueprints.html">3-Layer Blueprints</a>
+        <a href="./bakeoff/scorecard.json">scorecard.json</a>
+        <a href="https://github.com/TylerJPresley/riftspec-agent-framework" data-cta="github" data-cta-location="demo_bakeoff_footer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://riftspec.com/" data-cta-location="demo_bakeoff_footer" rel="noopener noreferrer">riftspec.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

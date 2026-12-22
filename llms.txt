@@ -2,13 +2,14 @@
 
 > Riftspec (Public Beta, MIT License, $0) is a spec-led governance and verification framework for CLI AI coding agents, created by Tyler J. Presley. It combines plain-Markdown 3-layer specs (Blueprints), modular engineering/interface/lifecycle skills, and zero-dependency Node.js verification scripts across seven local and cloud harnesses—with no background daemon, no API proxy, no `npm install`, and manifest-tracked clean uninstall.
 
-Last updated: 2026-12-19 (Agent Framework v0.8.1 · Blueprints v0.6.0)
+Last updated: 2026-12-22 (Agent Framework v0.8.2 · Blueprints v0.6.0)
 
 ## What Riftspec Is
 
 - **Category:** Spec-led governance and verification framework for CLI AI coding agents (plain Markdown + zero-dependency `.mjs` scripts).
 - **Author & License:** Built in public by Tyler J. Presley (https://github.com/TylerJPresley) · MIT License · Free ($0 USD).
-- **Problems solved:** Stops intent from getting lost in chat scrollback, prevents PRDs from rotting after pivots, avoids giant always-on prompt files that starve smaller local context windows, and replaces single-thread self-grading with deterministic local scripts and blind cold review.
+- **Problems solved:** Stops unguided agents from freelancing and rewriting established architecture when you switch CLI harnesses, drop effort levels, or hand a repo to a local model; keeps specs from getting lost in chat scrollback or rotting after pivots; avoids bloated always-on prompt files that starve smaller local context windows; replaces single-thread self-grading with deterministic local scripts and blind cold review.
+- **Cloud baseline to local workhorse workflow:** Establish the visual baseline in the cloud where fast turnaround and browser tooling help most, then hand implementation, test hardening, and day-2 maintenance to a local model (even on a headless, text-only machine). Because 3-layer specs, limits, and check scripts live in plain repo files, every harness, model, and effort level moves in the same direction.
 - **Status:** Early one-person Public Beta developed on homelab projects and independent apps; no published user counts or third-party benchmarks yet. Every line of Riftspec, `riftspec.com`, and both live demos was written by AI agents under Riftspec governance (zero hand-coding).
 
 ## Core Pillars & Versions
@@ -19,7 +20,7 @@ Last updated: 2026-12-19 (Agent Framework v0.8.1 · Blueprints v0.6.0)
 - Requirements: Node.js 22+ for lint/CLI scripts (plain Markdown specs require nothing).
 - What it does: 3-layer requirements dependency graph in plain Markdown (`Vision`, `Structure`, `Detail`) with inward-only citations, `Not supplied:` halts so agents ask instead of guessing, brownfield `EXTRACT` workflow (`extract-inventory.mjs`, `extract-lint.mjs` with 17 mechanical checks, 4 source playbooks for `docs`/`codebase`/`infra`/`conversations`, Owner Triage Queue), guided-tour discovery pacing (`questions.md`), continuous `--impact` cascading, single-file `export`, citation-safe `insert`/`delete` CLI, and prose-first `PUBLISH` workflow for Word/Google Docs.
 
-### 2. Riftspec Agent Framework (`v0.8.1`)
+### 2. Riftspec Agent Framework (`v0.8.2`)
 - URL: https://riftspec.com/agent-framework/
 - Repo: https://github.com/TylerJPresley/riftspec-agent-framework
 - Requirements: Node.js 20+ (22+ recommended for embedded blueprint linting) and Git. Zero `npm` runtime dependencies.
@@ -30,19 +31,19 @@ Last updated: 2026-12-19 (Agent Framework v0.8.1 · Blueprints v0.6.0)
   - **3-Ring Progressive Context:** Always-on Ring 1 rules stay compact (`~3.4k tokens`, mechanically capped under 5k); Ring 2 specialist roles and Ring 3 domain playbooks/scripts load on demand.
   - **8 Isolated Specialist Subagents:** Architect, Planner, Implementer, Reviewer (blind diff-only cold judge), Security Reviewer, optional Compliance Reviewer, Researcher, and Documenter.
   - **Bundled Native Skills:** Embedded Blueprints (`v0.6.0`), Interfaces, Engineering, Lifecycle, plus standalone `riftspec-optimization-loop` and `riftspec-teach`.
-  - **Verification & Governance:** `gate.mjs` (`284` framework unit tests + `steering-lint` + `links-check` at 0 tokens), `verify-plan.mjs`, `test-diff.mjs` (polyglot assertion-weakening scan), `audit.mjs`, `worktree.mjs`, `push.mjs`, `hook-helper.mjs guard`, `lessons.mjs export-solution`, opt-in `Merge: pr-required` and `Compliance: required`, upgrade-safe MCP `extraTools`, and `9` public contributor E2E suites (`8` offline, `1` online via `node tests/e2e/setup.mjs --list`).
+  - **Verification & Governance:** `gate.mjs` (`297` framework unit tests + `steering-lint` + `links-check` at 0 tokens), `verify-plan.mjs`, `test-diff.mjs` (polyglot assertion-weakening scan), `audit.mjs`, `worktree.mjs`, `push.mjs`, `hook-helper.mjs guard`, `lessons.mjs export-solution`, opt-in `Merge: pr-required` and `Compliance: required`, upgrade-safe MCP `extraTools`, and `10` public contributor E2E suites (`9` offline, `1` online via `node tests/e2e/setup.mjs --list`).
 
-### 3. Riftspec Interfaces (`v0.8.1`, included in Agent Framework)
+### 3. Riftspec Interfaces (`v0.8.2`, included in Agent Framework)
 - URL: https://riftspec.com/interfaces/
 - Component Catalog: https://riftspec.com/interfaces/components.html
 - Source: https://github.com/TylerJPresley/riftspec-agent-framework/tree/main/skills/riftspec-interfaces
 - What it does: Self-contained 3-axis interface skill (16 MIT Markdown files, 13/13 unit tests in `tests/interfaces.test.mjs`) covering Web, Mobile, Desktop, and CLI/TUI: Axis 1 universal human-interface core (`I1–I7`, 7 domains, dual Pass A cold technical + Pass B first-time-visitor review), Axis 2 platform adapters (`web`, `mobile`, `desktop`, `cli`), and Axis 3 overrideable Web default (Tailwind CSS v4 + DaisyUI v5 + Obsidian dark/light verified across `106/106` WCAG 2.1 AA + 1.4.11 contrast pairs via `riftspec-interfaces-verify.mjs`).
 
-### 4. Riftspec Engineering (`v0.8.1`, included in Agent Framework)
+### 4. Riftspec Engineering (`v0.8.2`, included in Agent Framework)
 - URL: https://riftspec.com/engineering/
 - What it does: Language-agnostic systems craft (`E1–E7` invariants, 5-tier conflict precedence, 7 universal core domains covering architecture/boundaries, correctness/concurrency, expand-contract migrations, 9-point security + `audit.mjs`, 11-step repro-first debugging, resilience/backpressure, and observability/delivery, plus 5 lazy-loaded system archetypes: APIs, Workers/Pipelines, Libraries/SDKs, Cloud/Ops, and AI Backends).
 
-### 5. Riftspec Lifecycle (`v0.8.1`, included in Agent Framework)
+### 5. Riftspec Lifecycle (`v0.8.2`, included in Agent Framework)
 - URL: https://riftspec.com/lifecycle/
 - What it does: Process and governance spine (`A1–A7` assertions, 5 proportional triage lanes, 5-stage Planned Work pipeline + Release Cutover Checklist, isolated worktrees, Scope Lock, vertical TDD, 12 deterministic verification scripts, 14 starter templates, and fresh-context adversarial review).
 
@@ -63,16 +64,17 @@ Last updated: 2026-12-19 (Agent Framework v0.8.1 · Blueprints v0.6.0)
 
 ## Live Zero-Hand-Coded Examples
 
-Both applications below were generated end-to-end by AI agents under Riftspec governance with zero hand-coding and pass deterministic local gates (`gate.mjs`, strict blueprint lint, published-prose lint, and 106/106 WCAG contrast verification):
+Both applications below were generated end-to-end by AI agents under Riftspec governance with zero hand-coding and pass deterministic local gates (`gate.mjs`, strict blueprint lint, published-prose lint, and WCAG 2.1 AA + 1.4.11 contrast verification — `106/106` Obsidian Dark & Light for Explore Conway and the Bake-Off host; `53/53` Light-Only Cool Grey & Moss for QuickBay):
 
-- **Explore Conway** (Persuade mode · 32 verified open 4.0★+ spots in Conway, AR · 17 direct menus · random picker · browser-local favorites)
+- **Explore Conway** (Persuade mode · Obsidian `106/106` WCAG · 32 verified open 4.0★+ spots in Conway, AR · 17 direct menus · random picker · browser-local favorites)
   - Live app: https://riftspec.com/demos/conway/
   - Interactive 3-layer blueprint explorer: https://riftspec.com/demos/conway/blueprints.html
   - Published prose spec (Word/Google Docs ready): https://riftspec.com/demos/conway/docs/published.md
-- **QuickBay Auto Service** (Operate mode · 3-bay oil change & express maintenance admin workstation · conflict detection · bay occupancy board · browser-local JSON backup)
+- **QuickBay Auto Service** (Operate mode · Light-Only Cool Grey & Moss `53/53` WCAG · 3-bay oil change & express maintenance admin workstation · conflict detection · bay occupancy board · browser-local JSON backup)
   - Live app: https://riftspec.com/demos/quickbay/
   - Interactive 3-layer blueprint explorer: https://riftspec.com/demos/quickbay/blueprints.html
   - Published prose spec (Word/Google Docs ready): https://riftspec.com/demos/quickbay/docs/published.md
+  - 4-Harness Bake-Off (AGY, Kiro, Codex, and local Qwen on DGX Spark: `4/4` Track A builds `6/6 PASS` converging on one Light Cool Grey & Moss outcome with `53/53` light WCAG AA, `112/112` unit tests on local Qwen, `475s` on Codex, zero hand-edits; `4/4` Track B blind Reverse Extract with `481/481` verified `file:line` citations and `0` hallucinations): https://riftspec.com/demos/quickbay/bakeoff.html
 
 ## How Riftspec Compares
 
@@ -96,7 +98,7 @@ Both applications below were generated end-to-end by AI agents under Riftspec go
 - Lifecycle: https://riftspec.com/lifecycle/
 - Agent Framework: https://riftspec.com/agent-framework/
 - Explore Conway Demo: https://riftspec.com/demos/conway/ (Blueprints: https://riftspec.com/demos/conway/blueprints.html)
-- QuickBay Admin Demo: https://riftspec.com/demos/quickbay/ (Blueprints: https://riftspec.com/demos/quickbay/blueprints.html)
+- QuickBay Admin Demo: https://riftspec.com/demos/quickbay/ (Blueprints: https://riftspec.com/demos/quickbay/blueprints.html · 4-Harness Bake-Off: https://riftspec.com/demos/quickbay/bakeoff.html)
 - Brand Guidelines: https://riftspec.com/brand/BRAND.md
 - Agent Framework Repo & Issues: https://github.com/TylerJPresley/riftspec-agent-framework · https://github.com/TylerJPresley/riftspec-agent-framework/issues
 - Blueprints Repo & Issues: https://github.com/TylerJPresley/riftspec-blueprints · https://github.com/TylerJPresley/riftspec-blueprints/issues

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f5">
+  <title>QuickBay Auto Service — Riftspec Blueprints</title>
+  <meta name="description" content="Built-in three-layer Riftspec Blueprint viewer for QuickBay Auto Service covering Layer 1 Vision, Layer 2 Structure, and Layer 3 Detail specifications.">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="bp-shell">
+    <header class="bp-header">
+      <div class="bp-header-inner">
+        <a href="./index.html" class="brand-block">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">QuickBay Auto Service</span>
+            <span class="brand-sub">3-Layer Riftspec Blueprints</span>
+          </span>
+        </a>
+
+        <div class="bp-header-actions">
+          <a href="./index.html" class="btn btn-primary">Back to Workstation</a>
+          <a href="https://riftspec.com/" class="btn btn-subtle" target="_blank" rel="noopener noreferrer">riftspec.com</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="bp-layout">
+      <nav aria-label="Blueprint layers">
+        <div id="bp-tablist" class="bp-tablist" role="tablist" aria-label="Blueprint documents">
+          <button type="button" id="bp-tab-vision" class="bp-tab" role="tab" aria-selected="true" aria-controls="bp-panel" tabindex="0" data-doc-id="vision">L1 · Vision</button>
+          <button type="button" id="bp-tab-structure" class="bp-tab" role="tab" aria-selected="false" aria-controls="bp-panel" tabindex="-1" data-doc-id="structure">L2 · Structure</button>
+          <button type="button" id="bp-tab-catalog" class="bp-tab" role="tab" aria-selected="false" aria-controls="bp-panel" tabindex="-1" data-doc-id="catalog">L3 · Catalog</button>
+          <button type="button" id="bp-tab-scheduler" class="bp-tab" role="tab" aria-selected="false" aria-controls="bp-panel" tabindex="-1" data-doc-id="scheduler">L3 · Scheduler</button>
+          <button type="button" id="bp-tab-storage" class="bp-tab" role="tab" aria-selected="false" aria-controls="bp-panel" tabindex="-1" data-doc-id="storage">L3 · Storage</button>
+          <button type="button" id="bp-tab-ui" class="bp-tab" role="tab" aria-selected="false" aria-controls="bp-panel" tabindex="-1" data-doc-id="ui">L3 · UI</button>
+        </div>
+      </nav>
+
+      <main id="main" class="bp-main" tabindex="-1">
+        <article id="bp-panel" class="bp-article" role="tabpanel" aria-labelledby="bp-tab-vision" tabindex="0">
+          <div id="bp-content">
+            <div class="bp-prose">
+              <p class="section-meta">Loading blueprint specification…</p>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer>
+      <div class="bp-header-inner">
+        <p class="section-meta">QuickBay Auto Service — Governing 3-layer Riftspec Blueprints (MIT License).</p>
+        <div class="bp-header-actions">
+          <a href="./index.html" class="btn btn-sm btn-subtle">Back to Workstation</a>
+          <a href="https://riftspec.com/" class="btn btn-sm btn-subtle" target="_blank" rel="noopener noreferrer">Back to riftspec.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./src/blueprints-viewer.mjs"></script>
+</body>
+</html>
